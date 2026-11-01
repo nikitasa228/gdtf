@@ -8,8 +8,9 @@
 * pictures and local links: every img/…, href and src that points into the site exists; every <img> has an alt and
   width/height in the picture's real proportions; pictures nobody references are reported;
 * hosts: no scripts, styles, pictures or links to hosts other than fonts.googleapis.com, fonts.gstatic.com,
-  github.com and the site's own address; external links open in a new tab with rel="noopener" and carry no
-  download attribute;
+  github.com, the site's own address and the download and repository addresses the build was given (build-info.json);
+  the site's own absolute addresses (og:image) exist in dist; external links open in a new tab with rel="noopener" and
+  carry no download attribute, and no link is a data: URL;
 * release data: the version, installer name, size and SHA-256 shown match website/release.json, and no {{…}}
   placeholder is left;
 * size: the whole site is under 6 MB.
@@ -97,8 +98,10 @@ class PageScan(HTMLParser):
         for name in URL_ATTRS:
             if name in attrs:
                 self.urls.append((attrs[name], name, line, tag))
-        is_og = tag == "meta" and attrs.get("property", "").startswith("og:")
-        if is_og and attrs.get("content", "").startswith("http"):
+        is_social = tag == "meta" and (
+            attrs.get("property", "").startswith("og:") or attrs.get("name", "").startswith("twitter:")
+        )
+        if is_social and attrs.get("content", "").startswith("http"):
             self.urls.append((attrs["content"], "content", line, "meta"))
         if "srcset" in attrs:
             for candidate in attrs["srcset"].split(","):
@@ -221,7 +224,10 @@ def check(dist: Path, release_path: Path) -> list[str]:
     """Runs every check on dist; returns the problems found."""
     problems: list[str] = []
     index = dist / "index.html"
-    page = index.read_text(encoding="utf-8")
+    try:
+        page = index.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        return [f"cannot read {index}: {exc}"]
 
     if not page.lstrip().lower().startswith("<!doctype html>"):
         problems.append("index.html does not start with <!doctype html>")
@@ -246,17 +252,26 @@ def check(dist: Path, release_path: Path) -> list[str]:
         problems.append("an unfilled {{…}} placeholder is left in the page")
 
     # Hosts and local files.
-    info = {}
+    info: dict = {}
     try:
-        info = json.loads((dist / "build-info.json").read_text(encoding="utf-8"))
+        loaded = json.loads((dist / "build-info.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         problems.append("build-info.json is missing or unreadable (was the site built with build.py?)")
+    else:
+        if isinstance(loaded, dict):
+            info = loaded
+        else:
+            problems.append("build-info.json is not a JSON object (was the site built with build.py?)")
     if info and info.get("complete") is not True:
         problems.append("build-info.json says the build did not complete")
     allowed = set(ALLOWED_HOSTS)
-    base_url = info.get("base_url") if isinstance(info, dict) else None
-    if base_url:
-        allowed.add(urllib.parse.urlparse(base_url).netloc)
+    # The site's own address and the addresses the build was told to use (--base-url, --download-url, --repo-url).
+    base_url = info.get("base_url") if isinstance(info.get("base_url"), str) else None
+    base_host = urllib.parse.urlparse(base_url).netloc if base_url else None
+    for key in ("base_url", "download_url", "repo_url"):
+        value = info.get(key)
+        if isinstance(value, str) and value:
+            allowed.add(urllib.parse.urlparse(value).netloc)
     referenced: set[Path] = set()
     for url, attr, line, tag in scan.urls:
         parsed = urllib.parse.urlparse(url)
@@ -264,13 +279,21 @@ def check(dist: Path, release_path: Path) -> list[str]:
             if len(url) > 1 and url[1:] not in scan.ids:
                 problems.append(f"line {line}: <{tag} {attr}> points to {url}, which is not an id on the page")
             continue
+        if parsed.scheme == "data" and tag == "a":
+            problems.append(f"line {line}: a link points to a data: URL; downloads must be plain https links")
+            continue
         if parsed.scheme in ("data", "mailto", "tel"):
             continue
         if parsed.scheme in ("http", "https"):
             if parsed.netloc not in allowed:
                 problems.append(f"line {line}: <{tag} {attr}> points to the external host {parsed.netloc} ({url})")
-            if parsed.scheme == "http":
+            if parsed.scheme == "http" and parsed.netloc != base_host:
                 problems.append(f"line {line}: <{tag} {attr}> uses plain http ({url})")
+            if base_url and url.startswith(base_url) and len(url) > len(base_url):
+                # An absolute address of the site itself (og:image, twitter:image): the file must be in dist.
+                own = urllib.parse.urlparse(url[len(base_url):]).path
+                if not (dist / urllib.parse.unquote(own)).is_file():
+                    problems.append(f"line {line}: <{tag} {attr}> points to {url}, which is not in the site")
             continue
         if parsed.scheme:
             problems.append(f"line {line}: <{tag} {attr}> uses the scheme {parsed.scheme}: ({url})")
@@ -328,6 +351,9 @@ def check(dist: Path, release_path: Path) -> list[str]:
         release = json.loads(release_path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         problems.append(f"cannot read {release_path}: {exc}")
+        release = {}
+    if not isinstance(release, dict):
+        problems.append(f"{release_path} is not a JSON object")
         release = {}
     expected = {
         "sha256": str(release.get("sha256", "")).lower(),

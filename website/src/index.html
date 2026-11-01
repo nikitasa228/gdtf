@@ -428,8 +428,8 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
 .fineprint { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--stage-rule); font: 0.76rem/1.6 var(--font-mono); color: var(--stage-soft); }
 </style>
 <script>
-/* The stylesheet shows the texts of <html lang>: set it before the page is drawn, so a returning English visitor
-   never sees the Russian page flash first. The full switch (attributes, buttons) runs at the end of the page. */
+/* The stylesheet shows the texts of the root element's lang: set it before the page is drawn, so a returning
+   English visitor never sees the Russian page flash first. The full switch (attributes, buttons) runs at the end of the page. */
 (function () {
   var lang = null;
   try { lang = new URLSearchParams(window.location.search).get("lang"); } catch (e) { lang = null; }

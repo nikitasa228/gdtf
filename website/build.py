@@ -22,6 +22,7 @@ Python 3.9+ standard library; Pillow (pip install Pillow) for WebP pictures. Exi
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import functools
 import hashlib
 import html
@@ -34,7 +35,6 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from collections import Counter
 from collections.abc import Mapping
-from dataclasses import dataclass
 from pathlib import Path
 
 try:  # Pillow is optional: without it the screenshots are copied as PNG.
@@ -99,7 +99,7 @@ class BuildError(Exception):
     """A problem that stops the build; the message says what is wrong and how to fix it."""
 
 
-@dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True)
 class Release:
     """The Windows installer the site offers.
 
@@ -120,7 +120,7 @@ class Release:
     source: str
 
 
-@dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True)
 class Picture:
     """A picture written into dist/img.
 
@@ -208,8 +208,12 @@ def load_release_json(path: Path) -> Release:
     return Release(version, installer, size, sha.lower(), url, str(path))
 
 
-def release_from_installer(path: Path, fallback_version: str, log: Log) -> Release:
-    """Reads the size and SHA-256 of an installer file; the version comes from its name."""
+def release_from_installer(path: Path, fallback_version: str, log: Log, strict: bool = False) -> Release:
+    """Reads the size and SHA-256 of an installer file; the version comes from its name.
+
+    With `strict` (used by --write-release) a file not named Candela-Setup-<version>-win-x64.exe is refused, because
+    release.json could not be read back with that name; otherwise the version of Directory.Build.props is assumed.
+    """
     if not path.is_file():
         raise BuildError(f"--installer: {path} is not a file")
     digest = hashlib.sha256()
@@ -223,6 +227,11 @@ def release_from_installer(path: Path, fallback_version: str, log: Log) -> Relea
     match = INSTALLER_PATTERN.match(path.name)
     if match:
         version = match.group("version")
+    elif strict:
+        raise BuildError(
+            f"--write-release: {path.name} is not named Candela-Setup-<version>-win-x64.exe (the name the installer "
+            "build gives it and release.json expects); rename the file first"
+        )
     else:
         version = fallback_version
         log.warn(f"{path.name} is not named Candela-Setup-<version>-win-x64.exe; assuming version {version}")
@@ -661,7 +670,7 @@ def build(args: argparse.Namespace, log: Log) -> Path:
     out = Path(args.out).resolve()
     props_version = read_props_version(PROPS)
     if args.installer:
-        release = release_from_installer(Path(args.installer), props_version, log)
+        release = release_from_installer(Path(args.installer), props_version, log, strict=args.write_release)
     else:
         release = load_release_json(RELEASE_JSON)
     if release.version != props_version:
@@ -673,10 +682,16 @@ def build(args: argparse.Namespace, log: Log) -> Path:
             raise BuildError(message)
         log.warn(message + "; the site shows the installer's version")
     if args.write_release:
-        if not args.installer:
-            raise BuildError("--write-release needs --installer")
-        data = {"version": release.version, "installer": release.installer,
-                "size_bytes": release.size_bytes, "sha256": release.sha256}
+        data: dict[str, object] = {"version": release.version, "installer": release.installer,
+                                   "size_bytes": release.size_bytes, "sha256": release.sha256}
+        # A download address configured in release.json belongs to the site, not to the installer: keep it.
+        try:
+            previous = json.loads(RELEASE_JSON.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            previous = None
+        if isinstance(previous, dict) and isinstance(previous.get("download_url"), str):
+            data["download_url"] = previous["download_url"]
+            release = dataclasses.replace(release, download_url=previous["download_url"])
         RELEASE_JSON.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
         log.info(f"Wrote {RELEASE_JSON.relative_to(REPO)} for {release.installer}")
 
@@ -690,7 +705,7 @@ def build(args: argparse.Namespace, log: Log) -> Path:
         download_url = release.download_url or default_download_url(repo_url, release)
 
     try:
-        source = SOURCE_PAGE.read_text(encoding="utf-8")
+        source = SOURCE_PAGE.read_text(encoding="utf-8-sig")
     except OSError as exc:
         raise BuildError(f"cannot read {SOURCE_PAGE}: {exc}") from exc
     title, head, body = split_head(source)
@@ -706,10 +721,10 @@ def build(args: argparse.Namespace, log: Log) -> Path:
         # Categories the page lists but the index does not have (yet) count zero.
         for key in set(re.findall(r'data-fill="(cat-[A-Z-]+)"', body)) - set(values):
             values[key] = "0"
-    body = fill_text(body, values, keep, log)
-    body = fill_hrefs(body, {"download": download_url}, log)
     if repo_url != DEFAULT_REPO_URL:
         body = body.replace(DEFAULT_REPO_URL, repo_url)
+    body = fill_text(body, values, keep, log)
+    body = fill_hrefs(body, {"download": download_url}, log)
 
     prepare_out_dir(out)
     manifest, defaults, social_entry = load_manifest(IMAGES_JSON)
@@ -809,6 +824,18 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     args = parser.parse_args(argv)
     if args.serve is not None and not 0 < args.serve < 65536:
         parser.error("--serve: the port must be between 1 and 65535")
+    if args.write_release and not args.installer:
+        parser.error("--write-release needs --installer")
+    for option, value, https_only in (
+        ("--repo-url", args.repo_url, True),
+        ("--base-url", args.base_url, False),
+        ("--download-url", args.download_url, True),
+    ):
+        if value is not None:
+            try:
+                normalise_url(value, option, require_https=https_only)
+            except BuildError as exc:
+                parser.error(str(exc))
     return args
 
 
