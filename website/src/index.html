@@ -15,6 +15,7 @@
   --ink-soft: #4a5466;     /* secondary text, captions */
   --rule: #cdd3dd;         /* hairlines */
   --amber: #ff7a00;        /* Candela's accent: the beam in its icon, the editor's selection outline */
+  --amber-hover: #ff8f26;
   --amber-ink: #a34c00;    /* the amber as text on paper */
   --on-amber: #160b01;     /* text on amber */
   --cool: #1d5bc4;         /* CTB blue: links */
@@ -28,7 +29,8 @@
   --stage-rule: #1f283a;
   --key-warm: rgba(255, 122, 0, 0.13);   /* warm key from stage left */
   --key-cool: rgba(64, 120, 255, 0.15);  /* cool key from stage right */
-  --scrim: rgba(3, 5, 9, 0.86);
+  --scrim: rgba(3, 5, 9, 0.86);       /* caption scrim over screenshots */
+  --curtain: rgba(3, 5, 9, 0.96);     /* lightbox ground */
   --font-display: "Unbounded", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --font-body: "Golos Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", ui-monospace, monospace;
@@ -139,7 +141,7 @@ body::before {
   font: 500 1rem/1.2 var(--font-body); text-decoration: none; border-radius: 4px; cursor: pointer;
 }
 .btn-primary { background: var(--amber); color: var(--on-amber); border: 1px solid var(--amber); }
-.btn-primary:hover { background: #ff8f26; text-decoration: none; }
+.btn-primary:hover { background: var(--amber-hover); border-color: var(--amber-hover); text-decoration: none; }
 .btn-small { padding: 8px 14px; min-height: 36px; font-size: 0.92rem; }
 
 /* Hero: the stage */
@@ -177,7 +179,7 @@ h1 .warm { color: var(--amber); }
 .btn-download .label { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.06rem; }
 .btn-download .meta { font: 0.76rem/1.3 var(--font-mono); opacity: 0.82; }
 .link-quiet { color: var(--stage-ink); text-decoration-color: var(--stage-soft); }
-.link-quiet:hover { color: #fff; }
+.link-quiet:hover { text-decoration-color: var(--amber); }
 .note { margin: 0; font-size: 0.9rem; color: var(--stage-soft); max-width: 46ch; }
 .hero-shot { grid-area: shot; margin: 0; }
 .shot-frame { position: relative; overflow: hidden; background: #000; aspect-ratio: 16 / 9; max-width: 100%; outline: 1px solid var(--stage-rule); outline-offset: 0; }
@@ -328,10 +330,10 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
 .lightbox {
   width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0;
   padding: max(10px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
-  background: rgba(3, 5, 9, 0.96); color: var(--stage-ink);
+  background: var(--curtain); color: var(--stage-ink);
 }
 .lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; }
-.lightbox::backdrop { background: rgba(3, 5, 9, 0.7); }
+.lightbox::backdrop { background: var(--scrim, rgba(3, 5, 9, 0.86)); }
 .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .lb-count { font: 0.8rem/1 var(--font-mono); color: var(--stage-soft); padding-left: 4px; font-variant-numeric: tabular-nums; }
 .lb-stage { display: grid; place-items: center; min-height: 0; }
@@ -692,7 +694,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
       <p class="legend"><span class="i">Art-Net UDP 6454&nbsp;·</span> <span class="i">sACN UDP 5568&nbsp;·</span> <span class="i">OSC UDP 8000&nbsp;·</span> <span class="i">PSN UDP 56565&nbsp;·</span> <span class="i" lang="ru">512 слотов × юниверсы</span><span class="i" lang="en">512 slots × universes</span></p>
     </div>
     <div>
-      <h2 id="console-title"><span lang="ru">Приборы идут за вашим пультом</span><span lang="en">The rig follows your console</span></h2>
+      <h2 id="console-title"><span lang="ru">Приборы следуют за вашим пультом</span><span lang="en">The rig follows your console</span></h2>
       <p class="intro" lang="ru">Запустите шоу на пульте — приборы в Candela повторят панораму, наклон, цвет, яркость и зум в реальном времени. Candela появляется в списке Art-Net-узлов пульта и показывает каждый юниверс: 512 слотов, пакеты в секунду, источник.</p>
       <p class="intro" lang="en">Run the show on the console and the fixtures in Candela follow pan, tilt, colour, intensity and zoom in real time. Candela shows up in the console's Art-Net node list and shows every universe: 512 slots, packets per second, the source.</p>
 
