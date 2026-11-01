@@ -98,7 +98,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 }
 .wrap { max-width: 1200px; margin-inline: auto; padding-inline: clamp(0px, 3vw - 8px, 24px); }
 .stage-band { background: var(--stage); color: var(--stage-ink); }
-.i { white-space: nowrap; }
+.i, [data-fill="version"], [data-fill^="size-"] { white-space: nowrap; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -202,12 +202,13 @@ h1 .warm { color: var(--amber); }
   display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px;
   font: 0.74rem/1.5 var(--font-mono); color: var(--stage-soft);
 }
-.slate span + span::before { content: "· "; margin-left: -8px; margin-right: 2px; color: var(--stage-rule); }
+.slate > span:not(:last-child)::after { content: " ·"; color: var(--stage-soft); opacity: 0.6; }
 .facts {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px 0;
   margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; list-style: none;
   border-top: 1px solid var(--stage-rule);
 }
+@media (min-width: 560px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .fact { padding: 18px 16px 0 16px; border-left: 1px solid var(--stage-rule); min-width: 0; }
 .fact-value { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); line-height: 1.2; color: var(--stage-ink); }
@@ -273,6 +274,19 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
 .pill.part { color: var(--part); }
 .pill.plan { color: var(--plan); }
 .pill.plan::before { background: transparent; border: 1.5px solid currentColor; }
+@media (max-width: 639px) {
+  .protocols table { min-width: 0; }
+  .protocols thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .protocols tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .protocols tbody th, .protocols tbody td { padding: 0; border: 0; }
+  .protocols tbody th { grid-column: 1; grid-row: 1; }
+  .protocols tbody td:last-child { grid-column: 2; grid-row: 1; align-self: center; }
+  .protocols tbody td.port { grid-column: 1 / -1; grid-row: 2; }
+  .protocols tbody td:nth-child(3) { grid-column: 1 / -1; grid-row: 3; color: var(--ink-soft); font-size: 0.94rem; }
+}
 .consoles { margin: 22px 0 0; font: 0.84rem/1.8 var(--font-mono); color: var(--ink-soft); }
 .req th { width: 28%; font-weight: 500; }
 .req td, .req th { padding-block: 11px; }
@@ -294,7 +308,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
   .gallery > li.feature.right { grid-column: 3 / span 2; }
   .gallery > li.feature > .shot { aspect-ratio: auto; height: 100%; }
 }
-.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 0); display: block; }
 @media (prefers-reduced-motion: no-preference) {
   .shot img { transition: transform 0.5s ease; }
   .shot:hover img { transform: scale(1.03); }
@@ -880,7 +894,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
       </li>
       <li>
         <a class="shot" href="img/editor-devices-ru.webp" data-en-href="img/editor-devices.webp">
-          <img src="img/editor-devices-ru.webp" data-en-src="img/editor-devices.webp" width="675" height="1047" loading="lazy"
+          <img src="img/editor-devices-ru.webp" data-en-src="img/editor-devices.webp" width="675" height="1047" loading="lazy" style="--focus: 50% 42%"
                alt="Вкладка «Устройства»: пульты, узлы и сплиттеры, вводы питания, дистрибьюторы; подсказка DMX-пульта с двумя выходами XLR 5-pin."
                data-en-alt="The Devices tab: consoles, nodes and splitters, mains supplies, distros; the tooltip of a DMX console with two 5-pin XLR outputs.">
           <span class="label"><span lang="ru">Пульты и устройства</span><span lang="en">Consoles and devices</span></span>
