@@ -26,7 +26,6 @@ import sys
 import urllib.parse
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
 
 WEBSITE = Path(__file__).resolve().parent
 DEFAULT_DIST = WEBSITE / "dist"
@@ -34,11 +33,10 @@ RELEASE_JSON = WEBSITE / "release.json"
 ALLOWED_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com", "github.com"}
 MAX_TOTAL_BYTES = 6 * 1024 * 1024
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
-#: Elements the HTML parser may leave open legitimately (implied end tags are not used by the page, so none).
 TRANSLATED_ATTRS = ("alt", "aria-label", "title", "placeholder")
 URL_ATTRS = ("href", "src", "data-en-href", "data-en-src", "poster", "action")
-CYRILLIC = re.compile(r"[Ѐ-ӿ]")
-NBSP = " "
+CYRILLIC = re.compile("[\u0400-\u04ff]")
+NBSP = "\u00a0"
 
 
 class Node:
@@ -46,12 +44,12 @@ class Node:
 
     __slots__ = ("tag", "attrs", "line", "children", "text")
 
-    def __init__(self, tag: str, attrs: Dict[str, str], line: int) -> None:
+    def __init__(self, tag: str, attrs: dict[str, str], line: int) -> None:
         self.tag = tag
         self.attrs = attrs
         self.line = line
-        self.children: List[Tuple[str, Optional[str], int]] = []  # (tag, lang, line) of child elements
-        self.text: List[str] = []
+        self.children: list[tuple[str, str | None, int]] = []  # (tag, lang, line) of child elements
+        self.text: list[str] = []
 
 
 class PageScan(HTMLParser):
@@ -59,23 +57,23 @@ class PageScan(HTMLParser):
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.problems: List[str] = []
-        self.stack: List[Node] = [Node("#document", {}, 0)]
-        self.html_lang: Optional[str] = None
+        self.problems: list[str] = []
+        self.stack: list[Node] = [Node("#document", {}, 0)]
+        self.html_lang: str | None = None
         self.title = ""
         self.in_title = False
-        self.metas: List[Dict[str, str]] = []
-        self.urls: List[Tuple[str, str, int, str]] = []  # (url, attribute, line, tag)
-        self.images: List[Tuple[Dict[str, str], int]] = []
-        self.fills: Dict[str, List[str]] = {}
-        self.fill_stack: List[Tuple[str, List[str]]] = []
-        self.links: List[Tuple[Dict[str, str], int]] = []
-        self.styles: List[str] = []
+        self.metas: list[dict[str, str]] = []
+        self.urls: list[tuple[str, str, int, str]] = []  # (url, attribute, line, tag)
+        self.images: list[tuple[dict[str, str], int]] = []
+        self.fills: dict[str, list[str]] = {}
+        self.fill_stack: list[tuple[str, list[str]]] = []
+        self.links: list[tuple[dict[str, str], int]] = []
+        self.styles: list[str] = []
         self.in_style = False
-        self.ids: Set[str] = set()
+        self.ids: set[str] = set()
 
     # -- tree --------------------------------------------------------------------------------------------------
-    def handle_starttag(self, tag: str, attrs_list: List[Tuple[str, Optional[str]]]) -> None:
+    def handle_starttag(self, tag: str, attrs_list: list[tuple[str, str | None]]) -> None:
         attrs = {name: (value if value is not None else "") for name, value in attrs_list}
         line = self.getpos()[0]
         lang = attrs.get("lang")
@@ -99,7 +97,8 @@ class PageScan(HTMLParser):
         for name in URL_ATTRS:
             if name in attrs:
                 self.urls.append((attrs[name], name, line, tag))
-        if tag == "meta" and attrs.get("property", "").startswith("og:") and attrs.get("content", "").startswith("http"):
+        is_og = tag == "meta" and attrs.get("property", "").startswith("og:")
+        if is_og and attrs.get("content", "").startswith("http"):
             self.urls.append((attrs["content"], "content", line, "meta"))
         if "srcset" in attrs:
             for candidate in attrs["srcset"].split(","):
@@ -113,7 +112,7 @@ class PageScan(HTMLParser):
         if "data-fill" in attrs:
             self.fill_stack.append((attrs["data-fill"], node.text))
 
-    def handle_startendtag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self.handle_starttag(tag, attrs)
         if tag not in VOID:
             self.handle_endtag(tag)
@@ -169,7 +168,7 @@ class PageScan(HTMLParser):
                 if not preceding or preceding[1] != "ru":
                     self.problems.append(f'line {line}: <{tag} lang="en"> has no lang="ru" twin right before it')
 
-    def check_translated_attributes(self, tag: str, attrs: Dict[str, str], line: int) -> None:
+    def check_translated_attributes(self, tag: str, attrs: dict[str, str], line: int) -> None:
         names = list(TRANSLATED_ATTRS)
         if tag == "meta" and attrs.get("name") == "description":
             names.append("content")
@@ -184,7 +183,7 @@ class PageScan(HTMLParser):
                 self.problems.append(f"line {line}: <{tag}> has data-en-{name} but no {name}")
 
 
-def picture_size(path: Path) -> Optional[Tuple[int, int]]:
+def picture_size(path: Path) -> tuple[int, int] | None:
     """Width and height of a WebP, PNG or JPEG file from its header; None when the format is not recognised."""
     try:
         data = path.read_bytes()
@@ -218,9 +217,9 @@ def picture_size(path: Path) -> Optional[Tuple[int, int]]:
     return None
 
 
-def check(dist: Path, release_path: Path) -> List[str]:
+def check(dist: Path, release_path: Path) -> list[str]:
     """Runs every check on dist; returns the problems found."""
-    problems: List[str] = []
+    problems: list[str] = []
     index = dist / "index.html"
     page = index.read_text(encoding="utf-8")
 
@@ -258,7 +257,7 @@ def check(dist: Path, release_path: Path) -> List[str]:
     base_url = info.get("base_url") if isinstance(info, dict) else None
     if base_url:
         allowed.add(urllib.parse.urlparse(base_url).netloc)
-    referenced: Set[Path] = set()
+    referenced: set[Path] = set()
     for url, attr, line, tag in scan.urls:
         parsed = urllib.parse.urlparse(url)
         if url.startswith("#"):
@@ -295,9 +294,9 @@ def check(dist: Path, release_path: Path) -> List[str]:
         href = attrs.get("href", "")
         if "download" in attrs:
             problems.append(f"line {line}: a link has a download attribute ({href})")
-        if href.startswith("http"):
-            if attrs.get("target") != "_blank" or "noopener" not in attrs.get("rel", ""):
-                problems.append(f'line {line}: the external link {href} needs target="_blank" rel="noopener"')
+        opens_in_new_tab = attrs.get("target") == "_blank" and "noopener" in attrs.get("rel", "")
+        if href.startswith("http") and not opens_in_new_tab:
+            problems.append(f'line {line}: the external link {href} needs target="_blank" rel="noopener"')
 
     for attrs, line in scan.images:
         src = attrs.get("src", "")
@@ -360,7 +359,7 @@ def check(dist: Path, release_path: Path) -> List[str]:
     return problems
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="check.py",
         description="Checks the built Candela website (run build.py first).",
@@ -371,7 +370,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
     dist = Path(args.dist)
     if not (dist / "index.html").is_file():
-        print(f"error: {dist / 'index.html'} does not exist; build the site with website/build.py first", file=sys.stderr)
+        print(f"error: {dist / 'index.html'} does not exist; build it with website/build.py first", file=sys.stderr)
         return 2
     problems = check(dist, Path(args.release))
     for problem in problems:

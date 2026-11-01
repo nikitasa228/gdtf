@@ -30,7 +30,8 @@
 
 ### Собрать и посмотреть
 
-Нужен Python 3.9+ и, для картинок WebP, Pillow (`pip install Pillow`; без Pillow скриншоты копируются как PNG).
+Нужен Python 3.9+ и, для картинок WebP, Pillow (`pip install Pillow`). Без Pillow скриншоты копируются как PNG —
+для просмотра этого хватит, но сайт выходит больше 6 МБ, и `check.py` его не пропустит.
 
 ```bash
 python3 website/build.py              # → website/dist
@@ -118,7 +119,8 @@ English. On GitHub Pages: <https://nikitasa228.github.io/gdtf/>.
 
 ### Build and preview
 
-Needs Python 3.9+ and, for WebP pictures, Pillow (`pip install Pillow`; without it the screenshots are copied as PNG).
+Needs Python 3.9+ and, for WebP pictures, Pillow (`pip install Pillow`). Without Pillow the screenshots are copied as
+PNG: fine for a preview, but the site then exceeds 6 MB and `check.py` rejects it.
 
 ```bash
 python3 website/build.py              # → website/dist

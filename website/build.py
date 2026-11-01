@@ -33,9 +33,9 @@ import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
 from collections import Counter
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Mapping, Optional, Tuple
 
 try:  # Pillow is optional: without it the screenshots are copied as PNG.
     from PIL import Image, UnidentifiedImageError, features
@@ -70,7 +70,7 @@ HEAD_ELEMENT = re.compile(
     r"\s*(?:<!--.*?-->|<title>.*?</title>|<meta\b[^<>]*>|<link\b[^<>]*>|<style\b[^<>]*>.*?</style>)",
     re.DOTALL | re.IGNORECASE,
 )
-NBSP = " "
+NBSP = "\u00a0"
 
 #: The artifact skeleton's reset: light colour scheme, safe-area padding of :root, no body margin, a 14 px system
 #: font, images no wider than their box, [hidden] always hidden. The page's own styles come after it.
@@ -116,7 +116,7 @@ class Release:
     installer: str
     size_bytes: int
     sha256: str
-    download_url: Optional[str]
+    download_url: str | None
     source: str
 
 
@@ -140,8 +140,8 @@ class Log:
 
     def __init__(self, quiet: bool) -> None:
         self.quiet = quiet
-        self.errors: List[str] = []
-        self.warnings: List[str] = []
+        self.errors: list[str] = []
+        self.warnings: list[str] = []
 
     def info(self, message: str) -> None:
         if not self.quiet:
@@ -161,7 +161,7 @@ class Log:
 
 
 def read_props_version(props: Path) -> str:
-    """Returns the Candela version of Directory.Build.props: CandelaVersion, plus -preview.N when CandelaPreview is set."""
+    """Returns the version of Directory.Build.props: CandelaVersion, plus -preview.N when CandelaPreview is set."""
     try:
         tree = ET.parse(props)
     except (OSError, ET.ParseError) as exc:
@@ -254,7 +254,7 @@ def russian_plural(value: int, one: str, few: str, many: str) -> str:
     return many
 
 
-def release_values(release: Release) -> Dict[str, str]:
+def release_values(release: Release) -> dict[str, str]:
     """The data-fill values of a release, in both languages (sizes in MiB, as Windows Explorer shows them)."""
     mib = release.size_bytes / (1024 * 1024)
     return {
@@ -269,7 +269,7 @@ def release_values(release: Release) -> Dict[str, str]:
     }
 
 
-def library_values(index: Path, log: Log) -> Optional[Dict[str, str]]:
+def library_values(index: Path, log: Log) -> dict[str, str] | None:
     """The fixture count and per-category counts of _specs/fixtures_index.json, or None when it cannot be read."""
     try:
         records = json.loads(index.read_text(encoding="utf-8"))
@@ -302,14 +302,14 @@ def library_values(index: Path, log: Log) -> Optional[Dict[str, str]]:
 # Page
 
 
-def split_head(source: str) -> Tuple[str, str, str]:
+def split_head(source: str) -> tuple[str, str, str]:
     """Splits the artifact page into (title, head elements, body).
 
     The leading <title>, <meta>, <link> and <style> elements (and comments between them) belong in the <head>; the
     rest is the body. The artifact-only claude:viewport-fit-sides meta is dropped.
     """
     position = 0
-    head_parts: List[str] = []
+    head_parts: list[str] = []
     title = ""
     while True:
         match = HEAD_ELEMENT.match(source, position)
@@ -334,7 +334,7 @@ def fill_text(page: str, values: Mapping[str, str], keep: set, log: Log) -> str:
     """
     used = set()
 
-    def replace(match: "re.Match[str]") -> str:
+    def replace(match: re.Match[str]) -> str:
         key = match.group("key")
         if key in values:
             used.add(key)
@@ -355,7 +355,7 @@ def fill_text(page: str, values: Mapping[str, str], keep: set, log: Log) -> str:
 def fill_hrefs(page: str, hrefs: Mapping[str, str], log: Log) -> str:
     """Points every <a data-fill-href="key"> at hrefs[key]."""
 
-    def replace(match: "re.Match[str]") -> str:
+    def replace(match: re.Match[str]) -> str:
         key = match.group("key")
         tag = match.group(0)
         if key not in hrefs:
@@ -369,7 +369,7 @@ def fill_hrefs(page: str, hrefs: Mapping[str, str], log: Log) -> str:
     return FILL_HREF.sub(replace, page)
 
 
-def localise_meta_description(head: str, lang: str) -> Tuple[str, str, str]:
+def localise_meta_description(head: str, lang: str) -> tuple[str, str, str]:
     """Returns (head, ru, en) descriptions; for an English default page the head's description becomes English.
 
     The page keeps both texts (content + data-en-content); its script switches them with the language. For an English
@@ -393,7 +393,7 @@ def localise_meta_description(head: str, lang: str) -> Tuple[str, str, str]:
 # Pictures
 
 
-def load_manifest(path: Path) -> Tuple[Dict[str, dict], dict, dict]:
+def load_manifest(path: Path) -> tuple[dict[str, dict], dict, dict]:
     """Reads website/images.json: (per-picture entries, defaults, social image entry)."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -414,7 +414,7 @@ def picture_format() -> str:
     return "webp" if features.check("webp") else "jpg"
 
 
-def png_size(path: Path) -> Tuple[int, int]:
+def png_size(path: Path) -> tuple[int, int]:
     """Width and height of a PNG from its IHDR chunk (for builds without Pillow)."""
     with path.open("rb") as stream:
         header = stream.read(24)
@@ -423,7 +423,7 @@ def png_size(path: Path) -> Tuple[int, int]:
     return int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")
 
 
-def checked_crop(box: object, size: Tuple[int, int], where: str) -> Tuple[int, int, int, int]:
+def checked_crop(box: object, size: tuple[int, int], where: str) -> tuple[int, int, int, int]:
     """Validates a crop [left, top, right, bottom] against the picture size."""
     if (
         not isinstance(box, list)
@@ -468,19 +468,20 @@ def convert_picture(source: Path, target: Path, crop: object, max_width: int, qu
         raise BuildError(f"cannot convert {source}: {exc}") from exc
 
 
-def build_pictures(page: str, out_img: Path, manifest: Dict[str, dict], defaults: dict, log: Log) -> Dict[str, Picture]:
+def build_pictures(page: str, out_img: Path, manifest: dict[str, dict], defaults: dict, log: Log) -> dict[str, Picture]:
     """Writes every picture the page references into out_img; returns name → Picture."""
     fmt = picture_format()
     if fmt != "webp":
         log.warn(
-            "Pillow is not installed; screenshots are copied as PNG (pip install Pillow for WebP)"
+            "Pillow is not installed; screenshots are copied as PNG, uncropped, and the site grows past check.py's "
+            "6 MB budget (pip install Pillow for WebP)"
             if fmt == "png"
             else "this Pillow has no WebP support; pictures are written as JPEG"
         )
     max_width = int(defaults.get("max_width", 1600))
     quality = int(defaults.get("quality", 82))
     names = sorted({m.group("name") for m in IMAGE_REF.finditer(page)})
-    pictures: Dict[str, Picture] = {}
+    pictures: dict[str, Picture] = {}
     for name in names:
         entry = manifest.get(name, {})
         if not isinstance(entry, dict):
@@ -509,7 +510,7 @@ def build_pictures(page: str, out_img: Path, manifest: Dict[str, dict], defaults
     return pictures
 
 
-def build_social_image(out_img: Path, social: dict, log: Log) -> Optional[Picture]:
+def build_social_image(out_img: Path, social: dict, log: Log) -> Picture | None:
     """Writes the Open Graph picture (JPEG, about 1.91:1) from images.json's 'social' entry; None without Pillow."""
     if not social:
         return None
@@ -540,7 +541,7 @@ def build_social_image(out_img: Path, social: dict, log: Log) -> Optional[Pictur
 def update_picture_refs(page: str, pictures: Mapping[str, Picture]) -> str:
     """Points img/<name>.<ext> at the file actually written (the extension changes without WebP)."""
 
-    def replace(match: "re.Match[str]") -> str:
+    def replace(match: re.Match[str]) -> str:
         picture = pictures.get(match.group("name"))
         return f"img/{picture.file}" if picture else match.group(0)
 
@@ -551,7 +552,7 @@ def set_image_sizes(page: str, pictures: Mapping[str, Picture], log: Log) -> str
     """Sets width/height of every <img> to its picture's real size, so the browser reserves the right box."""
     by_file = {p.file: p for p in pictures.values()}
 
-    def replace(match: "re.Match[str]") -> str:
+    def replace(match: re.Match[str]) -> str:
         tag = match.group(0)
         src = re.search(r'\bsrc="img/([^"]+)"', tag)
         if not src or src.group(1) not in by_file:
@@ -573,7 +574,7 @@ def set_image_sizes(page: str, pictures: Mapping[str, Picture], log: Log) -> str
 # Document
 
 
-def social_tags(base_url: Optional[str], description: str, lang: str, social: Optional[Picture]) -> str:
+def social_tags(base_url: str | None, description: str, lang: str, social: Picture | None) -> str:
     """Canonical link, Open Graph and Twitter tags (absolute URLs only with a base URL)."""
     esc = functools.partial(html.escape, quote=True)
     tags = [
@@ -591,7 +592,11 @@ def social_tags(base_url: Optional[str], description: str, lang: str, social: Op
         tags.append(f'<meta property="og:url" content="{esc(base_url)}">')
         if social:
             image_url = base_url + "img/" + social.file
-            alt = "Фокина.mvr: лучи в дымке, трассировка путей" if lang == "ru" else "Фокина.mvr: beams in haze, path traced"
+            alt = (
+                "Фокина.mvr: лучи в дымке, трассировка путей"
+                if lang == "ru"
+                else "Фокина.mvr: beams in haze, path traced"
+            )
             tags += [
                 f'<meta property="og:image" content="{esc(image_url)}">',
                 f'<meta property="og:image:width" content="{social.width}">',
@@ -727,7 +732,8 @@ def build(args: argparse.Namespace, log: Log) -> Path:
             "</urlset>\n",
             encoding="utf-8",
         )
-        (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base_url}sitemap.xml\n", encoding="utf-8")
+        robots = f"User-agent: *\nAllow: /\n\nSitemap: {base_url}sitemap.xml\n"
+        (out / "robots.txt").write_text(robots, encoding="utf-8")
     info = {
         "complete": True,
         "version": release.version,
@@ -739,7 +745,9 @@ def build(args: argparse.Namespace, log: Log) -> Path:
         "repo_url": repo_url,
         "base_url": base_url,
         "lang": args.lang,
-        "pictures": {name: {"file": p.file, "width": p.width, "height": p.height} for name, p in sorted(pictures.items())},
+        "pictures": {
+            name: {"file": p.file, "width": p.width, "height": p.height} for name, p in sorted(pictures.items())
+        },
     }
     (out / "build-info.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -766,7 +774,7 @@ def serve(out: Path, port: int) -> None:
             print()
 
 
-def parse_args(argv: List[str]) -> argparse.Namespace:
+def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="build.py",
         description="Builds the Candela website (website/src/index.html → website/dist).",
@@ -804,7 +812,7 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
     return args
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     args = parse_args(sys.argv[1:] if argv is None else argv)
     log = Log(args.quiet)
     try:
