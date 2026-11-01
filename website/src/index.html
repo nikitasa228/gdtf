@@ -340,6 +340,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
 }
 .lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; }
 .lightbox::backdrop { background: var(--scrim, rgba(3, 5, 9, 0.86)); }
+:root:has(.lightbox[open]) { overflow: hidden; } /* the page behind the picture does not scroll */
 .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .lb-count { font: 0.8rem/1 var(--font-mono); color: var(--stage-soft); padding-left: 4px; font-variant-numeric: tabular-nums; }
 .lb-stage { display: grid; place-items: center; min-height: 0; }
