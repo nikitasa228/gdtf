@@ -18,6 +18,7 @@
   --amber-hover: #ff8f26;
   --amber-ink: #a34c00;    /* the amber as text on paper */
   --on-amber: #160b01;     /* text on amber */
+  --focus-ring: #a34c00;   /* keyboard focus ring on paper (3:1 or more against it) */
   --cool: #1d5bc4;         /* CTB blue: links */
   --ok: #17703f;           /* protocol works */
   --part: #8c5a00;         /* protocol partly works */
@@ -45,6 +46,7 @@
     --ink-soft: #9ba5b7;
     --rule: #242d3e;
     --amber-ink: #ffa052;
+    --focus-ring: #ff7a00;
     --cool: #86b3ff;
     --ok: #52c98a;
     --part: #f0b44f;
@@ -60,6 +62,7 @@
   --ink-soft: #9ba5b7;
   --rule: #242d3e;
   --amber-ink: #ffa052;
+  --focus-ring: #ff7a00;
   --cool: #86b3ff;
   --ok: #52c98a;
   --part: #f0b44f;
@@ -87,7 +90,9 @@ body {
 img { max-width: 100%; }
 a { color: var(--cool); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
+.masthead :focus-visible, .hero :focus-visible, .stage-band :focus-visible, .console-block :focus-visible,
+.lightbox :focus-visible, .skip:focus-visible { outline-color: var(--amber); }
 code, kbd, .mono { font-family: var(--font-mono); font-size: 0.86em; }
 code { overflow-wrap: anywhere; }
 h1, h2, h3 { text-wrap: balance; }
@@ -261,6 +266,7 @@ h3 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 500; font-
 .chips b { font-weight: 500; color: var(--amber-ink); margin-left: 6px; font-variant-numeric: tabular-nums; }
 .chips li.empty { border-style: dashed; color: var(--ink-soft); background: transparent; }
 .chips li.empty b { color: var(--ink-soft); }
+.chips + .small { margin-top: 14px; }
 .small { font-size: 0.9rem; color: var(--ink-soft); }
 
 /* Protocol and requirement tables */
@@ -421,6 +427,18 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
 .footer-links a { color: var(--stage-ink); }
 .fineprint { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--stage-rule); font: 0.76rem/1.6 var(--font-mono); color: var(--stage-soft); }
 </style>
+<script>
+/* The stylesheet shows the texts of <html lang>: set it before the page is drawn, so a returning English visitor
+   never sees the Russian page flash first. The full switch (attributes, buttons) runs at the end of the page. */
+(function () {
+  var lang = null;
+  try { lang = new URLSearchParams(window.location.search).get("lang"); } catch (e) { lang = null; }
+  if (lang !== "ru" && lang !== "en") {
+    try { lang = window.localStorage.getItem("candela-site-lang"); } catch (e) { lang = null; }
+  }
+  if (lang === "ru" || lang === "en") document.documentElement.lang = lang;
+})();
+</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -475,8 +493,8 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
       <figure class="hero-shot">
         <div class="shot-frame">
           <img src="img/render-final-fokina.webp" width="960" height="540" fetchpriority="high"
-               alt="Фокина.mvr с трассировкой путей: синие, белые и пурпурные лучи вращающихся голов в дымке над сценой, пятна гобо на полу."
-               data-en-alt="Фокина.mvr, path traced: blue, white and magenta beams of moving heads in the haze above the stage, gobo spots on the floor.">
+               alt="Фокина.mvr с трассировкой путей: синие, сиреневые и зелёные лучи вращающихся голов в дымке над сценой, световые пятна на планшете."
+               data-en-alt="Фокина.mvr, path traced: blue, lilac and green beams of moving heads in the haze above the stage, pools of light on the stage floor.">
         </div>
         <figcaption class="slate">
           <span>Фокина.mvr</span>
@@ -557,7 +575,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
             <h3><span lang="ru">Лучи в дымке</span><span lang="en">Beams in haze</span></h3>
             <p lang="ru">Объёмный свет виден в дымке так, как его увидит зал. Гобо, призмы, ирис, шторки, фрост и зум формируют и луч в воздухе, и пятно на полу. Плотность дымки задаётся в 1/м, а хейзеры и дым-машины из библиотеки включаются по DMX.</p>
             <p lang="en">Volumetric light shows in the haze the way the audience will see it. Gobos, prisms, iris, framing shutters, frost and zoom shape both the beam in the air and the spot on the floor. Haze density is set in 1/m, and the hazers and fog machines of the library run from DMX.</p>
-            <p lang="ru">В демо-образе Фокина.mvr в кадре одновременно больше тысячи объёмных лучей.</p>
+            <p lang="ru">В демо-картинке Фокина.mvr в кадре одновременно больше тысячи объёмных лучей.</p>
             <p lang="en">The demo look of Фокина.mvr puts more than a thousand volumetric beams in one frame.</p>
             <p class="spec"><span lang="ru"><span class="i">гобо&nbsp;·</span> <span class="i">призма&nbsp;·</span> <span class="i">ирис&nbsp;·</span> <span class="i">шторки&nbsp;·</span> <span class="i">фрост&nbsp;·</span> <span class="i">зум&nbsp;·</span> <span class="i">дымка 1/м</span></span><span lang="en"><span class="i">gobo&nbsp;·</span> <span class="i">prism&nbsp;·</span> <span class="i">iris&nbsp;·</span> <span class="i">shutters&nbsp;·</span> <span class="i">frost&nbsp;·</span> <span class="i">zoom&nbsp;·</span> <span class="i">haze 1/m</span></span></p>
           </div>
@@ -572,8 +590,8 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
         <article class="row">
           <div class="row-text">
             <h3><span lang="ru">Реалтайм и финальный рендер</span><span lang="en">Real time and final render</span></h3>
-            <p lang="ru">Вьюпорт рисует в реальном времени: тени, объёмный свет, блум, автоэкспозиция и простой отражённый свет. Для финальной картинки есть трассировка путей: она добавляет многократное рассеяние в дымке и свет, отражённый от стен и пола.</p>
-            <p lang="en">The viewport renders in real time: shadows, volumetric light, bloom, auto exposure and basic bounce light. For the final picture there is a path tracer, which adds light scattered many times in the haze and light bounced off walls and floor.</p>
+            <p lang="ru">Вьюпорт рисует в реальном времени: тени, объёмный свет, блум, автоэкспозицию. Для финальной картинки есть трассировка путей: она добавляет многократное рассеяние в дымке и свет, отражённый от стен и пола.</p>
+            <p lang="en">The viewport renders in real time: shadows, volumetric light, bloom, auto exposure. For the final picture there is a path tracer, which adds light scattered many times in the haze and light bounced off walls and floor.</p>
             <p lang="ru">Рендер сохраняется в PNG и линейный OpenEXR — один кадр или диапазон таймкода из записи DMX, кадр за кадром.</p>
             <p lang="en">Renders are saved as PNG and linear OpenEXR: a single frame, or a timecode range from a DMX recording, frame by frame.</p>
             <p class="spec"><span lang="ru"><span class="i">трассировка путей&nbsp;·</span> <span class="i">PNG&nbsp;·</span> <span class="i">OpenEXR&nbsp;·</span> <span class="i">AgX&nbsp;·</span> <span class="i">F12</span></span><span lang="en"><span class="i">path tracing&nbsp;·</span> <span class="i">PNG&nbsp;·</span> <span class="i">OpenEXR&nbsp;·</span> <span class="i">AgX&nbsp;·</span> <span class="i">F12</span></span></p>
@@ -659,10 +677,10 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
           </article>
           <article class="col">
             <h3><span lang="ru">Дымка, дым и огонь</span><span lang="en">Haze, smoke and fire</span></h3>
-            <p lang="ru">Хейзеры и дым-машины работают от DMX, а дым движется по физической симуляции: шлейфы, тяжёлый дым у пола, рассеивание. Пламя огненных эффектов светит на сцену и даёт дым.</p>
-            <p lang="en">Hazers and fog machines run from DMX, and the smoke moves by a physical simulation: plumes, low fog hugging the floor, dissipation. Flames of fire effects light the stage and give off smoke.</p>
-            <p lang="ru">Оверлей дыма (Alt+H) показывает плотность в 1/м прямо на сцене и подписывает каждый источник.</p>
-            <p lang="en">The smoke overlay (Alt+H) shows the density in 1/m right on the stage and labels every source.</p>
+            <p lang="ru">Хейзеры и дым-машины из библиотеки работают от DMX, а дым движется по физической симуляции: шлейфы от машин, тяжёлый дым у пола. Пламя огнемётов движок тоже считает — оно светит на сцену и даёт дым, — но приборов GENERATOR FIRE в библиотеке пока нет.</p>
+            <p lang="en">Hazers and fog machines from the library run from DMX, and the smoke moves by a physical simulation: plumes from the machines, low fog along the floor. The engine also simulates flame projectors, whose flames light the stage and give off smoke, but the library has no GENERATOR FIRE fixtures yet.</p>
+            <p lang="ru">Оверлей дыма (Alt+H) показывает плотность в 1/м прямо на сцене и подписывает каждый источник. Как дым ведёт себя в зале — вытяжка, удержание дымки, препятствия из декораций — ещё дорабатывается.</p>
+            <p lang="en">The smoke overlay (Alt+H) shows the density in 1/m right on the stage and labels every source. How smoke behaves in the room (venting, haze that holds, scenery in its way) is still being worked on.</p>
           </article>
         </div>
 
@@ -696,7 +714,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
     <div>
       <h2 id="console-title"><span lang="ru">Приборы следуют за вашим пультом</span><span lang="en">The rig follows your console</span></h2>
       <p class="intro" lang="ru">Запустите шоу на пульте — приборы в Candela повторят панораму, наклон, цвет, яркость и зум в реальном времени. Candela появляется в списке Art-Net-узлов пульта и показывает каждый юниверс: 512 слотов, пакеты в секунду, источник.</p>
-      <p class="intro" lang="en">Run the show on the console and the fixtures in Candela follow pan, tilt, colour, intensity and zoom in real time. Candela shows up in the console's Art-Net node list and shows every universe: 512 slots, packets per second, the source.</p>
+      <p class="intro" lang="en">Run the show on the console and the fixtures in Candela follow pan, tilt, colour, intensity and zoom in real time. Candela shows up in the console's Art-Net node list and displays every universe: 512 slots, packets per second, the source.</p>
 
       <div class="table-scroll">
         <table>
@@ -760,7 +778,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
           </tbody>
         </table>
       </div>
-      <p class="consoles"><span class="i">grandMA2&nbsp;·</span> <span class="i">grandMA3&nbsp;·</span> <span class="i">ETC Eos&nbsp;·</span> <span class="i">Ion Xe&nbsp;·</span> <span class="i">Gio&nbsp;·</span> <span class="i">Element 2&nbsp;·</span> <span class="i">Nomad&nbsp;·</span> <span class="i">Onyx&nbsp;·</span> <span class="i">ChamSys MagicQ&nbsp;·</span> <span class="i">Hog 4&nbsp;·</span> <span class="i">Avolites Titan&nbsp;·</span> <span class="i">QLC+</span></p>
+      <p class="consoles"><span lang="ru">Любой пульт с выходом Art-Net или sACN, например:</span><span lang="en">Any console with an Art-Net or sACN output, for example:</span> <span class="i">grandMA2&nbsp;·</span> <span class="i">grandMA3&nbsp;·</span> <span class="i">ETC Eos&nbsp;·</span> <span class="i">Ion Xe&nbsp;·</span> <span class="i">Gio&nbsp;·</span> <span class="i">Element 2&nbsp;·</span> <span class="i">Nomad&nbsp;·</span> <span class="i">Onyx&nbsp;·</span> <span class="i">ChamSys MagicQ&nbsp;·</span> <span class="i">Hog 4&nbsp;·</span> <span class="i">Avolites Titan&nbsp;·</span> <span class="i">QLC+</span></p>
 
       <div class="rows">
         <article class="row">
@@ -826,8 +844,8 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
       </div>
       <div>
         <h2 id="gallery-title"><span lang="ru">Как это выглядит</span><span lang="en">What it looks like</span></h2>
-        <p class="intro" lang="ru">Скриншоты сняты в облаке на программном Vulkan (lavapipe), поэтому в углу вьюпорта 1–8 кадров в секунду. На Radeon RX 580 тот же редактор с Фокина.mvr показывает около 60 к/с.</p>
-        <p class="intro" lang="en">These screenshots were taken in the cloud on software Vulkan (lavapipe), hence 1–8 frames per second in the viewport corner. On a Radeon RX 580 the same editor runs Фокина.mvr at about 60 fps.</p>
+        <p class="intro" lang="ru">Скриншоты сняты в облаке на программном Vulkan (lavapipe), поэтому в углу вьюпорта 0–10 кадров в секунду. На настоящей видеокарте — например, Radeon RX 580 у первого пользователя — редактор работает около 60 к/с.</p>
+        <p class="intro" lang="en">These screenshots were taken in the cloud on software Vulkan (lavapipe), hence 0–10 frames per second in the viewport corner. On a real graphics card, such as the first user's Radeon RX 580, the editor runs at about 60 fps.</p>
       </div>
     </div>
 
@@ -847,14 +865,14 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
                alt="Кадр из шапки сайта в реалтайм-рендере: те же лучи и пятна, без многократного рассеяния."
                data-en-alt="The shot at the top of this page in the real-time renderer: the same beams and spots, without multiple scattering.">
           <span class="label"><span lang="ru">Тот же кадр в реальном времени</span><span lang="en">The same shot in real time</span></span>
-          <span class="caption"><span lang="ru">Фокина.mvr с демо-образом в реалтайм-рендере. Вверху страницы — тот же кадр с трассировкой путей: она добавляет многократное рассеяние в дымке.</span><span lang="en">Фокина.mvr with the demo look in the real-time renderer. The picture at the top of the page is the same frame path traced, which adds light scattered many times in the haze.</span></span>
+          <span class="caption"><span lang="ru">Фокина.mvr в демо-картинке, рендер в реальном времени. Вверху страницы — тот же кадр с трассировкой путей: она добавляет многократное рассеяние в дымке.</span><span lang="en">Фокина.mvr with the demo look in the real-time renderer. The picture at the top of the page is the same frame path traced, which adds light scattered many times in the haze.</span></span>
         </a>
       </li>
       <li>
         <a class="shot" href="img/editor-overlay-lux.webp">
           <img src="img/editor-overlay-lux.webp" width="915" height="667" loading="lazy"
-               alt="Оверлей освещённости: пол раскрашен от синего к красному, легенда 20–30 000 лк в логарифмической шкале."
-               data-en-alt="Illuminance overlay: the floor coloured from blue to red, a legend of 20–30,000 lx on a log scale.">
+               alt="Оверлей освещённости: пол раскрашен по освещённости от зелёного до оранжевого, легенда 20–30 000 лк в логарифмической шкале."
+               data-en-alt="Illuminance overlay: the floor coloured by illuminance from green to orange, a legend of 20–30,000 lx on a log scale.">
           <span class="label"><span lang="ru">Освещённость, лк</span><span lang="en">Illuminance, lx</span></span>
           <span class="caption"><span lang="ru">Оверлей освещённости: шкала 20–30&nbsp;000&nbsp;лк в логарифмическом масштабе, точки градиента правятся прямо во вьюпорте.</span><span lang="en">Illuminance overlay: 20–30,000&nbsp;lx on a log scale; the gradient stops are edited right in the viewport.</span></span>
         </a>
@@ -1027,8 +1045,8 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
     </div>
     <div>
       <h2 id="status-title"><span lang="ru">Что готово и что дальше</span><span lang="en">What works and what's next</span></h2>
-      <p class="intro" lang="ru">Это предварительная версия. Её уже можно поставить и проверить на своей сцене; замечания первых пользователей исправлены в preview.2. Вот что в работе и что стоит знать заранее.</p>
-      <p class="intro" lang="en">This is a preview. You can install it and try it on your own stage today; the first users' reports are fixed in preview.2. Here is what is being worked on and what to know before you start.</p>
+      <p class="intro" lang="ru">Это предварительная версия. Её уже можно поставить и проверить на своей сцене; пять замечаний из первого теста на Windows учтены в preview.2. Вот что в работе и что стоит знать заранее.</p>
+      <p class="intro" lang="en">This is a preview. You can install it and try it on your own stage today; the five problems found in the first test on Windows are addressed in preview.2. Here is what is being worked on and what to know before you start.</p>
       <div class="status-cols">
         <div>
           <h3><span lang="ru">Дальше в работе</span><span lang="en">Coming next</span></h3>
@@ -1087,10 +1105,10 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
         <details>
           <summary><span lang="ru">Нужна ли мощная видеокарта?</span><span lang="en">Do I need a powerful graphics card?</span></summary>
           <div class="answer">
-            <p lang="ru">Нужна видеокарта с драйвером Vulkan 1.3 — от GeForce GTX 900, Radeon RX 400 или Intel Iris Xe — и свежий драйвер с сайта производителя. На Radeon RX 580 редактор с Фокина.mvr (91 прибор) работает около 60 к/с.</p>
-            <p lang="en">You need a graphics card with a Vulkan 1.3 driver, from a GeForce GTX 900, Radeon RX 400 or Intel Iris Xe up, and a current driver from the GPU maker. On a Radeon RX 580 the editor runs Фокина.mvr (91 fixtures) at about 60 fps.</p>
-            <p lang="ru">Финальному рендеру с трассировкой путей нужна аппаратная трассировка лучей (RTX, RX 6000 и новее, Arc). В виртуальной машине без видеокарты Candela не запустится и скажет, какой драйвер нужен.</p>
-            <p lang="en">The path-traced final render needs hardware ray tracing (RTX, RX 6000 or newer, Arc). In a virtual machine without a GPU Candela does not start, and it says which driver is missing.</p>
+            <p lang="ru">Нужна видеокарта с драйвером Vulkan 1.3 — от GeForce GTX 900, Radeon RX 400 или Intel Iris Xe — и свежий драйвер с сайта производителя. На Radeon RX 580 у первого пользователя редактор работает около 60 к/с.</p>
+            <p lang="en">You need a graphics card with a Vulkan 1.3 driver, from a GeForce GTX 900, Radeon RX 400 or Intel Iris Xe up, and a current driver from the GPU maker. On the first user's Radeon RX 580 the editor runs at about 60 fps.</p>
+            <p lang="ru">Финальному рендеру с трассировкой путей нужна аппаратная трассировка лучей (RTX, RX 6000 и новее, Arc). Без подходящей видеокарты (например, в виртуальной машине) Candela не запустится и объяснит почему, а если узнает производителя видеокарты, предложит открыть его страницу драйверов.</p>
+            <p lang="en">The path-traced final render needs hardware ray tracing (RTX, RX 6000 or newer, Arc). Without a suitable graphics card (in a virtual machine, say) Candela does not start and tells you why, and when it recognises the card's maker it offers to open their driver page.</p>
           </div>
         </details>
         <details>
@@ -1100,8 +1118,8 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
             <p lang="en"><b>Network.</b> The computer and the console are in one subnet (say 2.0.0.1/8 and 2.0.0.10/8), and Windows treats the network as private. A network without internet, a laptop cabled straight to the console, is often classed as public, and the firewall rule does not apply there.</p>
             <p lang="ru"><b>Брандмауэр.</b> Входящий UDP 6454 (Art-Net) и 5568 (sACN) должен быть разрешён: установщик добавляет правило «Candela (Art-Net, sACN, OSC, PSN)».</p>
             <p lang="en"><b>Firewall.</b> Inbound UDP 6454 (Art-Net) and 5568 (sACN) must be allowed; Setup adds the rule “Candela (Art-Net, sACN, OSC, PSN)”.</p>
-            <p lang="ru"><b>Юниверсы.</b> Если всё приходит на один юниверс ниже, поставьте смещение Art-Net 0 (по умолчанию 1).</p>
-            <p lang="en"><b>Universes.</b> If everything arrives one universe too low, set the Art-Net universe offset to 0 (the default is 1).</p>
+            <p lang="ru"><b>Юниверсы.</b> Если юниверс 1 пульта приходит в Candela как юниверс 2 (программа называет Art-Net 0:0:1 «юниверсом 1»), поставьте в «Файл → Настройки → Сеть» смещение Art-Net 0 (по умолчанию 1).</p>
+            <p lang="en"><b>Universes.</b> If the console's universe 1 shows up in Candela as universe 2 (the software calls Art-Net 0:0:1 "universe 1"), set the Art-Net universe offset in File → Settings → Network to 0 (the default is 1).</p>
           </div>
         </details>
         <details>
