@@ -114,7 +114,7 @@ body::before {
 .masthead {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
   background: var(--stage);
-  background: color-mix(in srgb, var(--stage) 90%, transparent);
+  background: color-mix(in srgb, var(--stage) 96%, transparent);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--stage-rule);
 }
@@ -223,7 +223,8 @@ h1 .warm { color: var(--amber); }
   .sec-label { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--masthead) + 28px); align-self: start; }
 }
 .kicker { margin: 0; font: 500 0.78rem/1.4 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber-ink); }
-.legend { margin: 10px 0 0; font: 0.8rem/1.75 var(--font-mono); color: var(--ink-soft); max-width: 30ch; }
+.legend { margin: 10px 0 0; font: 0.8rem/1.75 var(--font-mono); color: var(--ink-soft); }
+@media (min-width: 1000px) { .legend { max-width: 30ch; } }
 h2 {
   margin: 0; font-family: var(--font-display); font-weight: 500;
   font-size: clamp(1.6rem, 1.05rem + 2.1vw, 2.6rem); line-height: 1.14; letter-spacing: -0.01em; max-width: 24ch;
@@ -524,7 +525,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
   <div class="wrap sec-grid">
     <div class="sec-label">
       <p class="kicker"><span lang="ru">Свет</span><span lang="en">Light</span></p>
-      <p class="legend"><span class="i">cd</span> · <span class="i">lm</span> · <span class="i">lx</span> · <span class="i">K</span> · <span class="i">CIE xy</span> · <span class="i">EV100</span> · <span class="i">cd/m²</span></p>
+      <p class="legend"><span class="i">cd&nbsp;·</span> <span class="i">lm&nbsp;·</span> <span class="i">lx&nbsp;·</span> <span class="i">K&nbsp;·</span> <span class="i">CIE xy&nbsp;·</span> <span class="i">EV100&nbsp;·</span> <span class="i">cd/m²</span></p>
     </div>
     <div>
       <h2 id="light-title"><span lang="ru">Свет в физических единицах</span><span lang="en">Light in physical units</span></h2>
@@ -539,7 +540,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
             <p lang="en">Each fixture's intensity is computed in candela, illuminance on stage in lux, camera exposure in EV100, as on a light meter. Colour mixes in CIE XYZ: emitters, CMY, CTO, colour wheels and filters add up to a result in candela, lumens, xy chromaticity and colour temperature.</p>
             <p lang="ru">Панель «Свойства» показывает и текущее состояние прибора, и его паспорт: мощность, силу света, поток, углы луча, цветовую температуру, шум — из GDTF и данных производителей.</p>
             <p lang="en">The Properties panel shows a fixture's current state and its data sheet: power, intensity, flux, beam angles, colour temperature and noise, from the GDTF and the manufacturers' data.</p>
-            <p class="spec"><span lang="ru"><span class="i">Вт</span> · <span class="i">cd</span> · <span class="i">lm</span> · <span class="i">°</span> · <span class="i">K</span> · <span class="i">CRI</span> · <span class="i">дБ(A)</span></span><span lang="en"><span class="i">W</span> · <span class="i">cd</span> · <span class="i">lm</span> · <span class="i">°</span> · <span class="i">K</span> · <span class="i">CRI</span> · <span class="i">dB(A)</span></span></p>
+            <p class="spec"><span lang="ru"><span class="i">Вт&nbsp;·</span> <span class="i">cd&nbsp;·</span> <span class="i">lm&nbsp;·</span> <span class="i">°&nbsp;·</span> <span class="i">K&nbsp;·</span> <span class="i">CRI&nbsp;·</span> <span class="i">дБ(A)</span></span><span lang="en"><span class="i">W&nbsp;·</span> <span class="i">cd&nbsp;·</span> <span class="i">lm&nbsp;·</span> <span class="i">°&nbsp;·</span> <span class="i">K&nbsp;·</span> <span class="i">CRI&nbsp;·</span> <span class="i">dB(A)</span></span></p>
           </div>
           <figure class="fig natural">
             <img src="img/editor-properties-type-specs.webp" width="397" height="491" loading="lazy"
@@ -556,7 +557,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
             <p lang="en">Volumetric light shows in the haze the way the audience will see it. Gobos, prisms, iris, framing shutters, frost and zoom shape both the beam in the air and the spot on the floor. Haze density is set in 1/m, and the hazers and fog machines of the library run from DMX.</p>
             <p lang="ru">В демо-образе Фокина.mvr в кадре одновременно больше тысячи объёмных лучей.</p>
             <p lang="en">The demo look of Фокина.mvr puts more than a thousand volumetric beams in one frame.</p>
-            <p class="spec"><span lang="ru"><span class="i">гобо</span> · <span class="i">призма</span> · <span class="i">ирис</span> · <span class="i">шторки</span> · <span class="i">фрост</span> · <span class="i">зум</span> · <span class="i">дымка 1/м</span></span><span lang="en"><span class="i">gobo</span> · <span class="i">prism</span> · <span class="i">iris</span> · <span class="i">shutters</span> · <span class="i">frost</span> · <span class="i">zoom</span> · <span class="i">haze 1/m</span></span></p>
+            <p class="spec"><span lang="ru"><span class="i">гобо&nbsp;·</span> <span class="i">призма&nbsp;·</span> <span class="i">ирис&nbsp;·</span> <span class="i">шторки&nbsp;·</span> <span class="i">фрост&nbsp;·</span> <span class="i">зум&nbsp;·</span> <span class="i">дымка 1/м</span></span><span lang="en"><span class="i">gobo&nbsp;·</span> <span class="i">prism&nbsp;·</span> <span class="i">iris&nbsp;·</span> <span class="i">shutters&nbsp;·</span> <span class="i">frost&nbsp;·</span> <span class="i">zoom&nbsp;·</span> <span class="i">haze 1/m</span></span></p>
           </div>
           <figure class="fig">
             <a class="zoom" href="img/beams-fokina-low-after.webp"><img src="img/beams-fokina-low-after.webp" width="960" height="540" loading="lazy"
@@ -573,7 +574,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
             <p lang="en">The viewport renders in real time: shadows, volumetric light, bloom, auto exposure and basic bounce light. For the final picture there is a path tracer, which adds light scattered many times in the haze and light bounced off walls and floor.</p>
             <p lang="ru">Рендер сохраняется в PNG и линейный OpenEXR — один кадр или диапазон таймкода из записи DMX, кадр за кадром.</p>
             <p lang="en">Renders are saved as PNG and linear OpenEXR: a single frame, or a timecode range from a DMX recording, frame by frame.</p>
-            <p class="spec"><span lang="ru"><span class="i">трассировка путей</span> · <span class="i">PNG</span> · <span class="i">OpenEXR</span> · <span class="i">AgX</span> · <span class="i">F12</span></span><span lang="en"><span class="i">path tracing</span> · <span class="i">PNG</span> · <span class="i">OpenEXR</span> · <span class="i">AgX</span> · <span class="i">F12</span></span></p>
+            <p class="spec"><span lang="ru"><span class="i">трассировка путей&nbsp;·</span> <span class="i">PNG&nbsp;·</span> <span class="i">OpenEXR&nbsp;·</span> <span class="i">AgX&nbsp;·</span> <span class="i">F12</span></span><span lang="en"><span class="i">path tracing&nbsp;·</span> <span class="i">PNG&nbsp;·</span> <span class="i">OpenEXR&nbsp;·</span> <span class="i">AgX&nbsp;·</span> <span class="i">F12</span></span></p>
           </div>
           <figure class="fig">
             <div class="pair">
@@ -602,7 +603,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
   <div class="wrap sec-grid">
     <div class="sec-label">
       <p class="kicker"><span lang="ru">Сцена</span><span lang="en">Stage</span></p>
-      <p class="legend"><span class="i">GDTF</span> · <span class="i">MVR</span> · <span class="i">DMX512</span> · <span class="i">XLR 5-pin</span> · <span class="i">powerCON TRUE1</span> · <span class="i">CEE</span> · <span class="i">Powerlock</span></p>
+      <p class="legend"><span class="i">GDTF&nbsp;·</span> <span class="i">MVR&nbsp;·</span> <span class="i">DMX512&nbsp;·</span> <span class="i">XLR 5-pin&nbsp;·</span> <span class="i">powerCON TRUE1&nbsp;·</span> <span class="i">CEE&nbsp;·</span> <span class="i">Powerlock</span></p>
     </div>
     <div>
       <h2 id="stage-title"><span lang="ru">Сцена из настоящих приборов, кабелей и дыма</span><span lang="en">A stage of real fixtures, cables and haze</span></h2>
@@ -670,7 +671,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
             <p lang="en">The Cable tool runs DMX and power lines along walls, trusses and the floor and shows the length and weight of every cable. When a device has several matching connectors, a port picker pops up with drawings of them.</p>
             <p lang="ru">Пульты, сплиттеры, узлы, вводы питания и дистрибьюторы есть в библиотеке. Candela считает нагрузку на линии и фазы и предупреждает о перегрузке автомата, Y-сплите и несовпадении юниверса.</p>
             <p lang="en">Consoles, splitters, nodes, mains supplies and distros are in the library. Candela adds up the load per circuit and phase and warns about overloaded breakers, Y-splits and universe mismatches.</p>
-            <p class="spec"><span class="i">XLR 5-pin</span> · <span class="i">etherCON</span> · <span class="i">powerCON TRUE1</span> · <span class="i">Schuko 16&nbsp;A</span> · <span class="i">CEE 16/32/63/125&nbsp;A</span> · <span class="i">Powerlock</span></p>
+            <p class="spec"><span class="i">XLR 5-pin&nbsp;·</span> <span class="i">etherCON&nbsp;·</span> <span class="i">powerCON TRUE1&nbsp;·</span> <span class="i">Schuko 16&nbsp;A&nbsp;·</span> <span class="i">CEE 16/32/63/125&nbsp;A&nbsp;·</span> <span class="i">Powerlock</span></p>
           </div>
           <figure class="fig">
             <a class="zoom" href="img/editor-cable-tool-ru.webp" data-en-href="img/editor-cable-tool.webp"><img src="img/editor-cable-tool-ru.webp" data-en-src="img/editor-cable-tool.webp" width="1373" height="922" loading="lazy"
@@ -688,7 +689,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
   <div class="wrap sec-grid">
     <div class="sec-label">
       <p class="kicker"><span lang="ru">Пульт</span><span lang="en">Console</span></p>
-      <p class="legend"><span class="i">Art-Net UDP 6454</span> · <span class="i">sACN UDP 5568</span> · <span class="i">OSC UDP 8000</span> · <span class="i">PSN UDP 56565</span> · <span class="i" lang="ru">512 слотов × юниверсы</span><span class="i" lang="en">512 slots × universes</span></p>
+      <p class="legend"><span class="i">Art-Net UDP 6454&nbsp;·</span> <span class="i">sACN UDP 5568&nbsp;·</span> <span class="i">OSC UDP 8000&nbsp;·</span> <span class="i">PSN UDP 56565&nbsp;·</span> <span class="i" lang="ru">512 слотов × юниверсы</span><span class="i" lang="en">512 slots × universes</span></p>
     </div>
     <div>
       <h2 id="console-title"><span lang="ru">Приборы идут за вашим пультом</span><span lang="en">The rig follows your console</span></h2>
@@ -757,7 +758,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
           </tbody>
         </table>
       </div>
-      <p class="consoles"><span class="i">grandMA2</span> · <span class="i">grandMA3</span> · <span class="i">ETC Eos</span> · <span class="i">Ion Xe</span> · <span class="i">Gio</span> · <span class="i">Element 2</span> · <span class="i">Nomad</span> · <span class="i">Onyx</span> · <span class="i">ChamSys MagicQ</span> · <span class="i">Hog 4</span> · <span class="i">Avolites Titan</span> · <span class="i">QLC+</span></p>
+      <p class="consoles"><span class="i">grandMA2&nbsp;·</span> <span class="i">grandMA3&nbsp;·</span> <span class="i">ETC Eos&nbsp;·</span> <span class="i">Ion Xe&nbsp;·</span> <span class="i">Gio&nbsp;·</span> <span class="i">Element 2&nbsp;·</span> <span class="i">Nomad&nbsp;·</span> <span class="i">Onyx&nbsp;·</span> <span class="i">ChamSys MagicQ&nbsp;·</span> <span class="i">Hog 4&nbsp;·</span> <span class="i">Avolites Titan&nbsp;·</span> <span class="i">QLC+</span></p>
 
       <div class="rows">
         <article class="row">
@@ -784,7 +785,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
   <div class="wrap sec-grid">
     <div class="sec-label">
       <p class="kicker"><span lang="ru">Редактор</span><span lang="en">Editor</span></p>
-      <p class="legend"><span lang="ru"><span class="i">до 16 вьюпортов</span> · <span class="i">RU / EN</span> · <span class="i">масштаб 100–300&nbsp;%</span></span><span lang="en"><span class="i">up to 16 viewports</span> · <span class="i">RU / EN</span> · <span class="i">100–300&nbsp;% scale</span></span></p>
+      <p class="legend"><span lang="ru"><span class="i">до 16 вьюпортов&nbsp;·</span> <span class="i">RU / EN&nbsp;·</span> <span class="i">масштаб 100–300&nbsp;%</span></span><span lang="en"><span class="i">up to 16 viewports&nbsp;·</span> <span class="i">RU / EN&nbsp;·</span> <span class="i">100–300&nbsp;% scale</span></span></p>
     </div>
     <div>
       <h2 id="editor-title"><span lang="ru">Рабочее место под ваш монитор</span><span lang="en">A workspace laid out your way</span></h2>
@@ -819,7 +820,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
     <div class="sec-grid">
       <div class="sec-label">
         <p class="kicker"><span lang="ru">Галерея</span><span lang="en">Gallery</span></p>
-        <p class="legend"><span lang="ru"><span class="i">10 кадров</span> · <span class="i">щелчок — во весь экран</span></span><span lang="en"><span class="i">10 shots</span> · <span class="i">click to enlarge</span></span></p>
+        <p class="legend"><span lang="ru"><span class="i">10 кадров&nbsp;·</span> <span class="i">щелчок — во весь экран</span></span><span lang="en"><span class="i">10 shots&nbsp;·</span> <span class="i">click to enlarge</span></span></p>
       </div>
       <div>
         <h2 id="gallery-title"><span lang="ru">Как это выглядит</span><span lang="en">What it looks like</span></h2>
@@ -927,7 +928,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
   <div class="wrap sec-grid">
     <div class="sec-label">
       <p class="kicker"><span lang="ru">Установка</span><span lang="en">Install</span></p>
-      <p class="legend"><span class="i">Windows 10/11 x64</span> · <span class="i">Vulkan 1.3</span> · <span class="i" lang="ru" data-fill="size-ru">76,2&nbsp;МБ</span><span class="i" lang="en" data-fill="size-en">76.2&nbsp;MB</span></p>
+      <p class="legend"><span class="i">Windows 10/11 x64&nbsp;·</span> <span class="i">Vulkan 1.3&nbsp;·</span> <span class="i" lang="ru" data-fill="size-ru">76,2&nbsp;МБ</span><span class="i" lang="en" data-fill="size-en">76.2&nbsp;MB</span></p>
     </div>
     <div>
       <h2 id="download-title"><span lang="ru">Скачать и установить</span><span lang="en">Download and install</span></h2>
