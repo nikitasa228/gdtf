@@ -98,6 +98,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 }
 .wrap { max-width: 1200px; margin-inline: auto; padding-inline: clamp(0px, 3vw - 8px, 24px); }
 .stage-band { background: var(--stage); color: var(--stage-ink); }
+.i { white-space: nowrap; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -179,13 +180,13 @@ h1 .warm { color: var(--amber); }
 .link-quiet:hover { color: #fff; }
 .note { margin: 0; font-size: 0.9rem; color: var(--stage-soft); max-width: 46ch; }
 .hero-shot { grid-area: shot; margin: 0; }
-.shot-frame { position: relative; overflow: hidden; background: #000; aspect-ratio: 16 / 9; max-width: 100%; }
+.shot-frame { position: relative; overflow: hidden; background: #000; aspect-ratio: 16 / 9; max-width: 100%; outline: 1px solid var(--stage-rule); outline-offset: 0; }
 .shot-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 /* The one motion on the page: haze drifting slowly through the beams of the render. */
 .shot-frame::after {
   content: ""; position: absolute; inset: -25%; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.009' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.92 0 0 0 0 0.94 0 0 0 0 1 1.7 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23h)'/%3E%3C/svg%3E");
-  background-size: 600px 600px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' preserveAspectRatio='none'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.009' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.92 0 0 0 0 0.94 0 0 0 0 1 1.7 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23h)'/%3E%3C/svg%3E");
+  background-size: 100% 100%; background-repeat: no-repeat;
   mix-blend-mode: screen; opacity: 0.2;
   -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 30%, transparent 75%);
   mask-image: radial-gradient(70% 60% at 50% 30%, #000 30%, transparent 75%);
@@ -241,6 +242,9 @@ h3 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 500; font-
 .fig { margin: 0; }
 .fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--stage); }
 .fig.natural img { width: auto; max-width: 100%; }
+.fig .zoom { display: block; cursor: zoom-in; }
+.fig.natural .zoom { display: inline-block; max-width: 100%; }
+.fig .zoom:hover img { border-color: var(--ink-soft); }
 .fig figcaption { margin-top: 10px; font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft); max-width: 60ch; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .pair figure { margin: 0; }
@@ -369,7 +373,9 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
   font: 0.84rem/1.7 var(--font-mono); border-radius: 3px;
 }
 .console-block code { font-size: inherit; overflow-wrap: normal; white-space: pre; }
-.install-row { margin-top: clamp(36px, 5vw, 56px); }
+.install-row { margin-top: clamp(36px, 5vw, 56px); display: grid; gap: 28px; }
+.after-steps { margin: 18px 0 0 48px; }
+@media (max-width: 599px) { .after-steps { margin-left: 0; } }
 
 /* Status and FAQ */
 .status-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px 44px; margin-top: clamp(32px, 4vw, 48px); }
@@ -433,8 +439,8 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
       <a href="#faq"><span lang="ru">Вопросы</span><span lang="en">FAQ</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Язык" data-en-aria-label="Language">
-      <button type="button" data-set-lang="ru" aria-pressed="true" lang="ru">RU</button>
-      <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-set-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
     </div>
     <a class="btn btn-primary btn-small" href="#download"><span lang="ru">Скачать</span><span lang="en">Download</span></a>
   </div>
@@ -504,7 +510,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
   <div class="wrap sec-grid">
     <div class="sec-label">
       <p class="kicker"><span lang="ru">Свет</span><span lang="en">Light</span></p>
-      <p class="legend">cd · lm · lx · K · CIE xy · EV100 · cd/m²</p>
+      <p class="legend"><span class="i">cd</span> · <span class="i">lm</span> · <span class="i">lx</span> · <span class="i">K</span> · <span class="i">CIE xy</span> · <span class="i">EV100</span> · <span class="i">cd/m²</span></p>
     </div>
     <div>
       <h2 id="light-title"><span lang="ru">Свет в физических единицах</span><span lang="en">Light in physical units</span></h2>
@@ -519,7 +525,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
             <p lang="en">Each fixture's intensity is computed in candela, illuminance on stage in lux, camera exposure in EV100, as on a light meter. Colour mixes in CIE XYZ: emitters, CMY, CTO, colour wheels and filters add up to a result in candela, lumens, xy chromaticity and colour temperature.</p>
             <p lang="ru">Панель «Свойства» показывает и текущее состояние прибора, и его паспорт: мощность, силу света, поток, углы луча, цветовую температуру, шум — из GDTF и данных производителей.</p>
             <p lang="en">The Properties panel shows a fixture's current state and its data sheet: power, intensity, flux, beam angles, colour temperature and noise, from the GDTF and the manufacturers' data.</p>
-            <p class="spec"><span lang="ru">Вт · cd · lm · ° · K · CRI · дБ(A)</span><span lang="en">W · cd · lm · ° · K · CRI · dB(A)</span></p>
+            <p class="spec"><span lang="ru"><span class="i">Вт</span> · <span class="i">cd</span> · <span class="i">lm</span> · <span class="i">°</span> · <span class="i">K</span> · <span class="i">CRI</span> · <span class="i">дБ(A)</span></span><span lang="en"><span class="i">W</span> · <span class="i">cd</span> · <span class="i">lm</span> · <span class="i">°</span> · <span class="i">K</span> · <span class="i">CRI</span> · <span class="i">dB(A)</span></span></p>
           </div>
           <figure class="fig natural">
             <img src="img/editor-properties-type-specs.webp" width="397" height="491" loading="lazy"
@@ -536,12 +542,12 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
             <p lang="en">Volumetric light shows in the haze the way the audience will see it. Gobos, prisms, iris, framing shutters, frost and zoom shape both the beam in the air and the spot on the floor. Haze density is set in 1/m, and the hazers and fog machines of the library run from DMX.</p>
             <p lang="ru">В демо-образе Фокина.mvr в кадре одновременно больше тысячи объёмных лучей.</p>
             <p lang="en">The demo look of Фокина.mvr puts more than a thousand volumetric beams in one frame.</p>
-            <p class="spec"><span lang="ru">гобо · призма · ирис · шторки · фрост · зум · дымка 1/м</span><span lang="en">gobo · prism · iris · shutters · frost · zoom · haze 1/m</span></p>
+            <p class="spec"><span lang="ru"><span class="i">гобо</span> · <span class="i">призма</span> · <span class="i">ирис</span> · <span class="i">шторки</span> · <span class="i">фрост</span> · <span class="i">зум</span> · <span class="i">дымка 1/м</span></span><span lang="en"><span class="i">gobo</span> · <span class="i">prism</span> · <span class="i">iris</span> · <span class="i">shutters</span> · <span class="i">frost</span> · <span class="i">zoom</span> · <span class="i">haze 1/m</span></span></p>
           </div>
           <figure class="fig">
-            <img src="img/beams-fokina-low-after.webp" width="960" height="540" loading="lazy"
+            <a class="zoom" href="img/beams-fokina-low-after.webp"><img src="img/beams-fokina-low-after.webp" width="960" height="540" loading="lazy"
                  alt="Фокина.mvr из партера: веер белых и сиреневых лучей с верхней фермы и боковых стоек в дымке, цветной пол сцены."
-                 data-en-alt="Фокина.mvr from the stalls: a fan of white and lilac beams from the top truss and side booms in the haze, a coloured stage floor.">
+                 data-en-alt="Фокина.mvr from the stalls: a fan of white and lilac beams from the top truss and side booms in the haze, a coloured stage floor."></a>
             <figcaption><span lang="ru">Фокина.mvr из партера, рендер в реальном времени.</span><span lang="en">Фокина.mvr from the stalls, rendered in real time.</span></figcaption>
           </figure>
         </article>
@@ -553,7 +559,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
             <p lang="en">The viewport renders in real time: shadows, volumetric light, bloom, auto exposure and basic bounce light. For the final picture there is a path tracer, which adds light scattered many times in the haze and light bounced off walls and floor.</p>
             <p lang="ru">Рендер сохраняется в PNG и линейный OpenEXR — один кадр или диапазон таймкода из записи DMX, кадр за кадром.</p>
             <p lang="en">Renders are saved as PNG and linear OpenEXR: a single frame, or a timecode range from a DMX recording, frame by frame.</p>
-            <p class="spec"><span lang="ru">трассировка путей · PNG · OpenEXR · AgX · F12</span><span lang="en">path tracing · PNG · OpenEXR · AgX · F12</span></p>
+            <p class="spec"><span lang="ru"><span class="i">трассировка путей</span> · <span class="i">PNG</span> · <span class="i">OpenEXR</span> · <span class="i">AgX</span> · <span class="i">F12</span></span><span lang="en"><span class="i">path tracing</span> · <span class="i">PNG</span> · <span class="i">OpenEXR</span> · <span class="i">AgX</span> · <span class="i">F12</span></span></p>
           </div>
           <figure class="fig">
             <div class="pair">
@@ -582,7 +588,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
   <div class="wrap sec-grid">
     <div class="sec-label">
       <p class="kicker"><span lang="ru">Сцена</span><span lang="en">Stage</span></p>
-      <p class="legend">GDTF · MVR · DMX512 · XLR 5-pin · powerCON TRUE1 · CEE · Powerlock</p>
+      <p class="legend"><span class="i">GDTF</span> · <span class="i">MVR</span> · <span class="i">DMX512</span> · <span class="i">XLR 5-pin</span> · <span class="i">powerCON TRUE1</span> · <span class="i">CEE</span> · <span class="i">Powerlock</span></p>
     </div>
     <div>
       <h2 id="stage-title"><span lang="ru">Сцена из настоящих приборов, кабелей и дыма</span><span lang="en">A stage of real fixtures, cables and haze</span></h2>
@@ -650,12 +656,12 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
             <p lang="en">The Cable tool runs DMX and power lines along walls, trusses and the floor and shows the length and weight of every cable. When a device has several matching connectors, a port picker pops up with drawings of them.</p>
             <p lang="ru">Пульты, сплиттеры, узлы, вводы питания и дистрибьюторы есть в библиотеке. Candela считает нагрузку на линии и фазы и предупреждает о перегрузке автомата, Y-сплите и несовпадении юниверса.</p>
             <p lang="en">Consoles, splitters, nodes, mains supplies and distros are in the library. Candela adds up the load per circuit and phase and warns about overloaded breakers, Y-splits and universe mismatches.</p>
-            <p class="spec">XLR 5-pin · etherCON · powerCON TRUE1 · Schuko 16&nbsp;A · CEE 16/32/63/125&nbsp;A · Powerlock</p>
+            <p class="spec"><span class="i">XLR 5-pin</span> · <span class="i">etherCON</span> · <span class="i">powerCON TRUE1</span> · <span class="i">Schuko 16&nbsp;A</span> · <span class="i">CEE 16/32/63/125&nbsp;A</span> · <span class="i">Powerlock</span></p>
           </div>
           <figure class="fig">
-            <img src="img/editor-cable-tool-ru.webp" data-en-src="img/editor-cable-tool.webp" width="1373" height="922" loading="lazy"
+            <a class="zoom" href="img/editor-cable-tool-ru.webp" data-en-href="img/editor-cable-tool.webp"><img src="img/editor-cable-tool-ru.webp" data-en-src="img/editor-cable-tool.webp" width="1373" height="922" loading="lazy"
                  alt="Инструмент «Кабель»: фиолетовая линия DMX-кабеля XLR 5-pin идёт по полу к прибору на ферме, подпись 17,0 м · 0,93 кг."
-                 data-en-alt="The Cable tool: a purple 5-pin XLR DMX line runs along the floor to a fixture on the truss, labelled 17.0 m · 0.93 kg.">
+                 data-en-alt="The Cable tool: a purple 5-pin XLR DMX line runs along the floor to a fixture on the truss, labelled 17.0 m · 0.93 kg."></a>
             <figcaption><span lang="ru">DMX-кабель XLR 5-pin до прибора на ферме: 17,0&nbsp;м, 0,93&nbsp;кг.</span><span lang="en">A 5-pin XLR DMX run to a fixture on the truss: 17.0&nbsp;m, 0.93&nbsp;kg.</span></figcaption>
           </figure>
         </article>
@@ -668,7 +674,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
   <div class="wrap sec-grid">
     <div class="sec-label">
       <p class="kicker"><span lang="ru">Пульт</span><span lang="en">Console</span></p>
-      <p class="legend">Art-Net UDP 6454 · sACN UDP 5568 · OSC UDP 8000 · PSN UDP 56565 · 512 <span lang="ru">слотов × юниверсы</span><span lang="en">slots × universes</span></p>
+      <p class="legend"><span class="i">Art-Net UDP 6454</span> · <span class="i">sACN UDP 5568</span> · <span class="i">OSC UDP 8000</span> · <span class="i">PSN UDP 56565</span> · <span class="i" lang="ru">512 слотов × юниверсы</span><span class="i" lang="en">512 slots × universes</span></p>
     </div>
     <div>
       <h2 id="console-title"><span lang="ru">Приборы идут за вашим пультом</span><span lang="en">The rig follows your console</span></h2>
@@ -693,7 +699,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
               <td><span class="pill ok"><span lang="ru">работает</span><span lang="en">works</span></span></td>
             </tr>
             <tr>
-              <th scope="row">sACN (E1.31-2018)</th>
+              <th scope="row">sACN <span class="i">(E1.31-2018)</span></th>
               <td class="port">UDP 5568</td>
               <td><span lang="ru">приоритет, синхронизация, завершение потока, обнаружение юниверсов</span><span lang="en">priority, synchronisation, stream termination, universe discovery</span></td>
               <td><span class="pill ok"><span lang="ru">работает</span><span lang="en">works</span></span></td>
@@ -729,7 +735,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
               <td><span class="pill plan"><span lang="ru">в планах</span><span lang="en">planned</span></span></td>
             </tr>
             <tr>
-              <th scope="row">MA-Net2, MA-Net3</th>
+              <th scope="row"><span class="i">MA-Net2,</span> <span class="i">MA-Net3</span></th>
               <td class="port">—</td>
               <td><span lang="ru">закрытые протоколы, нужен SDK MA Lighting; переключите grandMA на Art-Net или sACN</span><span lang="en">closed protocols that need MA Lighting's SDK; switch the grandMA to Art-Net or sACN</span></td>
               <td><span class="pill plan"><span lang="ru">нет</span><span lang="en">no</span></span></td>
@@ -737,7 +743,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
           </tbody>
         </table>
       </div>
-      <p class="consoles">grandMA2 · grandMA3 · ETC Eos, Ion Xe, Gio, Element 2, Nomad · Onyx · ChamSys MagicQ · Hog 4 · Avolites Titan · QLC+</p>
+      <p class="consoles"><span class="i">grandMA2</span> · <span class="i">grandMA3</span> · <span class="i">ETC Eos</span> · <span class="i">Ion Xe</span> · <span class="i">Gio</span> · <span class="i">Element 2</span> · <span class="i">Nomad</span> · <span class="i">Onyx</span> · <span class="i">ChamSys MagicQ</span> · <span class="i">Hog 4</span> · <span class="i">Avolites Titan</span> · <span class="i">QLC+</span></p>
 
       <div class="rows">
         <article class="row">
@@ -749,9 +755,9 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
             <p lang="en">No console at hand? The built-in test console sends an Art-Net show to the scene's patch: pan and tilt sweeps, a colour chase, a dimmer wave.</p>
           </div>
           <figure class="fig">
-            <img src="img/editor-external-control-ru.webp" data-en-src="img/editor-external-universes-top.webp" width="1373" height="388" loading="lazy"
+            <a class="zoom" href="img/editor-external-control-ru.webp" data-en-href="img/editor-external-universes-top.webp"><img src="img/editor-external-control-ru.webp" data-en-src="img/editor-external-universes-top.webp" width="1373" height="388" loading="lazy"
                  alt="Панель «Внешняя связь»: таймкод 00:03:19:03, юниверсы 1–8 зелёные — данные приходят, ниже значения слотов юниверса 1."
-                 data-en-alt="The External Control panel: timecode running, universes 1–8 green as data arrives, the slot values of universe 1 below.">
+                 data-en-alt="The External Control panel: timecode running, universes 1–8 green as data arrives, the slot values of universe 1 below."></a>
             <figcaption><span lang="ru">Юниверсы 1–8 принимают данные; ниже — значения слотов юниверса&nbsp;1.</span><span lang="en">Universes 1–8 receiving; below, the slot values of universe&nbsp;1.</span></figcaption>
           </figure>
         </article>
@@ -764,7 +770,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
   <div class="wrap sec-grid">
     <div class="sec-label">
       <p class="kicker"><span lang="ru">Редактор</span><span lang="en">Editor</span></p>
-      <p class="legend"><span lang="ru">до 16 вьюпортов · RU / EN · масштаб 100–300 %</span><span lang="en">up to 16 viewports · RU / EN · 100–300 % scale</span></p>
+      <p class="legend"><span lang="ru"><span class="i">до 16 вьюпортов</span> · <span class="i">RU / EN</span> · <span class="i">масштаб 100–300&nbsp;%</span></span><span lang="en"><span class="i">up to 16 viewports</span> · <span class="i">RU / EN</span> · <span class="i">100–300&nbsp;% scale</span></span></p>
     </div>
     <div>
       <h2 id="editor-title"><span lang="ru">Рабочее место под ваш монитор</span><span lang="en">A workspace laid out your way</span></h2>
@@ -799,7 +805,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
     <div class="sec-grid">
       <div class="sec-label">
         <p class="kicker"><span lang="ru">Галерея</span><span lang="en">Gallery</span></p>
-        <p class="legend"><span lang="ru">10 кадров · щелчок — во весь экран</span><span lang="en">10 shots · click to enlarge</span></p>
+        <p class="legend"><span lang="ru"><span class="i">10 кадров</span> · <span class="i">щелчок — во весь экран</span></span><span lang="en"><span class="i">10 shots</span> · <span class="i">click to enlarge</span></span></p>
       </div>
       <div>
         <h2 id="gallery-title"><span lang="ru">Как это выглядит</span><span lang="en">What it looks like</span></h2>
@@ -907,7 +913,7 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
   <div class="wrap sec-grid">
     <div class="sec-label">
       <p class="kicker"><span lang="ru">Установка</span><span lang="en">Install</span></p>
-      <p class="legend">Windows 10/11 x64 · Vulkan 1.3 · <span lang="ru" data-fill="size-ru">76,2&nbsp;МБ</span><span lang="en" data-fill="size-en">76.2&nbsp;MB</span></p>
+      <p class="legend"><span class="i">Windows 10/11 x64</span> · <span class="i">Vulkan 1.3</span> · <span class="i" lang="ru" data-fill="size-ru">76,2&nbsp;МБ</span><span class="i" lang="en" data-fill="size-en">76.2&nbsp;MB</span></p>
     </div>
     <div>
       <h2 id="download-title"><span lang="ru">Скачать и установить</span><span lang="en">Download and install</span></h2>
@@ -965,8 +971,8 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
         </table>
       </div>
 
-      <div class="row install-row">
-        <div class="row-text">
+      <div class="install-row">
+        <div>
           <h3 class="sub" style="margin-top:0"><span lang="ru">Установка по шагам</span><span lang="en">Step by step</span></h3>
           <ol class="steps">
             <li><div><span lang="ru">Скачайте установщик со страницы релиза и сверьте его SHA-256 с указанным выше.</span><span lang="en">Download the installer from the release page and compare its SHA-256 with the one above.</span></div></li>
@@ -975,13 +981,13 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
             <li><div><span lang="ru">На странице <b>«Управление с пульта»</b> оставьте флажок правила брандмауэра. Оно разрешает входящий UDP для Art-Net, sACN, OSC и PSN — только для <code>candela-app.exe</code> и только в частных и доменных сетях. Страница появляется, когда установщик работает с правами администратора.</span><span lang="en">On the <b>Control from a Lighting Console</b> page keep the firewall rule ticked. It allows inbound UDP for Art-Net, sACN, OSC and PSN, for <code>candela-app.exe</code> only and on private and domain networks only. The page appears when Setup runs with administrator rights.</span></div></li>
             <li><div><span lang="ru">При первом запуске выберите в окне <b>«Библиотека приборов»</b> папку с файлами <code>.gdtf</code> или откройте пример сцены <b>Фокина.mvr</b> на 91 прибор.</span><span lang="en">On the first start, choose the folder with your <code>.gdtf</code> files in the <b>Fixture Library</b> window, or open the sample scene <b>Фокина.mvr</b> with 91 fixtures.</span></div></li>
           </ol>
-          <p class="small" lang="ru">Удалить: «Параметры → Приложения → Candela → Удалить». Проекты и папка библиотеки приборов не удаляются никогда.</p>
-          <p class="small" lang="en">To uninstall: Settings → Apps → Candela → Uninstall. Your projects and the fixture library folder are never removed.</p>
+          <p class="small after-steps" lang="ru">Удалить: «Параметры → Приложения → Candela → Удалить». Проекты и папка библиотеки приборов не удаляются никогда.</p>
+          <p class="small after-steps" lang="en">To uninstall: Settings → Apps → Candela → Uninstall. Your projects and the fixture library folder are never removed.</p>
         </div>
-        <figure class="fig">
-          <img src="img/install-first-run-ru.webp" data-en-src="img/install-first-run.webp" width="1600" height="878" loading="lazy"
+        <figure class="fig first-run">
+          <a class="zoom" href="img/install-first-run-ru.webp" data-en-href="img/install-first-run.webp"><img src="img/install-first-run-ru.webp" data-en-src="img/install-first-run.webp" width="1600" height="878" loading="lazy"
                alt="Окно «Библиотека приборов» при первом запуске: выбрана папка Документы\Candela\Fixture Library с шестью файлами GDTF, кнопки «Выбрать папку…», «Обновить», «Открыть пример сцены»."
-               data-en-alt="The Fixture Library window on the first start: Documents\Candela\Fixture Library chosen with six GDTF files, buttons Choose Folder…, Rescan, Open Sample Scene.">
+               data-en-alt="The Fixture Library window on the first start: Documents\Candela\Fixture Library chosen with six GDTF files, buttons Choose Folder…, Rescan, Open Sample Scene."></a>
           <figcaption><span lang="ru">Первый запуск: выбрана папка с шестью файлами GDTF — они сразу появились в панели «Библиотека».</span><span lang="en">First start: a folder with six GDTF files chosen; they appear in the Library panel at once.</span></figcaption>
         </figure>
       </div>
@@ -1229,53 +1235,76 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
     });
   }
 
-  // Lightbox for the gallery: arrows, Escape, swipe on phones; links still open the image without script.
+  // Lightbox: the gallery as a sequence (arrows, swipe), each zoomable figure on its own; Escape or the backdrop
+  // closes it. Without script the links simply open the picture.
   const dialog = document.getElementById("lightbox");
-  const shots = Array.from(document.querySelectorAll(".gallery .shot"));
-  if (dialog && typeof dialog.showModal === "function" && shots.length > 0) {
+  if (dialog && typeof dialog.showModal === "function") {
     const image = document.getElementById("lb-img");
     const caption = document.getElementById("lb-caption");
     const counter = document.getElementById("lb-count");
+    const prev = document.getElementById("lb-prev");
+    const next = document.getElementById("lb-next");
+    const closeButton = document.getElementById("lb-close");
+    const gallery = Array.from(document.querySelectorAll(".gallery .shot"));
+    let items = [];
     let index = 0;
     let opener = null;
 
-    function show(i) {
-      index = (i + shots.length) % shots.length;
-      const shot = shots[index];
-      const thumb = shot.querySelector("img");
-      image.src = shot.getAttribute("href");
-      image.alt = thumb ? thumb.alt : "";
-      const label = shot.querySelector(".label");
-      const text = shot.querySelector(".caption");
-      caption.innerHTML = "";
+    function captionOf(link) {
+      const parts = [];
+      const label = link.querySelector(".label");
+      const text = link.querySelector(".caption") || link.closest("figure")?.querySelector("figcaption");
       if (label) {
         const title = document.createElement("span");
         title.className = "title";
         title.innerHTML = label.innerHTML;
-        caption.append(title);
+        parts.push(title);
       }
       if (text) {
         const body = document.createElement("span");
         body.innerHTML = text.innerHTML;
-        caption.append(body);
+        parts.push(body);
       }
-      counter.textContent = `${index + 1} / ${shots.length}`;
+      return parts;
     }
 
-    shots.forEach((shot, i) => {
-      shot.addEventListener("click", (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    function show(i) {
+      index = (i + items.length) % items.length;
+      const link = items[index];
+      const thumb = link.querySelector("img");
+      image.src = link.getAttribute("href");
+      image.alt = thumb ? thumb.alt : "";
+      caption.replaceChildren(...captionOf(link));
+      const many = items.length > 1;
+      prev.hidden = !many;
+      next.hidden = !many;
+      counter.textContent = many ? `${index + 1} / ${items.length}` : "";
+    }
+
+    function open(list, i, link) {
+      items = list;
+      opener = link;
+      show(i);
+      dialog.showModal();
+      closeButton.focus();
+    }
+
+    function bind(link, list, i) {
+      link.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
-        opener = shot;
-        show(i);
-        dialog.showModal();
-        document.getElementById("lb-close").focus();
+        open(list, i, link);
       });
-    });
-    document.getElementById("lb-close").addEventListener("click", () => dialog.close());
-    document.getElementById("lb-prev").addEventListener("click", () => show(index - 1));
-    document.getElementById("lb-next").addEventListener("click", () => show(index + 1));
+    }
+
+    gallery.forEach((link, i) => bind(link, gallery, i));
+    for (const link of document.querySelectorAll(".fig a.zoom")) bind(link, [link], 0);
+
+    closeButton.addEventListener("click", () => dialog.close());
+    prev.addEventListener("click", () => show(index - 1));
+    next.addEventListener("click", () => show(index + 1));
     dialog.addEventListener("keydown", (event) => {
+      if (items.length < 2) return;
       if (event.key === "ArrowLeft") { event.preventDefault(); show(index - 1); }
       else if (event.key === "ArrowRight") { event.preventDefault(); show(index + 1); }
     });
@@ -1283,14 +1312,17 @@ td.port { font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap
       if (event.target === dialog || event.target.id === "lb-stage") dialog.close();
     });
     let touchX = null;
-    dialog.addEventListener("touchstart", (event) => { touchX = event.touches.length === 1 ? event.touches[0].clientX : null; }, { passive: true });
+    dialog.addEventListener("touchstart", (event) => {
+      touchX = event.touches.length === 1 ? event.touches[0].clientX : null;
+    }, { passive: true });
     dialog.addEventListener("touchend", (event) => {
-      if (touchX === null || event.changedTouches.length === 0) return;
+      if (touchX === null || event.changedTouches.length === 0 || items.length < 2) return;
       const dx = event.changedTouches[0].clientX - touchX;
       touchX = null;
       if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
     }, { passive: true });
     dialog.addEventListener("close", () => {
+      image.src = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
       if (opener) opener.focus();
       opener = null;
     });
