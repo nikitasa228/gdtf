@@ -1,6 +1,7 @@
 # Установка Candela в Windows · Installing Candela on Windows
 
-[Русский](#русский) · [English](#english) · [Building the installer](#building-the-installer)
+[Русский](#русский) · [English](#english) · [Building the installer](#building-the-installer) ·
+[Сайт · Website](https://nikitasa228.github.io/gdtf/)
 
 ---
 
@@ -22,8 +23,9 @@ Candela — визуализатор и редактор сценическог�
 
 ### Установка
 
-1. Скачайте `Candela-Setup-<версия>-win-x64.exe` (например, `Candela-Setup-0.1.0-preview.2-win-x64.exe`): со
-   страницы *Releases* репозитория или из артефактов сборки *Windows installer* на вкладке *Actions*. Рядом лежит
+1. Скачайте `Candela-Setup-<версия>-win-x64.exe` (например, `Candela-Setup-0.1.0-preview.2-win-x64.exe`): кнопкой
+   «Скачать» на [сайте Candela](https://nikitasa228.github.io/gdtf/#download), со страницы *Releases* репозитория
+   или из артефактов сборки *Windows installer* на вкладке *Actions*. Рядом лежит
    файл `.sha256`; проверить файл можно в PowerShell:
    ```powershell
    Get-FileHash .\Candela-Setup-0.1.0-preview.2-win-x64.exe -Algorithm SHA256
@@ -219,8 +221,9 @@ on the first start, where it keeps its files, and how to remove it.
 
 ### Installing
 
-1. Download `Candela-Setup-<version>-win-x64.exe` (e.g. `Candela-Setup-0.1.0-preview.2-win-x64.exe`) from the
-   repository's *Releases* page or from the artifacts of a *Windows installer* run on the *Actions* tab. A `.sha256`
+1. Download `Candela-Setup-<version>-win-x64.exe` (e.g. `Candela-Setup-0.1.0-preview.2-win-x64.exe`) with the
+   Download button of the [Candela website](https://nikitasa228.github.io/gdtf/#download), from the repository's
+   *Releases* page or from the artifacts of a *Windows installer* run on the *Actions* tab. A `.sha256`
    file comes with it; check the download in PowerShell:
    ```powershell
    Get-FileHash .\Candela-Setup-0.1.0-preview.2-win-x64.exe -Algorithm SHA256

@@ -1,0 +1,31 @@
+{
+  "_about": "Pictures of the website. build.py makes img/<name>.webp for every img/<name>.* the page references. A name listed here takes its source (relative to the repository root) and an optional crop [left, top, right, bottom] in source pixels; any other name is docs/images/<name>.png. max_width and quality apply to every picture unless an entry overrides them.",
+  "defaults": {
+    "max_width": 1600,
+    "quality": 82
+  },
+  "images": {
+    "render-final-fokina": { "quality": 92 },
+    "render-final-fokina-realtime": { "quality": 92 },
+    "beams-fokina-low-after": { "quality": 92 },
+    "render-final-stage": { "quality": 92 },
+    "render-final-stage-realtime": { "quality": 92 },
+    "editor-properties-type-specs": {
+      "source": "docs/images/editor-properties-type.png",
+      "crop": [0, 462, 397, 953]
+    },
+    "editor-library-hover-panel": {
+      "source": "docs/images/editor-library-hover.png",
+      "crop": [0, 50, 290, 645]
+    },
+    "editor-external-universes-top": {
+      "source": "docs/images/editor-external-universes.png",
+      "crop": [0, 0, 915, 262]
+    }
+  },
+  "social": {
+    "source": "docs/images/render-final-fokina.png",
+    "crop": [0, 18, 960, 522],
+    "name": "og.jpg"
+  }
+}

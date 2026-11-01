@@ -15,6 +15,9 @@
 > **Предварительная версия.** Редактор уже можно установить и попробовать; многое ещё дорабатывается — см.
 > [ROADMAP.md](docs/ROADMAP.md).
 
+**Сайт программы:** <https://nikitasa228.github.io/gdtf/> — возможности, галерея, скачивание и установка (исходники
+сайта и скрипт сборки — в [website/](website/README.md)).
+
 ### Установить в Windows
 
 Скачайте `Candela-Setup-<версия>-win-x64.exe` (страница *Releases* или артефакт сборки *Windows installer* на
@@ -64,6 +67,9 @@ sACN, OSC, PSN). Written in C# / .NET 8 and Vulkan 1.3.
 
 > **Preview.** The editor can be installed and tried today; much is still being worked on — see
 > [ROADMAP.md](docs/ROADMAP.md).
+
+**Website:** <https://nikitasa228.github.io/gdtf/> — features, gallery, download and installation (the site's source
+and build script are in [website/](website/README.md)).
 
 ### Install on Windows
 

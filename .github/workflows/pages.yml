@@ -1,0 +1,80 @@
+# Builds the Candela website (website/build.py → website/dist), checks it (website/check.py) and publishes it on
+# GitHub Pages. One-time setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
+# The public address defaults to https://nikitasa228.github.io/gdtf/; override it with the repository variable
+# CANDELA_SITE_URL (Settings → Secrets and variables → Actions → Variables) or the base_url input of a manual run.
+name: Website
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'website/**'
+      - 'docs/images/**'
+      - '_specs/fixtures_index.json'
+      - 'Directory.Build.props'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Public address of the site (e.g. https://nikitasa228.github.io/gdtf/); empty = default'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits instead of cancelling a deployment that is under way.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: ${{ inputs.base_url || vars.CANDELA_SITE_URL || 'https://nikitasa228.github.io/gdtf/' }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow (WebP pictures)
+        run: python -m pip install --disable-pip-version-check --no-input 'Pillow==11.0.0'
+
+      - name: Test the build and check scripts
+        run: python website/tests/test_site.py
+
+      - name: Build the site
+        run: python website/build.py --base-url "$SITE_URL"
+
+      - name: Check the site
+        run: python website/check.py
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
