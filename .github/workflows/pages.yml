@@ -50,6 +50,9 @@ jobs:
       - name: Install Pillow (WebP pictures)
         run: python -m pip install --disable-pip-version-check --no-input 'Pillow==11.0.0'
 
+      - name: Test the build and check scripts
+        run: python website/tests/test_site.py
+
       - name: Build the site
         run: python website/build.py --base-url "$SITE_URL"
 

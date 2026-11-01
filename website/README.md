@@ -23,6 +23,7 @@
 | `src/index.html` | Страница: разметка, стили и скрипт в одном файле. Формат «страницы артефакта» — без `<html>`, `<head>` и `<body>`, поэтому тот же файл можно опубликовать как артефакт Claude для просмотра. |
 | `build.py` | Сборка: `src/index.html` + данные из репозитория → `dist/` (полный HTML-документ, картинки WebP, `sitemap.xml`, `robots.txt`). |
 | `check.py` | Проверка собранного сайта: картинки и ссылки на месте, оба языка полные, SHA-256 совпадает с `release.json`, внешние адреса только разрешённые, размер меньше 6 МБ. |
+| `tests/test_site.py` | Тесты `build.py` и `check.py` (неверные параметры и данные, нет Pillow или WebP, сломанный сайт) и правил страницы; около минуты. |
 | `release.json` | Данные установщика, который предлагает сайт: версия, имя файла, размер, SHA-256. |
 | `images.json` | Откуда берётся картинка, если не из `docs/images/<имя>.png` (кадрирование, качество), и картинка для соцсетей. |
 | `screenshots/` | Снимки собранного сайта (компьютер и телефон). |
@@ -36,6 +37,7 @@
 ```bash
 python3 website/build.py              # → website/dist
 python3 website/check.py              # проверка; код возврата 0 — всё в порядке
+python3 website/tests/test_site.py    # тесты скриптов (после правок build.py / check.py)
 python3 website/build.py --serve      # собрать и открыть на http://127.0.0.1:8000/ (Ctrl+C — стоп)
 ```
 
@@ -51,7 +53,8 @@ python3 website/build.py --serve      # собрать и открыть на ht
    ```bash
    python3 website/build.py --installer artifacts/windows/Candela-Setup-0.1.0-preview.3-win-x64.exe --write-release
    ```
-   Без `--installer` версия, размер и SHA-256 берутся из `release.json`. Если версия в нём не совпадает с
+   Поле `download_url` в `release.json`, если оно есть, сохраняется. Без `--installer` версия, размер и SHA-256
+   берутся из `release.json`. Если версия в нём не совпадает с
    `Directory.Build.props`, сборка останавливается с подсказкой — так сайт не покажет чужую контрольную сумму
    (`--allow-stale-release` собирает со старым установщиком, если новый ещё не опубликован).
 3. Закоммитьте `release.json` — сайт пересоберётся сам (см. «Публикация»).
@@ -71,6 +74,11 @@ git tag v0.1.0-preview.2 && git push origin v0.1.0-preview.2
 с суффиксом — как пре-релиз). Можно и вручную: *Releases → Draft a new release*, тег `v<версия>`, приложить оба файла.
 Скачать установщик посетители смогут, только если репозиторий публичный; иначе выложите файл в другое место и
 соберите сайт с `--download-url`.
+
+**SHA-256 на сайте должна быть у того самого файла, что лежит в релизе.** Установщик, который workflow собирает по
+тегу, — это другой файл, чем собранный у вас (другая контрольная сумма). Поэтому после публикации релиза скачайте
+`.exe` со страницы релиза и запишите его данные: `python3 website/build.py --installer <скачанный .exe>
+--write-release`; или выкладывайте в релиз вручную тот файл, чьи данные уже в `release.json`.
 
 ### Публикация
 
@@ -112,6 +120,7 @@ English. On GitHub Pages: <https://nikitasa228.github.io/gdtf/>.
 | `src/index.html` | The page: markup, styles and script in one file. Written in the artifact page format (no `<html>`, `<head>` or `<body>`), so the same file can be published as a Claude artifact for a preview. |
 | `build.py` | The build: `src/index.html` + data from the repository → `dist/` (a complete HTML document, WebP pictures, `sitemap.xml`, `robots.txt`). |
 | `check.py` | Checks the built site: pictures and links exist, both languages are complete, the SHA-256 matches `release.json`, only the allowed external hosts, under 6 MB. |
+| `tests/test_site.py` | Tests of `build.py` and `check.py` (bad options and data, no Pillow or no WebP, a broken site) and of the page's rules; about a minute. |
 | `release.json` | The installer the site offers: version, file name, size, SHA-256. |
 | `images.json` | Where a picture comes from when it is not `docs/images/<name>.png` (crop, quality), and the social-media picture. |
 | `screenshots/` | Screenshots of the built site (desktop and phone). |
@@ -125,6 +134,7 @@ PNG: fine for a preview, but the site then exceeds 6 MB and `check.py` rejects i
 ```bash
 python3 website/build.py              # → website/dist
 python3 website/check.py              # checks; exit code 0 means all is well
+python3 website/tests/test_site.py    # tests of the scripts (after changing build.py / check.py)
 python3 website/build.py --serve      # build and serve on http://127.0.0.1:8000/ (Ctrl+C stops)
 ```
 
@@ -141,7 +151,8 @@ python3 website/build.py --serve      # build and serve on http://127.0.0.1:8000
    ```bash
    python3 website/build.py --installer artifacts/windows/Candela-Setup-0.1.0-preview.3-win-x64.exe --write-release
    ```
-   Without `--installer` the version, size and SHA-256 come from `release.json`. When its version differs from
+   A `download_url` field in `release.json` is kept. Without `--installer` the version, size and SHA-256 come from
+   `release.json`. When its version differs from
    `Directory.Build.props` the build stops and says so, so the site never shows a checksum of another file
    (`--allow-stale-release` builds with the older installer while the new one is not published yet).
 3. Commit `release.json`; the site is rebuilt by itself (see Publishing).
@@ -161,6 +172,11 @@ git tag v0.1.0-preview.2 && git push origin v0.1.0-preview.2
 release (a pre-release for a version with a suffix). By hand: *Releases → Draft a new release*, tag `v<version>`,
 attach both files. Visitors can download it only from a public repository; otherwise host the file elsewhere and
 build the site with `--download-url`.
+
+**The SHA-256 on the site must be the one of the very file on the release page.** The installer the workflow builds
+for a tag is a different file from the one built on your machine (another checksum). So once the release is out,
+download its `.exe` and record it: `python3 website/build.py --installer <downloaded .exe> --write-release`; or
+attach to the release by hand the file whose data is already in `release.json`.
 
 ### Publishing
 

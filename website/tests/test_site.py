@@ -63,7 +63,7 @@ def run(args: list[str], cwd: Path | None = None, prelude: str = "") -> subproce
         command = [sys.executable, "-c", code]
     else:
         command = [sys.executable, *args]
-    return subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=600)
+    return subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=600, check=False)
 
 
 NO_PILLOW = "import sys\nsys.modules['PIL'] = None"
