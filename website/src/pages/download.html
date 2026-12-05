@@ -1,0 +1,87 @@
+<!--page
+{
+  "out": "download/index.html",
+  "nav": "download",
+  "sticky_nav": true,
+  "title": {"ru": "Скачать Candela для Windows", "en": "Download Candela for Windows"},
+  "description": {
+    "ru": "Скачайте предварительную версию Candela для Windows 10/11 x64: размер, SHA-256, системные требования и установка по шагам.",
+    "en": "Download the Candela preview for Windows 10/11 x64: size, SHA-256, system requirements and step-by-step installation."
+  }
+}
+-->
+<main id="main">
+<section class="section dl-hero" aria-labelledby="dl-title">
+  <div class="wrap">
+    <div class="mark">{{mark:dl}}</div>
+    <p class="eyebrow"><span lang="ru">Предварительная версия</span><span lang="en">Preview</span> <span data-fill="version">0.0.0</span></p>
+    <h1 class="display" id="dl-title"><span lang="ru">Candela для Windows.</span><span lang="en">Candela for Windows.</span></h1>
+    <p class="lede"><span lang="ru">Бесплатно и без аккаунта. После установки можно сразу открыть пример сцены Фокина.mvr на 91 прибор.</span><span lang="en">Free, no account needed. Once installed, open the sample scene Фокина.mvr with 91 fixtures straight away.</span></p>
+    <div class="actions">
+      <a class="btn btn-primary btn-l" href="#" data-fill-href="download" target="_blank" rel="noopener"><span lang="ru">Скачать для Windows</span><span lang="en">Download for Windows</span></a>
+    </div>
+    <p class="dl-meta">
+      <span>Windows 10/11 · x64</span>
+      <span><span lang="ru" data-fill="size-ru">0 МБ</span><span lang="en" data-fill="size-en">0 MB</span></span>
+      <span class="mono" data-fill="installer">Candela-Setup-0.0.0-win-x64.exe</span>
+    </p>
+    <div class="sha">
+      <span class="small"><span lang="ru">Контрольная сумма SHA-256</span><span lang="en">SHA-256 checksum</span> · <span lang="ru" data-fill="bytes-ru">0 байт</span><span lang="en" data-fill="bytes-en">0 bytes</span></span>
+      <div class="sha-row">
+        <code id="sha256" data-fill="sha256">0000000000000000000000000000000000000000000000000000000000000000</code>
+        <button class="btn btn-quiet btn-s" type="button" data-copy="#sha256"><span lang="ru">Копировать</span><span lang="en">Copy</span></button>
+      </div>
+      <span class="copy-state" role="status" aria-live="polite" data-copy-state></span>
+    </div>
+    <p class="small gap-top-s"><span lang="ru">Установщик лежит в релизе на GitHub рядом с файлом .sha256. Все версии — на </span><span lang="en">The installer is attached to the GitHub release next to its .sha256 file. Every build is on the </span><a href="{{repo_url}}/releases" target="_blank" rel="noopener"><span lang="ru">странице Releases</span><span lang="en">Releases page</span></a>.</p>
+  </div>
+</section>
+
+<section class="section tight" id="requirements" aria-labelledby="req-title">
+  <div class="wrap">
+    <h2 class="title" id="req-title"><span lang="ru">Системные требования</span><span lang="en">System requirements</span></h2>
+    <div class="specs">
+      <div class="spec">
+        <h3><span lang="ru">Компьютер</span><span lang="en">Computer</span></h3>
+        <dl>
+          <div><dt><span lang="ru">Система</span><span lang="en">System</span></dt><dd><span lang="ru">Windows 10 или 11, 64-бит (x64). Windows на ARM не поддерживается.</span><span lang="en">Windows 10 or 11, 64-bit (x64). Windows on ARM is not supported.</span></dd></div>
+          <div><dt><span lang="ru">Память</span><span lang="en">Memory</span></dt><dd><span lang="ru">8&nbsp;ГБ, лучше 16&nbsp;ГБ.</span><span lang="en">8&nbsp;GB, 16&nbsp;GB recommended.</span></dd></div>
+          <div><dt><span lang="ru">Диск</span><span lang="en">Disk</span></dt><dd><span lang="ru">Около 160&nbsp;МБ для программы и до нескольких сотен МБ для кэша миниатюр.</span><span lang="en">About 160&nbsp;MB for the program and up to a few hundred MB for the thumbnail cache.</span></dd></div>
+          <div><dt><span lang="ru">Права</span><span lang="en">Rights</span></dt><dd><span lang="ru">Администратор нужен только для установки «для всех пользователей».</span><span lang="en">Administrator rights only for an all-users install.</span></dd></div>
+        </dl>
+      </div>
+      <div class="spec">
+        <h3><span lang="ru">Видеокарта</span><span lang="en">Graphics</span></h3>
+        <dl>
+          <div><dt><span lang="ru">Редактор и реалтайм</span><span lang="en">Editor and real time</span></dt><dd><span lang="ru">Драйвер Vulkan 1.3: NVIDIA GeForce GTX 900 и новее, AMD Radeon RX 400 и новее, Intel UHD/Iris Xe (11-е поколение) или Arc. Ставьте свежий драйвер с сайта производителя — тот, что ставит сама Windows, часто без Vulkan.</span><span lang="en">A Vulkan 1.3 driver: NVIDIA GeForce GTX 900 or newer, AMD Radeon RX 400 or newer, Intel UHD/Iris Xe (11th generation) or Arc. Install a current driver from the GPU maker; the one Windows installs by itself often lacks Vulkan.</span></dd></div>
+          <div><dt><span lang="ru">Финальный рендер</span><span lang="en">Final render</span></dt><dd><span lang="ru">Аппаратная трассировка лучей: NVIDIA RTX, AMD RX 6000 и новее, Intel Arc. Без неё панель «Рендер» работает в быстром режиме, всё остальное — как обычно.</span><span lang="en">Hardware ray tracing: NVIDIA RTX, AMD RX 6000 or newer, Intel Arc. Without it the Render panel uses the Fast mode; everything else works as usual.</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="install" aria-labelledby="install-title">
+  <div class="wrap">
+    <h2 class="title" id="install-title"><span lang="ru">Установка по шагам</span><span lang="en">Step by step</span></h2>
+    <ol class="steps">
+      <li><div><h3><span lang="ru">Скачайте и проверьте</span><span lang="en">Download and check</span></h3><p><span lang="ru">Скачайте установщик со страницы релиза и сверьте его SHA-256 с указанной выше. В PowerShell:</span><span lang="en">Download the installer from the release page and compare its SHA-256 with the one above. In PowerShell:</span></p><pre class="code">Get-FileHash .\<span data-fill="installer">Candela-Setup-0.0.0-win-x64.exe</span> -Algorithm SHA256</pre></div></li>
+      <li><div><h3><span lang="ru">Запустите</span><span lang="en">Run it</span></h3><p><span lang="ru">Сборка не подписана, поэтому SmartScreen может показать окно «Система Windows защитила ваш компьютер»: нажмите «Подробнее», затем «Выполнить в любом случае».</span><span lang="en">The build is not code-signed, so SmartScreen may say “Windows protected your PC”: click More info, then Run anyway.</span></p></div></li>
+      <li><div><h3><span lang="ru">Выберите, для кого</span><span lang="en">Choose who it is for</span></h3><p><span lang="ru">Для всех пользователей — в <code>C:\Program Files\Candela</code>, с правами администратора; только для меня — в <code>%LOCALAPPDATA%\Programs\Candela</code>, без них. Пути с русскими буквами и пробелами подходят.</span><span lang="en">Anyone using this computer installs into <code>C:\Program Files\Candela</code> with administrator approval; just for me installs into <code>%LOCALAPPDATA%\Programs\Candela</code> without it. Folders with spaces or non-Latin letters are fine.</span></p></div></li>
+      <li><div><h3><span lang="ru">Оставьте правило брандмауэра</span><span lang="en">Keep the firewall rule</span></h3><p><span lang="ru">На странице «Управление с пульта» оставьте флажок: правило разрешает входящий UDP для Art-Net, sACN, OSC и PSN — только для candela-app.exe и только в частных и доменных сетях. Страница появляется, когда установщик работает с правами администратора.</span><span lang="en">On the Control from a Lighting Console page keep the rule ticked: it allows inbound UDP for Art-Net, sACN, OSC and PSN, for candela-app.exe only and on private and domain networks only. The page appears when Setup runs with administrator rights.</span></p></div></li>
+      <li><div><h3><span lang="ru">Откройте сцену</span><span lang="en">Open a stage</span></h3><p><span lang="ru">При первом запуске выберите папку с файлами .gdtf в окне «Библиотека приборов» или откройте пример сцены Фокина.mvr на 91 прибор.</span><span lang="en">On the first start, choose the folder with your .gdtf files in the Fixture Library window, or open the sample scene Фокина.mvr with 91 fixtures.</span></p></div></li>
+    </ol>
+    <p class="small"><span lang="ru">Удалить: «Параметры → Приложения → Candela → Удалить». Проекты и папка библиотеки приборов не удаляются никогда. Обновление — новый установщик поверх старого: настройки, раскладки и проекты остаются.</span><span lang="en">To uninstall: Settings → Apps → Candela → Uninstall. Your projects and the fixture library folder are never removed. To update, run the new installer over the old one: settings, layouts and projects stay.</span></p>
+  </div>
+</section>
+
+<section class="section tight" id="silent" aria-labelledby="silent-title">
+  <div class="wrap">
+    <h2 class="title" id="silent-title"><span lang="ru">Тихая установка</span><span lang="en">Silent install</span></h2>
+    <p class="body-l gap-top-s"><span lang="ru">Для администраторов. Параметр /D= — последним и без кавычек, даже если в пути есть пробелы.</span><span lang="en">For administrators. /D= must come last and must not be quoted, even when the path has spaces.</span></p>
+    <pre class="code"><span data-fill="installer">Candela-Setup-0.0.0-win-x64.exe</span> /S /AllUsers
+<span data-fill="installer">Candela-Setup-0.0.0-win-x64.exe</span> /S /CurrentUser /D=D:\Apps\Candela</pre>
+    <p class="body-l gap-top-s"><span lang="ru">Подробная инструкция: </span><span lang="en">The full guide: </span><a href="{{repo_url}}/blob/HEAD/docs/install.md" target="_blank" rel="noopener">docs/install.md</a></p>
+  </div>
+</section>
+</main>

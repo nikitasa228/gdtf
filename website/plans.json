@@ -1,4 +1,5 @@
 {
+  "_about": "The Candela plans: the single source of prices and plan features, read by website/build.py (the pricing page) and by the accounts server (GET /api/plans). Prices are whole euros per month; a yearly price is monthly x 12 x (1 - yearlyDiscountPercent / 100). Texts are grounded in what the program does (docs/); the program itself does not check plans yet.",
   "currency": "EUR",
   "yearlyDiscountPercent": 20,
   "paymentsEnabled": false,
@@ -8,14 +9,14 @@
       "name": { "ru": "Free", "en": "Free" },
       "monthly": 0,
       "tagline": {
-        "ru": "Редактор и свет в реальном времени — бесплатно.",
-        "en": "The editor and real-time light, free."
+        "ru": "Редактор и реалтайм-рендер. Чтобы собрать сцену и посмотреть свет.",
+        "en": "The editor and the real-time renderer. Build a stage and see the light."
       },
       "features": [
-        { "ru": "Редактор сцены: MVR, библиотека GDTF, кабели и питание", "en": "The stage editor: MVR, the GDTF library, cables and power" },
-        { "ru": "Рендер в реальном времени: свет в канделах и люксах, лучи в дыму", "en": "Real-time rendering: light in candela and lux, beams in haze" },
-        { "ru": "Управление с пульта: 1 вселенная DMX (Art-Net, sACN, OSC, EntTec)", "en": "Console control: 1 DMX universe (Art-Net, sACN, OSC, EntTec)" },
-        { "ru": "Симуляция дыма, хейза и огня", "en": "Smoke, haze and fire simulation" }
+        { "ru": "Редактор: сцены MVR, приборы GDTF, кабели и питание", "en": "The editor: MVR scenes, GDTF fixtures, cabling and power" },
+        { "ru": "Реалтайм-рендер: объёмные лучи в дымке, тени, оверлеи анализа", "en": "Real-time rendering: volumetric beams in haze, shadows, analysis overlays" },
+        { "ru": "Управление с пульта: 1 юниверс DMX на входе", "en": "Console control: 1 DMX universe of live input" },
+        { "ru": "Проекты .candela и экспорт в MVR", "en": ".candela projects and MVR export" }
       ],
       "limits": { "liveUniverses": 1, "finalRender": false, "seats": 1 }
     },
@@ -25,14 +26,14 @@
       "monthly": 29,
       "highlight": true,
       "tagline": {
-        "ru": "Вся программа без ограничений и финальный рендер.",
-        "en": "The whole program, no limits, and the final render."
+        "ru": "Всё без ограничений и финальный рендер с трассировкой путей.",
+        "en": "Everything without limits, plus the path-traced final render."
       },
       "features": [
-        { "ru": "Всё, что есть в Free", "en": "Everything in Free" },
-        { "ru": "Вселенные DMX с пульта без ограничений", "en": "Unlimited DMX universes from the console" },
-        { "ru": "Финальный рендер трассировкой пути: многократное рассеяние в дыму, отражённый свет", "en": "Path-traced final render: multiple scattering in haze, bounced light" },
-        { "ru": "Кадры PNG и линейный OpenEXR, рендер диапазона таймкода", "en": "PNG and linear OpenEXR frames, timecode-range renders" }
+        { "ru": "Всё, что есть во Free, — без ограничений", "en": "Everything in Free, without limits" },
+        { "ru": "Сколько угодно юниверсов: Art-Net, sACN, OSC, PSN, EntTec", "en": "Any number of universes: Art-Net, sACN, OSC, PSN, EntTec" },
+        { "ru": "Финальный рендер с трассировкой путей, PNG и OpenEXR", "en": "Path-traced final render to PNG and OpenEXR" },
+        { "ru": "Рендер диапазона таймкода из записи DMX", "en": "Render a timecode range from a DMX recording" }
       ],
       "limits": { "liveUniverses": null, "finalRender": true, "seats": 1 }
     },
@@ -41,15 +42,50 @@
       "name": { "ru": "Studio", "en": "Studio" },
       "monthly": 79,
       "tagline": {
-        "ru": "Для команды: несколько мест и приоритетная поддержка.",
+        "ru": "Для команды: несколько рабочих мест и приоритетная поддержка.",
         "en": "For a team: several seats and priority support."
       },
       "features": [
         { "ru": "Всё, что есть в Pro", "en": "Everything in Pro" },
-        { "ru": "До 5 мест для команды", "en": "Up to 5 seats for the team" },
+        { "ru": "До 5 рабочих мест", "en": "Up to 5 seats" },
         { "ru": "Приоритетная поддержка", "en": "Priority support" }
       ],
       "limits": { "liveUniverses": null, "finalRender": true, "seats": 5 }
+    }
+  ],
+  "comparison": [
+    {
+      "group": { "ru": "Сцена", "en": "Stage" },
+      "rows": [
+        { "label": { "ru": "Открытие и экспорт MVR, проекты .candela", "en": "MVR import and export, .candela projects" }, "values": { "free": true, "pro": true, "studio": true } },
+        { "label": { "ru": "Приборы GDTF с моделями, режимами и колёсами", "en": "GDTF fixtures with models, modes and wheels" }, "values": { "free": true, "pro": true, "studio": true } },
+        { "label": { "ru": "Кабели DMX и питания, нагрузка на линии и фазы", "en": "DMX and power cabling, load per circuit and phase" }, "values": { "free": true, "pro": true, "studio": true } },
+        { "label": { "ru": "Декорации OBJ, FBX, DAE, glTF, 3DS, STL", "en": "Set pieces in OBJ, FBX, DAE, glTF, 3DS, STL" }, "values": { "free": true, "pro": true, "studio": true } }
+      ]
+    },
+    {
+      "group": { "ru": "Свет и картинка", "en": "Light and picture" },
+      "rows": [
+        { "label": { "ru": "Реалтайм-рендер: объёмные лучи, тени, автоэкспозиция", "en": "Real-time rendering: volumetric beams, shadows, auto exposure" }, "values": { "free": true, "pro": true, "studio": true } },
+        { "label": { "ru": "Оверлеи: люксы, шум в дБ, плотность дыма, кабели", "en": "Overlays: lux, noise in dB, smoke density, cables" }, "values": { "free": true, "pro": true, "studio": true } },
+        { "label": { "ru": "Финальный рендер с трассировкой путей", "en": "Path-traced final render" }, "values": { "free": false, "pro": true, "studio": true } },
+        { "label": { "ru": "Рендер диапазона таймкода, PNG и OpenEXR", "en": "Timecode-range render, PNG and OpenEXR" }, "values": { "free": false, "pro": true, "studio": true } }
+      ]
+    },
+    {
+      "group": { "ru": "Пульт", "en": "Console" },
+      "rows": [
+        { "label": { "ru": "Юниверсы DMX на входе", "en": "Live DMX universes" }, "values": { "free": "1", "pro": { "ru": "без ограничений", "en": "unlimited" }, "studio": { "ru": "без ограничений", "en": "unlimited" } } },
+        { "label": { "ru": "Art-Net, sACN, OSC, PSN, EntTec DMX USB Pro", "en": "Art-Net, sACN, OSC, PSN, EntTec DMX USB Pro" }, "values": { "free": true, "pro": true, "studio": true } },
+        { "label": { "ru": "Запись DMX с таймкодом и воспроизведение", "en": "DMX recording with timecode and playback" }, "values": { "free": true, "pro": true, "studio": true } }
+      ]
+    },
+    {
+      "group": { "ru": "Команда", "en": "Team" },
+      "rows": [
+        { "label": { "ru": "Рабочие места", "en": "Seats" }, "values": { "free": "1", "pro": "1", "studio": { "ru": "до 5", "en": "up to 5" } } },
+        { "label": { "ru": "Поддержка", "en": "Support" }, "values": { "free": { "ru": "GitHub Issues", "en": "GitHub Issues" }, "pro": { "ru": "GitHub Issues", "en": "GitHub Issues" }, "studio": { "ru": "приоритетная", "en": "priority" } } }
+      ]
     }
   ]
 }

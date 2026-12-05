@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Tests of the website scripts (build.py, check.py) and of the page source's contract.
+"""Tests of the website scripts (build.py, check.py), of the page sources' rules and of the mock accounts API.
 
 Every build runs in a throw-away copy of the parts of the repository the build reads (website/, Directory.Build.props,
 _specs/fixtures_index.json and docs/images as links), so a test can break any input without touching the real files.
 Standard library only; Pillow with WebP support is needed for the builds (as in the Pages workflow), the tests that
-simulate a Pillow without WebP or no Pillow at all patch it away.
+simulate a Pillow without WebP or no Pillow at all patch it away. The browser tests are in test_browser.py.
 
     python3 website/tests/test_site.py            # about a minute
     python3 -m unittest discover -s website/tests
 """
 from __future__ import annotations
 
+import http.cookiejar
+import importlib.util
 import json
 import os
 import re
@@ -19,13 +21,21 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
+import urllib.error
+import urllib.request
 from pathlib import Path
 
-WEBSITE = Path(__file__).resolve().parent.parent
+TESTS = Path(__file__).resolve().parent
+WEBSITE = TESTS.parent
 REPO = WEBSITE.parent
-SOURCE = WEBSITE / "src" / "index.html"
+SOURCE = WEBSITE / "src"
 SITE_URL = "https://nikitasa228.github.io/gdtf/"
+MAIN_SITE = "https://candela.example/"
+PAGES = ("index.html", "pricing/index.html", "download/index.html", "privacy/index.html", "terms/index.html",
+         "imprint/index.html", "account/index.html", "account/signin/index.html", "account/signup/index.html",
+         "account/forgot/index.html", "account/reset/index.html", "account/verify/index.html")
 
 try:
     from PIL import features
@@ -34,14 +44,26 @@ try:
 except ImportError:  # pragma: no cover - depends on the machine
     HAVE_WEBP = False
 
+sys.path.insert(0, str(TESTS))
+from mock_api import make_server  # noqa: E402  (the folder is put on the path just above)
+
+
+def load_build_module():
+    """build.py as a module, for its pure functions."""
+    spec = importlib.util.spec_from_file_location("candela_site_build", WEBSITE / "build.py")
+    module = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]
+    sys.modules[spec.name] = module  # type: ignore[union-attr]
+    spec.loader.exec_module(module)  # type: ignore[union-attr]
+    return module
+
 
 def make_tree(root: Path) -> Path:
     """Copies what build.py reads into root (pictures as per-file links); returns the copy's website folder."""
     site = root / "website"
-    (site / "src").mkdir(parents=True)
-    for name in ("build.py", "check.py", "release.json", "images.json"):
+    site.mkdir(parents=True)
+    for name in ("build.py", "check.py", "release.json", "images.json", "plans.json", "legal.json"):
         shutil.copy2(WEBSITE / name, site / name)
-    shutil.copy2(SOURCE, site / "src" / "index.html")
+    shutil.copytree(SOURCE, site / "src")
     shutil.copy2(REPO / "Directory.Build.props", root / "Directory.Build.props")
     (root / "_specs").mkdir()
     shutil.copy2(REPO / "_specs" / "fixtures_index.json", root / "_specs" / "fixtures_index.json")
@@ -73,72 +95,153 @@ NO_WEBP = (
 )
 
 
-class PageSourceTests(unittest.TestCase):
-    """The page source keeps the artifact page contract."""
+def luminance(colour: str) -> float:
+    channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
 
-    source = SOURCE.read_text(encoding="utf-8")
 
-    def test_no_document_skeleton(self) -> None:
-        for tag in ("!doctype", "html", "head", "body", "/html", "/head", "/body"):
-            found = re.search(rf"<{tag}[\s>]", self.source, re.IGNORECASE)
-            self.assertIsNone(found, f"the page source contains <{tag}>")
+def contrast(a: str, b: str) -> float:
+    high, low = sorted((luminance(a), luminance(b)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
 
-    def test_starts_with_title_and_contract_metas(self) -> None:
-        self.assertTrue(self.source.startswith("<title>Candela</title>\n"))
-        self.assertIn('<meta name="claude:viewport-fit-sides" content="cover">', self.source[:400])
-        self.assertRegex(self.source[:2000], r'<meta name="description" content="[^"]+" data-en-content="[^"]+">')
+
+class SourceTests(unittest.TestCase):
+    """The page sources, stylesheet and scripts keep the site's rules."""
+
+    css = (SOURCE / "assets" / "site.css").read_text(encoding="utf-8")
+    js = (SOURCE / "assets" / "site.js").read_text(encoding="utf-8")
+    boot = (SOURCE / "assets" / "boot.js").read_text(encoding="utf-8")
+    pages = {p.name: p.read_text(encoding="utf-8") for p in (SOURCE / "pages").glob("*.html")}
+    partials = {p.name: p.read_text(encoding="utf-8") for p in (SOURCE / "partials").glob("*.html")}
+
+    def all_html(self) -> dict[str, str]:
+        return {**self.pages, **self.partials}
+
+    def test_every_page_starts_with_its_header(self) -> None:
+        self.assertEqual(set(self.pages), {"home.html", "pricing.html", "download.html", "privacy.html", "terms.html",
+                                           "imprint.html", "account.html"})
+        for name, text in self.pages.items():
+            with self.subTest(page=name):
+                self.assertRegex(text, r"\A<!--page\s*\{")
+
+    def test_no_document_skeleton_or_inline_code(self) -> None:
+        for name, text in self.all_html().items():
+            with self.subTest(page=name):
+                for tag in ("!doctype", "html", "head", "body", "style"):
+                    self.assertIsNone(re.search(rf"<{tag}[\s>]", text, re.IGNORECASE), f"<{tag}> in {name}")
+                self.assertNotIn(" style=", text)
+                for script in re.finditer(r"<script\b([^>]*)>", text):
+                    self.assertIn('type="application/json"', script.group(1), f"an inline script in {name}")
+
+    def test_no_external_resources(self) -> None:
+        for name, text in self.all_html().items():
+            with self.subTest(page=name):
+                self.assertIsNone(re.search(r'<(?:link|script|img|source)\b[^>]*\b(?:href|src)="https?://', text))
+        self.assertNotRegex(self.css, r"url\(\s*['\"]?https?:")
+        self.assertNotIn("@import", self.css)
+        self.assertNotIn("fonts.googleapis.com", self.css + "".join(self.all_html().values()))
+
+    def test_no_download_attribute_on_links(self) -> None:
+        for name, text in self.all_html().items():
+            self.assertIsNone(re.search(r"<a\b[^>]*\sdownload[\s=>]", text), name)
 
     def test_safe_area_gutter(self) -> None:
-        self.assertIn("padding-left: max(16px, env(safe-area-inset-left, 0px));", self.source)
-        self.assertIn("padding-right: max(16px, env(safe-area-inset-right, 0px));", self.source)
-
-    def test_only_allowed_external_resources(self) -> None:
-        for match in re.finditer(r'<(?:link|script|img)\b[^>]*\b(?:href|src)="(https?://[^"]+)"', self.source):
-            host = re.match(r"https?://([^/]+)", match.group(1)).group(1)  # type: ignore[union-attr]
-            self.assertIn(host, {"fonts.googleapis.com", "fonts.gstatic.com"}, match.group(0))
-        self.assertNotRegex(self.source, r"<script\b[^>]*\bsrc=")
-        self.assertIsNone(re.search(r"<a\b[^>]*\sdownload[\s=>]", self.source), "a link has a download attribute")
+        self.assertIn("--gutter: max(20px, env(safe-area-inset-left, 0px));", self.css)
+        self.assertIn("--gutter-r: max(20px, env(safe-area-inset-right, 0px));", self.css)
 
     def test_both_colour_schemes(self) -> None:
-        self.assertIn('@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {', self.source)
-        self.assertIn(':root[data-theme="dark"] {', self.source)
-        self.assertGreaterEqual(self.source.count("color-scheme: dark;"), 2)
-        self.assertRegex(self.source, r"body \{[^}]*background: var\(--paper\);")
+        self.assertIn("color-scheme: light dark;", self.css)
+        self.assertIn("@media (prefers-color-scheme: dark) {\n  :root {", self.css)
+        self.assertRegex(self.css, r"body \{[^}]*background: var\(--bg\);")
+        # Marketing sections keep their own tone in either theme.
+        for tone in (".tone-light", ".tone-dark"):
+            self.assertIn(tone, self.css)
 
-    def test_reduced_motion(self) -> None:
-        self.assertIn("@media (prefers-reduced-motion: reduce) { .shot-frame::after { animation: none; } }", self.source)
-
-    def test_focus_ring_is_visible_on_paper(self) -> None:
-        """WCAG 1.4.11: the focus ring needs 3:1 against the paper it is drawn on, in both palettes."""
+    def test_text_contrast(self) -> None:
+        """WCAG AA: body text 4.5:1 and the amber used as text / focus ring on its ground, in both palettes."""
+        light = self.css[self.css.index(":root {"):self.css.index("@media (prefers-color-scheme: dark)")]
+        dark = self.css[self.css.index("@media (prefers-color-scheme: dark) {\n  :root {"):]
+        dark = dark[:dark.index("}\n}")]
 
         def token(block: str, name: str) -> str:
             match = re.search(rf"--{name}:\s*(#[0-9a-fA-F]{{6}})", block)
             self.assertIsNotNone(match, name)
             return match.group(1)  # type: ignore[union-attr]
 
-        def luminance(colour: str) -> float:
-            channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-            lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
-            return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
-
-        def ratio(a: str, b: str) -> float:
-            high, low = sorted((luminance(a), luminance(b)), reverse=True)
-            return (high + 0.05) / (low + 0.05)
-
-        light = self.source[self.source.index(":root {"):self.source.index("@media (prefers-color-scheme: dark)")]
-        dark = self.source[self.source.index(':root[data-theme="dark"] {'):]
-        dark = dark[:dark.index("}")]
-        self.assertIn("outline: 2px solid var(--focus-ring)", self.source)
         for block in (light, dark):
-            self.assertGreaterEqual(ratio(token(block, "focus-ring"), token(block, "paper")), 3.0)
-        # --focus is the gallery pictures' focal point (object-position); a root token of that name would break it.
-        self.assertNotRegex(light, r"--focus:")
+            for name in ("text", "text-2", "link"):
+                self.assertGreaterEqual(contrast(token(block, name), token(block, "bg")), 4.5, name)
+        self.assertGreaterEqual(contrast(token(light, "on-amber"), token(light, "amber")), 4.5)
+        self.assertIn(":focus-visible { outline: 3px solid var(--link);", self.css)
 
-    def test_language_is_set_before_the_content(self) -> None:
-        """A remembered English choice must apply before the Russian text is drawn (no flash of the wrong language)."""
-        early = self.source.index("document.documentElement.lang = lang")
-        self.assertLess(early, self.source.index('<header class="masthead'))
-        self.assertIn('localStorage.getItem("candela-site-lang")', self.source[:early])
+    def test_reduced_motion(self) -> None:
+        self.assertIn("@media (prefers-reduced-motion: reduce)", self.css)
+        # Content is visible at rest: only the script's .motion class hides what has not scrolled in yet.
+        self.assertNotRegex(self.css, r"(?m)^\.reveal\s*\{[^}]*opacity:\s*0")
+        self.assertIn(".motion .reveal { opacity: 0;", self.css)
+        self.assertIn("prefers-reduced-motion: reduce", self.js)
+
+    def test_language_is_set_before_the_page_is_drawn(self) -> None:
+        self.assertIn('root.setAttribute("lang", lang)', self.boot)
+        self.assertIn('getItem("candela-lang")', self.boot)
+        self.assertIn('const LANG_KEY = "candela-lang";', self.js)
+
+    def test_account_forms_exist_only_with_accounts(self) -> None:
+        account = self.pages["account.html"]
+        on = account.index("<!--if:accounts-->")
+        off_end = account.index("<!--/if:!accounts-->")
+        self.assertLess(off_end, on)
+        self.assertNotIn("<form", account[:on])
+        for name, text in self.all_html().items():
+            if name != "account.html":
+                self.assertNotIn("<form", text, name)
+
+    def test_script_writes_no_html_from_data(self) -> None:
+        """Texts from the server are put in with textContent; innerHTML only takes the script's own icon."""
+        for match in re.finditer(r"\.innerHTML\s*=\s*([^;]+);", self.js):
+            self.assertEqual(match.group(1).strip(), "CHECK_SVG")
+        self.assertNotIn("insertAdjacentHTML", self.js)
+        self.assertNotIn("eval(", self.js)
+
+    def test_api_calls_follow_the_contract(self) -> None:
+        self.assertIn('credentials: "same-origin"', self.js)
+        self.assertIn('headers["X-CSRF-Token"] = readCookie("candela_csrf")', self.js)
+        for call in ('"/auth/register"', '"/auth/verify"', '"/auth/resend"', '"/auth/login"', '"/auth/logout"',
+                     '"/auth/forgot"', '"/auth/reset"', '"/me"', '"/me/password"', '"/me/plan"', '"/me/export"',
+                     '"/plans"'):
+            self.assertIn(call, self.js)
+        for code in ("invalid_email", "weak_password", "name_required", "terms_required", "rate_limited",
+                     "invalid_token", "expired_token", "invalid_credentials", "email_not_verified", "csrf", "network"):
+            self.assertRegex(self.js, rf"\b{code}\b", code)
+
+
+class PlanMathTests(unittest.TestCase):
+    """Prices from plans.json."""
+
+    build = load_build_module()
+
+    def test_yearly_prices(self) -> None:
+        prices = self.build.plan_prices({"monthly": 29}, 20)
+        self.assertEqual(prices, {"monthly": 29.0, "yearly-month": 23.2, "yearly": 278.4, "saving": 69.6})
+        self.assertEqual(self.build.plan_prices({"monthly": 79}, 20)["yearly"], 758.4)
+
+    def test_money_in_both_languages(self) -> None:
+        fmt = self.build.format_money
+        self.assertEqual(fmt(29, "EUR", "en"), "€29")
+        self.assertEqual(fmt(23.2, "EUR", "en"), "€23.20")
+        self.assertEqual(fmt(23.2, "EUR", "ru"), "23,20 €")
+        self.assertEqual(fmt(1758.4, "EUR", "ru"), "1 758,40 €")
+        self.assertEqual(fmt(0, "EUR", "ru"), "0 €")
+
+    def test_the_real_plans_file_is_valid(self) -> None:
+        plans = self.build.load_plans(WEBSITE / "plans.json")
+        self.assertEqual([p["id"] for p in plans["plans"]], ["free", "pro", "studio"])
+        self.assertEqual([p["monthly"] for p in plans["plans"]], [0, 29, 79])
+        self.assertEqual(plans["yearlyDiscountPercent"], 20)
+        self.assertFalse(plans["paymentsEnabled"])
+        self.assertEqual(plans["plans"][0]["limits"]["liveUniverses"], 1)
+        self.assertTrue(plans["plans"][1].get("highlight"))
 
 
 class BuildTests(unittest.TestCase):
@@ -157,24 +260,87 @@ class BuildTests(unittest.TestCase):
     def assert_exit(self, result: subprocess.CompletedProcess, code: int) -> None:
         self.assertEqual(result.returncode, code, f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}")
 
+    def page(self, name: str = "index.html") -> str:
+        return (self.dist / name).read_text(encoding="utf-8")
+
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_default_build_passes_check(self) -> None:
         self.assert_exit(run([self.build, "--base-url", SITE_URL, "--quiet"]), 0)
         self.assert_exit(run([self.check]), 0)
-        page = (self.dist / "index.html").read_text(encoding="utf-8")
-        self.assertTrue(page.startswith("<!doctype html>\n<html lang=\"ru\""))
+        for name in PAGES:
+            self.assertTrue((self.dist / name).is_file(), name)
+        page = self.page()
+        self.assertTrue(page.startswith('<!doctype html>\n<html lang="ru" data-default-lang="ru" data-accounts="off">'))
         self.assertIn('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">', page)
         self.assertIn(f'<meta property="og:image" content="{SITE_URL}img/og.jpg">', page)
-        self.assertNotIn("claude:viewport-fit-sides", page)
-        for name in (".nojekyll", "sitemap.xml", "robots.txt", "img/og.jpg"):
+        self.assertIn(f'<link rel="canonical" href="{SITE_URL}pricing/">', self.page("pricing/index.html"))
+        # The language picker runs in <head>, before the body is drawn; the module is deferred by nature.
+        head = page[:page.index("</head>")]
+        self.assertRegex(head, r'<script src="assets/boot\.js\?v=[0-9a-f]{10}"></script>')
+        self.assertRegex(head, r'<script type="module" src="assets/site\.js\?v=[0-9a-f]{10}"></script>')
+        self.assertIn('src="../../assets/boot.js?v=', self.page("account/signin/index.html"))
+        for name in (".nojekyll", "sitemap.xml", "robots.txt", "img/og.jpg", "favicon.svg", "assets/site.css"):
             self.assertTrue((self.dist / name).is_file(), name)
+        sitemap = (self.dist / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn(f"<loc>{SITE_URL}pricing/</loc>", sitemap)
+        self.assertNotIn("account", sitemap)
+        self.assertIn("Disallow: /gdtf/account/", (self.dist / "robots.txt").read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
+    def test_without_accounts_no_form_pretends_to_work(self) -> None:
+        self.assert_exit(run([self.build, "--no-accounts", "--quiet"]), 0)
+        for name in PAGES:
+            page = self.page(name)
+            self.assertNotIn("<form", page, name)
+            self.assertNotIn("candela:api", page, name)
+        account = self.page("account/signin/index.html")
+        self.assertIn("Аккаунты — на основном сайте.", account)
+        self.assertIn("Accounts live on the main site.", account)
+        # No main site configured: sign-in stays on this site's notice page, and Free leads to the download.
+        self.assertIn('class="gn-account" href="../../account/"', account)
+        pricing = self.page("pricing/index.html")
+        self.assertIn('href="../download/" data-plan-action="free"', pricing)
+        self.assertIn('href="../account/signup/?plan=pro&amp;billing=monthly" data-plan-action="pro"', pricing)
+        self.assert_exit(run([self.check]), 0)
+
+    @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
+    def test_without_accounts_links_go_to_the_main_site(self) -> None:
+        self.assert_exit(run([self.build, "--site-url", MAIN_SITE, "--quiet"]), 0)
+        page = self.page()
+        self.assertIn(f'class="gn-account" href="{MAIN_SITE}account/"', page)
+        self.assertIn(f'href="{MAIN_SITE}account/signup/"', page)
+        pricing = self.page("pricing/index.html")
+        self.assertIn(f'href="{MAIN_SITE}account/signup/?plan=studio&amp;billing=monthly"', pricing)
+        self.assertIn(f'href="{MAIN_SITE}account/signup/?plan=free"', pricing)
+        notice = self.page("account/reset/index.html")
+        self.assertIn(f'href="{MAIN_SITE}account/reset/"', notice)
+        self.assert_exit(run([self.check]), 0)
+
+    @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
+    def test_with_accounts(self) -> None:
+        self.assert_exit(run([self.build, "--api", "--quiet"]), 0)
+        for name in PAGES:
+            self.assertIn('<meta name="candela:api" content="/api">', self.page(name), name)
+        self.assertIn('data-accounts="on"', self.page())
+        signup = self.page("account/signup/index.html")
+        self.assertIn('data-initial-view="signup"', signup)
+        self.assertIn('<form class="form" data-form="signup" novalidate>', signup)
+        self.assertIn("<fieldset disabled data-ready>", signup)  # enabled by the script only
+        self.assertIn('id="plans-data"', signup)
+        self.assertIn('<meta name="robots" content="noindex">', signup)
+        self.assertIn('<meta name="referrer" content="no-referrer">', self.page("account/reset/index.html"))
+        self.assertNotIn("Аккаунты — на основном сайте.", signup)
+        self.assert_exit(run([self.check]), 0)
+        self.assert_exit(run([self.build, "--api", "/accounts/v1/", "--quiet"]), 0)
+        self.assertIn('<meta name="candela:api" content="/accounts/v1">', self.page())
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_english_default(self) -> None:
         self.assert_exit(run([self.build, "--lang", "en", "--quiet"]), 0)
-        page = (self.dist / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<html lang="en" data-default-lang="en">', page)
+        page = self.page()
+        self.assertIn('<html lang="en" data-default-lang="en"', page)
         self.assertRegex(page, r'<meta name="description" content="Candela is a stage lighting visualiser')
+        self.assertRegex(page, r"<title [^>]*>Candela — see the light before load-in</title>")
         self.assert_exit(run([self.check]), 0)
 
     def test_usage_errors_exit_2_and_write_nothing(self) -> None:
@@ -184,8 +350,19 @@ class BuildTests(unittest.TestCase):
             ["--lang", "de"],
             ["--write-release"],
             ["--base-url", "ftp://example.org/"],
+            ["--site-url", "javascript:alert(1)"],
+            ["--site-url", 'https://example.org/a"onmouseover="x'],  # would break out of an href attribute
+            ["--site-url", "https://example.org/<b>"],
+            ["--site-url", "https://example.org/?from=pages"],  # the account paths are appended to it
+            ["--base-url", "https://example.org/#top"],
+            ["--download-url", "https://example.org/setup .exe"],
             ["--download-url", "http://example.org/setup.exe"],
             ["--repo-url", "not a url"],
+            ["--api", "https://api.example.org/"],
+            ["--api", "/"],
+            ["--api", "/a b"],
+            ["--api", "--no-accounts"],
+            ["--no-accounts", "--api", "/api"],
         ):
             with self.subTest(args=args):
                 result = run([self.build, *args])
@@ -199,7 +376,7 @@ class BuildTests(unittest.TestCase):
         result = run([self.build, "--quiet"])
         self.assert_exit(result, 1)
         self.assertIn("docs/images/editor-walls-floors.png does not exist", result.stderr)
-        # No index.html is written, and the half-written folder is marked as an unfinished build.
+        # No page is written, and the half-written folder is marked as an unfinished build.
         self.assertFalse((self.dist / "index.html").exists())
         self.assertEqual(json.loads((self.dist / "build-info.json").read_text(encoding="utf-8")), {"complete": False})
         self.assert_exit(run([self.check]), 2)
@@ -221,6 +398,93 @@ class BuildTests(unittest.TestCase):
                 result = run([self.build, "--quiet"])
                 self.assert_exit(result, 1)
                 self.assertIn("release.json", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+
+    def test_malformed_plans_json(self) -> None:
+        good = json.loads((self.site / "plans.json").read_text(encoding="utf-8"))
+
+        def variant(change) -> dict:
+            data = json.loads(json.dumps(good))
+            change(data)
+            return data
+
+        cases = {
+            "not json": "{",
+            "a list": "[]",
+            "negative price": variant(lambda d: d["plans"][1].update(monthly=-1)),
+            "free costs money": variant(lambda d: d["plans"][0].update(monthly=5)),
+            "missing plan": variant(lambda d: d["plans"].pop()),
+            "plans out of order": variant(lambda d: d["plans"].reverse()),
+            "no English feature": variant(lambda d: d["plans"][1]["features"][0].pop("en")),
+            "discount 100": variant(lambda d: d.update(yearlyDiscountPercent=100)),
+            "boolean price": variant(lambda d: d["plans"][2].update(monthly=True)),
+            "seats zero": variant(lambda d: d["plans"][2]["limits"].update(seats=0)),
+            "two highlights": variant(lambda d: d["plans"][2].update(highlight=True)),
+            "table row misses a plan": variant(lambda d: d["comparison"][0]["rows"][0]["values"].pop("studio")),
+        }
+        for name, content in cases.items():
+            with self.subTest(case=name):
+                text = content if isinstance(content, str) else json.dumps(content)
+                (self.site / "plans.json").write_text(text, encoding="utf-8")
+                result = run([self.build, "--quiet"])
+                self.assert_exit(result, 1)
+                self.assertIn("plans.json", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+
+    @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
+    def test_prices_come_from_plans_json(self) -> None:
+        plans = json.loads((self.site / "plans.json").read_text(encoding="utf-8"))
+        plans["plans"][1]["monthly"] = 35
+        plans["yearlyDiscountPercent"] = 25
+        (self.site / "plans.json").write_text(json.dumps(plans, ensure_ascii=False), encoding="utf-8")
+        self.assert_exit(run([self.build, "--quiet"]), 0)
+        pricing = self.page("pricing/index.html")
+        self.assertIn('<span lang="en">€35</span>', pricing)
+        self.assertIn('<span lang="en">€26.25</span>', pricing)  # 35 × (1 − 0.25)
+        self.assertIn("€315 a year — you save €105", pricing)
+        self.assertIn("−25&nbsp;%", pricing)
+        embedded = re.search(r'<script type="application/json" id="plans-data">(.*?)</script>', pricing)
+        self.assertEqual(json.loads(embedded.group(1)), plans)  # type: ignore[union-attr]
+        self.assert_exit(run([self.check]), 0)
+
+    @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
+    def test_legal_details_fill_the_placeholders(self) -> None:
+        legal = json.loads((self.site / "legal.json").read_text(encoding="utf-8"))
+        legal["email"] = "privacy@candela.example"
+        legal["country"] = {"ru": "Германии", "en": "Germany"}
+        (self.site / "legal.json").write_text(json.dumps(legal, ensure_ascii=False), encoding="utf-8")
+        self.assert_exit(run([self.build, "--quiet"]), 0)
+        for name in ("privacy/index.html", "imprint/index.html"):
+            page = self.page(name)
+            self.assertIn("privacy@candela.example", page)
+            self.assertNotIn('data-legal="email"', page)
+        terms = self.page("terms/index.html")
+        self.assertIn("законом Германии", terms.replace("закон Германии", "законом Германии"))
+        self.assertIn("The law of Germany applies", terms)
+        result = run([self.check])
+        self.assert_exit(result, 0)
+        self.assertIn("placeholder(s) for the site owner", result.stdout)
+        self.assert_exit(run([self.check, "--require-legal"]), 1)
+
+    def test_page_source_errors(self) -> None:
+        pricing = self.site / "src" / "pages" / "pricing.html"
+        original = pricing.read_text(encoding="utf-8")
+        cases = {
+            "no header": original[original.index("-->") + 3:],
+            "bad JSON": original.replace('"nav": "pricing",', '"nav": "pricing",,', 1),
+            "unknown placeholder": original + "{{nonsense}}",
+            "bad argument": original + "{{price:pro:weekly:en}}",
+            "unclosed block": original + "<!--if:accounts-->",
+            "unknown condition": original + "<!--if:moon-->x<!--/if:moon-->",
+            "same output as another page": original.replace('"out": "pricing/index.html"', '"out": "index.html"', 1),
+        }
+        for name, text in cases.items():
+            with self.subTest(case=name):
+                pricing.write_text(text, encoding="utf-8")
+                result = run([self.build, "--quiet"])
+                self.assert_exit(result, 1)
+                self.assertIn("pricing.html" if name != "same output as another page" else "index.html",
+                              result.stderr)
                 self.assertNotIn("Traceback", result.stderr)
 
     def test_malformed_images_json(self) -> None:
@@ -251,14 +515,21 @@ class BuildTests(unittest.TestCase):
         result = run([self.build, "--quiet"])
         self.assert_exit(result, 0)
         self.assertIn("the page keeps its fixture counts", result.stderr)
-        self.assertIn('data-fill="cat-WASH">293<', (self.dist / "index.html").read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
+    def test_fixture_counts_from_the_index(self) -> None:
+        self.assert_exit(run([self.build, "--quiet"]), 0)
+        records = json.loads((self.tmp / "_specs" / "fixtures_index.json").read_text(encoding="utf-8"))
+        wash = sum(1 for r in records if isinstance(r, dict) and str(r.get("category", "")).strip().upper() == "WASH")
+        self.assertIn(f'data-fill="cat-WASH">{wash}<', self.page())
+        self.assertIn(f'data-fill="fixtures-en">{len(records):,}<', self.page())
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_source_with_byte_order_mark(self) -> None:
-        page = self.site / "src" / "index.html"
+        page = self.site / "src" / "pages" / "home.html"
         page.write_text("﻿" + page.read_text(encoding="utf-8"), encoding="utf-8")
         self.assert_exit(run([self.build, "--quiet"]), 0)
-        self.assertIn("<title>Candela</title>", (self.dist / "index.html").read_text(encoding="utf-8")[:400])
+        self.assertIn("Candela — свет до монтажа</title>", self.page()[:1200])
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_installer_write_release_round_trip(self) -> None:
@@ -272,7 +543,7 @@ class BuildTests(unittest.TestCase):
         written = json.loads((self.site / "release.json").read_text(encoding="utf-8"))
         self.assertEqual(written["size_bytes"], 1002)
         self.assertEqual(written["download_url"], "https://downloads.example.org/candela/")  # kept
-        page = (self.dist / "index.html").read_text(encoding="utf-8")
+        page = self.page("download/index.html")
         self.assertIn('href="https://downloads.example.org/candela/"', page)
         self.assertIn("1&nbsp;002&nbsp;байта", page)
         # The release.json just written builds again by itself, and the site passes its checks (another host too).
@@ -291,24 +562,23 @@ class BuildTests(unittest.TestCase):
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_download_on_another_host_passes_check(self) -> None:
         url = "https://downloads.example.org/Candela-Setup.exe"
-        self.assert_exit(run([self.build, "--download-url", url, "--quiet"]), 0)
-        self.assertEqual((self.dist / "index.html").read_text(encoding="utf-8").count(f'href="{url}"'), 2)
+        self.assert_exit(run([self.build, "--download-url", url, "--api", "--quiet"]), 0)
+        self.assertEqual(self.page("download/index.html").count(f'href="{url}"'), 1)
+        self.assertEqual(self.page("account/index.html").count(f'href="{url}"'), 1)
         self.assert_exit(run([self.check]), 0)
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
-    def test_repo_url_keeps_an_explicit_download_url(self) -> None:
-        url = "https://github.com/nikitasa228/gdtf/releases/download/v1/Candela-Setup.exe"
-        self.assert_exit(
-            run([self.build, "--repo-url", "https://github.com/someone/fork", "--download-url", url, "--quiet"]), 0
-        )
-        page = (self.dist / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(page.count(f'href="{url}"'), 2)
-        self.assertIn('href="https://github.com/someone/fork/issues"', page)
-        self.assertNotIn("https://github.com/nikitasa228/gdtf/issues", page)
+    def test_repo_url(self) -> None:
+        self.assert_exit(run([self.build, "--repo-url", "https://github.com/someone/fork", "--quiet"]), 0)
+        for name in PAGES:
+            page = self.page(name)
+            self.assertNotIn("https://github.com/nikitasa228/gdtf", page, name)
+        self.assertIn('href="https://github.com/someone/fork/issues"', self.page())
+        self.assertIn('href="https://github.com/someone/fork/releases/tag/v', self.page("download/index.html"))
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_http_base_url_for_a_local_preview(self) -> None:
-        self.assert_exit(run([self.build, "--base-url", "http://127.0.0.1:8000/", "--quiet"]), 0)
+        self.assert_exit(run([self.build, "--base-url", "http://127.0.0.1:8000/", "--api", "--quiet"]), 0)
         self.assert_exit(run([self.check]), 0)
 
     def test_without_pillow(self) -> None:
@@ -318,10 +588,9 @@ class BuildTests(unittest.TestCase):
         pictures = sorted(p.suffix for p in (self.dist / "img").iterdir())
         self.assertEqual(set(pictures), {".png"})
         check = run([self.check])
-        self.assert_exit(check, 1)  # only the 6 MB budget fails: everything else is in place
+        # The PNG screenshots, uncropped, may or may not fit the budget; nothing else may fail.
         problems = [line for line in check.stderr.splitlines() if line.startswith("problem:")]
-        self.assertEqual(len(problems), 1, check.stderr)
-        self.assertIn("it must stay under 6 MB", problems[0])
+        self.assertTrue(all("it must stay under 6 MB" in p for p in problems), check.stderr)
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow")
     def test_pillow_without_webp_writes_jpeg(self) -> None:
@@ -329,8 +598,8 @@ class BuildTests(unittest.TestCase):
         self.assert_exit(result, 0)
         self.assertIn("no WebP support", result.stderr)
         self.assertEqual({p.suffix for p in (self.dist / "img").iterdir()}, {".jpg"})
-        page = (self.dist / "index.html").read_text(encoding="utf-8")
-        self.assertNotIn(".webp", page)
+        for name in PAGES:
+            self.assertNotIn(".webp", self.page(name))
         self.assert_exit(run([self.check]), 0)
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
@@ -355,33 +624,49 @@ class CheckTests(unittest.TestCase):
         result = run([str(cls.site / "build.py"), "--base-url", SITE_URL, "--quiet"])
         if result.returncode != 0:
             raise RuntimeError(result.stderr)
+        shutil.copytree(cls.site / "dist", cls.tmp / "dist-static")
+        result = run([str(cls.site / "build.py"), "--api", "--quiet"])
+        if result.returncode != 0:
+            raise RuntimeError(result.stderr)
+        shutil.copytree(cls.site / "dist", cls.tmp / "dist-accounts")
 
     @classmethod
     def tearDownClass(cls) -> None:
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
-    def setUp(self) -> None:
+    def setUp(self, flavour: str = "static") -> None:
         self.dist = Path(tempfile.mkdtemp(prefix="dist-", dir=self.tmp)) / "dist"
-        shutil.copytree(self.site / "dist", self.dist)
+        shutil.copytree(self.tmp / f"dist-{flavour}", self.dist)
         self.release = self.dist.parent / "release.json"
         shutil.copy2(self.site / "release.json", self.release)
-        self.index = self.dist / "index.html"
+        self.plans = self.dist.parent / "plans.json"
+        shutil.copy2(self.site / "plans.json", self.plans)
 
-    def check(self) -> subprocess.CompletedProcess:
-        return run([str(self.site / "check.py"), "--dist", str(self.dist), "--release", str(self.release)])
+    def use_accounts_build(self) -> None:
+        shutil.rmtree(self.dist.parent)
+        self.setUp("accounts")
 
-    def edit(self, old: str, new: str, count: int = 1) -> None:
-        page = self.index.read_text(encoding="utf-8")
-        self.assertIn(old, page)
-        self.index.write_text(page.replace(old, new, count), encoding="utf-8")
+    def check(self, *extra: str) -> subprocess.CompletedProcess:
+        return run([str(self.site / "check.py"), "--dist", str(self.dist), "--release", str(self.release),
+                    "--plans", str(self.plans), *extra])
 
-    def assert_problem(self, text: str) -> None:
-        result = self.check()
+    def edit(self, old: str, new: str, page: str = "index.html", count: int = 1) -> None:
+        path = self.dist / page
+        text = path.read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new, count), encoding="utf-8")
+
+    def assert_problem(self, text: str, *extra: str) -> None:
+        result = self.check(*extra)
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertNotIn("Traceback", result.stderr)
         self.assertIn(text, result.stderr)
 
-    def test_good_build_passes(self) -> None:
+    def test_good_builds_pass(self) -> None:
+        result = self.check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("placeholder(s) for the site owner", result.stdout)
+        self.use_accounts_build()
         result = self.check()
         self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -392,38 +677,86 @@ class CheckTests(unittest.TestCase):
         (self.dist / "img" / "editor-walls-floors.webp").unlink()
         self.assert_problem("img/editor-walls-floors.webp, which does not exist")
 
-    def test_missing_english_variant(self) -> None:
-        (self.dist / "img" / "editor-cable-tool.webp").unlink()
-        self.assert_problem("img/editor-cable-tool.webp, which does not exist")
-
     def test_missing_social_picture(self) -> None:
         (self.dist / "img" / "og.jpg").unlink()
         self.assert_problem(f"points to {SITE_URL}img/og.jpg, which is not in the site")
+
+    def test_missing_page(self) -> None:
+        shutil.rmtree(self.dist / "terms")
+        self.assert_problem("terms/index.html is listed in build-info.json but missing")
+        self.assert_problem("points to ../terms/, which does not exist", )
+
+    def test_stray_page(self) -> None:
+        shutil.copy2(self.dist / "index.html", self.dist / "old.html")
+        self.assert_problem("old.html is not a page of this build")
+
+    def test_unreachable_page(self) -> None:
+        for page in ("index.html", "pricing/index.html", "download/index.html", "privacy/index.html",
+                     "terms/index.html", "imprint/index.html", "account/index.html", "account/signin/index.html",
+                     "account/signup/index.html", "account/forgot/index.html", "account/reset/index.html",
+                     "account/verify/index.html"):
+            path = self.dist / page
+            path.write_text(re.sub(r'href="(?:\.\./)*imprint/"', 'href="#main"', path.read_text(encoding="utf-8")),
+                            encoding="utf-8")
+        self.assert_problem("imprint/index.html cannot be reached by links from the home page")
+
+    def test_fragment_on_another_page(self) -> None:
+        self.edit('href="../#features"', 'href="../#nowhere"', "pricing/index.html")
+        self.assert_problem('but index.html has no id "nowhere"')
 
     def test_external_script(self) -> None:
         self.edit("</body>", '<script src="https://cdn.example.com/x.js"></script></body>')
         self.assert_problem("cdn.example.com")
 
+    def test_inline_script(self) -> None:
+        self.edit("</body>", "<script>alert(1)</script></body>", "pricing/index.html")
+        self.assert_problem("pricing/index.html: line")
+        self.assert_problem("an inline script")
+
+    def test_style_attribute_and_element(self) -> None:
+        self.edit('<main id="main">', '<main id="main" style="color:red">')
+        self.assert_problem("has a style attribute")
+        self.edit("</head>", "<style>p{}</style></head>", "download/index.html")
+        self.assert_problem("a <style> element")
+
+    def test_external_stylesheet(self) -> None:
+        self.edit("</head>", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=X"></head>')
+        self.assert_problem("from another host")
+
     def test_external_picture(self) -> None:
         self.edit('src="img/editor-walls-floors.webp"', 'src="https://images.example.com/a.webp"')
         self.assert_problem("the external host images.example.com")
+
+    def test_root_relative_link(self) -> None:
+        self.edit('href="pricing/"', 'href="/pricing/"')
+        self.assert_problem("root-relative address")
 
     def test_data_download_link(self) -> None:
         self.edit('<a class="skip" href="#main">', '<a class="skip" href="data:application/octet-stream,MZ">')
         self.assert_problem("data: URL")
 
     def test_download_attribute(self) -> None:
-        self.edit('data-fill-href="download"', 'data-fill-href="download" download')
+        self.edit('data-fill-href="download"', 'data-fill-href="download" download', "download/index.html")
         self.assert_problem("download attribute")
 
+    def test_external_link_in_the_same_tab(self) -> None:
+        self.edit('target="_blank" rel="noopener"', "", "imprint/index.html")
+        self.assert_problem('needs target="_blank" rel="noopener"')
+
     def test_untranslated_text(self) -> None:
-        self.edit('<span lang="en">Skip to content</span>', "")
+        self.edit('<span lang="en">Skip to content</span>', "", "terms/index.html")
         self.assert_problem('has no lang="en" twin')
 
     def test_untranslated_alt(self) -> None:
-        page = self.index.read_text(encoding="utf-8")
-        self.index.write_text(re.sub(r' data-en-alt="[^"]*"', "", page, count=1), encoding="utf-8")
+        page = (self.dist / "index.html").read_text(encoding="utf-8")
+        (self.dist / "index.html").write_text(re.sub(r' data-en-alt="[^"]*"', "", page, count=1), encoding="utf-8")
         self.assert_problem("has no data-en-alt")
+
+    def test_untranslated_title(self) -> None:
+        page = (self.dist / "pricing/index.html").read_text(encoding="utf-8")
+        page = re.sub(r'<title data-en-text="[^"]*"', "<title", page, count=1)
+        (self.dist / "pricing/index.html").write_text(page, encoding="utf-8")
+        self.assert_problem("<title> has no data-en-text twin")
 
     def test_sha_mismatch(self) -> None:
         release = json.loads(self.release.read_text(encoding="utf-8"))
@@ -435,7 +768,30 @@ class CheckTests(unittest.TestCase):
         release = json.loads(self.release.read_text(encoding="utf-8"))
         release["size_bytes"] += 1
         self.release.write_text(json.dumps(release), encoding="utf-8")
-        self.assert_problem("the page shows the size as")
+        self.assert_problem("the site shows the size as")
+
+    def test_version_mismatch_on_one_page(self) -> None:
+        version = json.loads(self.release.read_text(encoding="utf-8"))["version"]
+        self.edit(f'data-fill="version">{version}<', 'data-fill="version">9.9.9<', "terms/index.html")
+        self.assert_problem("the site shows version '9.9.9'")
+
+    def test_plans_out_of_date(self) -> None:
+        plans = json.loads(self.plans.read_text(encoding="utf-8"))
+        plans["plans"][1]["monthly"] = 30
+        self.plans.write_text(json.dumps(plans), encoding="utf-8")
+        self.assert_problem("does not embed the current plans.json")
+
+    def test_account_form_without_accounts(self) -> None:
+        self.edit("</main>", '<form data-form="signin"></form></main>', "account/signin/index.html")
+        self.assert_problem("an account form in a build without accounts")
+
+    def test_api_meta_missing_with_accounts(self) -> None:
+        self.use_accounts_build()
+        self.edit('<meta name="candela:api" content="/api">', "", "pricing/index.html")
+        self.assert_problem("the build has accounts at /api")
+
+    def test_require_legal(self) -> None:
+        self.assert_problem("placeholder(s) for the site owner", "--require-legal")
 
     def test_release_json_not_an_object(self) -> None:
         self.release.write_text("[1, 2]", encoding="utf-8")
@@ -445,18 +801,24 @@ class CheckTests(unittest.TestCase):
         (self.dist / "build-info.json").write_text("[true]", encoding="utf-8")
         self.assert_problem("build-info.json is not a JSON object")
 
-    def test_index_not_utf8(self) -> None:
-        self.index.write_bytes(self.index.read_bytes() + b"\xff\xfe\xfa")
-        self.assert_problem("cannot read")
+    def test_page_not_utf8(self) -> None:
+        path = self.dist / "download" / "index.html"
+        path.write_bytes(path.read_bytes() + b"\xff\xfe\xfa")
+        self.assert_problem("cannot read download/index.html")
 
     def test_unclosed_element(self) -> None:
         self.edit("</main>", "")
         self.assert_problem("closes <main>")
 
+    def test_duplicate_id(self) -> None:
+        self.edit('id="main"', 'id="specs"')
+        self.assert_problem('the id "specs" is used twice')
+
     def test_wrong_picture_size(self) -> None:
-        page = self.index.read_text(encoding="utf-8")
-        page = re.sub(r'(<img src="img/editor-walls-floors\.webp" width=")\d+', r"\g<1>400", page, count=1)
-        self.index.write_text(page, encoding="utf-8")
+        page = (self.dist / "index.html").read_text(encoding="utf-8")
+        page = re.sub(r'(<img height="\d+" width=")\d+(" src="img/editor-walls-floors\.webp")', r"\g<1>400\2", page,
+                      count=1)
+        (self.dist / "index.html").write_text(page, encoding="utf-8")
         self.assert_problem("the picture is")
 
     def test_unused_picture(self) -> None:
@@ -470,6 +832,127 @@ class CheckTests(unittest.TestCase):
     def test_missing_nojekyll(self) -> None:
         (self.dist / ".nojekyll").unlink()
         self.assert_problem(".nojekyll is missing")
+
+
+class MockApiTests(unittest.TestCase):
+    """The mock accounts server follows the API contract (the browser tests and screenshots rely on it)."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.folder = Path(tempfile.mkdtemp(prefix="candela-mock-"))
+        (cls.folder / "index.html").write_text("<!doctype html><title>x</title>", encoding="utf-8")
+        cls.server = make_server(cls.folder, 0)
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.base = f"http://127.0.0.1:{cls.server.server_address[1]}"
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.server.shutdown()
+        cls.server.server_close()
+        shutil.rmtree(cls.folder, ignore_errors=True)
+
+    def setUp(self) -> None:
+        urllib.request.urlopen(urllib.request.Request(self.base + "/__mock/reset", method="POST"))
+        self.jar = http.cookiejar.CookieJar()
+        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar))
+
+    def call(self, method: str, path: str, body: object = None, csrf: bool = True) -> tuple[int, object]:
+        if method != "GET" and csrf and not any(c.name == "candela_csrf" for c in self.jar):
+            self.opener.open(self.base + "/api/csrf")
+        token = next((c.value for c in self.jar if c.name == "candela_csrf"), "")
+        headers = {"Content-Type": "application/json"}
+        if csrf:
+            headers["X-CSRF-Token"] = token
+        data = None if body is None else json.dumps(body).encode()
+        request = urllib.request.Request(self.base + "/api" + path, data=data, method=method, headers=headers)
+        try:
+            with self.opener.open(request) as response:
+                text = response.read().decode()
+                return response.status, json.loads(text) if text else None
+        except urllib.error.HTTPError as error:
+            text = error.read().decode()
+            return error.code, json.loads(text) if text else None
+
+    def outbox(self) -> list[dict]:
+        return json.loads(urllib.request.urlopen(self.base + "/__mock/outbox").read())
+
+    def register_and_verify(self, email: str = "a@example.org", password: str = "lighting-desk-9") -> None:
+        status, body = self.call("POST", "/auth/register", {"email": email, "password": password, "name": "A",
+                                                            "lang": "en", "acceptTerms": True})
+        self.assertEqual((status, body), (202, {"status": "verification_sent"}))
+        token = self.outbox()[-1]["link"].split("token=")[1]
+        self.assertEqual(self.call("POST", "/auth/verify", {"token": token}), (200, {"status": "verified"}))
+
+    def test_csrf_is_required(self) -> None:
+        self.assertEqual(self.call("POST", "/auth/login", {"email": "x", "password": "y"}, csrf=False),
+                         (403, {"error": "csrf"}))
+
+    def test_register_validation_and_no_enumeration(self) -> None:
+        base = {"email": "b@example.org", "password": "lighting-desk-9", "name": "B", "lang": "ru", "acceptTerms": True}
+        for change, code in (({"email": "nope"}, "invalid_email"), ({"password": "short"}, "weak_password"),
+                             ({"password": "b@example.org"}, "weak_password"), ({"name": " "}, "name_required"),
+                             ({"acceptTerms": False}, "terms_required")):
+            self.assertEqual(self.call("POST", "/auth/register", {**base, **change}), (400, {"error": code}))
+        self.assertEqual(self.call("POST", "/auth/register", base)[0], 202)
+        self.assertEqual(self.call("POST", "/auth/register", base)[0], 202)  # the same answer for a known address
+        self.assertEqual(self.outbox()[-1]["subject"], "You already have a Candela account")
+
+    def test_account_life_cycle(self) -> None:
+        self.call("POST", "/auth/register", {"email": "c@example.org", "password": "lighting-desk-9", "name": "C",
+                                             "lang": "en", "acceptTerms": True})
+        self.assertEqual(self.call("POST", "/auth/login", {"email": "c@example.org", "password": "lighting-desk-9"}),
+                         (403, {"error": "email_not_verified"}))
+        token = self.outbox()[-1]["link"].split("token=")[1]
+        self.assertEqual(self.call("POST", "/auth/verify", {"token": token})[0], 200)
+        self.assertEqual(self.call("POST", "/auth/verify", {"token": token}), (400, {"error": "invalid_token"}))
+        self.assertEqual(self.call("GET", "/me"), (401, {"error": "unauthenticated"}))
+        status, body = self.call("POST", "/auth/login", {"email": "c@example.org", "password": "lighting-desk-9",
+                                                         "remember": True})
+        self.assertEqual(status, 200)
+        user = body["user"]  # type: ignore[index]
+        self.assertEqual(set(user), {"id", "email", "name", "lang", "emailVerified", "createdAt", "plan", "waitlist"})
+        self.assertEqual(user["plan"], {"id": "free", "billing": None})
+        status, body = self.call("POST", "/me/plan", {"plan": "studio", "billing": "yearly"})
+        self.assertEqual(body["user"]["plan"]["id"], "free")  # type: ignore[index]
+        self.assertEqual([(w["plan"], w["billing"]) for w in body["user"]["waitlist"]], [("studio", "yearly")])  # type: ignore[index]
+        status, body = self.call("PATCH", "/me", {"name": "Cee", "lang": "ru"})
+        self.assertEqual((body["user"]["name"], body["user"]["lang"]), ("Cee", "ru"))  # type: ignore[index]
+        self.assertEqual(self.call("POST", "/me/password", {"current": "wrong", "password": "another-pass-1"}),
+                         (401, {"error": "invalid_credentials"}))
+        self.assertEqual(self.call("POST", "/me/password", {"current": "lighting-desk-9", "password": "short"}),
+                         (400, {"error": "weak_password"}))
+        self.assertEqual(self.call("POST", "/me/password", {"current": "lighting-desk-9", "password": "another-pass-1"}),
+                         (204, None))
+        status, body = self.call("GET", "/me/export")
+        self.assertEqual(body["user"]["email"], "c@example.org")  # type: ignore[index]
+        self.assertEqual(self.call("DELETE", "/me", {"password": "lighting-desk-9"}), (401, {"error": "invalid_credentials"}))
+        self.assertEqual(self.call("DELETE", "/me", {"password": "another-pass-1"}), (204, None))
+        self.assertEqual(self.call("GET", "/me")[0], 401)
+
+    def test_reset_revokes_sessions(self) -> None:
+        self.register_and_verify("d@example.org")
+        self.call("POST", "/auth/login", {"email": "d@example.org", "password": "lighting-desk-9"})
+        self.assertEqual(self.call("POST", "/auth/forgot", {"email": "d@example.org"})[0], 202)
+        self.assertEqual(self.call("POST", "/auth/forgot", {"email": "nobody@example.org"})[0], 202)
+        token = next(m["link"] for m in reversed(self.outbox()) if m["link"] and "/reset/" in m["link"]).split("token=")[1]
+        self.assertEqual(self.call("POST", "/auth/reset", {"token": token, "password": "short"}),
+                         (400, {"error": "weak_password"}))
+        self.assertEqual(self.call("POST", "/auth/reset", {"token": token, "password": "new-pass-word-1"}),
+                         (200, {"status": "password_changed"}))
+        self.assertEqual(self.call("GET", "/me")[0], 401)
+
+    def test_rate_limit(self) -> None:
+        self.register_and_verify("e@example.org")
+        for _ in range(5):
+            self.assertEqual(self.call("POST", "/auth/login", {"email": "e@example.org", "password": "x"})[0], 401)
+        self.assertEqual(self.call("POST", "/auth/login", {"email": "e@example.org", "password": "lighting-desk-9"}),
+                         (429, {"error": "rate_limited"}))
+
+    def test_plans_and_health(self) -> None:
+        status, body = self.call("GET", "/plans")
+        self.assertEqual(body, json.loads((WEBSITE / "plans.json").read_text(encoding="utf-8")))
+        self.assertEqual(self.call("GET", "/health"), (200, {"status": "ok", "version": "mock"}))
 
 
 if __name__ == "__main__":

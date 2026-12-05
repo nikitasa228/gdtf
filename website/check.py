@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
 """Checks a built Candela website (website/dist, written by build.py).
 
-* the document: <!doctype>, <html lang="ru|en">, a non-empty <title> and description, a viewport with
-  viewport-fit=cover, every non-void element closed;
+Every page (build-info.json lists them, and no other HTML file may be there):
+
+* the document: <!doctype>, <html lang="ru|en">, a <title> with its data-en-text twin, a description with its
+  data-en-content twin, a viewport with viewport-fit=cover, every non-void element closed, no id used twice;
 * languages: every lang="ru" element has a lang="en" twin right after it (and the other way round), neither empty;
-  every alt / aria-label / title / description with Russian text has a data-en-… twin;
-* pictures and local links: every img/…, href and src that points into the site exists; every <img> has an alt and
-  width/height in the picture's real proportions; pictures nobody references are reported;
-* hosts: no scripts, styles, pictures or links to hosts other than fonts.googleapis.com, fonts.gstatic.com,
-  github.com, the site's own address and the download and repository addresses the build was given (build-info.json);
-  the site's own absolute addresses (og:image) exist in dist; external links open in a new tab with rel="noopener" and
-  carry no download attribute, and no link is a data: URL;
-* release data: the version, installer name, size and SHA-256 shown match website/release.json, and no {{…}}
-  placeholder is left;
-* size: the whole site is under 6 MB.
+  every alt / aria-label / title / placeholder with Russian text has a data-en-… twin;
+* a strict Content-Security-Policy works: no inline scripts (only <script src> from the site itself and JSON data
+  blocks), no <style> elements, no style="…" attributes;
+* links: every link, picture, script and stylesheet inside the site exists (a folder link needs its index.html), and
+  every #fragment exists on the page it points to; every page can be reached from the home page;
+* hosts: nothing is loaded from another host; links go only to github.com, the site's own address and the download,
+  repository and main-site addresses the build was given (build-info.json); external links open in a new tab with
+  rel="noopener" (links to the main site may stay in the tab), carry no download attribute and are no data: URLs;
+* pictures: every <img> has an alt and width/height in the picture's real proportions; no unreferenced pictures;
+* release data: the version, installer name, size and SHA-256 shown match website/release.json;
+* plans: the pricing page embeds exactly website/plans.json and has a card for every plan;
+* accounts: a build with accounts names its API on every page; a build without accounts has no API and no account
+  form anywhere (the account pages show a notice instead), so no form pretends to work;
+* legal pages: the owner's placeholders still open are listed (with --require-legal they are problems);
+* size: the whole site is under 6 MB; .nojekyll is there, and sitemap.xml / robots.txt with a base URL.
 
 Standard library only. Exit codes: 0 all checks passed, 1 problems found (each listed), 2 the site is missing.
 """
@@ -21,23 +28,25 @@ from __future__ import annotations
 
 import argparse
 import json
+import posixpath
 import re
 import struct
 import sys
 import urllib.parse
+from collections import deque
 from html.parser import HTMLParser
 from pathlib import Path
 
 WEBSITE = Path(__file__).resolve().parent
 DEFAULT_DIST = WEBSITE / "dist"
 RELEASE_JSON = WEBSITE / "release.json"
-ALLOWED_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com", "github.com"}
+PLANS_JSON = WEBSITE / "plans.json"
+ALLOWED_HOSTS = {"github.com"}
 MAX_TOTAL_BYTES = 6 * 1024 * 1024
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 TRANSLATED_ATTRS = ("alt", "aria-label", "title", "placeholder")
 URL_ATTRS = ("href", "src", "data-en-href", "data-en-src", "poster", "action")
-CYRILLIC = re.compile("[\u0400-\u04ff]")
-NBSP = "\u00a0"
+CYRILLIC = re.compile("[Ѐ-ӿ]")
 
 
 class Node:
@@ -54,14 +63,16 @@ class Node:
 
 
 class PageScan(HTMLParser):
-    """Walks the page once and records everything the checks need."""
+    """Walks one page once and records everything the checks need."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.problems: list[str] = []
         self.stack: list[Node] = [Node("#document", {}, 0)]
         self.html_lang: str | None = None
+        self.html_attrs: dict[str, str] = {}
         self.title = ""
+        self.title_attrs: dict[str, str] = {}
         self.in_title = False
         self.metas: list[dict[str, str]] = []
         self.urls: list[tuple[str, str, int, str]] = []  # (url, attribute, line, tag)
@@ -69,9 +80,14 @@ class PageScan(HTMLParser):
         self.fills: dict[str, list[str]] = {}
         self.fill_stack: list[tuple[str, list[str]]] = []
         self.links: list[tuple[dict[str, str], int]] = []
-        self.styles: list[str] = []
-        self.in_style = False
         self.ids: set[str] = set()
+        self.scripts: list[tuple[dict[str, str], int]] = []
+        self.script_text: list[str] = []
+        self.in_script = False
+        self.json_blocks: dict[str, str] = {}
+        self.forms: list[tuple[dict[str, str], int]] = []
+        self.placeholders = 0
+        self.plan_cards: set[str] = set()
 
     # -- tree --------------------------------------------------------------------------------------------------
     def handle_starttag(self, tag: str, attrs_list: list[tuple[str, str | None]]) -> None:
@@ -83,18 +99,38 @@ class PageScan(HTMLParser):
                 self.problems.append(f'line {line}: the id "{attrs["id"]}" is used twice')
             self.ids.add(attrs["id"])
         self.stack[-1].children.append((tag, lang if tag != "html" else None, line))
+        if "style" in attrs:
+            self.problems.append(f"line {line}: <{tag}> has a style attribute (use a class; it breaks a strict CSP)")
         if tag == "html":
             self.html_lang = lang
+            self.html_attrs = attrs
         elif tag == "title":
             self.in_title = True
+            self.title_attrs = attrs
         elif tag == "meta":
             self.metas.append(attrs)
+        elif tag == "link":
+            rel = set(attrs.get("rel", "").lower().split())
+            loads = rel & {"stylesheet", "icon", "preload", "modulepreload", "prefetch", "preconnect"}
+            if loads and urllib.parse.urlparse(attrs.get("href", "")).netloc:
+                self.problems.append(f"line {self.getpos()[0]}: <link rel=\"{attrs.get('rel')}\"> loads "
+                                     f"{attrs.get('href')} from another host")
         elif tag == "img":
             self.images.append((attrs, line))
         elif tag == "a":
             self.links.append((attrs, line))
         elif tag == "style":
-            self.in_style = True
+            self.problems.append(f"line {line}: a <style> element (styles belong in assets/site.css)")
+        elif tag == "script":
+            self.scripts.append((attrs, line))
+            self.in_script = True
+            self.script_text = []
+        elif tag == "form":
+            self.forms.append((attrs, line))
+        elif tag == "mark" and "placeholder" in attrs.get("class", "").split():
+            self.placeholders += 1
+        elif tag == "article" and "data-plan" in attrs:
+            self.plan_cards.add(attrs["data-plan"])
         for name in URL_ATTRS:
             if name in attrs:
                 self.urls.append((attrs[name], name, line, tag))
@@ -125,8 +161,15 @@ class PageScan(HTMLParser):
             return
         if tag == "title":
             self.in_title = False
-        if tag == "style":
-            self.in_style = False
+        if tag == "script" and self.in_script:
+            self.in_script = False
+            attrs, line = self.scripts[-1]
+            text = "".join(self.script_text)
+            if attrs.get("type") == "application/json":
+                if "id" in attrs:
+                    self.json_blocks[attrs["id"]] = text
+            elif text.strip():
+                self.problems.append(f"line {line}: an inline script (scripts must be files in assets/)")
         line = self.getpos()[0]
         if len(self.stack) < 2 or self.stack[-1].tag != tag:
             open_tag = self.stack[-1].tag if len(self.stack) > 1 else "nothing"
@@ -141,20 +184,21 @@ class PageScan(HTMLParser):
         self.check_language_pairs(node)
         if node.attrs.get("lang") in ("ru", "en") and node.tag != "html":
             text = "".join(node.text).strip()
-            if not text and node.tag not in ("img",):
+            if not text:
                 self.problems.append(f'line {node.line}: <{node.tag} lang="{node.attrs["lang"]}"> is empty')
         if "data-fill" in node.attrs and self.fill_stack:
             key, parts = self.fill_stack.pop()
             self.fills.setdefault(key, []).append("".join(parts).strip())
         # Text of a child counts for its parent too (an element's text is all the text inside it).
-        if len(self.stack) > 0:
+        if self.stack:
             self.stack[-1].text.extend(node.text)
 
     def handle_data(self, data: str) -> None:
         if self.in_title:
             self.title += data
-        if self.in_style:
-            self.styles.append(data)
+        if self.in_script:
+            self.script_text.append(data)
+            return
         self.stack[-1].text.append(data)
 
     # -- checks during the walk -----------------------------------------------------------------------------------
@@ -220,39 +264,35 @@ def picture_size(path: Path) -> tuple[int, int] | None:
     return None
 
 
-def check(dist: Path, release_path: Path) -> list[str]:
-    """Runs every check on dist; returns the problems found."""
-    problems: list[str] = []
-    index = dist / "index.html"
+def load_json(path: Path, problems: list[str], what: str) -> dict:
+    """Reads a JSON object; a problem (and {}) when it is missing or not an object."""
     try:
-        page = index.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as exc:
-        return [f"cannot read {index}: {exc}"]
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        problems.append(f"cannot read {path}: {exc}")
+        return {}
+    if not isinstance(data, dict):
+        problems.append(f"{what} is not a JSON object")
+        return {}
+    return data
 
-    if not page.lstrip().lower().startswith("<!doctype html>"):
-        problems.append("index.html does not start with <!doctype html>")
-    scan = PageScan()
-    scan.feed(page)
-    scan.close()
-    problems += scan.problems
-    for node in scan.stack[1:]:
-        problems.append(f"line {node.line}: <{node.tag}> is never closed")
 
-    if scan.html_lang not in ("ru", "en"):
-        problems.append(f'<html lang> is "{scan.html_lang}", expected "ru" or "en"')
-    if not scan.title.strip():
-        problems.append("the page has no <title>")
-    description = next((m.get("content", "") for m in scan.metas if m.get("name") == "description"), "")
-    if not description.strip():
-        problems.append('the page has no <meta name="description">')
-    viewport = next((m.get("content", "") for m in scan.metas if m.get("name") == "viewport"), "")
-    if "viewport-fit=cover" not in viewport:
-        problems.append("the viewport meta lacks viewport-fit=cover")
-    if re.search(r"\{\{.*?\}\}", page):
-        problems.append("an unfilled {{…}} placeholder is left in the page")
+def resolve(page: str, url_path: str) -> str:
+    """The site-relative file a relative URL path of `page` points to ("" means the site root)."""
+    base = posixpath.dirname(page)
+    joined = posixpath.normpath(posixpath.join(base, urllib.parse.unquote(url_path))) if url_path else page
+    if url_path.endswith("/") or joined == ".":
+        joined = posixpath.join("" if joined == "." else joined, "index.html")
+    return joined
 
-    # Hosts and local files.
-    info: dict = {}
+
+def check(dist: Path, release_path: Path, plans_path: Path = PLANS_JSON,
+          require_legal: bool = False) -> tuple[list[str], list[str]]:
+    """Runs every check on dist; returns (problems, notes)."""
+    problems: list[str] = []
+    notes: list[str] = []
+
+    info = {}
     try:
         loaded = json.loads((dist / "build-info.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -264,114 +304,227 @@ def check(dist: Path, release_path: Path) -> list[str]:
             problems.append("build-info.json is not a JSON object (was the site built with build.py?)")
     if info and info.get("complete") is not True:
         problems.append("build-info.json says the build did not complete")
-    allowed = set(ALLOWED_HOSTS)
-    # The site's own address and the addresses the build was told to use (--base-url, --download-url, --repo-url).
+    listed = info.get("pages") if isinstance(info.get("pages"), list) else None
+    found = sorted(str(p.relative_to(dist)).replace("\\", "/") for p in dist.rglob("*.html"))
+    if listed is not None:
+        for name in sorted(set(found) - set(listed)):
+            problems.append(f"{name} is not a page of this build (build-info.json does not list it)")
+        for name in sorted(set(listed) - set(found)):
+            problems.append(f"{name} is listed in build-info.json but missing")
+    pages = sorted(set(found) | set(listed or []), key=lambda n: (n != "index.html", n))
+
     base_url = info.get("base_url") if isinstance(info.get("base_url"), str) else None
     base_host = urllib.parse.urlparse(base_url).netloc if base_url else None
-    for key in ("base_url", "download_url", "repo_url"):
+    site_url = info.get("site_url") if isinstance(info.get("site_url"), str) else None
+    same_tab_hosts = {h for h in (base_host, urllib.parse.urlparse(site_url).netloc if site_url else None) if h}
+    allowed = set(ALLOWED_HOSTS)
+    for key in ("base_url", "download_url", "repo_url", "site_url"):
         value = info.get(key)
         if isinstance(value, str) and value:
             allowed.add(urllib.parse.urlparse(value).netloc)
-    referenced: set[Path] = set()
-    for url, attr, line, tag in scan.urls:
-        parsed = urllib.parse.urlparse(url)
-        if url.startswith("#"):
-            if len(url) > 1 and url[1:] not in scan.ids:
-                problems.append(f"line {line}: <{tag} {attr}> points to {url}, which is not an id on the page")
+    accounts = info.get("accounts") is True
+    api = info.get("api") if accounts else None
+
+    scans: dict[str, PageScan] = {}
+    for name in pages:
+        path = dist / name
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            problems.append(f"cannot read {name}: {exc}")
             continue
-        if parsed.scheme == "data" and tag == "a":
-            problems.append(f"line {line}: a link points to a data: URL; downloads must be plain https links")
-            continue
-        if parsed.scheme in ("data", "mailto", "tel"):
-            continue
-        if parsed.scheme in ("http", "https"):
-            if parsed.netloc not in allowed:
-                problems.append(f"line {line}: <{tag} {attr}> points to the external host {parsed.netloc} ({url})")
-            if parsed.scheme == "http" and parsed.netloc != base_host:
-                problems.append(f"line {line}: <{tag} {attr}> uses plain http ({url})")
-            if base_url and url.startswith(base_url) and len(url) > len(base_url):
-                # An absolute address of the site itself (og:image, twitter:image): the file must be in dist.
-                own = urllib.parse.urlparse(url[len(base_url):]).path
-                if not (dist / urllib.parse.unquote(own)).is_file():
-                    problems.append(f"line {line}: <{tag} {attr}> points to {url}, which is not in the site")
-            continue
-        if parsed.scheme:
-            problems.append(f"line {line}: <{tag} {attr}> uses the scheme {parsed.scheme}: ({url})")
-            continue
-        target = (dist / urllib.parse.unquote(parsed.path)).resolve()
-        if dist.resolve() not in target.parents and target != dist.resolve():
-            problems.append(f"line {line}: <{tag} {attr}> points outside the site ({url})")
-            continue
-        if parsed.path and not target.exists():
-            problems.append(f"line {line}: <{tag} {attr}> points to {url}, which does not exist")
-        referenced.add(target)
-    for css in scan.styles:
-        for url in re.findall(r"url\(\s*['\"]?([^'\")]+)", css):
+        scan = PageScan()
+        scan.feed(text)
+        scan.close()
+        scans[name] = scan
+        where = f"{name}: "
+        problems += [where + p for p in scan.problems]
+        for node in scan.stack[1:]:
+            problems.append(f"{where}line {node.line}: <{node.tag}> is never closed")
+        if not text.lstrip().lower().startswith("<!doctype html>"):
+            problems.append(f"{where}does not start with <!doctype html>")
+        if scan.html_lang not in ("ru", "en"):
+            problems.append(f'{where}<html lang> is "{scan.html_lang}", expected "ru" or "en"')
+        if not scan.title.strip():
+            problems.append(f"{where}the page has no <title>")
+        elif not scan.title_attrs.get("data-en-text", "").strip():
+            problems.append(f"{where}<title> has no data-en-text twin")
+        metas = {m.get("name"): m for m in scan.metas if m.get("name")}
+        if not metas.get("description", {}).get("content", "").strip():
+            problems.append(f'{where}the page has no <meta name="description">')
+        if "viewport-fit=cover" not in metas.get("viewport", {}).get("content", ""):
+            problems.append(f"{where}the viewport meta lacks viewport-fit=cover")
+        if re.search(r"\{\{.*?\}\}", text):
+            problems.append(f"{where}an unfilled {{{{…}}}} placeholder is left")
+        if "<!--if:" in text:
+            problems.append(f"{where}an unresolved <!--if:…--> block is left")
+        # Accounts.
+        page_api = metas.get("candela:api", {}).get("content")
+        if accounts and page_api != api:
+            problems.append(f"{where}the build has accounts at {api}, but the page names the API {page_api!r}")
+        if not accounts:
+            if page_api is not None:
+                problems.append(f"{where}names an accounts API although the build has no accounts")
+            for attrs, line in scan.forms:
+                if "data-form" in attrs:
+                    problems.append(f"{where}line {line}: an account form in a build without accounts")
+        # Scripts: local files only.
+        for attrs, line in scan.scripts:
+            src = attrs.get("src")
+            if src is None:
+                continue
+            parsed = urllib.parse.urlparse(src)
+            if parsed.scheme or parsed.netloc:
+                problems.append(f"{where}line {line}: loads a script from {src}; scripts must come from the site")
+        if scan.placeholders:
+            message = f"{name} has {scan.placeholders} placeholder(s) for the site owner to fill (website/legal.json)"
+            (problems if require_legal else notes).append(message)
+
+    # Links, pictures and fragments, now that every page's ids are known.
+    referenced: set[str] = set()
+    graph: dict[str, set[str]] = {name: set() for name in scans}
+    for name, scan in scans.items():
+        where = f"{name}: "
+        for url, attr, line, tag in scan.urls:
             parsed = urllib.parse.urlparse(url)
-            if parsed.scheme in ("http", "https") and parsed.netloc not in allowed:
-                problems.append(f"a stylesheet loads from the external host {parsed.netloc}")
-    for match in re.finditer(r"<script\b[^>]*\bsrc=\"([^\"]+)\"", page):
-        problems.append(f"the page loads a script from {match.group(1)}; scripts must be inline")
+            if parsed.scheme == "data" and tag == "a":
+                problems.append(f"{where}line {line}: a link points to a data: URL; downloads must be plain https links")
+                continue
+            if parsed.scheme in ("data", "mailto", "tel"):
+                continue
+            if parsed.scheme in ("http", "https"):
+                if parsed.netloc not in allowed:
+                    problems.append(f"{where}line {line}: <{tag} {attr}> points to the external host {parsed.netloc} ({url})")
+                if parsed.scheme == "http" and parsed.netloc not in same_tab_hosts:
+                    problems.append(f"{where}line {line}: <{tag} {attr}> uses plain http ({url})")
+                if tag in ("script", "img", "source") and attr in ("src", "srcset"):
+                    problems.append(f"{where}line {line}: <{tag}> loads {url} from another host")
+                if base_url and url.startswith(base_url) and len(url) > len(base_url):
+                    own = urllib.parse.urlparse(url[len(base_url):]).path
+                    if not (dist / resolve("index.html", own)).is_file():
+                        problems.append(f"{where}line {line}: <{tag} {attr}> points to {url}, which is not in the site")
+                continue
+            if parsed.scheme:
+                problems.append(f"{where}line {line}: <{tag} {attr}> uses the scheme {parsed.scheme}: ({url})")
+                continue
+            if url.startswith("#"):
+                if len(url) > 1 and url[1:] not in scan.ids:
+                    problems.append(f"{where}line {line}: <{tag} {attr}> points to {url}, which is not an id on the page")
+                continue
+            if parsed.path.startswith("/"):
+                problems.append(f"{where}line {line}: <{tag} {attr}> uses a root-relative address ({url}); the site "
+                                "must work in a sub-folder (GitHub Pages), so use a relative one")
+                continue
+            target = resolve(name, parsed.path)
+            if target.startswith("../") or target == "..":
+                problems.append(f"{where}line {line}: <{tag} {attr}> points outside the site ({url})")
+                continue
+            if not (dist / target).is_file():
+                problems.append(f"{where}line {line}: <{tag} {attr}> points to {url}, which does not exist")
+                continue
+            referenced.add(target)
+            if target.endswith(".html"):
+                graph[name].add(target)
+                if parsed.fragment and target in scans and parsed.fragment not in scans[target].ids:
+                    problems.append(f"{where}line {line}: <{tag} {attr}> points to {url}, but {target} has no id "
+                                    f'"{parsed.fragment}"')
 
-    for attrs, line in scan.links:
-        href = attrs.get("href", "")
-        if "download" in attrs:
-            problems.append(f"line {line}: a link has a download attribute ({href})")
-        opens_in_new_tab = attrs.get("target") == "_blank" and "noopener" in attrs.get("rel", "")
-        if href.startswith("http") and not opens_in_new_tab:
-            problems.append(f'line {line}: the external link {href} needs target="_blank" rel="noopener"')
+        for attrs, line in scan.links:
+            href = attrs.get("href", "")
+            if "download" in attrs:
+                problems.append(f"{where}line {line}: a link has a download attribute ({href})")
+            if href.startswith("http"):
+                host = urllib.parse.urlparse(href).netloc
+                new_tab = attrs.get("target") == "_blank" and "noopener" in attrs.get("rel", "")
+                if host not in same_tab_hosts and not new_tab:
+                    problems.append(f'{where}line {line}: the external link {href} needs target="_blank" rel="noopener"')
 
-    for attrs, line in scan.images:
-        src = attrs.get("src", "")
-        if "alt" not in attrs:
-            problems.append(f"line {line}: <img src={src}> has no alt")
-        if src.startswith("data:"):
-            continue
-        width, height = attrs.get("width"), attrs.get("height")
-        if not (width and height and width.isdigit() and height.isdigit()):
-            problems.append(f"line {line}: <img src={src}> needs width and height")
-            continue
-        size = picture_size(dist / src)
-        if size is None:
-            if (dist / src).exists():
-                problems.append(f"line {line}: {src} is not a WebP, PNG or JPEG picture")
-            continue
-        if abs(size[0] / size[1] - int(width) / int(height)) > 0.01 * size[0] / size[1]:
-            problems.append(f"line {line}: <img src={src}> says {width}x{height}, the picture is {size[0]}x{size[1]}")
+        for attrs, line in scan.images:
+            src = attrs.get("src", "")
+            if "alt" not in attrs:
+                problems.append(f"{where}line {line}: <img src={src}> has no alt")
+            if src.startswith("data:") or src.startswith("http"):
+                continue
+            width, height = attrs.get("width"), attrs.get("height")
+            if not (width and height and width.isdigit() and height.isdigit()):
+                problems.append(f"{where}line {line}: <img src={src}> needs width and height")
+                continue
+            file = dist / resolve(name, urllib.parse.urlparse(src).path)
+            size = picture_size(file)
+            if size is None:
+                if file.exists():
+                    problems.append(f"{where}line {line}: {src} is not a WebP, PNG or JPEG picture")
+                continue
+            if abs(size[0] / size[1] - int(width) / int(height)) > 0.01 * size[0] / size[1]:
+                problems.append(f"{where}line {line}: <img src={src}> says {width}x{height}, the picture is "
+                                f"{size[0]}x{size[1]}")
+
+    # Every page can be reached from the home page.
+    if "index.html" in graph:
+        seen = {"index.html"}
+        queue = deque(["index.html"])
+        while queue:
+            for target in graph.get(queue.popleft(), ()):
+                if target not in seen:
+                    seen.add(target)
+                    queue.append(target)
+        # Account pages (noindex) are also opened from emails and redirects; the rest must be linked.
+        hidden = {name for name, scan in scans.items()
+                  if any(m.get("name") == "robots" and "noindex" in m.get("content", "") for m in scan.metas)}
+        for name in sorted(set(scans) - seen - hidden):
+            problems.append(f"{name} cannot be reached by links from the home page")
+    else:
+        problems.append("index.html (the home page) is missing")
 
     image_dir = dist / "img"
     if image_dir.is_dir():
-        social = {urllib.parse.urlparse(u).path.rsplit("/", 1)[-1] for u, a, _, t in scan.urls if t == "meta"}
+        social = {
+            urllib.parse.urlparse(u).path.rsplit("/", 1)[-1]
+            for scan in scans.values() for u, _, _, t in scan.urls if t == "meta"
+        }
         for picture in sorted(image_dir.iterdir()):
-            if picture.resolve() not in referenced and picture.name not in social:
-                problems.append(f"img/{picture.name} is not referenced by the page")
+            if f"img/{picture.name}" not in referenced and picture.name not in social:
+                problems.append(f"img/{picture.name} is not referenced by any page")
 
     # Release data.
-    try:
-        release = json.loads(release_path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        problems.append(f"cannot read {release_path}: {exc}")
-        release = {}
-    if not isinstance(release, dict):
-        problems.append(f"{release_path} is not a JSON object")
-        release = {}
+    release = load_json(release_path, problems, str(release_path))
+    fills: dict[str, list[str]] = {}
+    for scan in scans.values():
+        for key, values in scan.fills.items():
+            fills.setdefault(key, []).extend(values)
     expected = {
         "sha256": str(release.get("sha256", "")).lower(),
         "version": str(release.get("version", "")),
         "installer": str(release.get("installer", "")),
     }
     for key, value in expected.items():
-        shown = scan.fills.get(key, [])
+        shown = fills.get(key, [])
         if not shown:
-            problems.append(f'the page shows no {key} (no data-fill="{key}" element)')
-        for text in shown:
+            problems.append(f'no page shows the {key} (no data-fill="{key}" element)')
+        for text in sorted(set(shown)):
             if text.lower() != value.lower():
-                problems.append(f"the page shows {key} {text!r}, release.json says {value!r}")
+                problems.append(f"the site shows {key} {text!r}, release.json says {value!r}")
     size_bytes = release.get("size_bytes")
     if isinstance(size_bytes, int):
-        digits = {re.sub(r"\D", "", text) for key in ("bytes-ru", "bytes-en") for text in scan.fills.get(key, [])}
+        digits = {re.sub(r"\D", "", text) for key in ("bytes-ru", "bytes-en") for text in fills.get(key, [])}
         if digits != {str(size_bytes)}:
-            problems.append(f"the page shows the size as {sorted(digits)} bytes, release.json says {size_bytes}")
+            problems.append(f"the site shows the size as {sorted(digits)} bytes, release.json says {size_bytes}")
+
+    # Plans.
+    plans = load_json(plans_path, problems, str(plans_path))
+    pricing = scans.get("pricing/index.html")
+    if pricing is None:
+        problems.append("the pricing page (pricing/index.html) is missing")
+    elif plans:
+        try:
+            embedded = json.loads(pricing.json_blocks.get("plans-data", ""))
+        except ValueError:
+            embedded = None
+        if embedded != plans:
+            problems.append(f"the pricing page does not embed the current {plans_path.name} (rebuild the site)")
+        for plan in plans.get("plans", []):
+            if isinstance(plan, dict) and plan.get("id") not in pricing.plan_cards:
+                problems.append(f"the pricing page has no card for the plan {plan.get('id')!r}")
 
     total = sum(f.stat().st_size for f in dist.rglob("*") if f.is_file())
     if total >= MAX_TOTAL_BYTES:
@@ -382,7 +535,7 @@ def check(dist: Path, release_path: Path) -> list[str]:
         for name in ("sitemap.xml", "robots.txt"):
             if not (dist / name).is_file():
                 problems.append(f"{name} is missing although the site has a base URL")
-    return problems
+    return problems, notes
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -393,12 +546,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dist", default=str(DEFAULT_DIST), help="the built site (default: website/dist)")
     parser.add_argument("--release", default=str(RELEASE_JSON), help="release data to compare with "
                         "(default: website/release.json)")
+    parser.add_argument("--plans", default=str(PLANS_JSON), help="plans to compare with (default: website/plans.json)")
+    parser.add_argument("--require-legal", action="store_true",
+                        help="treat unfilled placeholders on the legal pages as problems (before going live)")
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
     dist = Path(args.dist)
     if not (dist / "index.html").is_file():
         print(f"error: {dist / 'index.html'} does not exist; build it with website/build.py first", file=sys.stderr)
         return 2
-    problems = check(dist, Path(args.release))
+    problems, notes = check(dist, Path(args.release), Path(args.plans), args.require_legal)
+    for note in notes:
+        print(f"note: {note}")
     for problem in problems:
         print(f"problem: {problem}", file=sys.stderr)
     total = sum(f.stat().st_size for f in dist.rglob("*") if f.is_file())

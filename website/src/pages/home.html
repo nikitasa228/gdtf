@@ -1,0 +1,333 @@
+<!--page
+{
+  "out": "index.html",
+  "nav": "home",
+  "nav_class": " dark",
+  "title": {"ru": "Candela — свет до монтажа", "en": "Candela — see the light before load-in"},
+  "description": {
+    "ru": "Candela — визуализатор и редактор сценического света для Windows: приборы GDTF, сцены MVR, свет в канделах и люксах, объёмные лучи в дымке, управление с пульта по Art-Net и sACN.",
+    "en": "Candela is a stage lighting visualiser and editor for Windows: GDTF fixtures, MVR scenes, light in candela and lux, volumetric beams in haze, live control from your console over Art-Net and sACN."
+  }
+}
+-->
+<nav class="sn dark" aria-label="Candela" data-en-aria-label="Candela">
+  <div class="sn-inner">
+    <a class="sn-title" href="#top">Candela</a>
+    <ul class="sn-links">
+      <li><a href="#light"><span lang="ru">Свет</span><span lang="en">Light</span></a></li>
+      <li><a href="#console"><span lang="ru">Пульт</span><span lang="en">Console</span></a></li>
+      <li><a href="#features"><span lang="ru">Возможности</span><span lang="en">Features</span></a></li>
+      <li><a href="#specs"><span lang="ru">Характеристики</span><span lang="en">Tech specs</span></a></li>
+      <li><a href="pricing/"><span lang="ru">Тарифы</span><span lang="en">Pricing</span></a></li>
+    </ul>
+    <a class="btn btn-primary" href="download/"><span lang="ru">Скачать</span><span lang="en">Download</span></a>
+  </div>
+</nav>
+
+<main id="main">
+<section class="hero tone-dark" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+    <p class="eyebrow">Candela<span class="tag"><span lang="ru">Превью для Windows</span><span lang="en">Windows preview</span></span></p>
+    <h1 class="display" id="hero-title"><span lang="ru">Свет — до&nbsp;монтажа.</span><span lang="en">See the light before load&#8209;in.</span></h1>
+    <p class="lede"><span lang="ru">Визуализатор и редактор сценического света. Приборы GDTF, сцены MVR, свет в канделах и люксах, лучи в дымке — <strong>и ваш пульт по Art-Net или sACN.</strong></span><span lang="en">A stage lighting visualiser and editor. GDTF fixtures, MVR scenes, light in candela and lux, beams in haze — <strong>and your console over Art-Net or sACN.</strong></span></p>
+    <div class="actions">
+      <a class="btn btn-primary btn-l" href="download/"><span lang="ru">Скачать бесплатно</span><span lang="en">Download free</span></a>
+      <a class="more" href="pricing/"><span lang="ru">Тарифы</span><span lang="en">See pricing</span></a>
+    </div>
+    <p class="hero-meta">Windows 10/11 · x64 · <span lang="ru">версия</span><span lang="en">version</span> <span data-fill="version">0.0.0</span></p>
+  </div>
+  <figure class="hero-figure">
+    <img src="img/render-final-fokina.webp" alt="Сцена Фокина.mvr: десятки цветных лучей в дымке над сценой, финальный рендер с трассировкой путей" data-en-alt="The Фокина.mvr stage: dozens of coloured beams in haze above the stage, a path-traced final render" fetchpriority="high">
+    <figcaption><span lang="ru">Фокина.mvr · 91 прибор · трассировка путей</span><span lang="en">Фокина.mvr · 91 fixtures · path traced</span></figcaption>
+  </figure>
+</section>
+
+<section class="section tone-light" id="light" aria-labelledby="light-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Фотометрия</span><span lang="en">Photometry</span></p>
+    <h2 class="headline" id="light-title"><span lang="ru">Каждый прибор светит по&nbsp;паспорту.</span><span lang="en">Every fixture shines by its data sheet.</span></h2>
+    <p class="lede"><span lang="ru">Прибор светит так, как описано в его файле GDTF: с настоящей силой света, углом луча и цветом излучателя. <strong>Хватит ли света на авансцене, не пересветит ли контровой, куда ляжет гобо</strong> — видно до монтажа.</span><span lang="en">A fixture emits what its GDTF file describes: its real luminous intensity, beam angle and emitter colour. <strong>Is there enough light downstage, will the backlight blow out the faces, where will the gobo land</strong> — you see it before load-in.</span></p>
+  </div>
+  <div class="wrap-wide reveal">
+    <figure class="shot narrow-1000 spaced">
+      <img src="img/editor-overlay-lux.webp" alt="Оверлей освещённости в редакторе: сцена раскрашена по люксам, справа шкала" data-en-alt="The illuminance overlay in the editor: the stage coloured by lux with a scale on the right" loading="lazy">
+    </figure>
+    <p class="caption center"><span lang="ru">Оверлей освещённости: 20–30&nbsp;000 лк в логарифмической шкале; точки градиента правятся прямо во вьюпорте.</span><span lang="en">The illuminance overlay: 20–30,000 lx on a log scale; the gradient stops are edited right in the viewport.</span></p>
+  </div>
+  <div class="wrap">
+    <div class="facts rule reveal">
+      <div><span class="fact-value">cd</span><span class="fact-label"><span lang="ru">Сила света каждого прибора — в канделах.</span><span lang="en">Each fixture's luminous intensity, in candela.</span></span></div>
+      <div><span class="fact-value">lx</span><span class="fact-label"><span lang="ru">Освещённость сцены — в люксах, как на люксметре.</span><span lang="en">Illuminance on stage, in lux, as on a light meter.</span></span></div>
+      <div><span class="fact-value">EV<small>100</small></span><span class="fact-label"><span lang="ru">Экспозиция камеры — как на экспонометре.</span><span lang="en">Camera exposure, as on an exposure meter.</span></span></div>
+      <div><span class="fact-value">CIE&nbsp;xy</span><span class="fact-label"><span lang="ru">Излучатели, CMY, CTO, колёса и фильтры смешиваются в CIE XYZ.</span><span lang="en">Emitters, CMY, CTO, wheels and filters mix in CIE XYZ.</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tone-dark" id="beams" aria-labelledby="beams-title">
+  <div class="wrap center feature-head reveal">
+    <p class="eyebrow accent"><span lang="ru">Лучи в дымке</span><span lang="en">Beams in haze</span></p>
+    <h2 class="headline" id="beams-title"><span lang="ru">Лучи такими, какими их увидит зал.</span><span lang="en">Beams the way the audience will see them.</span></h2>
+    <p class="lede"><span lang="ru">Гобо, призмы, ирис, шторки, фрост и зум формируют <strong>и луч в воздухе, и пятно на полу.</strong> Плотность дымки задаётся в 1/м, а хейзеры и дым-машины из библиотеки включаются по DMX.</span><span lang="en">Gobos, prisms, iris, framing shutters, frost and zoom shape <strong>both the beam in the air and the spot on the floor.</strong> Haze density is set in 1/m, and the library's hazers and fog machines run from DMX.</span></p>
+  </div>
+  <figure class="bleed soft reveal">
+    <img src="img/beams-fokina-low-after.webp" alt="Фокина.mvr из партера: веер лучей с гобо в дымке" data-en-alt="Фокина.mvr from the stalls: a fan of gobo beams in haze" loading="lazy">
+  </figure>
+  <p class="caption center wrap"><span lang="ru">Фокина.mvr из партера, рендер в реальном времени. В демо-картинке этой сцены — больше тысячи объёмных лучей в одном кадре.</span><span lang="en">Фокина.mvr from the stalls, rendered in real time. The demo look of this scene puts more than a thousand volumetric beams in one frame.</span></p>
+</section>
+
+<section class="section tone-ink" id="render" aria-labelledby="render-title">
+  <div class="wrap center feature-head reveal">
+    <p class="eyebrow accent"><span lang="ru">Реалтайм и финальный рендер</span><span lang="en">Real time and final render</span></p>
+    <h2 class="headline" id="render-title"><span lang="ru">Работайте вживую. Сдавайте с&nbsp;трассировкой путей.</span><span lang="en">Work in real time. Deliver path traced.</span></h2>
+    <p class="lede"><span lang="ru">Вьюпорт рисует в реальном времени: тени, объёмный свет, блум, автоэкспозиция. <strong>Финальный рендер с трассировкой путей</strong> добавляет многократное рассеяние в дымке и свет, отражённый от стен и пола.</span><span lang="en">The viewport renders in real time: shadows, volumetric light, bloom, auto exposure. <strong>The path-traced final render</strong> adds light scattered many times in the haze and light bounced off walls and floor.</span></p>
+  </div>
+  <div class="compare wrap-wide reveal" data-compare>
+    <div class="compare-stage" data-show="rt">
+      <img src="img/render-final-fokina-realtime.webp" alt="Фокина.mvr в реальном времени" data-en-alt="Фокина.mvr in real time" loading="lazy">
+      <img src="img/render-final-fokina.webp" alt="Тот же кадр с трассировкой путей" data-en-alt="The same frame, path traced" loading="lazy">
+    </div>
+    <div class="compare-labels">
+      <div class="segmented" role="group" aria-label="Способ рендера" data-en-aria-label="Rendering method">
+        <button type="button" aria-pressed="true" data-compare-show="rt"><span lang="ru">Реалтайм</span><span lang="en">Real time</span></button>
+        <button type="button" aria-pressed="false" data-compare-show="pt"><span lang="ru">Трассировка путей</span><span lang="en">Path traced</span></button>
+      </div>
+    </div>
+    <p class="caption center"><span lang="ru">Один и тот же кадр, та же камера. Рендер сохраняется в PNG и линейный OpenEXR — один кадр или диапазон таймкода из записи DMX.</span><span lang="en">The same frame, the same camera. Renders are saved as PNG and linear OpenEXR: a single frame or a timecode range from a DMX recording.</span></p>
+  </div>
+</section>
+
+<section class="section tone-white" id="library" aria-labelledby="library-title">
+  <div class="wrap-wide split">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Библиотека GDTF</span><span lang="en">GDTF library</span></p>
+      <h2 class="headline" id="library-title"><span lang="ru">Больше тысячи приборов. Настоящих.</span><span lang="en">Over a thousand fixtures. Real ones.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">Приборы берутся из файлов GDTF производителей — <strong>с 3D-моделью, DMX-режимами, колёсами и гобо.</strong> При наведении плитка вырастает, модель вращается, а под ней видны режимы, вес и мощность. Перетащите прибор на сцену — он сразу получит свободный DMX-адрес.</span><span lang="en">Fixtures come from the manufacturers' GDTF files, <strong>with their 3D model, DMX modes, wheels and gobos.</strong> Hover a tile and it grows, the model turns, and its modes, weight and power show underneath. Drag a fixture onto the stage and it gets a free DMX address straight away.</span></p>
+      <div class="facts facts-tight">
+        <div><span class="fact-value gradient-amber"><span lang="ru" data-fill="fixtures-ru">1 091</span><span lang="en" data-fill="fixtures-en">1,091</span></span><span class="fact-label"><span lang="ru">файлы GDTF в библиотеке</span><span lang="en">GDTF files in the library</span></span></div>
+        <div><span class="fact-value">18</span><span class="fact-label"><span lang="ru">категорий, от PROFILE до GENERATOR FIRE</span><span lang="en">categories, from PROFILE to GENERATOR FIRE</span></span></div>
+      </div>
+      <ul class="cats" aria-label="Приборы по категориям" data-en-aria-label="Fixtures by category">
+        <li><span>PROFILE</span><span data-fill="cat-PROFILE">0</span></li>
+        <li><span>WASH</span><span data-fill="cat-WASH">0</span></li>
+        <li><span>WASH BEAM</span><span data-fill="cat-WASH-BEAM">0</span></li>
+        <li><span>BEAM</span><span data-fill="cat-BEAM">0</span></li>
+        <li><span>LED BAR</span><span data-fill="cat-LED-BAR">0</span></li>
+        <li><span>PAR</span><span data-fill="cat-PAR">0</span></li>
+        <li><span>STROBE</span><span data-fill="cat-STROBE">0</span></li>
+        <li><span>BLINDER</span><span data-fill="cat-BLINDER">0</span></li>
+      </ul>
+      <p class="small gap-top-s"><span lang="ru">В установку входят четыре прибора для примера сцены; полная библиотека (около 1,8&nbsp;ГБ) лежит в репозитории проекта.</span><span lang="en">The installer brings four fixtures for the sample scene; the full library (about 1.8&nbsp;GB) is in the project repository.</span></p>
+    </div>
+    <figure class="fig fig-tall reveal">
+      <div class="shot"><img src="img/editor-library-hover-panel.webp" alt="Панель «Библиотека»: увеличенная плитка прибора с моделью, режимами, весом и мощностью" data-en-alt="The Library panel: an enlarged fixture tile with its model, modes, weight and power" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">Наведение на плитку: вращающаяся модель, режимы, вес, мощность.</span><span lang="en">Hovering a tile: a turning model, modes, weight, power.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tone-gray" id="mvr" aria-labelledby="mvr-title">
+  <div class="wrap center feature-head reveal">
+    <p class="eyebrow accent">MVR</p>
+    <h2 class="headline" id="mvr-title"><span lang="ru">Открыли MVR. Сохранили MVR.</span><span lang="en">MVR in. MVR out.</span></h2>
+    <p class="lede"><span lang="ru">MVR — общий формат Vectorworks, grandMA3, Depence и других программ. Candela открывает сцены <strong>с приборами, адресами, слоями, фермами и вложенными GDTF,</strong> сохраняет проект .candela и экспортирует обратно в MVR.</span><span lang="en">MVR is the exchange format of Vectorworks, grandMA3, Depence and others. Candela opens scenes <strong>with their fixtures, addresses, layers, trusses and embedded GDTFs,</strong> saves .candela projects and exports back to MVR.</span></p>
+  </div>
+  <div class="wrap-wide reveal">
+    <figure class="shot fig">
+      <img src="img/editor-fokina.webp" alt="Редактор Candela со сценой Фокина.mvr: вьюпорт, библиотека, панель «Свойства»" data-en-alt="The Candela editor with the Фокина.mvr scene: viewport, library, Properties panel" loading="lazy">
+    </figure>
+    <p class="caption center"><span lang="ru">Фокина.mvr: 91 прибор из MVR, экспортированного Depence. Щелчок выделяет прибор целиком.</span><span lang="en">Фокина.mvr: 91 fixtures from an MVR exported by Depence. A click selects the whole fixture.</span></p>
+    <ul class="chips chips-center" aria-label="Форматы декораций" data-en-aria-label="Set piece formats">
+      <li class="chip">OBJ</li><li class="chip">FBX</li><li class="chip">DAE</li><li class="chip">glTF</li><li class="chip">3DS</li><li class="chip">STL</li>
+      <li class="chip"><span lang="ru">15 встроенных материалов</span><span lang="en">15 built-in materials</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section tone-dark" id="console" aria-labelledby="console-title">
+  <div class="wrap center feature-head reveal">
+    <p class="eyebrow accent"><span lang="ru">Управление с пульта</span><span lang="en">Console control</span></p>
+    <h2 class="headline" id="console-title"><span lang="ru">Приборы следуют за&nbsp;вашим пультом.</span><span lang="en">The rig follows your console.</span></h2>
+    <p class="lede"><span lang="ru">Запустите шоу на пульте — приборы в Candela повторят <strong>панораму, наклон, цвет, яркость и зум</strong> в реальном времени. Candela появляется в списке Art-Net-узлов пульта и показывает каждый юниверс.</span><span lang="en">Run the show on the console and the fixtures in Candela follow <strong>pan, tilt, colour, intensity and zoom</strong> in real time. Candela shows up in the console's Art-Net node list and displays every universe.</span></p>
+    <ul class="chips" aria-label="Протоколы и порты" data-en-aria-label="Protocols and ports">
+      <li class="chip">Art-Net 4 <span class="mono">UDP 6454</span></li>
+      <li class="chip">sACN <span class="mono">UDP 5568</span></li>
+      <li class="chip">OSC <span class="mono">UDP 8000</span></li>
+      <li class="chip">PSN <span class="mono">UDP 56565</span></li>
+      <li class="chip">EntTec DMX USB Pro <span class="mono">USB</span></li>
+    </ul>
+  </div>
+  <div class="wrap-wide reveal">
+    <figure class="shot narrow-1000">
+      <img src="img/editor-external-universes-top.webp" alt="Панель «Внешняя связь»: юниверсы 1–8 принимают данные, ниже значения слотов" data-en-alt="The External Control panel: universes 1–8 receiving, slot values below" loading="lazy">
+    </figure>
+    <p class="caption center"><span lang="ru">Юниверсы 1–8 принимают данные: 512 слотов, пакеты в секунду, источник.</span><span lang="en">Universes 1–8 receiving: 512 slots, packets per second, the source.</span></p>
+  </div>
+  <div class="wrap">
+    <div class="facts rule reveal">
+      <div><span class="fact-value"><span lang="ru">Таймкод</span><span lang="en">Timecode</span></span><span class="fact-label"><span lang="ru">Запись входящего DMX с ArtTimeCode, воспроизведение и рендер диапазона кадр за кадром.</span><span lang="en">Record incoming DMX with ArtTimeCode, play it back and render a range frame by frame.</span></span></div>
+      <div><span class="fact-value"><span lang="ru">Тест</span><span lang="en">Test</span></span><span class="fact-label"><span lang="ru">Нет пульта под рукой — встроенный тестовый пульт отправит Art-Net-шоу на патч сцены.</span><span lang="en">No console at hand? The built-in test console sends an Art-Net show to the scene's patch.</span></span></div>
+      <div><span class="fact-value"><span lang="ru">Любой</span><span lang="en">Any</span></span><span class="fact-label"><span lang="ru">grandMA2/3, ETC Eos, Onyx, ChamSys MagicQ, Hog 4, Avolites Titan, QLC+ — по Art-Net или sACN.</span><span lang="en">grandMA2/3, ETC Eos, Onyx, ChamSys MagicQ, Hog 4, Avolites Titan, QLC+ — over Art-Net or sACN.</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tone-light" id="cabling" aria-labelledby="cabling-title">
+  <div class="wrap-wide split">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Кабели и питание</span><span lang="en">Cabling and power</span></p>
+      <h2 class="headline" id="cabling-title"><span lang="ru">Каждый кабель. Каждая фаза.</span><span lang="en">Every cable. Every phase.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">Инструмент «Кабель» прокладывает DMX- и силовые линии по стенам, фермам и полу и <strong>показывает длину и вес каждого кабеля.</strong> Candela считает нагрузку на линии и фазы и предупреждает о перегрузке автомата, Y-сплите и несовпадении юниверса.</span><span lang="en">The Cable tool runs DMX and power lines along walls, trusses and the floor and <strong>shows the length and weight of every cable.</strong> Candela adds up the load per circuit and phase and warns about overloaded breakers, Y-splits and universe mismatches.</span></p>
+      <ul class="chips" aria-label="Разъёмы" data-en-aria-label="Connectors">
+        <li class="chip">XLR 5-pin</li><li class="chip">etherCON</li><li class="chip">powerCON TRUE1</li><li class="chip">Schuko 16 A</li><li class="chip">CEE 16–125 A</li><li class="chip">Powerlock</li>
+      </ul>
+    </div>
+    <figure class="fig reveal">
+      <div class="shot"><img src="img/editor-cable-tool.webp" alt="Инструмент «Кабель»: DMX-кабель до прибора на ферме с длиной и весом" data-en-alt="The Cable tool: a DMX run to a fixture on the truss with its length and weight" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">DMX-кабель XLR 5-pin до прибора на ферме: 17,0&nbsp;м, 0,93&nbsp;кг.</span><span lang="en">A 5-pin XLR DMX run to a fixture on the truss: 17.0&nbsp;m, 0.93&nbsp;kg.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tone-dark" id="smoke" aria-labelledby="smoke-title">
+  <div class="wrap-wide split reverse">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Дым и дымка</span><span lang="en">Haze and smoke</span></p>
+      <h2 class="headline" id="smoke-title"><span lang="ru">Дым, который видно в&nbsp;цифрах.</span><span lang="en">Smoke you can read in numbers.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">Хейзеры и дым-машины из библиотеки работают от DMX, а дым движется по физической симуляции: шлейфы от машин, тяжёлый дым у пола. <strong>Оверлей (Alt+H) показывает плотность в 1/м прямо на сцене</strong> и подписывает каждый источник.</span><span lang="en">The library's hazers and fog machines run from DMX, and the smoke moves by a physical simulation: plumes from the machines, low fog along the floor. <strong>The overlay (Alt+H) shows the density in 1/m right on the stage</strong> and labels every source.</span></p>
+      <p class="small gap-top-s"><span lang="ru">Как дым ведёт себя в зале — вытяжка, удержание дымки, препятствия из декораций — ещё дорабатывается.</span><span lang="en">How smoke behaves in the room (venting, haze that holds, scenery in its way) is still being worked on.</span></p>
+    </div>
+    <figure class="fig reveal">
+      <div class="shot"><img src="img/editor-overlay-smoke.webp" alt="Оверлей дыма: хейзер, дым-машина и тяжёлый дым с подписанными источниками" data-en-alt="The smoke overlay: a hazer, a fog machine and low fog with labelled sources" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">Оверлей дыма: у каждого источника — его выход и вентилятор.</span><span lang="en">The smoke overlay: every source with its output and fan.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tone-gray" id="features" aria-labelledby="features-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Редактор</span><span lang="en">The editor</span></p>
+    <h2 class="headline" id="features-title"><span lang="ru">Рабочее место под&nbsp;ваш монитор.</span><span lang="en">A workspace laid out your way.</span></h2>
+  </div>
+  <div class="wrap-wide">
+    <div class="bento">
+      <article class="tile w4 reveal">
+        <span class="k"><span lang="ru">Вьюпорты</span><span lang="en">Viewports</span></span>
+        <h3><span lang="ru">До 16 вьюпортов, у каждого своя камера.</span><span lang="en">Up to 16 viewports, each with its own camera.</span></h3>
+        <p><span lang="ru">Перспектива или ортография, режимы «Полный», «Без цвета» и «Каркас». Куб вида, гизмо по трём осям, точный ввод чисел, отмена любого шага.</span><span lang="en">Perspective or orthographic; Full, Colorless or Wireframe shading. A view cube, three-axis gizmos, numeric entry, undo for every step.</span></p>
+        <span class="big gradient-amber">16</span>
+      </article>
+      <article class="tile w2 dark reveal">
+        <span class="k"><span lang="ru">Панели</span><span lang="en">Panels</span></span>
+        <h3><span lang="ru">Любая панель — вкладка.</span><span lang="en">Every panel is a tab.</span></h3>
+        <p><span lang="ru">Пристыкуйте к любому краю или вынесите окном на второй монитор. Раскладки сохраняются под своими именами.</span><span lang="en">Dock it to any edge or tear it off onto a second monitor. Layouts are saved under their own names.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Язык и масштаб</span><span lang="en">Language and scale</span></span>
+        <span class="big">RU&thinsp;/&thinsp;EN</span>
+        <p><span lang="ru">Интерфейс на русском и английском, масштаб от 100 до 300&nbsp;%, свои сочетания клавиш.</span><span lang="en">Russian and English interface, 100 to 300&nbsp;% scaling, your own key bindings.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Автосохранение</span><span lang="en">Autosave</span></span>
+        <span class="big"><span lang="ru">5&nbsp;мин</span><span lang="en">5&nbsp;min</span></span>
+        <p><span lang="ru">Автосохранение каждые 5 минут и восстановление после сбоя.</span><span lang="en">Autosave every 5 minutes and recovery after a crash.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Оверлеи анализа</span><span lang="en">Analysis overlays</span></span>
+        <h3><span lang="ru">Люксы, децибелы, дым, кабели.</span><span lang="en">Lux, decibels, smoke, cables.</span></h3>
+        <p><span lang="ru">Градиент правится прямо во вьюпорте: точки цвета, диапазон, логарифмическая шкала, свои пресеты.</span><span lang="en">The gradient is edited right in the viewport: colour stops, range, log scale, your own presets.</span></p>
+      </article>
+      <article class="tile w3 img-bottom reveal">
+        <span class="k"><span lang="ru">Стены и полы</span><span lang="en">Walls and floors</span></span>
+        <h3><span lang="ru">Рисуются прямо во вьюпорте.</span><span lang="en">Drawn right in the viewport.</span></h3>
+        <p><span lang="ru">Пол растягивается за ручки; 15 встроенных материалов.</span><span lang="en">Resize a floor by its handles; 15 built-in materials.</span></p>
+        <img src="img/editor-walls-floors.webp" alt="Пол 8,39 × 3,64 м с материалом «Деревянная сцена»" data-en-alt="An 8.39 × 3.64 m floor with the Wooden stage material" loading="lazy">
+      </article>
+      <article class="tile w3 img-bottom reveal">
+        <span class="k"><span lang="ru">Выбор порта</span><span lang="en">Port picker</span></span>
+        <h3><span lang="ru">Разъёмы — с рисунками.</span><span lang="en">Connectors, drawn.</span></h3>
+        <p><span lang="ru">powerCON TRUE1 к дистрибьютору: свободные выходы и то, что уже включено.</span><span lang="en">powerCON TRUE1 into a distro: the free outputs and what is already plugged in.</span></p>
+        <img src="img/editor-port-picker.webp" alt="Выбор порта дистрибьютора с рисунками разъёмов" data-en-alt="The distro port picker with connector drawings" loading="lazy">
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Патч</span><span lang="en">Patch</span></span>
+        <h3><span lang="ru">Прибор сразу в патче.</span><span lang="en">Patched on drop.</span></h3>
+        <p><span lang="ru">Брошенный на сцену прибор получает режим DMX и первый свободный адрес.</span><span lang="en">A fixture dropped on the stage gets its DMX mode and the first free address.</span></p>
+      </article>
+      <article class="tile w2 dark reveal">
+        <span class="k"><span lang="ru">Рендер</span><span lang="en">Render</span></span>
+        <h3>PNG · OpenEXR</h3>
+        <p><span lang="ru">Кадр или диапазон таймкода, тональное отображение AgX, шумоподавление.</span><span lang="en">A frame or a timecode range, AgX tone mapping, denoising.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Устройства</span><span lang="en">Devices</span></span>
+        <h3><span lang="ru">Пульты, сплиттеры, дистрибьюторы.</span><span lang="en">Consoles, splitters, distros.</span></h3>
+        <p><span lang="ru">В библиотеке — с разъёмами и юниверсами, как в настоящем райдере.</span><span lang="en">In the library with their connectors and universes, as on a real rider.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section tone-white" id="specs" aria-labelledby="specs-title">
+  <div class="wrap">
+    <h2 class="headline reveal" id="specs-title"><span lang="ru">Характеристики</span><span lang="en">Tech specs</span></h2>
+    <div class="specs">
+      <div class="spec reveal">
+        <h3><span lang="ru">Система</span><span lang="en">System</span></h3>
+        <dl>
+          <div><dt><span lang="ru">Windows</span><span lang="en">Windows</span></dt><dd><span lang="ru">Windows 10 или 11, 64-бит (x64). Windows на ARM не поддерживается.</span><span lang="en">Windows 10 or 11, 64-bit (x64). Windows on ARM is not supported.</span></dd></div>
+          <div><dt><span lang="ru">Видеокарта</span><span lang="en">Graphics</span></dt><dd><span lang="ru">Драйвер Vulkan 1.3: GeForce GTX 900, Radeon RX 400, Intel UHD/Iris Xe (11-е поколение), Arc и новее.</span><span lang="en">A Vulkan 1.3 driver: GeForce GTX 900, Radeon RX 400, Intel UHD/Iris Xe (11th gen), Arc or newer.</span></dd></div>
+          <div><dt><span lang="ru">Финальный рендер</span><span lang="en">Final render</span></dt><dd><span lang="ru">Аппаратная трассировка лучей: NVIDIA RTX, AMD RX 6000 и новее, Intel Arc.</span><span lang="en">Hardware ray tracing: NVIDIA RTX, AMD RX 6000 or newer, Intel Arc.</span></dd></div>
+          <div><dt><span lang="ru">Память и диск</span><span lang="en">Memory and disk</span></dt><dd><span lang="ru">8&nbsp;ГБ, лучше 16&nbsp;ГБ. Около 160&nbsp;МБ для программы.</span><span lang="en">8&nbsp;GB, 16&nbsp;GB recommended. About 160&nbsp;MB for the program.</span></dd></div>
+        </dl>
+      </div>
+      <div class="spec reveal">
+        <h3><span lang="ru">Форматы</span><span lang="en">Formats</span></h3>
+        <dl>
+          <div><dt><span lang="ru">Приборы</span><span lang="en">Fixtures</span></dt><dd>GDTF</dd></div>
+          <div><dt><span lang="ru">Сцены</span><span lang="en">Scenes</span></dt><dd><span lang="ru">MVR (открытие и экспорт), проекты .candela</span><span lang="en">MVR (import and export), .candela projects</span></dd></div>
+          <div><dt><span lang="ru">Декорации</span><span lang="en">Set pieces</span></dt><dd><span lang="ru">OBJ, FBX, DAE, glTF, 3DS, STL с текстурами</span><span lang="en">OBJ, FBX, DAE, glTF, 3DS, STL with textures</span></dd></div>
+          <div><dt><span lang="ru">Рендер</span><span lang="en">Render</span></dt><dd><span lang="ru">PNG и линейный OpenEXR</span><span lang="en">PNG and linear OpenEXR</span></dd></div>
+        </dl>
+      </div>
+      <div class="spec reveal">
+        <h3><span lang="ru">Протоколы</span><span lang="en">Protocols</span></h3>
+        <dl>
+          <div><dt>Art-Net 4</dt><dd><span class="mono">UDP 6454</span> · <span lang="ru">DMX, ArtPoll, ArtSync, ArtTimeCode</span><span lang="en">DMX, ArtPoll, ArtSync, ArtTimeCode</span></dd></div>
+          <div><dt>sACN (E1.31-2018)</dt><dd><span class="mono">UDP 5568</span> · <span lang="ru">приоритет, синхронизация, обнаружение юниверсов</span><span lang="en">priority, synchronisation, universe discovery</span></dd></div>
+          <div><dt>OSC 1.0/1.1</dt><dd><span class="mono">UDP 8000</span> · <span lang="ru">ETC Eos — </span><span lang="en">ETC Eos on </span><span class="mono">UDP 8001</span></dd></div>
+          <div><dt>PosiStageNet 2.0</dt><dd><span class="mono">UDP 56565</span> · <span lang="ru">позиция и ориентация трекеров</span><span lang="en">tracker position and orientation</span></dd></div>
+          <div><dt>EntTec DMX USB Pro</dt><dd><span lang="ru">USB, один юниверс с XLR-выхода пульта</span><span lang="en">USB, one universe from the console's XLR output</span></dd></div>
+        </dl>
+      </div>
+      <div class="spec reveal">
+        <h3><span lang="ru">Свет</span><span lang="en">Light</span></h3>
+        <dl>
+          <div><dt><span lang="ru">Единицы</span><span lang="en">Units</span></dt><dd><span class="mono">cd · lm · lx · K · CIE xy · EV100 · cd/m²</span></dd></div>
+          <div><dt><span lang="ru">Дымка</span><span lang="en">Haze</span></dt><dd><span lang="ru">плотность в 1/м</span><span lang="en">density in 1/m</span></dd></div>
+          <div><dt><span lang="ru">Шум приборов</span><span lang="en">Fixture noise</span></dt><dd><span lang="ru">дБ(A)</span><span lang="en">dB(A)</span></dd></div>
+        </dl>
+      </div>
+      <div class="spec reveal">
+        <h3><span lang="ru">Кабели и питание</span><span lang="en">Cabling and power</span></h3>
+        <dl>
+          <div><dt>DMX</dt><dd>XLR 5-pin · etherCON</dd></div>
+          <div><dt><span lang="ru">Питание</span><span lang="en">Power</span></dt><dd>powerCON TRUE1 · Schuko 16 A · CEE 16/32/63/125 A · Powerlock</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tone-dark closing" aria-labelledby="closing-title">
+  <div class="wrap reveal">
+    <div class="mark">{{mark:closing}}</div>
+    <h2 class="headline" id="closing-title"><span lang="ru">Посмотрите свет на своей сцене.</span><span lang="en">See the light on your own stage.</span></h2>
+    <p class="lede"><span lang="ru">Предварительная версия для Windows — бесплатно. Тарифы Pro и Studio откроются вместе с оплатой.</span><span lang="en">The Windows preview is free. The Pro and Studio plans open together with payments.</span></p>
+    <div class="actions">
+      <a class="btn btn-primary btn-l" href="download/"><span lang="ru">Скачать</span><span lang="en">Download</span></a>
+      <a class="more" href="pricing/"><span lang="ru">Сравнить тарифы</span><span lang="en">Compare plans</span></a>
+    </div>
+  </div>
+</section>
+</main>
