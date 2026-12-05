@@ -235,6 +235,28 @@ public sealed class UnitTests
         Assert.Equal(0, await factory.DbAsync(db => db.EmailTokens.CountAsync()));
     }
 
+    [Fact]
+    public void Relative_paths_start_at_the_repository_root_or_the_base_directory()
+    {
+        var project = Path.Combine(AccountsFactory.RepositoryRoot, "src", "Candela.Accounts");
+        var options = new AccountsOptions();
+        Assert.Equal(AccountsFactory.PlansFile, options.ResolvePath("website/plans.json", project));
+        var outside = Path.Combine(Path.GetTempPath(), $"app-{Guid.NewGuid():N}");
+        Assert.Equal(Path.Combine(outside, "site"), options.ResolvePath("site", outside));
+        options.BaseDirectory = "/srv/candela";
+        Assert.Equal("/srv/candela/plans.json", options.ResolvePath("plans.json", project));
+        Assert.Equal("/data", options.ResolvePath("/data", project));
+    }
+
+    [Fact]
+    public async Task Healthcheck_command_reports_the_server_state()
+    {
+        var error = new StringWriter();
+        Assert.Equal(2, await HealthProbe.RunAsync(["not a url"], error));
+        Assert.Equal(1, await HealthProbe.RunAsync(["http://127.0.0.1:9/api/health"], error));
+        Assert.Contains("did not answer", error.ToString(), StringComparison.Ordinal);
+    }
+
     private sealed class TestEnvironment(string root) : Microsoft.Extensions.Hosting.IHostEnvironment
     {
         public string EnvironmentName { get; set; } = "Development";
