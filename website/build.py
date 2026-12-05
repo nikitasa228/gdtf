@@ -1209,7 +1209,7 @@ def render_document(page: Page, body: str, config: SiteConfig, assets: Mapping[s
         "<!doctype html>\n"
         f'<html lang="{lang}" data-default-lang="{lang}" data-accounts="{accounts}">\n'
         "<head>\n" + "\n".join(head) + "\n</head>\n"
-        "<body>\n" + body.strip() + "\n</body>\n</html>\n"
+        + ('<body class="dark-top">\n' if dark_nav else "<body>\n") + body.strip() + "\n</body>\n</html>\n"
     )
 
 

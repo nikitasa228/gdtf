@@ -203,6 +203,9 @@ html[lang="ru"] [lang="en"]:not(html), html[lang="en"] [lang="ru"]:not(html) { d
   border-bottom: 1px solid var(--nav-line);
 }
 .gn.sticky { position: sticky; top: 0; }
+/* The translucent dark bars of a dark-topped page sit on black, not on the light page ground, before anything scrolls
+   under them. */
+body.dark-top { background: linear-gradient(#000, #000) top / 100% 160px no-repeat, var(--bg); }
 .gn.dark { --nav-bg: rgba(22, 22, 23, .8); --nav-text: #e8e8ed; --nav-line: rgba(255, 255, 255, .1); color-scheme: dark; }
 .gn-inner {
   height: 100%; display: flex; align-items: center; gap: 8px;
