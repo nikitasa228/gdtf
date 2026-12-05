@@ -306,6 +306,27 @@ public sealed class UnitTests
     }
 
     [Fact]
+    public void Relative_paths_start_at_the_site_bundle_root_without_a_solution_file()
+    {
+        // The site bundle (website/ + src/Candela.Accounts, no Candela.sln) run with 'dotnet run --project'.
+        var bundle = Path.Combine(Path.GetTempPath(), $"bundle-{Guid.NewGuid():N}");
+        var project = Path.Combine(bundle, "src", "Candela.Accounts");
+        Directory.CreateDirectory(project);
+        Directory.CreateDirectory(Path.Combine(bundle, "website"));
+        File.WriteAllText(Path.Combine(bundle, "website", "plans.json"), "{}");
+        try
+        {
+            var options = new AccountsOptions();
+            Assert.Equal(Path.Combine(bundle, "website", "plans.json"), options.ResolvePath("website/plans.json", project));
+            Assert.Equal(Path.Combine(bundle, "website", "dist"), options.ResolvePath("website/dist", project));
+        }
+        finally
+        {
+            Directory.Delete(bundle, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task Healthcheck_command_reports_the_server_state()
     {
         var error = new StringWriter();

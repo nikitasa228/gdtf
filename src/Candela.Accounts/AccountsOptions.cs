@@ -106,8 +106,8 @@ public sealed class AccountsOptions
 
     /// <summary>
     /// The folder that relative paths start from. Empty: the content root, or — when the server runs from a project
-    /// folder inside the repository (<c>dotnet run --project src/Candela.Accounts</c>) — the repository root, the
-    /// nearest folder above with Candela.sln.
+    /// folder inside the repository or the site bundle (<c>dotnet run --project src/Candela.Accounts</c>) — the
+    /// nearest folder above that holds Candela.sln or website/plans.json.
     /// </summary>
     public string BaseDirectory { get; set; } = "";
 
@@ -124,7 +124,8 @@ public sealed class AccountsOptions
             baseDirectory = contentRoot;
             for (var dir = new DirectoryInfo(contentRoot); dir is not null; dir = dir.Parent)
             {
-                if (File.Exists(Path.Combine(dir.FullName, "Candela.sln")))
+                if (File.Exists(Path.Combine(dir.FullName, "Candela.sln"))
+                    || File.Exists(Path.Combine(dir.FullName, "website", "plans.json")))
                 {
                     baseDirectory = dir.FullName;
                     break;
