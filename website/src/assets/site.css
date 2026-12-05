@@ -110,7 +110,8 @@ h1, h2, h3, h4 { font-family: var(--font); margin: 0; font-weight: 700; color: v
 p { margin: 0; }
 button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
 code, kbd, samp, pre { font-family: var(--mono); font-size: .9em; letter-spacing: 0; }
-:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+/* The focus ring uses the text amber of the ground it is on (3:1 or more against it, WCAG 1.4.11). */
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: rgba(255, 122, 0, .28); }
 
 /* Languages: the root element's lang picks the texts; every text is written twice (lang="ru" / lang="en"). */
@@ -529,7 +530,7 @@ html[lang="ru"] [lang="en"]:not(html), html[lang="en"] [lang="ru"]:not(html) { d
   width: 100%; min-height: 52px; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--field-line);
   background: var(--field); color: var(--text); font-size: 17px; transition: border-color .15s, box-shadow .15s;
 }
-.input:focus, .select:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 4px rgba(255, 122, 0, .22); }
+.input:focus, .select:focus { outline: none; border-color: var(--link); box-shadow: 0 0 0 4px rgba(255, 122, 0, .22); }
 .input[aria-invalid="true"] { border-color: var(--danger); }
 .input-wrap { position: relative; }
 .input-wrap .input { padding-right: 92px; }
@@ -560,7 +561,7 @@ html[lang="ru"] [lang="en"]:not(html), html[lang="en"] [lang="ru"]:not(html) { d
 }
 .plan-pick input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
 .plan-pick label:has(input:checked) { border: 2px solid var(--amber); padding: 11px; }
-.plan-pick label:has(input:focus-visible) { outline: 3px solid var(--amber); outline-offset: 2px; }
+.plan-pick label:has(input:focus-visible) { outline: 3px solid var(--link); outline-offset: 2px; }
 .plan-pick b { font: 600 16px/1.2 var(--font); }
 .plan-pick span { color: var(--text-2); font-size: 12px; }
 .status-panel { text-align: center; display: grid; justify-items: center; gap: 14px; margin-top: 28px; }

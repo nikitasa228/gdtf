@@ -29,7 +29,6 @@ import sys
 import threading
 import time
 import urllib.parse
-from http import HTTPStatus
 from pathlib import Path
 
 WEBSITE = Path(__file__).resolve().parent.parent
