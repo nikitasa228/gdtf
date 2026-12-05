@@ -1,0 +1,22 @@
+{
+  "_about": "The site owner's details for the legal pages (privacy, terms, imprint). build.py puts each non-empty value in place of the highlighted placeholder of the same key; empty values stay highlighted, and check.py lists them (python3 website/check.py --require-legal fails while any is open). A value is one text for both languages, or {\"ru\": \"…\", \"en\": \"…\"}. A line break in a value becomes a line break on the page.",
+  "operator": "",
+  "operator_legal": "",
+  "address": "",
+  "street": "",
+  "city": "",
+  "email": "",
+  "phone": "",
+  "register": "",
+  "vat_id": "",
+  "responsible": "",
+  "country": { "ru": "", "en": "" },
+  "authority": { "ru": "", "en": "" },
+  "hosting": "",
+  "mail_provider": "",
+  "mail_sender": { "ru": "", "en": "" },
+  "log_retention": { "ru": "", "en": "" },
+  "lockout_window": { "ru": "", "en": "" },
+  "privacy_date": { "ru": "", "en": "" },
+  "terms_date": { "ru": "", "en": "" }
+}
