@@ -89,7 +89,7 @@ public static partial class StaticSite
     public static void UseStaticSite(this WebApplication app)
     {
         var options = app.Services.GetRequiredService<IOptions<AccountsOptions>>().Value;
-        var root = Path.GetFullPath(options.SiteRoot, app.Environment.ContentRootPath);
+        var root = options.ResolvePath(options.SiteRoot, app.Environment.ContentRootPath);
         IFileProvider files;
         if (Directory.Exists(root))
         {

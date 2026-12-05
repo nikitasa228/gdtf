@@ -9,7 +9,7 @@ public sealed class DatabaseInitializer(IServiceProvider services, IOptions<Acco
     /// <inheritdoc />
     public async Task StartAsync(CancellationToken cancellationToken)
     {
-        Directory.CreateDirectory(Path.GetFullPath(options.Value.DataDirectory, env.ContentRootPath));
+        Directory.CreateDirectory(options.Value.ResolvePath(options.Value.DataDirectory, env.ContentRootPath));
         await using var scope = services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<AccountsDbContext>();
         await db.Database.MigrateAsync(cancellationToken);

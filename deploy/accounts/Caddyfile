@@ -1,0 +1,6 @@
+# Caddy terminates HTTPS for the domain (a Let's Encrypt certificate, renewed automatically) and forwards
+# everything to the accounts server, which serves the site and /api and sets the security headers itself.
+{$CANDELA_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy accounts:8080
+}

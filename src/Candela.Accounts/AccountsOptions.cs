@@ -3,7 +3,7 @@ namespace Candela.Accounts;
 /// <summary>
 /// Settings of the accounts server, bound from the <c>Accounts</c> configuration section (appsettings.json, or
 /// environment variables such as <c>Accounts__PublicBaseUrl</c>). Every key is documented in docs/accounts.md.
-/// Relative paths are resolved against the content root (the working directory the server starts in).
+/// Relative paths are resolved by <see cref="ResolvePath"/>.
 /// </summary>
 public sealed class AccountsOptions
 {
@@ -97,6 +97,36 @@ public sealed class AccountsOptions
 
     /// <summary>Outgoing mail settings.</summary>
     public EmailOptions Email { get; set; } = new();
+
+    /// <summary>
+    /// The folder that relative paths start from. Empty: the content root, or — when the server runs from a project
+    /// folder inside the repository (<c>dotnet run --project src/Candela.Accounts</c>) — the repository root, the
+    /// nearest folder above with Candela.sln.
+    /// </summary>
+    public string BaseDirectory { get; set; } = "";
+
+    /// <summary>Resolves a configured path: absolute paths stay, relative ones start at <see cref="BaseDirectory"/>.</summary>
+    public string ResolvePath(string path, string contentRoot)
+    {
+        if (Path.IsPathRooted(path))
+            return Path.GetFullPath(path);
+        string baseDirectory;
+        if (!string.IsNullOrWhiteSpace(BaseDirectory))
+            baseDirectory = Path.GetFullPath(BaseDirectory, contentRoot);
+        else
+        {
+            baseDirectory = contentRoot;
+            for (var dir = new DirectoryInfo(contentRoot); dir is not null; dir = dir.Parent)
+            {
+                if (File.Exists(Path.Combine(dir.FullName, "Candela.sln")))
+                {
+                    baseDirectory = dir.FullName;
+                    break;
+                }
+            }
+        }
+        return Path.GetFullPath(path, baseDirectory);
+    }
 }
 
 /// <summary>Outgoing mail settings (<c>Accounts:Email</c>).</summary>

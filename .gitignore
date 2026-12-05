@@ -9,3 +9,4 @@ artifacts/
 website/dist/
 *.swp
 .claude/worktrees/
+/data/

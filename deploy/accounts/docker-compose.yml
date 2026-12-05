@@ -1,0 +1,61 @@
+# Candela website + accounts on one VPS: the server behind Caddy, which gets and renews the HTTPS certificate.
+#   cp .env.example .env   # fill in CANDELA_DOMAIN and the SMTP settings
+#   docker compose up -d --build
+# See docs/accounts.md (deployment, backups, admin commands).
+name: candela
+
+services:
+  accounts:
+    build:
+      context: ../..
+      dockerfile: src/Candela.Accounts/Dockerfile
+      args:
+        SITE_URL: https://${CANDELA_DOMAIN:?set CANDELA_DOMAIN in .env}
+    image: candela-accounts:latest
+    restart: unless-stopped
+    environment:
+      Accounts__PublicBaseUrl: https://${CANDELA_DOMAIN}
+      # Caddy is the only proxy; it sits on the fixed network below.
+      Accounts__TrustedProxies__0: 172.31.250.0/24
+      Accounts__Email__From: ${MAIL_FROM:-Candela <no-reply@${CANDELA_DOMAIN}>}
+      Accounts__Email__SmtpHost: ${SMTP_HOST:-}
+      Accounts__Email__SmtpPort: ${SMTP_PORT:-587}
+      Accounts__Email__SmtpTls: ${SMTP_TLS:-starttls}
+      Accounts__Email__SmtpUser: ${SMTP_USER:-}
+      Accounts__Email__SmtpPassword: ${SMTP_PASSWORD:-}
+    volumes:
+      - accounts-data:/data
+    networks:
+      - web
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2.8
+    restart: unless-stopped
+    depends_on:
+      accounts:
+        condition: service_healthy
+    environment:
+      CANDELA_DOMAIN: ${CANDELA_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - web
+
+volumes:
+  accounts-data:
+  caddy-data:
+  caddy-config:
+
+networks:
+  web:
+    ipam:
+      config:
+        - subnet: 172.31.250.0/24

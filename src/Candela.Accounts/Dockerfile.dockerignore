@@ -1,0 +1,14 @@
+# Build context = the repository root, which also holds a thousand GDTF files: send only what the image needs.
+*
+!Directory.Build.props
+!Directory.Packages.props
+!src/Candela.Accounts/
+!website/
+!docs/images/
+!_specs/fixtures_index.json
+src/Candela.Accounts/bin/
+src/Candela.Accounts/obj/
+src/Candela.Accounts/data/
+website/dist/
+website/screenshots/
+**/__pycache__/

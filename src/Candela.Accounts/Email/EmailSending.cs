@@ -67,7 +67,7 @@ public sealed class OutboxEmailSender(IOptions<AccountsOptions> options, IHostEn
 {
     /// <summary>The folder the .eml files go to.</summary>
     public string OutboxDirectory =>
-        Path.Combine(Path.GetFullPath(options.Value.DataDirectory, env.ContentRootPath), "outbox");
+        Path.Combine(options.Value.ResolvePath(options.Value.DataDirectory, env.ContentRootPath), "outbox");
 
     /// <inheritdoc />
     public async Task SendAsync(EmailMessage message, CancellationToken cancellationToken)
@@ -76,6 +76,12 @@ public sealed class OutboxEmailSender(IOptions<AccountsOptions> options, IHostEn
         var name = $"{DateTime.UtcNow:yyyyMMdd-HHmmss-fff}-{message.Kind}-{Guid.NewGuid():N}.eml";
         var path = Path.Combine(OutboxDirectory, name);
         await Mime.Build(message, options.Value.Email.From).WriteToAsync(path, cancellationToken);
+        if (!env.IsDevelopment())
+        {
+            // Outside development the links are secrets: they stay in the file.
+            logger.LogWarning("Mail outbox: '{Kind}' email written to {Path} (no SMTP server configured).", message.Kind, path);
+            return;
+        }
         var links = string.Join(" ", message.Body.Split((char[])['\n', ' '], StringSplitOptions.RemoveEmptyEntries)
             .Where(w => w.StartsWith("http://", StringComparison.Ordinal) || w.StartsWith("https://", StringComparison.Ordinal)));
         // Development only: the outbox exists so that the developer can follow these links.

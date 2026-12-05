@@ -58,7 +58,7 @@ public static class AccountsApplication
             var connection = configuration.GetConnectionString("Accounts");
             if (string.IsNullOrWhiteSpace(connection))
             {
-                var file = Path.Combine(Path.GetFullPath(o.DataDirectory, env.ContentRootPath), "accounts.db");
+                var file = Path.Combine(o.ResolvePath(o.DataDirectory, env.ContentRootPath), "accounts.db");
                 connection = $"Data Source={file};Pooling=True";
             }
             db.UseSqlite(connection);
@@ -68,7 +68,7 @@ public static class AccountsApplication
         {
             var o = sp.GetRequiredService<IOptions<AccountsOptions>>().Value;
             var env = sp.GetRequiredService<IHostEnvironment>();
-            return PlanCatalog.Load(Path.GetFullPath(o.PlansFile, env.ContentRootPath));
+            return PlanCatalog.Load(o.ResolvePath(o.PlansFile, env.ContentRootPath));
         });
         services.AddSingleton<PasswordService>();
         services.AddSingleton<AccountThrottle>();
