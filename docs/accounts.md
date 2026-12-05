@@ -41,8 +41,14 @@ not check licences: accounts exist on the website only, and downloading the free
   ответа нельзя узнать, есть ли учётная запись). SMTP через MailKit или, в разработке, файлы `.eml` в `data/outbox`.
   Шаблоны на русском и английском, на языке пользователя: подтверждение адреса, «у вас уже есть учётная запись»,
   сброс пароля, пароль изменён, учётная запись удалена. Ссылки строятся от `PublicBaseUrl`, токен идёт во фрагменте
-  адреса (`#token=…`) — он не попадает в журналы сервера и в Referer.
-* **Защита** — ограничение частоты по IP (30 запросов в минуту к входу/регистрации/сбросу) и по адресу почты
+  адреса (`#token=…`) — он не попадает в журналы сервера и в Referer. Письма на ещё не подтверждённый адрес не
+  содержат имени: его вводил тот, кто регистрировался, а это может быть не владелец адреса. Одному адресу уходит не
+  больше 5 таких писем в час (`EmailsPerHourPerAddress`); лишние запросы получают обычный ответ, но письма не будет.
+* **Повторная регистрация** неподтверждённого адреса заменяет пароль, имя, язык и выбранный план данными последней
+  регистрации, а старые ссылки перестают работать. Иначе тот, кто первым зарегистрировал чужой адрес, знал бы пароль
+  учётной записи, которую владелец потом подтвердит. Подтверждённую учётную запись регистрация не меняет.
+* **Защита** — ограничение частоты по IP (30 запросов в минуту к входу/регистрации/сбросу; адреса IPv6 считаются
+  по сети /64) и по адресу почты
   (10 за 15 минут, для существующих и несуществующих адресов одинаково), блокировка входа на 15 минут после 5
   неудачных попыток; ответы не выдают, зарегистрирован ли адрес; лимит размера запроса; строгие заголовки (CSP,
   HSTS по https, `nosniff`, `Referrer-Policy`, `frame-ancestors 'none'`); поддержка `X-Forwarded-For/-Proto` только
@@ -179,10 +185,17 @@ browser ──https──▶ Caddy (Let's Encrypt certificate) ──http──�
 * **Email:** requests only enqueue; a background service sends (retrying 3 times). Answers therefore take the same time
   whether or not an email goes out. Templates in Russian and English, in the user's language. Links are
   `PublicBaseUrl` + `VerifyPath`/`ResetPath`, the token in the fragment (`#token=…`) so it never reaches server logs
-  or the Referer header.
+  or the Referer header. Emails to an address that is not confirmed yet carry no name (whoever registered typed it,
+  and that may not be the owner of the address). One address gets at most `EmailsPerHourPerAddress` (5) such emails
+  (verification, reset, "already registered") per hour; further requests get the usual answer and no email.
+* **Registering an unconfirmed address again** replaces the password, name, language and chosen plan with the newest
+  registration's and makes the older links invalid. Otherwise whoever registered someone else's address first would
+  know the password of the account the owner later confirms (pre-registration takeover). A confirmed account is never
+  changed by a registration.
 * **Enumeration safety:** register, resend and forgot answer the same for any well-formed request; register hashes the
   password even for an existing address; sign-in verifies against a dummy hash for unknown addresses; per-address
-  limits and lockouts apply to addresses with and without an account alike.
+  limits and lockouts apply to addresses with and without an account alike. The per-IP limit counts an IPv6 client by
+  its /64 network.
 * **Static site:** files from `SiteRoot`. `/pricing` → `pricing/index.html` (or `pricing.html`); HTML is
   `no-cache`; names with a content hash (8+ hex digits before the extension, `app.0123abcd.js`) are
   `public, max-age=31536000, immutable`; other files `public, max-age=3600`; anything else gets `404.html` with
@@ -209,7 +222,7 @@ the expected shape is **400 `invalid_request`**; one larger than `MaxRequestBody
 | `GET /api/csrf` | 204, sets `candela_csrf` (not HttpOnly, SameSite=Strict, path `/`; an existing valid cookie is kept) | |
 | `GET /api/health` | 200 `{"status":"ok","version"}` | 503 when the database is unreachable |
 | `GET /api/plans` | 200, `website/plans.json` unchanged | |
-| `POST /api/auth/register` *limited* `{email, password, name, lang?:"ru"\|"en" (default en), plan?:"free"\|"pro"\|"studio", billing?:"monthly"\|"yearly", acceptTerms:true}` | 202 `{"status":"verification_sent"}` for every well-formed request. New address: account (plan free, a waiting-list entry when a paid plan was chosen) + verification email. Existing verified address: "you already have an account" email. Existing unverified: a new verification link. | 400 `invalid_email`, `weak_password`, `name_required`, `terms_required`, `invalid_plan`, `invalid_request` (bad lang/billing, name over 100 characters); 429 |
+| `POST /api/auth/register` *limited* `{email, password, name, lang?:"ru"\|"en" (default en), plan?:"free"\|"pro"\|"studio", billing?:"monthly"\|"yearly", acceptTerms:true}` | 202 `{"status":"verification_sent"}` for every well-formed request. New address: account (plan free, a waiting-list entry when a paid plan was chosen) + verification email. Existing verified address: "you already have an account" email. Existing unverified: takes the new password, name, language and plan, and gets a new verification link (older links stop working). | 400 `invalid_email`, `weak_password`, `name_required`, `terms_required`, `invalid_plan`, `invalid_request` (bad lang/billing, name over 100 characters); 429 |
 | `POST /api/auth/verify` *limited* `{token}` | 200 `{"status":"verified"}` | 400 `invalid_token` (unknown, used, superseded, other purpose), `expired_token` (48 h) |
 | `POST /api/auth/resend` *limited* `{email}` | 202 `{"status":"accepted"}` always; mails a new link to an unverified account only | |
 | `POST /api/auth/login` *limited* `{email, password, remember?}` | 200 `{"user": User}`, new session cookie | 401 `invalid_credentials`; 403 `email_not_verified` (only with the right password); 429 (per IP, per address, or lockout: 5 failures → 15 min) |
@@ -252,6 +265,7 @@ Pages the emails link to (the site provides them; paths configurable): `/account
 | `Accounts:PasswordHashIterations` | `210000` | PBKDF2 iterations (minimum 10 000) |
 | `Accounts:AuthRequestsPerMinutePerIp` | `30` | per-IP limit of the *limited* endpoints |
 | `Accounts:AuthRequestsPer15MinutesPerAccount` | `10` | per-address limit (register, login, resend, forgot) |
+| `Accounts:EmailsPerHourPerAddress` | `5` | most verification/reset/"already registered" emails to one address per hour |
 | `Accounts:MaxFailedLogins` | `5` | failures that start a lockout |
 | `Accounts:LockoutWindowMinutes` | `15` | failure-counting window and lockout length |
 | `Accounts:MaxRequestBodyBytes` | `16384` | largest API body (1 KiB … 1 MiB) |

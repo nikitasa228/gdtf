@@ -59,6 +59,12 @@ public sealed class AccountsOptions
     /// <summary>Requests per 15 minutes that may name one email address (sign-in, registration, reset, resend).</summary>
     public int AuthRequestsPer15MinutesPerAccount { get; set; } = 10;
 
+    /// <summary>
+    /// Most account emails (verification, password reset, "already registered") sent to one address per hour; further
+    /// requests are answered as usual but send nothing.
+    /// </summary>
+    public int EmailsPerHourPerAddress { get; set; } = 5;
+
     /// <summary>Failed sign-ins of one email address within <see cref="LockoutWindowMinutes"/> that start a lockout.</summary>
     public int MaxFailedLogins { get; set; } = 5;
 

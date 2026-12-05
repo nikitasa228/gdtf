@@ -12,6 +12,7 @@ namespace Candela.Accounts.Security;
 public sealed class AccountThrottle : IDisposable
 {
     private readonly PartitionedRateLimiter<string> _perAccount;
+    private readonly PartitionedRateLimiter<string> _emails;
     private readonly ConcurrentDictionary<string, Failures> _failures = new(StringComparer.Ordinal);
     private readonly TimeProvider _time;
     private readonly IOptions<AccountsOptions> _options;
@@ -32,6 +33,27 @@ public sealed class AccountThrottle : IDisposable
                 QueueLimit = 0,
                 AutoReplenishment = true,
             }));
+        var emails = Math.Max(1, options.Value.EmailsPerHourPerAddress);
+        _emails = PartitionedRateLimiter.Create<string, string>(key => RateLimitPartition.GetSlidingWindowLimiter(key,
+            _ => new SlidingWindowRateLimiterOptions
+            {
+                PermitLimit = emails,
+                Window = TimeSpan.FromHours(1),
+                SegmentsPerWindow = 12,
+                QueueLimit = 0,
+                AutoReplenishment = true,
+            }));
+    }
+
+    /// <summary>
+    /// Takes one permit to email an address (verification, reset, "already registered"); <c>false</c> when the address
+    /// had <see cref="AccountsOptions.EmailsPerHourPerAddress"/> emails in the last hour. The caller then answers as
+    /// usual and sends nothing, so nobody can flood a mailbox through the public endpoints.
+    /// </summary>
+    public bool TryAcquireEmail(string normalizedEmail)
+    {
+        using var lease = _emails.AttemptAcquire(Key(normalizedEmail));
+        return lease.IsAcquired;
     }
 
     /// <summary>Takes one request permit for an address; <c>false</c> when its rate is exhausted.</summary>
@@ -84,7 +106,11 @@ public sealed class AccountThrottle : IDisposable
     public void Reset(string normalizedEmail) => _failures.TryRemove(Key(normalizedEmail), out _);
 
     /// <inheritdoc />
-    public void Dispose() => _perAccount.Dispose();
+    public void Dispose()
+    {
+        _perAccount.Dispose();
+        _emails.Dispose();
+    }
 
     private static string Key(string normalizedEmail) => Secrets.Hash(normalizedEmail);
 

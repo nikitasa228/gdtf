@@ -117,7 +117,7 @@ public static class AccountsApplication
             limiter.AddPolicy(AuthEndpoints.RateLimitPolicy, context =>
             {
                 var permits = context.RequestServices.GetRequiredService<IOptions<AccountsOptions>>().Value.AuthRequestsPerMinutePerIp;
-                var ip = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+                var ip = RateLimitKey(context.Connection.RemoteIpAddress);
                 return RateLimitPartition.GetFixedWindowLimiter(ip, _ => new FixedWindowRateLimiterOptions
                 {
                     PermitLimit = Math.Max(1, permits),
@@ -163,6 +163,23 @@ public static class AccountsApplication
         app.MapAuthEndpoints();
         app.MapMeEndpoints();
         app.Map("/api/{**rest}", () => ApiKit.Error(StatusCodes.Status404NotFound, "not_found", "No such API endpoint."));
+    }
+
+    /// <summary>
+    /// The per-IP rate-limit partition of a client: an IPv4 address as it is, an IPv6 address by its /64 network
+    /// (one subscriber usually holds a whole /64, so single addresses would give an attacker endless fresh limits).
+    /// </summary>
+    public static string RateLimitKey(IPAddress? address)
+    {
+        if (address is null)
+            return "unknown";
+        if (address.IsIPv4MappedToIPv6)
+            address = address.MapToIPv4();
+        if (address.AddressFamily != System.Net.Sockets.AddressFamily.InterNetworkV6)
+            return address.ToString();
+        var bytes = address.GetAddressBytes();
+        Array.Clear(bytes, 8, 8);
+        return new IPAddress(bytes) + "/64";
     }
 
     /// <summary>Parses <c>10.0.0.2</c> or <c>172.16.0.0/12</c> (IPv4 or IPv6).</summary>

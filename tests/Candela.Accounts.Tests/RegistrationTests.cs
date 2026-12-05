@@ -45,7 +45,9 @@ public sealed class RegistrationTests(AccountsFactory factory) : IClassFixture<A
         Assert.Equal(HttpStatusCode.Accepted, r.Status);
         var mail = await factory.Mail.WaitForAsync(email.ToUpperInvariant(), EmailTemplates.Kinds.Verify);
         Assert.StartsWith("Candela: confirm", mail.Subject, StringComparison.Ordinal);
-        Assert.Contains("Hello Ada Lovelace", mail.Body, StringComparison.Ordinal);
+        Assert.DoesNotContain("Ada", mail.Body, StringComparison.Ordinal); // unconfirmed address: no name in the email
+        var name = await factory.DbAsync(db => db.Users.Where(u => u.NormalizedEmail == email.ToLowerInvariant()).Select(u => u.Name).SingleAsync());
+        Assert.Equal("Ada Lovelace", name);
     }
 
     [Theory]

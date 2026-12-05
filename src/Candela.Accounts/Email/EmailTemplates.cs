@@ -27,15 +27,18 @@ public sealed class EmailTemplates(IOptions<AccountsOptions> options)
         public const string AccountDeleted = "account_deleted";
     }
 
-    /// <summary>The "confirm your email" message.</summary>
-    public EmailMessage Verify(string to, string name, string lang, string token)
+    /// <summary>
+    /// The "confirm your email" message. It greets nobody by name: the address is not confirmed yet, so the name was
+    /// typed by whoever registered it and must not reach the mailbox (no content injection into our emails).
+    /// </summary>
+    public EmailMessage Verify(string to, string lang, string token)
     {
         var link = Link(options.Value.VerifyPath, token);
         var hours = options.Value.VerificationTokenHours;
         return Ru(lang)
             ? new(to, "Candela: подтвердите адрес почты",
                 $"""
-                Здравствуйте, {name}!
+                Здравствуйте!
 
                 Чтобы закончить регистрацию в Candela, откройте ссылку:
                 {link}
@@ -44,7 +47,7 @@ public sealed class EmailTemplates(IOptions<AccountsOptions> options)
                 """, Kinds.Verify)
             : new(to, "Candela: confirm your email address",
                 $"""
-                Hello {name},
+                Hello,
 
                 To finish creating your Candela account, open this link:
                 {link}
@@ -83,15 +86,18 @@ public sealed class EmailTemplates(IOptions<AccountsOptions> options)
                 """, Kinds.AlreadyRegistered);
     }
 
-    /// <summary>The "set a new password" message.</summary>
-    public EmailMessage Reset(string to, string name, string lang, string token)
+    /// <summary>
+    /// The "set a new password" message; <paramref name="name"/> is <c>null</c> for an unconfirmed account (its name
+    /// was typed by whoever registered the address), and the greeting then has no name.
+    /// </summary>
+    public EmailMessage Reset(string to, string? name, string lang, string token)
     {
         var link = Link(options.Value.ResetPath, token);
         var minutes = options.Value.ResetTokenHours * 60;
         return Ru(lang)
             ? new(to, "Candela: новый пароль",
                 $"""
-                Здравствуйте, {name}!
+                {Greeting(lang, name)}
 
                 Чтобы задать новый пароль для Candela, откройте ссылку:
                 {link}
@@ -100,7 +106,7 @@ public sealed class EmailTemplates(IOptions<AccountsOptions> options)
                 """, Kinds.Reset)
             : new(to, "Candela: set a new password",
                 $"""
-                Hello {name},
+                {Greeting(lang, name)}
 
                 To set a new password for Candela, open this link:
                 {link}
@@ -109,14 +115,14 @@ public sealed class EmailTemplates(IOptions<AccountsOptions> options)
                 """, Kinds.Reset);
     }
 
-    /// <summary>The notice that the password was changed.</summary>
-    public EmailMessage PasswordChanged(string to, string name, string lang)
+    /// <summary>The notice that the password was changed (<paramref name="name"/> as in <see cref="Reset"/>).</summary>
+    public EmailMessage PasswordChanged(string to, string? name, string lang)
     {
         var forgot = Link(options.Value.ForgotPath, null);
         return Ru(lang)
             ? new(to, "Candela: пароль изменён",
                 $"""
-                Здравствуйте, {name}!
+                {Greeting(lang, name)}
 
                 Пароль вашей учётной записи Candela только что изменён, и все остальные входы завершены.
 
@@ -124,7 +130,7 @@ public sealed class EmailTemplates(IOptions<AccountsOptions> options)
                 """, Kinds.PasswordChanged)
             : new(to, "Candela: your password was changed",
                 $"""
-                Hello {name},
+                {Greeting(lang, name)}
 
                 The password of your Candela account was just changed, and every other sign-in was ended.
 
@@ -149,6 +155,9 @@ public sealed class EmailTemplates(IOptions<AccountsOptions> options)
                 """, Kinds.AccountDeleted);
 
     private static bool Ru(string lang) => lang == "ru";
+
+    private static string Greeting(string lang, string? name) =>
+        Ru(lang) ? (name is null ? "Здравствуйте!" : $"Здравствуйте, {name}!") : (name is null ? "Hello," : $"Hello {name},");
 
     private string Link(string pathTemplate, string? token)
     {

@@ -135,10 +135,11 @@ public static class AuthEndpoints
         // Hash in every case, so that the answer takes as long for a registered address as for a new one.
         var hash = passwords.Hash(body.Password!);
         var now = time.GetUtcNow().UtcDateTime;
-        var existing = await db.Users.FirstOrDefaultAsync(u => u.NormalizedEmail == normalized, context.RequestAborted);
+        var existing = await db.Users.Include(u => u.Waitlist).FirstOrDefaultAsync(u => u.NormalizedEmail == normalized, context.RequestAborted);
+        var registration = new Registration(hash, name, lang, plan, billing);
         if (existing is not null)
         {
-            await NotifyExistingAsync(context, db, existing, mail, templates, tokens, time);
+            await NotifyExistingAsync(context, db, existing, registration, throttle, mail, templates, tokens, time);
             return Results.Json(VerificationSent, statusCode: StatusCodes.Status202Accepted);
         }
 
@@ -167,32 +168,68 @@ public static class AuthEndpoints
         {
             // The same address registered in parallel: answer as for an existing account.
             db.ChangeTracker.Clear();
-            existing = await db.Users.FirstOrDefaultAsync(u => u.NormalizedEmail == normalized, context.RequestAborted);
+            existing = await db.Users.Include(u => u.Waitlist).FirstOrDefaultAsync(u => u.NormalizedEmail == normalized, context.RequestAborted);
             if (existing is not null)
-                await NotifyExistingAsync(context, db, existing, mail, templates, tokens, time);
+                await NotifyExistingAsync(context, db, existing, registration, throttle, mail, templates, tokens, time);
             return Results.Json(VerificationSent, statusCode: StatusCodes.Status202Accepted);
         }
-        mail.Enqueue(templates.Verify(user.Email, user.Name, user.Lang, token));
+        if (throttle.TryAcquireEmail(normalized))
+            mail.Enqueue(templates.Verify(user.Email, user.Lang, token));
         return Results.Json(VerificationSent, statusCode: StatusCodes.Status202Accepted);
     }
 
-    // A verified account gets "you already have an account"; an unverified one gets a fresh verification link.
+    // What a registration asked for: applied to an existing address only while it is unconfirmed.
+    private sealed record Registration(string PasswordHash, string Name, string Lang, PlanInfo Plan, string Billing);
+
+    // A verified account gets "you already have an account" and stays as it is. An unverified one takes the details of
+    // the newest registration (password included) and gets a fresh verification link; the older links stop working.
+    // Otherwise whoever registered someone else's address first would know the password of the account that the
+    // owner later confirms (pre-registration takeover).
     private static async Task NotifyExistingAsync(
-        HttpContext context, AccountsDbContext db, UserAccount existing, EmailQueue mail, EmailTemplates templates,
-        TokenIssuer tokens, TimeProvider time)
+        HttpContext context, AccountsDbContext db, UserAccount existing, Registration registration, AccountThrottle throttle,
+        EmailQueue mail, EmailTemplates templates, TokenIssuer tokens, TimeProvider time)
     {
         if (existing.EmailVerifiedAt is not null)
         {
             ApiKit.Audit(db, context, time, "register_existing", existing.Id);
             await db.SaveChangesAsync(context.RequestAborted);
-            mail.Enqueue(templates.AlreadyRegistered(existing.Email, existing.Name, existing.Lang));
+            if (throttle.TryAcquireEmail(existing.NormalizedEmail))
+                mail.Enqueue(templates.AlreadyRegistered(existing.Email, existing.Name, existing.Lang));
             return;
         }
+        var now = time.GetUtcNow().UtcDateTime;
+        existing.PasswordHash = registration.PasswordHash;
+        existing.Name = registration.Name;
+        existing.Lang = registration.Lang;
+        existing.UpdatedAt = now;
+        var wanted = registration.Plan.IsPaid ? registration.Plan.Id : null;
+        existing.Waitlist.RemoveAll(w => w.PlanId != wanted);
+        if (wanted is not null)
+        {
+            if (existing.Waitlist.FirstOrDefault() is { } entry)
+            {
+                entry.Billing = registration.Billing;
+                entry.UpdatedAt = now;
+            }
+            else
+            {
+                existing.Waitlist.Add(new WaitlistEntry
+                {
+                    UserId = existing.Id,
+                    PlanId = wanted,
+                    Billing = registration.Billing,
+                    CreatedAt = now,
+                    UpdatedAt = now,
+                });
+            }
+        }
         await tokens.SupersedeAsync(existing.Id, EmailTokenPurpose.Verify, context.RequestAborted);
+        await tokens.SupersedeAsync(existing.Id, EmailTokenPurpose.Reset, context.RequestAborted);
         var token = tokens.Issue(existing, EmailTokenPurpose.Verify);
-        ApiKit.Audit(db, context, time, "verification_resent", existing.Id);
+        ApiKit.Audit(db, context, time, "registration_replaced", existing.Id);
         await db.SaveChangesAsync(context.RequestAborted);
-        mail.Enqueue(templates.Verify(existing.Email, existing.Name, existing.Lang, token));
+        if (throttle.TryAcquireEmail(existing.NormalizedEmail))
+            mail.Enqueue(templates.Verify(existing.Email, existing.Lang, token));
     }
 
     private static async Task<IResult> VerifyAsync(HttpContext context, AccountsDbContext db, TokenIssuer tokens, TimeProvider time)
@@ -224,14 +261,17 @@ public static class AuthEndpoints
         if (Validation.TryNormalizeEmail(body.Email, out _, out var normalized) && throttle.TryAcquire(normalized))
         {
             var user = await db.Users.FirstOrDefaultAsync(u => u.NormalizedEmail == normalized, context.RequestAborted);
+            string? token = null;
             if (user is { EmailVerifiedAt: null })
             {
                 await tokens.SupersedeAsync(user.Id, EmailTokenPurpose.Verify, context.RequestAborted);
-                var token = tokens.Issue(user, EmailTokenPurpose.Verify);
-                ApiKit.Audit(db, context, time, "verification_resent", user.Id);
-                await db.SaveChangesAsync(context.RequestAborted);
-                mail.Enqueue(templates.Verify(user.Email, user.Name, user.Lang, token));
+                token = tokens.Issue(user, EmailTokenPurpose.Verify);
             }
+            // Written in every case, so that the answer costs the same for any address.
+            ApiKit.Audit(db, context, time, "verification_resend", token is null ? null : user!.Id);
+            await db.SaveChangesAsync(context.RequestAborted);
+            if (token is not null && throttle.TryAcquireEmail(normalized))
+                mail.Enqueue(templates.Verify(user!.Email, user.Lang, token));
         }
         return Results.Json(Accepted, statusCode: StatusCodes.Status202Accepted);
     }
@@ -300,13 +340,20 @@ public static class AuthEndpoints
         if (Validation.TryNormalizeEmail(body.Email, out _, out var normalized) && throttle.TryAcquire(normalized))
         {
             var user = await db.Users.FirstOrDefaultAsync(u => u.NormalizedEmail == normalized, context.RequestAborted);
+            string? token = null;
             if (user is not null)
             {
                 await tokens.SupersedeAsync(user.Id, EmailTokenPurpose.Reset, context.RequestAborted);
-                var token = tokens.Issue(user, EmailTokenPurpose.Reset);
-                ApiKit.Audit(db, context, time, "reset_requested", user.Id);
-                await db.SaveChangesAsync(context.RequestAborted);
-                mail.Enqueue(templates.Reset(user.Email, user.Name, user.Lang, token));
+                token = tokens.Issue(user, EmailTokenPurpose.Reset);
+            }
+            // Written in every case, so that the answer costs the same for any address.
+            ApiKit.Audit(db, context, time, "reset_requested", user?.Id);
+            await db.SaveChangesAsync(context.RequestAborted);
+            if (user is not null && throttle.TryAcquireEmail(normalized))
+            {
+                // The name of an unconfirmed account was typed by whoever registered it: not repeated to the address.
+                var name = user.EmailVerifiedAt is null ? null : user.Name;
+                mail.Enqueue(templates.Reset(user.Email, name, user.Lang, token!));
             }
         }
         return Results.Json(Accepted, statusCode: StatusCodes.Status202Accepted);
@@ -329,6 +376,7 @@ public static class AuthEndpoints
             return TokenIssuer.InvalidToken();
 
         var now = time.GetUtcNow().UtcDateTime;
+        var wasVerified = user.EmailVerifiedAt is not null;
         user.PasswordHash = passwords.Hash(body.Password!);
         user.EmailVerifiedAt ??= now; // the link proved that the address is theirs
         user.UpdatedAt = now;
@@ -338,7 +386,7 @@ public static class AuthEndpoints
         await sessions.EndAllAsync(user.Id, null, context.RequestAborted);
         sessions.ClearCookie(context);
         throttle.Reset(user.NormalizedEmail);
-        mail.Enqueue(templates.PasswordChanged(user.Email, user.Name, user.Lang));
+        mail.Enqueue(templates.PasswordChanged(user.Email, wasVerified ? user.Name : null, user.Lang));
         return Results.Ok(new { status = "password_changed" });
     }
 }

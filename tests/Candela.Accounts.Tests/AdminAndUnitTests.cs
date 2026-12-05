@@ -183,7 +183,7 @@ public sealed class UnitTests
         var token = Secrets.NewToken();
         var messages = new[]
         {
-            templates.Verify("a@example.com", "Аня", lang, token),
+            templates.Verify("a@example.com", lang, token),
             templates.AlreadyRegistered("a@example.com", "Аня", lang),
             templates.Reset("a@example.com", "Аня", lang, token),
             templates.PasswordChanged("a@example.com", "Аня", lang),
@@ -192,12 +192,18 @@ public sealed class UnitTests
         Assert.Equal(5, messages.Select(m => m.Kind).Distinct().Count());
         Assert.All(messages, m =>
         {
-            Assert.Contains("Аня", m.Body, StringComparison.Ordinal);
+            // The verification goes to an unconfirmed address: no name typed by whoever registered it.
+            if (m.Kind == EmailTemplates.Kinds.Verify)
+                Assert.DoesNotContain("Аня", m.Body, StringComparison.Ordinal);
+            else
+                Assert.Contains("Аня", m.Body, StringComparison.Ordinal);
             Assert.Equal(lang == "ru", m.Subject.Any(c => c is >= 'а' and <= 'я'));
             Assert.DoesNotContain("candela.example//", m.Body, StringComparison.Ordinal);
         });
         Assert.Contains($"https://candela.example/account/verify/#token={token}", messages[0].Body, StringComparison.Ordinal);
         Assert.Contains($"https://candela.example/account/reset/#token={token}", messages[2].Body, StringComparison.Ordinal);
+        Assert.DoesNotContain("Аня", templates.Reset("a@example.com", null, lang, token).Body, StringComparison.Ordinal);
+        Assert.DoesNotContain("Аня", templates.PasswordChanged("a@example.com", null, lang).Body, StringComparison.Ordinal);
     }
 
     [Fact]
