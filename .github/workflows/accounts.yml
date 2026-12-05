@@ -1,0 +1,60 @@
+# The accounts server (src/Candela.Accounts) and the website together: the server's tests, then the end-to-end test
+# that drives a real Chromium through the site served by the real server (website/tests/e2e). Nothing is deployed.
+name: Accounts
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'src/Candela.Accounts/**'
+      - 'tests/Candela.Accounts.Tests/**'
+      - 'website/**'
+      - 'Directory.Build.props'
+      - 'Directory.Packages.props'
+      - '.github/workflows/accounts.yml'
+  pull_request:
+    paths:
+      - 'src/Candela.Accounts/**'
+      - 'tests/Candela.Accounts.Tests/**'
+      - 'website/**'
+      - '.github/workflows/accounts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow and Playwright
+        run: |
+          python -m pip install --disable-pip-version-check --no-input 'Pillow==11.0.0' 'playwright==1.65.3'
+          python -m playwright install --with-deps chromium
+
+      - name: Check formatting
+        run: dotnet format src/Candela.Accounts/Candela.Accounts.csproj --verify-no-changes
+
+      - name: Server tests
+        run: dotnet test tests/Candela.Accounts.Tests
+
+      - name: Website and server end to end
+        env:
+          CANDELA_E2E_REQUIRED: '1'
+        run: python website/tests/e2e/test_accounts_e2e.py
