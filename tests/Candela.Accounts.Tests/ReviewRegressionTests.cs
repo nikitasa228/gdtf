@@ -94,4 +94,30 @@ public sealed class ReviewRegressionTests(AccountsFactory factory) : IClassFixtu
             Assert.NotEqual(HttpStatusCode.OK, r.Status);
         }
     }
+
+    [Fact]
+    public async Task A_password_change_invalidates_reset_links_asked_for_earlier()
+    {
+        var email = Flows.NewEmail();
+        using var client = await Flows.SignedInAsync(factory, email);
+        Assert.Equal(HttpStatusCode.Accepted, (await client.PostAsync("/api/auth/forgot", new { email })).Status);
+        var token = CapturingEmailSender.TokenOf(await factory.Mail.WaitForAsync(email, EmailTemplates.Kinds.Reset));
+
+        var change = await client.PostAsync("/api/me/password", new { current = Flows.Password, password = "fresh-password-after-scare" });
+        Assert.Equal(HttpStatusCode.NoContent, change.Status);
+
+        var reset = await factory.Client().PostAsync("/api/auth/reset", new { token, password = "the-old-link-strikes-back" });
+        Assert.Equal(HttpStatusCode.BadRequest, reset.Status);
+        Assert.Equal("invalid_token", reset.Error);
+    }
+
+    [Fact]
+    public void Delivery_failures_are_logged_without_the_servers_reply()
+    {
+        var e = new MailKit.Net.Smtp.SmtpCommandException(MailKit.Net.Smtp.SmtpErrorCode.RecipientNotAccepted,
+            MailKit.Net.Smtp.SmtpStatusCode.MailboxUnavailable, "<victim@example.com>: Recipient address rejected");
+        var text = EmailDispatcher.Describe(e);
+        Assert.DoesNotContain("victim", text, StringComparison.Ordinal);
+        Assert.Contains("550", text, StringComparison.Ordinal);
+    }
 }

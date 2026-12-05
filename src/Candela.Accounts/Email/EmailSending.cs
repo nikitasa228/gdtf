@@ -130,20 +130,30 @@ public sealed class EmailDispatcher(EmailQueue queue, IEmailSender sender, ILogg
             catch (Exception e) when (e is ParseException or ArgumentException or FormatException)
             {
                 // The recipient is personal data and the body holds a token: log neither.
-                logger.LogError("A '{Kind}' email cannot be built ({Error}); dropped.", message.Kind, e.Message);
+                logger.LogError("A '{Kind}' email cannot be built ({Error}); dropped.", message.Kind, e.GetType().Name);
             }
             catch (Exception e)
             {
+                // Mail servers often quote the recipient in their replies: only the error's kind goes to the log.
+                var reason = Describe(e);
                 if (attempt >= RetryDelays.Length)
                 {
-                    logger.LogError(e, "Giving up on a '{Kind}' email after {Attempts} attempts.", message.Kind, attempt + 1);
+                    logger.LogError("Giving up on a '{Kind}' email after {Attempts} attempts ({Error}).", message.Kind, attempt + 1, reason);
                     continue;
                 }
-                logger.LogWarning("Sending a '{Kind}' email failed ({Error}); retrying in {Delay}.", message.Kind, e.Message, RetryDelays[attempt]);
+                logger.LogWarning("Sending a '{Kind}' email failed ({Error}); retrying in {Delay}.", message.Kind, reason, RetryDelays[attempt]);
                 _ = RetryLaterAsync(message, attempt + 1, RetryDelays[attempt], stoppingToken);
             }
         }
     }
+
+    /// <summary>A log-safe description of a delivery failure: the exception type and, for SMTP, the status code.</summary>
+    internal static string Describe(Exception e) => e switch
+    {
+        SmtpCommandException smtp => $"{nameof(SmtpCommandException)} {(int)smtp.StatusCode} {smtp.ErrorCode}",
+        SmtpProtocolException => nameof(SmtpProtocolException),
+        _ => e.GetType().Name,
+    };
 
     private async Task RetryLaterAsync(EmailMessage message, int attempt, TimeSpan delay, CancellationToken stoppingToken)
     {

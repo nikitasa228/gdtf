@@ -10,3 +10,4 @@ website/dist/
 *.swp
 .claude/worktrees/
 /data/
+deploy/accounts/.env

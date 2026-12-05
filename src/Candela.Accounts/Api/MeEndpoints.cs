@@ -95,7 +95,7 @@ public static class MeEndpoints
 
     private static async Task<IResult> ChangePasswordAsync(
         HttpContext context, AccountsDbContext db, SessionManager sessions, PasswordService passwords, AccountThrottle throttle,
-        EmailQueue mail, EmailTemplates templates, TimeProvider time)
+        EmailQueue mail, EmailTemplates templates, TokenIssuer tokens, TimeProvider time)
     {
         if (await sessions.AuthenticateAsync(context) is not { } current)
             return Unauthenticated();
@@ -115,6 +115,8 @@ public static class MeEndpoints
         // Every other browser is signed out, and this one gets a new session id.
         await sessions.EndAllAsync(user.Id, current.Session.IdHash, context.RequestAborted);
         await sessions.StartAsync(context, user, current.Session.Persistent);
+        // A reset link asked for before the change must not undo it.
+        await tokens.SupersedeAsync(user.Id, EmailTokenPurpose.Reset, context.RequestAborted);
         mail.Enqueue(templates.PasswordChanged(user.Email, user.Name, user.Lang));
         return Results.NoContent();
     }
