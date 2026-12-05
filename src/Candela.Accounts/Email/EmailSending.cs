@@ -95,16 +95,21 @@ public sealed class OutboxEmailSender(IOptions<AccountsOptions> options, IHostEn
 /// </summary>
 public sealed class EmailQueue
 {
-    private readonly Channel<EmailMessage> _channel =
-        Channel.CreateBounded<EmailMessage>(new BoundedChannelOptions(10_000) { FullMode = BoundedChannelFullMode.DropOldest });
+    private readonly Channel<(EmailMessage Message, int Attempt)> _channel =
+        Channel.CreateBounded<(EmailMessage, int)>(new BoundedChannelOptions(10_000) { FullMode = BoundedChannelFullMode.DropOldest });
 
     /// <summary>Queues a message.</summary>
-    public void Enqueue(EmailMessage message) => _channel.Writer.TryWrite(message);
+    public void Enqueue(EmailMessage message) => _channel.Writer.TryWrite((message, 0));
 
-    internal ChannelReader<EmailMessage> Reader => _channel.Reader;
+    internal void Retry(EmailMessage message, int attempt) => _channel.Writer.TryWrite((message, attempt));
+
+    internal ChannelReader<(EmailMessage Message, int Attempt)> Reader => _channel.Reader;
 }
 
-/// <summary>Sends queued emails in the background, retrying a failed delivery a few times.</summary>
+/// <summary>
+/// Sends queued emails in the background. A failed delivery is queued again after a delay (5 s, 30 s, 2 min) without
+/// holding up the other messages; a message the mail library cannot even build is dropped at once.
+/// </summary>
 public sealed class EmailDispatcher(EmailQueue queue, IEmailSender sender, ILogger<EmailDispatcher> logger) : BackgroundService
 {
     private static readonly TimeSpan[] RetryDelays = [TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(30), TimeSpan.FromMinutes(2)];
@@ -112,31 +117,44 @@ public sealed class EmailDispatcher(EmailQueue queue, IEmailSender sender, ILogg
     /// <inheritdoc />
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        await foreach (var message in queue.Reader.ReadAllAsync(stoppingToken))
+        await foreach (var (message, attempt) in queue.Reader.ReadAllAsync(stoppingToken))
         {
-            for (var attempt = 0; ; attempt++)
+            try
             {
-                try
-                {
-                    await sender.SendAsync(message, stoppingToken);
-                    break;
-                }
-                catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
-                {
-                    return;
-                }
-                catch (Exception e)
-                {
-                    if (attempt >= RetryDelays.Length)
-                    {
-                        // The recipient is personal data and the body holds a token: log neither.
-                        logger.LogError(e, "Giving up on a '{Kind}' email after {Attempts} attempts.", message.Kind, attempt + 1);
-                        break;
-                    }
-                    logger.LogWarning("Sending a '{Kind}' email failed ({Error}); retrying.", message.Kind, e.Message);
-                    await Task.Delay(RetryDelays[attempt], stoppingToken);
-                }
+                await sender.SendAsync(message, stoppingToken);
             }
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+            {
+                return;
+            }
+            catch (Exception e) when (e is ParseException or ArgumentException or FormatException)
+            {
+                // The recipient is personal data and the body holds a token: log neither.
+                logger.LogError("A '{Kind}' email cannot be built ({Error}); dropped.", message.Kind, e.Message);
+            }
+            catch (Exception e)
+            {
+                if (attempt >= RetryDelays.Length)
+                {
+                    logger.LogError(e, "Giving up on a '{Kind}' email after {Attempts} attempts.", message.Kind, attempt + 1);
+                    continue;
+                }
+                logger.LogWarning("Sending a '{Kind}' email failed ({Error}); retrying in {Delay}.", message.Kind, e.Message, RetryDelays[attempt]);
+                _ = RetryLaterAsync(message, attempt + 1, RetryDelays[attempt], stoppingToken);
+            }
+        }
+    }
+
+    private async Task RetryLaterAsync(EmailMessage message, int attempt, TimeSpan delay, CancellationToken stoppingToken)
+    {
+        try
+        {
+            await Task.Delay(delay, stoppingToken);
+            queue.Retry(message, attempt);
+        }
+        catch (OperationCanceledException)
+        {
+            // Shutting down: the message is lost with the rest of the in-memory queue.
         }
     }
 }

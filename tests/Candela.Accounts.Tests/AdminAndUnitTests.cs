@@ -235,6 +235,57 @@ public sealed class UnitTests
         Assert.Equal(0, await factory.DbAsync(db => db.EmailTokens.CountAsync()));
     }
 
+    [Theory]
+    [InlineData("user@example.com")]
+    [InlineData("first.last+tag@sub.example.co.uk")]
+    [InlineData("имя@пример.рф")]
+    public void Every_valid_address_can_be_mailed(string address)
+    {
+        Assert.True(Validation.TryNormalizeEmail(address, out var email, out _));
+        var mime = Mime.Build(new EmailMessage(email, "s", "b", "verify"), "Candela <no-reply@candela.example>");
+        Assert.Single(mime.To.Mailboxes);
+    }
+
+    [Fact]
+    public async Task A_failing_email_does_not_hold_up_the_others()
+    {
+        var queue = new EmailQueue();
+        var sender = new FlakySender();
+        var services = new ServiceCollection().AddLogging().BuildServiceProvider();
+        using var dispatcher = new EmailDispatcher(queue, sender,
+            services.GetRequiredService<Microsoft.Extensions.Logging.ILogger<EmailDispatcher>>());
+        await dispatcher.StartAsync(CancellationToken.None);
+        queue.Enqueue(new EmailMessage("bad@example.com", "s", "b", "verify"));
+        queue.Enqueue(new EmailMessage("down@example.com", "s", "b", "verify"));
+        queue.Enqueue(new EmailMessage("good@example.com", "s", "b", "verify"));
+        var deadline = DateTime.UtcNow.AddSeconds(5);
+        while (!sender.Sent.Contains("good@example.com") && DateTime.UtcNow < deadline)
+            await Task.Delay(10);
+        Assert.Contains("good@example.com", sender.Sent);
+        Assert.Equal(1, sender.Attempts("bad@example.com"));
+        await dispatcher.StopAsync(CancellationToken.None);
+    }
+
+    private sealed class FlakySender : IEmailSender
+    {
+        private readonly System.Collections.Concurrent.ConcurrentQueue<string> _tries = new();
+
+        public System.Collections.Concurrent.ConcurrentBag<string> Sent { get; } = [];
+
+        public int Attempts(string to) => _tries.Count(t => t == to);
+
+        public Task SendAsync(EmailMessage message, CancellationToken cancellationToken)
+        {
+            _tries.Enqueue(message.To);
+            return message.To switch
+            {
+                "bad@example.com" => throw new ArgumentException("cannot build"),
+                "down@example.com" => throw new IOException("server down"),
+                _ => Task.Run(() => Sent.Add(message.To), cancellationToken),
+            };
+        }
+    }
+
     [Fact]
     public void Relative_paths_start_at_the_repository_root_or_the_base_directory()
     {

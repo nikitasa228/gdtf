@@ -32,14 +32,25 @@ public sealed class SessionManager(AccountsDbContext db, TimeProvider time, IOpt
             var now = time.GetUtcNow().UtcDateTime;
             if (session?.User is not null && session.ExpiresAt > now)
             {
+                var alive = true;
                 if (now - session.LastSeenAt >= RefreshInterval)
                 {
                     session.LastSeenAt = now;
                     session.ExpiresAt = now + Lifetime(session.Persistent);
-                    await db.SaveChangesAsync(context.RequestAborted);
-                    SetCookie(context, cookie!, session);
+                    try
+                    {
+                        await db.SaveChangesAsync(context.RequestAborted);
+                        SetCookie(context, cookie!, session);
+                    }
+                    catch (DbUpdateConcurrencyException)
+                    {
+                        // Ended by a parallel request (sign-out, password change) in the meantime.
+                        db.Entry(session).State = EntityState.Detached;
+                        alive = false;
+                    }
                 }
-                result = (session.User, session);
+                if (alive)
+                    result = (session.User, session);
             }
             else if (session is not null)
             {
