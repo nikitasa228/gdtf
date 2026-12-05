@@ -261,7 +261,7 @@
           <h2 id="plan-h"><span lang="ru">Тариф</span><span lang="en">Plan</span></h2>
           <div class="plan-now"><b data-user="plan"></b><span class="small" data-user="billing"></span></div>
           <p class="small"><span lang="ru">Оплата пока не открыта, поэтому действует Free. Пока идёт превью, в программе доступны все функции.</span><span lang="en">Payments are not open yet, so Free is active. During the preview every feature of the program is available.</span></p>
-          <h3 class="subtitle"><span lang="ru">Очередь</span><span lang="en">Waiting list</span></h3>
+          <h3><span lang="ru">Очередь</span><span lang="en">Waiting list</span></h3>
           <ul class="waitlist" data-waitlist></ul>
           <p class="small" data-waitlist-empty><span lang="ru">Вы не стоите в очереди ни на один тариф.</span><span lang="en">You are not on the waiting list for any plan.</span></p>
           <div><a class="btn btn-secondary" href="{{root}}pricing/"><span lang="ru">Выбрать тариф</span><span lang="en">Choose a plan</span></a></div>
@@ -356,3 +356,6 @@
 </section>
 <!--/if:accounts-->
 </main>
+<!--if:accounts-->
+{{plans:json}}
+<!--/if:accounts-->

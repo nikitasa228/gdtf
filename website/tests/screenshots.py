@@ -91,8 +91,15 @@ def main(argv: list[str] | None = None) -> int:
                         page.context.clear_cookies()
                     page.goto(base + path + ("&" if "?" in path else "?") + f"lang={lang}")
                     page.wait_for_load_state("networkidle")
-                    if not args.viewport_only:  # let the reveal-on-scroll finish everywhere
-                        page.evaluate("document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'))")
+                    if not args.viewport_only:  # load the lazy pictures and let the reveal-on-scroll finish
+                        page.evaluate(
+                            "async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) {"
+                            " window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); }"
+                            " window.scrollTo(0, 0);"
+                            " document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'));"
+                            " await Promise.all(Array.from(document.images).map(i => i.complete ? 0 :"
+                            " new Promise(r => { i.onload = i.onerror = r; }))); }"
+                        )
                     page.wait_for_timeout(400)
                     target = out / f"{name}-{width}-{lang}{'-dark' if args.dark else ''}.png"
                     page.screenshot(path=str(target), full_page=not args.viewport_only)
