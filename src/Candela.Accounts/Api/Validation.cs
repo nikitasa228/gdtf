@@ -12,7 +12,7 @@ public static class Validation
     /// <summary>
     /// Normalises an email address (trimmed; the lower-case form is the unique key) and checks that it is a plausible
     /// single mailbox: at most 254 characters, one '@', a local part of at most 64 characters, a dotted domain,
-    /// no spaces, control characters, quotes or angle brackets.
+    /// no spaces, control characters, quotes or angle brackets, and no non-ASCII letter that lower-cases to ASCII.
     /// </summary>
     public static bool TryNormalizeEmail(string? input, out string email, out string normalized)
     {
@@ -28,6 +28,10 @@ public static class Validation
         foreach (var c in e)
         {
             if (char.IsWhiteSpace(c) || char.IsControl(c) || c is '"' or '<' or '>' or '(' or ')' or ',' or ';' or ':' or '\\' or '[' or ']')
+                return false;
+            // A non-ASCII letter whose lower case is ASCII (such as the Kelvin sign, U+212A → k) would make a second spelling
+            // of another mailbox's key: the account of one would send its emails to the other.
+            if (!char.IsAscii(c) && char.IsAscii(char.ToLowerInvariant(c)))
                 return false;
         }
         var local = e[..at];

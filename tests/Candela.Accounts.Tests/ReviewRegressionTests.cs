@@ -120,4 +120,20 @@ public sealed class ReviewRegressionTests(AccountsFactory factory) : IClassFixtu
         Assert.DoesNotContain("victim", text, StringComparison.Ordinal);
         Assert.Contains("550", text, StringComparison.Ordinal);
     }
+
+    [Fact]
+    public async Task A_lookalike_spelling_cannot_take_the_key_of_another_address()
+    {
+        // "\u212A" is the Kelvin sign, which lower-cases to the ASCII "k": both spellings would share one account.
+        var real = $"ken-{Guid.NewGuid():N}@example.com";
+        var lookalike = "\u212A" + real[1..];
+        using var attacker = factory.Client("198.51.100.68");
+        var r = await attacker.PostAsync("/api/auth/register", Flows.Registration(lookalike));
+        Assert.Equal(HttpStatusCode.BadRequest, r.Status);
+        Assert.Equal("invalid_email", r.Error);
+
+        // Non-ASCII addresses that are their own key stay allowed.
+        using var client = factory.Client();
+        Assert.Equal(HttpStatusCode.Accepted, (await client.PostAsync("/api/auth/register", Flows.Registration($"анна-{Guid.NewGuid():N}@example.com"))).Status);
+    }
 }
