@@ -106,7 +106,7 @@ img { max-width: 100%; height: auto; display: block; }
 [hidden] { display: none !important; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: .18em; }
-h1, h2, h3, h4 { font-family: var(--font); margin: 0; font-weight: 700; color: var(--text); }
+h1, h2, h3, h4 { font-family: var(--font); margin: 0; font-weight: 700; color: var(--text); overflow-wrap: break-word; hyphens: auto; }
 p { margin: 0; }
 button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
 code, kbd, samp, pre { font-family: var(--mono); font-size: .9em; letter-spacing: 0; }
@@ -455,7 +455,7 @@ html[lang="ru"] [lang="en"]:not(html), html[lang="en"] [lang="ru"]:not(html) { d
 
 /* ---- Utility pages: page head ------------------------------------------------------------------------------------ */
 .page-head { padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(32px, 4vw, 48px); }
-.page-head .display { font-size: clamp(44px, 7vw, 96px); }
+.page-head .display { font-size: clamp(30px, 7vw, 96px); }
 
 /* ---- Pricing ---------------------------------------------------------------------------------------------------- */
 .billing { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 36px; }
@@ -641,8 +641,8 @@ pre.code {
 .prose ul { padding-left: 22px; margin: 10px 0; }
 .prose li + li { margin-top: 6px; }
 .prose strong { color: var(--text); }
-.prose table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
-.prose th, .prose td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+.prose table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+.prose th, .prose td { overflow-wrap: anywhere; hyphens: auto; text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
 .prose th { color: var(--text); font-weight: 600; }
 .prose td { color: var(--text-2); }
 .table-scroll { overflow-x: auto; }
