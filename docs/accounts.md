@@ -70,9 +70,17 @@ not check licences: accounts exist on the website only, and downloading the free
 ### Запуск на своём компьютере
 
 ```bash
-python3 website/build.py                          # сайт → website/dist (нужен Pillow)
+python3 website/build.py --api                    # сайт с формами аккаунта → website/dist (нужен Pillow)
 dotnet run --project src/Candela.Accounts         # http://localhost:5080
+dotnet test tests/Candela.Accounts.Tests          # ~10 с
+python3 website/tests/e2e/test_accounts_e2e.py    # сайт + этот сервер в Chromium (Playwright), ~1 мин
 ```
+
+Без `--api` сайт собирается без аккаунтов (как копия на GitHub Pages): вместо форм — сообщение «аккаунты — на
+основном сайте». Сквозной тест сам собирает сайт и сервер, запускает его в режиме разработки с SQLite во временной
+папке и проходит в браузере весь путь: тарифы → Pro за год → регистрация → письмо из outbox → подтверждение → вход →
+кабинет (Free и очередь на Pro) → имя и язык → пароль → выход → сброс пароля по ссылке из письма → вход → выгрузка →
+удаление; на каждой странице проверяет ошибки консоли и нарушения CSP.
 
 В режиме разработки писем никто не отправляет: они ложатся в `data/outbox/*.eml` (в корне репозитория), а ссылки из
 них сервер пишет в журнал — по ним можно закончить регистрацию. Относительные пути считаются от корня репозитория
@@ -98,7 +106,7 @@ docker compose up -d --build
 docker compose logs -f accounts
 ```
 
-Образ (`src/Candela.Accounts/Dockerfile`) собирает сайт (`website/build.py` с `--base-url https://<домен>/` и
+Образ (`src/Candela.Accounts/Dockerfile`) собирает сайт (`website/build.py --api --base-url https://<домен>/` и
 проверкой `check.py`) и сервер, запускается не от root, данные — в томе `accounts-data` (`/data`), проверка
 здоровья — `candela-accounts healthcheck`. Caddy сам получает и продлевает сертификат. Команды владельца:
 `docker compose exec accounts candela-accounts admin waitlist --csv`. Обновление: `git pull && docker compose up -d
@@ -285,10 +293,18 @@ Pages the emails link to (the site provides them; paths configurable): `/account
 ### Running locally
 
 ```bash
-python3 website/build.py                          # the site → website/dist (needs Pillow)
+python3 website/build.py --api                    # the site with account forms → website/dist (needs Pillow)
 dotnet run --project src/Candela.Accounts         # http://localhost:5080, Development
 dotnet test tests/Candela.Accounts.Tests          # ~10 s
+python3 website/tests/e2e/test_accounts_e2e.py    # the site + this server in Chromium (Playwright), ~1 min
 ```
+
+Without `--api` the site is built without accounts (like the GitHub Pages copy): an "accounts live on the main site"
+notice instead of forms. The end-to-end test builds the site and the server itself, runs the server in Development
+with SQLite in a temporary folder and walks the whole journey in a browser: pricing → Pro yearly → sign-up → email
+from the outbox → confirmation → sign-in → dashboard (Free, Pro on the waiting list) → name and language → password →
+sign-out → reset by the emailed link → sign-in → export → deletion; every page is checked for console errors and CSP
+violations.
 
 Development sends no email: messages land in `data/outbox/*.eml` (repository root) and the server logs their links,
 so a sign-up can be finished by following the link from the log. Admin commands use the same configuration:
@@ -311,7 +327,7 @@ docker compose up -d --build
 docker compose logs -f accounts
 ```
 
-`src/Candela.Accounts/Dockerfile` is multi-stage: it builds the site (`website/build.py --base-url
+`src/Candela.Accounts/Dockerfile` is multi-stage: it builds the site (`website/build.py --api --base-url
 https://<domain>/`, then `check.py`), publishes the server, and runs it on the ASP.NET Core runtime image as the
 non-root `app` user with the data volume at `/data` and `HEALTHCHECK candela-accounts healthcheck`. Caddy
 (`deploy/accounts/Caddyfile`) obtains and renews the certificate and proxies to the server; the server trusts

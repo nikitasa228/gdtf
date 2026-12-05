@@ -10,6 +10,35 @@
   protocols (Art-Net, sACN, OSC, PSN, EntTec), smoke/fire simulation, Windows installer are in place. What remains is
   listed as work packages in [AUDIT-PLAN.md](AUDIT-PLAN.md).
 
+## Website and accounts (December 2026)
+The product website now has accounts and plans. What exists:
+- **Site** (`website/`, see [website/README.md](../website/README.md)): home, pricing (Free / Pro / Studio, monthly or
+  yearly with 20 % off), download, sign up / sign in / password reset / dashboard, privacy, terms, imprint, 404; RU/EN,
+  light/dark, strict CSP. Prices and plan features live only in `website/plans.json`.
+- **Accounts server** `src/Candela.Accounts` (`candela-accounts`, ASP.NET Core 8 + SQLite, see
+  [accounts.md](accounts.md)): serves the site and `/api` from one origin; registration with email confirmation,
+  sessions, CSRF, password change/reset, plan choice, data export and deletion, admin commands, Docker image +
+  `deploy/accounts/docker-compose.yml` with Caddy for HTTPS.
+- **No payments yet:** choosing Pro or Studio puts the account on that plan's waiting list (`admin waitlist --csv`
+  lists it); everyone stays on Free. The desktop program does not check licences.
+- **Tests:** `dotnet test tests/Candela.Accounts.Tests`; `website/tests/test_site.py` and `test_browser.py` (mock API);
+  `website/tests/e2e/test_accounts_e2e.py` drives Chromium through the whole journey against the real server
+  (`.github/workflows/accounts.yml` runs the server tests and this one in CI).
+
+**What the owner must do before accounts go live:**
+1. Fill every field of `website/legal.json` (operator, address, email, authority, hosting, mail provider, retention,
+   dates) and have a lawyer read the privacy policy and terms; `python3 website/check.py --require-legal` must pass.
+2. Buy a domain and a small Linux VPS with Docker and the compose plugin, point the domain's A/AAAA
+   records at it, open ports 80 and 443.
+3. Choose an SMTP service (any transactional mail provider), set SPF and DKIM for the domain.
+4. On the VPS: `cd deploy/accounts && cp .env.example .env`, fill `CANDELA_DOMAIN`, `MAIL_FROM`, `SMTP_*`, then
+   `docker compose up -d --build` (Caddy obtains the certificate). Check `https://<domain>/api/health`, register a test
+   account, and set up backups (`admin backup`, accounts.md → Backups).
+5. Optionally set the repository variable `CANDELA_MAIN_SITE_URL` so the GitHub Pages copy sends Sign in and the plan
+   buttons to the main site.
+6. Later: choose a payment provider (Paddle, Stripe, ЮKassa…), implement `IPaymentProvider` and its webhook, set
+   `"paymentsEnabled": true` in `plans.json` (accounts.md → Enabling payments later), and email the waiting list.
+
 ## Open work, in suggested order
 Work packages from the requirements audit (each has evidence, scope and acceptance criteria in AUDIT-PLAN.md):
 1. **WP-06 light occlusion** (P1): MVRs with `CastShadow=false` (all of Фокина) let light pass through floors, walls

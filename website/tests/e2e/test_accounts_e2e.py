@@ -644,6 +644,10 @@ def take_screenshots(out: Path, lang: str = "ru") -> list[Path]:
                     page.locator('[data-dash-state="ready"]').wait_for()
                 if action:
                     action(page)
+                if name.startswith("pricing"):
+                    # The plan cards, not the headline: the billing switch just under the sticky navigation.
+                    page.evaluate("() => window.scrollTo(0, document.querySelector('[data-billing-switch]')"
+                                  ".getBoundingClientRect().top + window.scrollY - 130)")
                 page.wait_for_timeout(400)
                 target = out / f"site-{name}-{label}-{lang}.png"
                 page.screenshot(path=str(target), full_page=False)

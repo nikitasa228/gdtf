@@ -8,6 +8,16 @@
 [pricing on a phone](screenshots/pricing-phone-en.jpg) · [регистрация на телефоне, тёмная тема](screenshots/signup-phone-dark-ru.jpg) ·
 [account dashboard](screenshots/dashboard-desktop-en.jpg)
 
+С настоящим сервером аккаунтов · Served by the real accounts server (`tests/e2e/test_accounts_e2e.py --screenshots`):
+
+| | |
+|---|---|
+| ![Главная, 1440 px](../docs/images/site-home-desktop-ru.png) | ![Тарифы за год, 1440 px](../docs/images/site-pricing-yearly-desktop-ru.png) |
+| ![Регистрация с выбранным Pro за год, 1440 px](../docs/images/site-signup-desktop-ru.png) | ![Личный кабинет: Free и очередь на Pro, 1440 px](../docs/images/site-dashboard-desktop-ru.png) |
+
+Телефон, 390 px · Phone, 390 px: [тарифы](../docs/images/site-pricing-monthly-phone-ru.png) ·
+[кабинет](../docs/images/site-dashboard-phone-ru.png)
+
 ---
 
 ## Русский
@@ -34,6 +44,7 @@
 | `tests/test_browser.py` | Тесты в браузере (Playwright): весь путь аккаунта, ошибки, языки, ширина телефона. Без Playwright пропускаются. |
 | `tests/mock_api.py` | Сервер-заглушка аккаунтов в памяти — по тому же контракту, что настоящий. |
 | `tests/screenshots.py` | Снимки всех страниц (1440 и 390 px, RU/EN, светлая/тёмная тема). |
+| `tests/e2e/test_accounts_e2e.py` | Сквозной тест: сайт и **настоящий** сервер аккаунтов (`src/Candela.Accounts`) в Chromium — от тарифов до удаления аккаунта, письма из outbox, CSP и ошибки консоли на каждой странице. Нужен .NET 8 SDK. |
 | `screenshots/` | Несколько снимков для этого файла. |
 
 ### Собрать и посмотреть
@@ -106,8 +117,9 @@ python3 website/tests/test_site.py          # тесты скриптов
   совпадает с почтой или из списка частых), `name_required`, `terms_required`, `invalid_credentials`,
   `email_not_verified`, `invalid_token`, `expired_token`, `rate_limited` (`429` с `Retry-After`), `csrf`,
   `unauthenticated`; сбой сети и 5xx — общее сообщение.
-* **Ссылки в письмах** сервер строит так: `<сайт>/account/verify/?token=<токен>` (подтверждение почты, 48 часов) и
-  `<сайт>/account/reset/?token=<токен>` (сброс пароля, 1 час). Страница убирает токен из адресной строки сразу после
+* **Ссылки в письмах** сервер строит так: `<сайт>/account/verify/#token=<токен>` (подтверждение почты, 48 часов) и
+  `<сайт>/account/reset/#token=<токен>` (сброс пароля, 1 час); токен во фрагменте не попадает ни в журналы сервера,
+  ни в Referer (страница понимает и `?token=`). Страница убирает токен из адресной строки сразу после
   чтения; страницы аккаунта не индексируются и отдают `Referrer-Policy: no-referrer` через meta.
 * Страницы аккаунта: `/account/` (кабинет; без входа — форма входа), `/account/signin/` (`?next=` — куда вернуть,
   только локальный путь; `?plan=pro|studio&billing=…` — после входа записать в очередь), `/account/signup/`
@@ -163,10 +175,20 @@ python3 website/tests/screenshots.py --out /tmp/shots --dark --only pricing sign
 `CANDELA_SITE_URL` — адрес этой копии; `CANDELA_MAIN_SITE_URL` — адрес основного сайта с аккаунтами (тогда «Войти» и
 кнопки тарифов ведут туда).
 
-**Основной сайт с аккаунтами.** `python3 website/build.py --api --base-url https://ваш.адрес/`, затем сервер
-аккаунтов раздаёт `dist/` как статические файлы (папка → `index.html`) и сам отвечает на `/api/…`. Рекомендуемая
-CSP, которую сайт выдерживает: `default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self';
-connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`.
+**Основной сайт с аккаунтами** — сервер `candela-accounts` ([docs/accounts.md](../docs/accounts.md)): его
+Docker-образ сам собирает сайт (`build.py --api --base-url https://ваш.адрес/`), раздаёт `dist/` (чистые адреса:
+папка → `index.html`, `/pricing` → `pricing/index.html`; чего нет — `404.html` с кодом 404) и отвечает на `/api/…`.
+Страницам он отдаёт строгую CSP: `default-src 'self'; script-src 'self' 'sha256-…'; style-src 'self'; font-src
+'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';
+frame-ancestors 'none'`. Сквозной тест проверяет, что ни одна страница её не нарушает:
+
+```bash
+PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 website/tests/e2e/test_accounts_e2e.py     # ~1 мин с dotnet build
+python3 website/tests/e2e/test_accounts_e2e.py --screenshots docs/images                    # снимки site-*.png
+```
+
+Страница 404 ставит `<base href>` на корень сайта (путь из `--base-url`, в сборке `--api` без него — `/`), чтобы её
+ссылки работали на любой глубине; `check.py` разрешает `<base>` только ей.
 
 ### Как устроены страницы
 
@@ -207,6 +229,7 @@ On GitHub Pages: <https://nikitasa228.github.io/gdtf/>.
 | `tests/test_browser.py` | Browser tests (Playwright): the whole account journey, errors, languages, phone width. Skipped without Playwright. |
 | `tests/mock_api.py` | An in-memory stand-in for the accounts server, with the same contract as the real one. |
 | `tests/screenshots.py` | Screenshots of every page (1440 and 390 px, RU/EN, light/dark). |
+| `tests/e2e/test_accounts_e2e.py` | End to end: the site with the **real** accounts server (`src/Candela.Accounts`) in Chromium, from pricing to account deletion, emails read from the outbox, CSP and console errors checked on every page. Needs the .NET 8 SDK. |
 | `screenshots/` | A few screenshots for this file. |
 
 ### Build and preview
@@ -279,8 +302,9 @@ the same origin. Bodies are JSON; errors are `{"error": "<code>"}`.
   to the email or a common one), `name_required`, `terms_required`, `invalid_credentials`, `email_not_verified`,
   `invalid_token`, `expired_token`, `rate_limited` (`429` with `Retry-After`), `csrf`, `unauthenticated`; network
   failures and 5xx get a general message.
-* **Email links** the server builds: `<site>/account/verify/?token=<token>` (email confirmation, 48 hours) and
-  `<site>/account/reset/?token=<token>` (password reset, 1 hour). The page removes the token from the address bar as
+* **Email links** the server builds: `<site>/account/verify/#token=<token>` (email confirmation, 48 hours) and
+  `<site>/account/reset/#token=<token>` (password reset, 1 hour); a token in the fragment reaches neither server logs
+  nor the Referer header (the page also accepts `?token=`). The page removes the token from the address bar as
   soon as it reads it; account pages are not indexed and set `no-referrer` through a meta tag.
 * Account pages: `/account/` (dashboard; signed out it shows sign-in), `/account/signin/` (`?next=` where to return,
   local paths only; `?plan=pro|studio&billing=…` joins the waiting list after sign-in), `/account/signup/`
@@ -336,10 +360,20 @@ The Download button goes to `releases/tag/v<version>` (a pre-release) or `releas
 `CANDELA_SITE_URL`, this copy's address; `CANDELA_MAIN_SITE_URL`, the main site with accounts (Sign in and the plan
 buttons then lead there).
 
-**The main site with accounts.** `python3 website/build.py --api --base-url https://your.address/`; the accounts
-server then serves `dist/` as static files (a folder → its `index.html`) and answers `/api/…` itself. A strict CSP the
-site works under: `default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self';
-frame-ancestors 'none'; base-uri 'self'; form-action 'self'`.
+**The main site with accounts** is the `candela-accounts` server ([docs/accounts.md](../docs/accounts.md)). Its
+Docker image builds the site itself (`build.py --api --base-url https://your.address/`), serves `dist/` (clean URLs:
+a folder → its `index.html`, `/pricing` → `pricing/index.html`; anything missing → `404.html` with status 404) and
+answers `/api/…`. Pages get a strict CSP: `default-src 'self'; script-src 'self' 'sha256-…'; style-src 'self';
+font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';
+frame-ancestors 'none'`. The end-to-end test confirms no page breaks it:
+
+```bash
+PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 website/tests/e2e/test_accounts_e2e.py     # ~1 min with dotnet build
+python3 website/tests/e2e/test_accounts_e2e.py --screenshots docs/images                    # site-*.png screenshots
+```
+
+The 404 page sets a `<base href>` of the site root (the path of `--base-url`; `/` in an `--api` build without it) so
+its links work at any depth; `check.py` allows `<base>` on that page only.
 
 ### How the pages work
 
