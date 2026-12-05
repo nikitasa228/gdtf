@@ -468,7 +468,10 @@ html[lang="ru"] [lang="en"]:not(html), html[lang="en"] [lang="ru"]:not(html) { d
 .plan-features { list-style: none; padding: 20px 0 0; margin: 0; border-top: 1px solid var(--line-soft); display: grid; gap: 12px; }
 .plan-features li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15px; line-height: 1.4; }
 .plan-features svg, .cmp svg { width: 18px; height: 18px; margin-top: 1px; color: var(--link); }
-.plan .btn { margin-top: auto; }
+.plans:not([data-billing="yearly"]) [data-when="yearly"], .plans[data-billing="yearly"] [data-when="monthly"] { display: none; }
+.plan .btn { margin-top: 4px; }
+.plan .btn[aria-disabled="true"] { opacity: 1; cursor: default; background: var(--surface-2); color: var(--text-2); border-color: transparent; }
+.plan .btn[aria-busy="true"] { opacity: .7; }
 .plan-status { font-size: 14px; color: var(--ok); text-align: center; min-height: 1.4em; }
 .plan-status.err { color: var(--danger); }
 .cmp-wrap { margin-top: 24px; }

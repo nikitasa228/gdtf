@@ -1,0 +1,358 @@
+<!--page
+{
+  "nav": "account",
+  "sticky_nav": true,
+  "noindex": true,
+  "views": {
+    "dashboard": {"out": "account/index.html", "title": {"ru": "Аккаунт — Candela", "en": "Account — Candela"}},
+    "signin": {"out": "account/signin/index.html", "title": {"ru": "Вход — Candela", "en": "Sign in — Candela"}},
+    "signup": {"out": "account/signup/index.html", "title": {"ru": "Создать аккаунт — Candela", "en": "Create an account — Candela"}},
+    "forgot": {"out": "account/forgot/index.html", "title": {"ru": "Восстановление пароля — Candela", "en": "Reset your password — Candela"}},
+    "reset": {"out": "account/reset/index.html", "title": {"ru": "Новый пароль — Candela", "en": "New password — Candela"}},
+    "verify": {"out": "account/verify/index.html", "title": {"ru": "Подтверждение почты — Candela", "en": "Confirm your email — Candela"}}
+  },
+  "description": {
+    "ru": "Аккаунт Candela: тариф, очередь на оплату, профиль, пароль, выгрузка и удаление данных.",
+    "en": "Your Candela account: plan, waiting list, profile, password, data export and deletion."
+  }
+}
+-->
+<main id="main" class="account" data-initial-view="{{view}}">
+<!--if:!accounts-->
+<section class="auth" aria-labelledby="off-title">
+  <div class="auth-card">
+    <div class="status-panel">
+      <span class="status-icon mail">{{icon:person}}</span>
+      <h1 class="title" id="off-title"><span lang="ru">Аккаунты — на основном сайте.</span><span lang="en">Accounts live on the main site.</span></h1>
+<!--if:site_url-->
+      <p class="body-l"><span lang="ru">Эта копия сайта работает без сервера, поэтому войти здесь нельзя. Регистрация, вход и очередь на тарифы — на основном сайте Candela.</span><span lang="en">This copy of the site runs without a server, so you cannot sign in here. Sign-up, sign-in and the plan waiting list are on the main Candela site.</span></p>
+      <div class="actions"><a class="btn btn-primary btn-l" href="{{site_url}}account/{{view_path}}"><span lang="ru">Перейти на основной сайт</span><span lang="en">Go to the main site</span></a></div>
+<!--/if:site_url-->
+<!--if:!site_url-->
+      <p class="body-l"><span lang="ru">Эта копия сайта работает без сервера, поэтому войти здесь нельзя. Аккаунты и очередь на тарифы откроются на основном сайте Candela.</span><span lang="en">This copy of the site runs without a server, so you cannot sign in here. Accounts and the plan waiting list open on the main Candela site.</span></p>
+<!--/if:!site_url-->
+      <p class="small"><span lang="ru">Скачать программу можно и без аккаунта: </span><span lang="en">You can download the program without an account: </span><a href="{{root}}download/"><span lang="ru">страница загрузки</span><span lang="en">download page</span></a>.</p>
+    </div>
+  </div>
+</section>
+<!--/if:!accounts-->
+<!--if:accounts-->
+<noscript>
+  <div class="wrap-narrow gap-top-l"><div class="notice error">{{icon:alert}}<p><span lang="ru">Для входа и регистрации нужен JavaScript. Включите его в браузере и обновите страницу.</span><span lang="en">Signing in and signing up need JavaScript. Turn it on in your browser and reload the page.</span></p></div></div>
+</noscript>
+
+<!-- Sign in -->
+<section class="auth" data-view="signin" hidden aria-labelledby="signin-title">
+  <div class="auth-card">
+    <h1 class="title" id="signin-title"><span lang="ru">Войдите в Candela.</span><span lang="en">Sign in to Candela.</span></h1>
+    <p class="body-l"><span lang="ru">Тариф, очередь на оплату и ваши данные.</span><span lang="en">Your plan, waiting list and data.</span></p>
+    <form class="form" data-form="signin" novalidate>
+      <fieldset disabled data-ready>
+        <div class="notice error" data-form-error hidden role="alert" tabindex="-1">{{icon:alert}}<div data-msg></div></div>
+        <div class="field">
+          <label for="signin-email"><span lang="ru">Электронная почта</span><span lang="en">Email</span></label>
+          <input class="input" id="signin-email" name="email" type="email" autocomplete="username" inputmode="email" required spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="signin-password"><span lang="ru">Пароль</span><span lang="en">Password</span></label>
+          <div class="input-wrap">
+            <input class="input" id="signin-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="reveal-pw" type="button" data-reveal="signin-password" aria-pressed="false"><span lang="ru">Показать</span><span lang="en">Show</span></button>
+          </div>
+        </div>
+        <div class="row-between">
+          <label class="check"><input type="checkbox" name="remember" checked><span><span lang="ru">Запомнить меня</span><span lang="en">Remember me</span></span></label>
+          <a href="{{root}}account/forgot/" class="small" data-carry-email><span lang="ru">Забыли пароль?</span><span lang="en">Forgot password?</span></a>
+        </div>
+        <button class="btn btn-primary btn-l btn-block" type="submit"><span lang="ru">Войти</span><span lang="en">Sign in</span></button>
+      </fieldset>
+    </form>
+    <p class="alt-action"><span lang="ru">Нет аккаунта? </span><span lang="en">No account yet? </span><a href="{{root}}account/signup/" data-carry-query><span lang="ru">Создайте его</span><span lang="en">Create one</span></a></p>
+  </div>
+</section>
+
+<!-- Sign up -->
+<section class="auth" data-view="signup" hidden aria-labelledby="signup-title">
+  <div class="auth-card" data-step="form">
+    <h1 class="title" id="signup-title"><span lang="ru">Создайте аккаунт.</span><span lang="en">Create your account.</span></h1>
+    <p class="body-l"><span lang="ru">Для тарифов и очереди на оплату. Сама программа работает и без аккаунта.</span><span lang="en">For plans and the payment waiting list. The program itself works without one.</span></p>
+    <form class="form" data-form="signup" novalidate>
+      <fieldset disabled data-ready>
+        <div class="notice error" data-form-error hidden role="alert" tabindex="-1">{{icon:alert}}<div data-msg></div></div>
+        <div class="field">
+          <span class="label" id="signup-plan-label"><span lang="ru">Тариф</span><span lang="en">Plan</span></span>
+          <div class="plan-pick" role="radiogroup" aria-labelledby="signup-plan-label" data-plan-pick>{{plans:pick}}</div>
+          <div class="segmented" role="radiogroup" aria-label="Период оплаты" data-en-aria-label="Billing period" data-billing-switch data-signup-billing hidden>
+            <button type="button" role="radio" aria-checked="true" data-billing="monthly"><span lang="ru">Помесячно</span><span lang="en">Monthly</span></button>
+            <button type="button" role="radio" aria-checked="false" data-billing="yearly"><span lang="ru">За год</span><span lang="en">Yearly</span> <span class="save">−{{discount}}&nbsp;%</span></button>
+          </div>
+          <p class="hint" data-plan-hint></p>
+        </div>
+        <div class="field">
+          <label for="signup-name"><span lang="ru">Имя</span><span lang="en">Name</span></label>
+          <input class="input" id="signup-name" name="name" type="text" autocomplete="name" required maxlength="100">
+          <p class="field-error" data-field-error="name" hidden></p>
+        </div>
+        <div class="field">
+          <label for="signup-email"><span lang="ru">Электронная почта</span><span lang="en">Email</span></label>
+          <input class="input" id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" required spellcheck="false" maxlength="254">
+          <p class="field-error" data-field-error="email" hidden></p>
+        </div>
+        <div class="field">
+          <label for="signup-password"><span lang="ru">Пароль</span><span lang="en">Password</span></label>
+          <div class="input-wrap">
+            <input class="input" id="signup-password" name="password" type="password" autocomplete="new-password" required aria-describedby="signup-rules" data-password-rules="signup-rules" data-email-field="signup-email">
+            <button class="reveal-pw" type="button" data-reveal="signup-password" aria-pressed="false"><span lang="ru">Показать</span><span lang="en">Show</span></button>
+          </div>
+          {{password_rules:signup-rules}}
+          <p class="field-error" data-field-error="password" hidden></p>
+        </div>
+        <label class="check"><input type="checkbox" name="acceptTerms" required><span><span lang="ru">Я принимаю </span><span lang="en">I accept the </span><a href="{{root}}terms/" target="_blank" rel="noopener"><span lang="ru">условия использования</span><span lang="en">terms of use</span></a><span lang="ru"> и </span><span lang="en"> and the </span><a href="{{root}}privacy/" target="_blank" rel="noopener"><span lang="ru">политику конфиденциальности</span><span lang="en">privacy policy</span></a>.</span></label>
+        <p class="field-error" data-field-error="acceptTerms" hidden></p>
+        <button class="btn btn-primary btn-l btn-block" type="submit"><span lang="ru">Создать аккаунт</span><span lang="en">Create account</span></button>
+      </fieldset>
+    </form>
+    <p class="alt-action"><span lang="ru">Уже есть аккаунт? </span><span lang="en">Already have an account? </span><a href="{{root}}account/signin/" data-carry-query><span lang="ru">Войдите</span><span lang="en">Sign in</span></a></p>
+  </div>
+  <div class="auth-card" data-step="sent" hidden>
+    <div class="status-panel">
+      <span class="status-icon mail">{{icon:mail}}</span>
+      <h1 class="title" tabindex="-1" data-focus><span lang="ru">Проверьте почту.</span><span lang="en">Check your email.</span></h1>
+      <p class="body-l"><span lang="ru">Мы отправили письмо на </span><span lang="en">We sent a message to </span><strong data-sent-email></strong>. <span lang="ru">Откройте ссылку из него, чтобы подтвердить адрес, — она действует 48 часов.</span><span lang="en">Open the link in it to confirm your address; it works for 48 hours.</span></p>
+      <p class="small"><span lang="ru">Письма нет? Проверьте папку «Спам» или отправьте его ещё раз.</span><span lang="en">No message? Check your spam folder or send it again.</span></p>
+      <button class="btn btn-secondary" type="button" data-action="resend"><span lang="ru">Отправить ещё раз</span><span lang="en">Send again</span></button>
+      <p class="small" role="status" aria-live="polite" data-resend-state></p>
+    </div>
+  </div>
+</section>
+
+<!-- Forgot password -->
+<section class="auth" data-view="forgot" hidden aria-labelledby="forgot-title">
+  <div class="auth-card" data-step="form">
+    <h1 class="title" id="forgot-title"><span lang="ru">Забыли пароль?</span><span lang="en">Forgot your password?</span></h1>
+    <p class="body-l"><span lang="ru">Укажите почту аккаунта — пришлём ссылку для нового пароля.</span><span lang="en">Enter your account's email and we will send you a link to set a new password.</span></p>
+    <form class="form" data-form="forgot" novalidate>
+      <fieldset disabled data-ready>
+        <div class="notice error" data-form-error hidden role="alert" tabindex="-1">{{icon:alert}}<div data-msg></div></div>
+        <div class="field">
+          <label for="forgot-email"><span lang="ru">Электронная почта</span><span lang="en">Email</span></label>
+          <input class="input" id="forgot-email" name="email" type="email" autocomplete="email" inputmode="email" required spellcheck="false">
+          <p class="field-error" data-field-error="email" hidden></p>
+        </div>
+        <button class="btn btn-primary btn-l btn-block" type="submit"><span lang="ru">Отправить ссылку</span><span lang="en">Send the link</span></button>
+      </fieldset>
+    </form>
+    <p class="alt-action"><a href="{{root}}account/signin/"><span lang="ru">Вернуться ко входу</span><span lang="en">Back to sign in</span></a></p>
+  </div>
+  <div class="auth-card" data-step="sent" hidden>
+    <div class="status-panel">
+      <span class="status-icon mail">{{icon:mail}}</span>
+      <h1 class="title" tabindex="-1" data-focus><span lang="ru">Письмо в пути.</span><span lang="en">The email is on its way.</span></h1>
+      <p class="body-l"><span lang="ru">Если </span><span lang="en">If </span><strong data-sent-email></strong><span lang="ru"> зарегистрирован в Candela, на него придёт ссылка для нового пароля. Она действует 1 час.</span><span lang="en"> has a Candela account, a link to set a new password is on its way. It works for 1 hour.</span></p>
+      <a class="btn btn-secondary" href="{{root}}account/signin/"><span lang="ru">Ко входу</span><span lang="en">Back to sign in</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Reset password (token from the email link) -->
+<section class="auth" data-view="reset" hidden aria-labelledby="reset-title">
+  <div class="auth-card" data-step="form">
+    <h1 class="title" id="reset-title"><span lang="ru">Новый пароль.</span><span lang="en">A new password.</span></h1>
+    <p class="body-l"><span lang="ru">После смены пароля все сеансы завершатся — войдите заново.</span><span lang="en">Changing the password signs you out everywhere; then sign in again.</span></p>
+    <form class="form" data-form="reset" novalidate>
+      <fieldset disabled data-ready>
+        <div class="notice error" data-form-error hidden role="alert" tabindex="-1">{{icon:alert}}<div data-msg></div></div>
+        <div class="field">
+          <label for="reset-password"><span lang="ru">Новый пароль</span><span lang="en">New password</span></label>
+          <div class="input-wrap">
+            <input class="input" id="reset-password" name="password" type="password" autocomplete="new-password" required aria-describedby="reset-rules" data-password-rules="reset-rules">
+            <button class="reveal-pw" type="button" data-reveal="reset-password" aria-pressed="false"><span lang="ru">Показать</span><span lang="en">Show</span></button>
+          </div>
+          {{password_rules:reset-rules}}
+          <p class="field-error" data-field-error="password" hidden></p>
+        </div>
+        <button class="btn btn-primary btn-l btn-block" type="submit"><span lang="ru">Сохранить пароль</span><span lang="en">Save password</span></button>
+      </fieldset>
+    </form>
+  </div>
+  <div class="auth-card" data-step="done" hidden>
+    <div class="status-panel">
+      <span class="status-icon ok">{{icon:check}}</span>
+      <h1 class="title" tabindex="-1" data-focus><span lang="ru">Пароль изменён.</span><span lang="en">Password changed.</span></h1>
+      <p class="body-l"><span lang="ru">Все сеансы завершены. Войдите с новым паролем.</span><span lang="en">You are signed out everywhere. Sign in with your new password.</span></p>
+      <a class="btn btn-primary btn-l" href="{{root}}account/signin/"><span lang="ru">Войти</span><span lang="en">Sign in</span></a>
+    </div>
+  </div>
+  <div class="auth-card" data-step="bad-link" hidden>
+    <div class="status-panel">
+      <span class="status-icon err">{{icon:alert}}</span>
+      <h1 class="title" tabindex="-1" data-focus><span lang="ru">Ссылка не работает.</span><span lang="en">This link does not work.</span></h1>
+      <p class="body-l" data-bad-link-msg></p>
+      <a class="btn btn-primary btn-l" href="{{root}}account/forgot/"><span lang="ru">Получить новую ссылку</span><span lang="en">Get a new link</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Verify email (token from the email link) -->
+<section class="auth" data-view="verify" hidden aria-labelledby="verify-title">
+  <div class="auth-card" data-step="loading">
+    <div class="status-panel">
+      <span class="status-icon"><span class="spinner" aria-hidden="true"></span></span>
+      <h1 class="title" id="verify-title"><span lang="ru">Подтверждаем адрес…</span><span lang="en">Confirming your address…</span></h1>
+    </div>
+  </div>
+  <div class="auth-card" data-step="done" hidden>
+    <div class="status-panel">
+      <span class="status-icon ok">{{icon:check}}</span>
+      <h1 class="title" tabindex="-1" data-focus><span lang="ru">Почта подтверждена.</span><span lang="en">Email confirmed.</span></h1>
+      <p class="body-l"><span lang="ru">Аккаунт готов. Войдите, чтобы увидеть тариф и очередь.</span><span lang="en">Your account is ready. Sign in to see your plan and waiting list.</span></p>
+      <a class="btn btn-primary btn-l" href="{{root}}account/signin/"><span lang="ru">Войти</span><span lang="en">Sign in</span></a>
+    </div>
+  </div>
+  <div class="auth-card" data-step="bad-link" hidden>
+    <div class="status-panel">
+      <span class="status-icon err">{{icon:alert}}</span>
+      <h1 class="title" tabindex="-1" data-focus><span lang="ru">Ссылка не работает.</span><span lang="en">This link does not work.</span></h1>
+      <p class="body-l" data-bad-link-msg></p>
+    </div>
+    <form class="form" data-form="resend" novalidate>
+      <fieldset disabled data-ready>
+        <div class="notice error" data-form-error hidden role="alert" tabindex="-1">{{icon:alert}}<div data-msg></div></div>
+        <div class="field">
+          <label for="resend-email"><span lang="ru">Электронная почта</span><span lang="en">Email</span></label>
+          <input class="input" id="resend-email" name="email" type="email" autocomplete="email" inputmode="email" required spellcheck="false">
+          <p class="field-error" data-field-error="email" hidden></p>
+        </div>
+        <button class="btn btn-primary btn-l btn-block" type="submit"><span lang="ru">Прислать новую ссылку</span><span lang="en">Send a new link</span></button>
+        <p class="small center" role="status" aria-live="polite" data-resend-state></p>
+      </fieldset>
+    </form>
+  </div>
+</section>
+
+<!-- Account dashboard -->
+<section data-view="dashboard" hidden aria-labelledby="dash-title">
+  <div class="wrap">
+    <div class="auth" data-dash-state="loading">
+      <div class="status-panel" role="status">
+        <span class="status-icon"><span class="spinner" aria-hidden="true"></span></span>
+        <p class="body-l"><span lang="ru">Загружаем аккаунт…</span><span lang="en">Loading your account…</span></p>
+      </div>
+    </div>
+    <div class="auth" data-dash-state="error" hidden>
+      <div class="auth-card status-panel">
+        <span class="status-icon err">{{icon:alert}}</span>
+        <h1 class="title"><span lang="ru">Не удалось загрузить аккаунт.</span><span lang="en">Your account did not load.</span></h1>
+        <p class="body-l" data-dash-error></p>
+        <button class="btn btn-primary" type="button" data-action="reload"><span lang="ru">Попробовать снова</span><span lang="en">Try again</span></button>
+      </div>
+    </div>
+    <div data-dash-state="ready" hidden>
+      <div class="dash-head">
+        <div>
+          <p class="eyebrow"><span lang="ru">Аккаунт Candela</span><span lang="en">Candela account</span></p>
+          <h1 class="title" id="dash-title"><span lang="ru">Здравствуйте, </span><span lang="en">Hello, </span><span data-user="name"></span>.</h1>
+          <p class="small gap-top-s"><span data-user="email"></span> <span class="badge ok" data-user-verified><span lang="ru">подтверждена</span><span lang="en">confirmed</span></span> · <span lang="ru">с </span><span lang="en">since </span><span data-user="createdAt"></span></p>
+        </div>
+        <button class="btn btn-quiet" type="button" data-action="logout"><span lang="ru">Выйти</span><span lang="en">Sign out</span></button>
+      </div>
+      <div class="dash-grid">
+        <article class="panel" aria-labelledby="plan-h">
+          <h2 id="plan-h"><span lang="ru">Тариф</span><span lang="en">Plan</span></h2>
+          <div class="plan-now"><b data-user="plan"></b><span class="small" data-user="billing"></span></div>
+          <p class="small"><span lang="ru">Оплата пока не открыта, поэтому действует Free. Пока идёт превью, в программе доступны все функции.</span><span lang="en">Payments are not open yet, so Free is active. During the preview every feature of the program is available.</span></p>
+          <h3 class="subtitle"><span lang="ru">Очередь</span><span lang="en">Waiting list</span></h3>
+          <ul class="waitlist" data-waitlist></ul>
+          <p class="small" data-waitlist-empty><span lang="ru">Вы не стоите в очереди ни на один тариф.</span><span lang="en">You are not on the waiting list for any plan.</span></p>
+          <div><a class="btn btn-secondary" href="{{root}}pricing/"><span lang="ru">Выбрать тариф</span><span lang="en">Choose a plan</span></a></div>
+        </article>
+        <article class="panel" aria-labelledby="dl-h">
+          <h2 id="dl-h"><span lang="ru">Candela для Windows</span><span lang="en">Candela for Windows</span></h2>
+          <p class="small"><span lang="ru">Версия</span><span lang="en">Version</span> <span data-fill="version">0.0.0</span> · <span lang="ru" data-fill="size-ru">0 МБ</span><span lang="en" data-fill="size-en">0 MB</span> · Windows 10/11 x64</p>
+          <div class="actions gap-top-s"><a class="btn btn-primary" href="#" data-fill-href="download" target="_blank" rel="noopener"><span lang="ru">Скачать</span><span lang="en">Download</span></a><a class="more" href="{{root}}download/"><span lang="ru">Установка и SHA-256</span><span lang="en">Installation and SHA-256</span></a></div>
+        </article>
+        <article class="panel" aria-labelledby="profile-h">
+          <h2 id="profile-h"><span lang="ru">Профиль</span><span lang="en">Profile</span></h2>
+          <form class="form" data-form="profile" novalidate>
+            <fieldset disabled data-ready>
+              <div class="notice error" data-form-error hidden role="alert" tabindex="-1">{{icon:alert}}<div data-msg></div></div>
+              <div class="field">
+                <label for="profile-name"><span lang="ru">Имя</span><span lang="en">Name</span></label>
+                <input class="input" id="profile-name" name="name" type="text" autocomplete="name" required maxlength="100">
+                <p class="field-error" data-field-error="name" hidden></p>
+              </div>
+              <div class="field">
+                <label for="profile-lang"><span lang="ru">Язык писем и сайта</span><span lang="en">Language of emails and the site</span></label>
+                <select class="select" id="profile-lang" name="lang"><option value="ru">Русский</option><option value="en">English</option></select>
+              </div>
+              <div><button class="btn btn-primary" type="submit"><span lang="ru">Сохранить</span><span lang="en">Save</span></button></div>
+            </fieldset>
+          </form>
+        </article>
+        <article class="panel" aria-labelledby="pw-h">
+          <h2 id="pw-h"><span lang="ru">Пароль</span><span lang="en">Password</span></h2>
+          <form class="form" data-form="password" novalidate>
+            <fieldset disabled data-ready>
+              <div class="notice error" data-form-error hidden role="alert" tabindex="-1">{{icon:alert}}<div data-msg></div></div>
+              <input type="email" name="username" autocomplete="username" hidden data-user-email-field>
+              <div class="field">
+                <label for="pw-current"><span lang="ru">Текущий пароль</span><span lang="en">Current password</span></label>
+                <input class="input" id="pw-current" name="current" type="password" autocomplete="current-password" required>
+                <p class="field-error" data-field-error="current" hidden></p>
+              </div>
+              <div class="field">
+                <label for="pw-new"><span lang="ru">Новый пароль</span><span lang="en">New password</span></label>
+                <input class="input" id="pw-new" name="password" type="password" autocomplete="new-password" required aria-describedby="pw-rules" data-password-rules="pw-rules">
+                {{password_rules:pw-rules}}
+                <p class="field-error" data-field-error="password" hidden></p>
+              </div>
+              <p class="hint"><span lang="ru">Остальные сеансы завершатся, этот останется.</span><span lang="en">Your other sessions end; this one stays.</span></p>
+              <div><button class="btn btn-primary" type="submit"><span lang="ru">Сменить пароль</span><span lang="en">Change password</span></button></div>
+            </fieldset>
+          </form>
+        </article>
+        <article class="panel" aria-labelledby="data-h">
+          <h2 id="data-h"><span lang="ru">Ваши данные</span><span lang="en">Your data</span></h2>
+          <p class="small"><span lang="ru">Выгрузка — один файл JSON со всем, что мы храним о вас: профиль, тариф, очередь и остальное. </span><span lang="en">The export is one JSON file with everything we store about you: profile, plan, waiting list and the rest. </span><a href="{{root}}privacy/"><span lang="ru">Что мы храним</span><span lang="en">What we store</span></a></p>
+          <div><button class="btn btn-secondary" type="button" data-action="export"><span lang="ru">Выгрузить мои данные</span><span lang="en">Export my data</span></button></div>
+          <p class="small" role="status" aria-live="polite" data-export-state></p>
+        </article>
+        <article class="panel danger-zone" aria-labelledby="del-h">
+          <h2 id="del-h"><span lang="ru">Удалить аккаунт</span><span lang="en">Delete account</span></h2>
+          <p class="small"><span lang="ru">Аккаунт и все его данные удаляются сразу и навсегда. Программа на вашем компьютере продолжит работать.</span><span lang="en">The account and all its data are deleted at once and for good. The program on your computer keeps working.</span></p>
+          <div><button class="btn btn-danger" type="button" data-action="delete"><span lang="ru">Удалить аккаунт…</span><span lang="en">Delete account…</span></button></div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <dialog data-delete-dialog aria-labelledby="del-dialog-title">
+    <form class="form" data-form="delete" novalidate>
+      <h2 id="del-dialog-title"><span lang="ru">Удалить аккаунт?</span><span lang="en">Delete your account?</span></h2>
+      <p class="small"><span lang="ru">Это нельзя отменить. Введите пароль, чтобы подтвердить.</span><span lang="en">This cannot be undone. Enter your password to confirm.</span></p>
+      <fieldset disabled data-ready>
+        <div class="notice error" data-form-error hidden role="alert" tabindex="-1">{{icon:alert}}<div data-msg></div></div>
+        <div class="field">
+          <label for="del-password"><span lang="ru">Пароль</span><span lang="en">Password</span></label>
+          <input class="input" id="del-password" name="password" type="password" autocomplete="current-password" required>
+          <p class="field-error" data-field-error="password" hidden></p>
+        </div>
+        <div class="row-between">
+          <button class="btn btn-quiet" type="button" data-action="close-dialog"><span lang="ru">Отмена</span><span lang="en">Cancel</span></button>
+          <button class="btn btn-danger solid" type="submit"><span lang="ru">Удалить навсегда</span><span lang="en">Delete for good</span></button>
+        </div>
+      </fieldset>
+    </form>
+  </dialog>
+</section>
+
+<!-- After deletion -->
+<section class="auth" data-view="deleted" hidden aria-labelledby="deleted-title">
+  <div class="auth-card status-panel">
+    <span class="status-icon ok">{{icon:check}}</span>
+    <h1 class="title" id="deleted-title" tabindex="-1" data-focus><span lang="ru">Аккаунт удалён.</span><span lang="en">Account deleted.</span></h1>
+    <p class="body-l"><span lang="ru">Все данные аккаунта стёрты. Спасибо, что попробовали Candela.</span><span lang="en">All the account's data is erased. Thank you for trying Candela.</span></p>
+    <a class="btn btn-secondary" href="{{root}}"><span lang="ru">На главную</span><span lang="en">Home</span></a>
+  </div>
+</section>
+<!--/if:accounts-->
+</main>
