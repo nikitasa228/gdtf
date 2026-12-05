@@ -79,15 +79,17 @@ public sealed class SecurityTests(AccountsFactory factory) : IClassFixture<Accou
     }
 
     [Fact]
-    public async Task Site_pages_get_a_csp_limited_to_self_and_google_fonts()
+    public async Task Site_pages_get_a_csp_limited_to_self()
     {
         using var client = factory.Client();
         var r = await client.GetAsync("/");
         var csp = r.Header("Content-Security-Policy")!;
         Assert.Contains("default-src 'self'", csp, StringComparison.Ordinal);
         Assert.Contains("frame-ancestors 'none'", csp, StringComparison.Ordinal);
-        Assert.Contains("https://fonts.googleapis.com", csp, StringComparison.Ordinal);
-        Assert.Contains("font-src 'self' https://fonts.gstatic.com", csp, StringComparison.Ordinal);
+        Assert.Contains("style-src 'self';", csp, StringComparison.Ordinal);
+        Assert.Contains("font-src 'self';", csp, StringComparison.Ordinal);
+        Assert.DoesNotContain("unsafe-inline", csp, StringComparison.Ordinal);
+        Assert.DoesNotContain("https:", csp, StringComparison.Ordinal);
         Assert.Contains(SiteContentSecurityPolicy.ForHtml($"<script>{AccountsFactory.InlineScript}</script>").Split("script-src ")[1].Split(';')[0], csp, StringComparison.Ordinal);
         Assert.DoesNotContain("unsafe-eval", csp, StringComparison.Ordinal);
         Assert.Equal(1, csp.Split("'sha256-").Length - 1);

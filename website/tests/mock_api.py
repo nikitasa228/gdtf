@@ -161,7 +161,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def link(self, path: str, token: str) -> str:
         host = self.headers.get("Host") or "127.0.0.1"
-        return f"http://{host}/account/{path}/?token={token}"
+        # Like the real server: the token rides in the fragment, so it never reaches server logs or a Referer header.
+        return f"http://{host}/account/{path}/#token={token}"
 
     # -- routing --------------------------------------------------------------------------------------------------
     def do_GET(self) -> None:  # noqa: N802 - http.server naming

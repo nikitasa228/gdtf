@@ -55,7 +55,7 @@ not check licences: accounts exist on the website only, and downloading the free
   от доверенных прокси; журнал событий безопасности без паролей, токенов и идентификаторов сессий.
 * **Сайт** — статические файлы из `SiteRoot`: `/pricing` → `pricing/index.html` (или `pricing.html`), HTML с
   `Cache-Control: no-cache`, файлы с хэшем в имени (`app.0123abcd.js`) — на год (`immutable`), прочие — на час,
-  чего нет — `404.html` с кодом 404. CSP страницы разрешает только этот сайт и Google Fonts; встроенные `<script>`
+  чего нет — `404.html` с кодом 404. CSP страницы разрешает только этот сайт (системный шрифт, без внешних ресурсов и встроенных стилей); встроенные `<script>`
   разрешены по их SHA-256, которые сервер считает по самой странице, поэтому обработчики в атрибутах (`onclick=`)
   не работают — скрипт должен вешать их сам.
 
@@ -197,12 +197,12 @@ browser ──https──▶ Caddy (Let's Encrypt certificate) ──http──�
   limits and lockouts apply to addresses with and without an account alike. The per-IP limit counts an IPv6 client by
   its /64 network.
 * **Static site:** files from `SiteRoot`. `/pricing` → `pricing/index.html` (or `pricing.html`); HTML is
-  `no-cache`; names with a content hash (8+ hex digits before the extension, `app.0123abcd.js`) are
-  `public, max-age=31536000, immutable`; other files `public, max-age=3600`; anything else gets `404.html` with
+  `no-cache`; text files are served as UTF-8; names with a content hash (8+ hex digits before the extension,
+  `app.0123abcd.js`) are `public, max-age=31536000, immutable`; other files `public, max-age=3600`; anything else gets `404.html` with
   status 404; dot-files are never served; only GET/HEAD (405 otherwise).
 * **Security headers:** API responses: `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'…`,
-  `Cache-Control: no-store`. Pages: `default-src 'self'; script-src 'self' 'sha256-…'; style-src 'self'
-  'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:;
+  `Cache-Control: no-store`. Pages: `default-src 'self'; script-src 'self' 'sha256-…'; style-src 'self';
+  font-src 'self'; img-src 'self' data:;
   connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`. The script
   hashes are computed from the served page, so inline `<script>` blocks work but inline event-handler attributes
   (`onclick=`) do not. Everywhere: `X-Content-Type-Options: nosniff`, `Referrer-Policy:
@@ -241,7 +241,7 @@ the expected shape is **400 `invalid_request`**; one larger than `MaxRequestBody
 
 Pages the emails link to (the site provides them; paths configurable): `/account/verify/#token=…` (POSTs the token to
 `/api/auth/verify`), `/account/reset/#token=…` (asks for a new password, POSTs to `/api/auth/reset`),
-`/account/login/`, `/account/forgot/`.
+`/account/signin/`, `/account/forgot/`.
 
 ### Configuration
 
@@ -273,7 +273,7 @@ Pages the emails link to (the site provides them; paths configurable): `/account
 | `Accounts:Hsts` | `true` | send HSTS on https |
 | `Accounts:AuditRetentionDays` | `180` | how long security events are kept |
 | `Accounts:VerifyPath` / `ResetPath` | `/account/verify/#token={token}` / `/account/reset/#token={token}` | email link targets |
-| `Accounts:LoginPath` / `ForgotPath` | `/account/login/` / `/account/forgot/` | links in the "already registered" and "password changed" emails |
+| `Accounts:LoginPath` / `ForgotPath` | `/account/signin/` / `/account/forgot/` | links in the "already registered" and "password changed" emails |
 | `Accounts:Email:Mode` | *(empty)* | `smtp` or `outbox`; empty: smtp when `SmtpHost` is set |
 | `Accounts:Email:From` | `Candela <no-reply@localhost>` | sender |
 | `Accounts:Email:SmtpHost` / `SmtpPort` | *(empty)* / `587` | SMTP server |

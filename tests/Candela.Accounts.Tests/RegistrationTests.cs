@@ -158,7 +158,7 @@ public sealed class RegistrationTests(AccountsFactory factory) : IClassFixture<A
         Assert.Equal(HttpStatusCode.Accepted, again.Status);
 
         var notice = await factory.Mail.WaitForAsync(email, EmailTemplates.Kinds.AlreadyRegistered);
-        Assert.Contains("/account/login/", notice.Body, StringComparison.Ordinal);
+        Assert.Contains("/account/signin/", notice.Body, StringComparison.Ordinal);
         Assert.Contains("/account/forgot/", notice.Body, StringComparison.Ordinal);
         Assert.DoesNotContain("#token=", notice.Body, StringComparison.Ordinal);
 

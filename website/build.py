@@ -89,7 +89,10 @@ PAGE_HEADER = re.compile(r"\A\s*<!--page\s*(?P<json>\{.*?\})\s*-->[ \t]*\n?", re
 PLACEHOLDER = re.compile(r"\{\{(?P<name>[a-z_]+)(?::(?P<arg>[^{}\s]*))?\}\}")
 CONDITION = re.compile(r"<!--if:(?P<neg>!?)(?P<flag>[a-z_]+)-->\n?(?P<body>.*?)<!--/if:(?P=neg)(?P=flag)-->\n?", re.DOTALL)
 LEGAL_MARK = re.compile(r'<mark class="placeholder" data-legal="(?P<key>[a-z_]+)(?:\.(?P<lang>ru|en))?">[^<]*</mark>')
-OUT_PATTERN = re.compile(r"^(?:[a-z0-9-]+/)*index\.html$")
+OUT_PATTERN = re.compile(r"^(?:(?:[a-z0-9-]+/)*index|404)\.html$")
+#: The "page not found" page: a web server sends it for any missing address, at any depth, so its links are resolved
+#: against a <base href> of the site's root path instead of the page's own place.
+NOT_FOUND_PAGE = "404.html"
 NBSP = " "
 
 #: The Candela mark (a stage light throwing an amber beam onto a pool of light); {{mark:id}} inlines it with ids
@@ -934,7 +937,10 @@ class Page:
 
     @property
     def root(self) -> str:
-        """The relative path from this page to the site root: "", "../" or "../../"."""
+        """The relative path from this page to the site root: "", "../" or "../../" ("./" for the 404 page, whose
+        links resolve against its <base href>; a bare "#id" would point into the 404 page itself)."""
+        if self.out == NOT_FOUND_PAGE:
+            return "./"
         return "../" * self.out.count("/")
 
     @property
@@ -1191,6 +1197,15 @@ def social_tags(page: Page, config: SiteConfig, lang: str, social: Picture | Non
     return "\n".join(tags)
 
 
+def not_found_base(config: SiteConfig) -> str | None:
+    """The root path the 404 page's relative links start from: the path of --base-url, else "/" for a build with
+    accounts (the accounts server serves the site at the root of its domain), else None (the page then works for
+    missing addresses in the site's top folder only)."""
+    if config.base_url:
+        return urllib.parse.urlparse(config.base_url).path or "/"
+    return "/" if config.api is not None else None
+
+
 def render_document(page: Page, body: str, config: SiteConfig, assets: Mapping[str, str], social: Picture | None) -> str:
     """Wraps a page body into a complete HTML document."""
     esc = functools.partial(html.escape, quote=True)
@@ -1211,6 +1226,8 @@ def render_document(page: Page, body: str, config: SiteConfig, assets: Mapping[s
     ]
     if config.api:
         head.append(f'<meta name="candela:api" content="{esc(config.api)}">')
+    if page.out == NOT_FOUND_PAGE and (base := not_found_base(config)):
+        head.insert(1, f'<base href="{esc(base)}">')
     if page.noindex:
         head.append('<meta name="robots" content="noindex">')
         head.append('<meta name="referrer" content="no-referrer">')  # the email links carry one-time tokens

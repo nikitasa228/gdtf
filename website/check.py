@@ -392,6 +392,14 @@ def check(dist: Path, release_path: Path, plans_path: Path = PLANS_JSON,
                 continue
             if parsed.scheme in ("data", "mailto", "tel"):
                 continue
+            if tag == "base":
+                # Only the 404 page may set a base: the server sends it for missing addresses at any depth, so its
+                # relative links start from the site's root path.
+                if name != "404.html":
+                    problems.append(f"{where}line {line}: <base href> is allowed on 404.html only")
+                elif not (parsed.path.startswith("/") and parsed.path.endswith("/")) or parsed.scheme or parsed.netloc:
+                    problems.append(f"{where}line {line}: <base href> of 404.html must be the site's root path ({url})")
+                continue
             if parsed.scheme in ("http", "https"):
                 if parsed.netloc not in allowed:
                     problems.append(f"{where}line {line}: <{tag} {attr}> points to the external host {parsed.netloc} ({url})")

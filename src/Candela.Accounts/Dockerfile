@@ -12,7 +12,7 @@ COPY _specs/fixtures_index.json _specs/
 COPY docs/images docs/images
 COPY website website
 RUN if [ -n "$SITE_URL" ]; then BASE="--base-url $SITE_URL/"; else BASE=""; fi \
- && python3 website/build.py --out /site $BASE \
+ && python3 website/build.py --api --out /site $BASE \
  && python3 website/check.py --dist /site
 
 # 2. The server: dotnet publish → /out

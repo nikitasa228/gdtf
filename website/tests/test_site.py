@@ -120,7 +120,7 @@ class SourceTests(unittest.TestCase):
 
     def test_every_page_starts_with_its_header(self) -> None:
         self.assertEqual(set(self.pages), {"home.html", "pricing.html", "download.html", "privacy.html", "terms.html",
-                                           "imprint.html", "account.html"})
+                                           "imprint.html", "account.html", "404.html"})
         for name, text in self.pages.items():
             with self.subTest(page=name):
                 self.assertRegex(text, r"\A<!--page\s*\{")
@@ -285,6 +285,21 @@ class BuildTests(unittest.TestCase):
         self.assertIn(f"<loc>{SITE_URL}pricing/</loc>", sitemap)
         self.assertNotIn("account", sitemap)
         self.assertIn("Disallow: /gdtf/account/", (self.dist / "robots.txt").read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
+    def test_not_found_page_links_from_the_site_root(self) -> None:
+        # The server sends 404.html for a missing address at any depth: its links start from a <base href>.
+        self.assert_exit(run([self.build, "--base-url", SITE_URL, "--quiet"]), 0)
+        page = self.page("404.html")
+        self.assertIn('<base href="/gdtf/">', page)
+        self.assertIn('<meta name="robots" content="noindex">', page)
+        self.assertIn('href="./pricing/"', page)
+        self.assertNotIn("404", (self.dist / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assert_exit(run([self.build, "--api", "--quiet"]), 0)
+        self.assertIn('<base href="/">', self.page("404.html"))
+        self.assert_exit(run([self.check]), 0)
+        self.assert_exit(run([self.build, "--quiet"]), 0)
+        self.assertNotIn("<base", self.page("404.html"))  # no known root: relative links, right in the top folder
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_without_accounts_no_form_pretends_to_work(self) -> None:
@@ -669,6 +684,10 @@ class CheckTests(unittest.TestCase):
         self.use_accounts_build()
         result = self.check()
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_base_only_on_the_not_found_page(self) -> None:
+        self.edit("<head>", '<head><base href="/">', page="pricing/index.html")
+        self.assert_problem("<base href> is allowed on 404.html only")
 
     def test_missing_site(self) -> None:
         self.assertEqual(run([str(self.site / "check.py"), "--dist", str(self.tmp / "nowhere")]).returncode, 2)

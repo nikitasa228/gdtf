@@ -92,7 +92,7 @@ class AccountFlowTests(unittest.TestCase):
 
     def verify_last_link(self) -> None:
         link = self.outbox()[-1]["link"]
-        self.assertIn("/account/verify/?token=", link)
+        self.assertIn("/account/verify/#token=", link)
         self.page.goto(link)
         self.visible('[data-view="verify"] [data-step="done"]')
         self.assertNotIn("token=", self.page.url)  # the token leaves the address bar
@@ -184,7 +184,7 @@ class AccountFlowTests(unittest.TestCase):
         form.locator('button[type="submit"]').click()
         self.visible('[data-view="forgot"] [data-step="sent"]')
         link = self.outbox()[-1]["link"]
-        self.assertIn("/account/reset/?token=", link)
+        self.assertIn("/account/reset/#token=", link)
         self.page.goto(link)
         form = self.visible('[data-form="reset"]')
         form.locator('[name="password"]').fill("brand-new-pass-1")

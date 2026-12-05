@@ -10,8 +10,8 @@ using Microsoft.Extensions.Options;
 namespace Candela.Accounts.Site;
 
 /// <summary>
-/// The Content-Security-Policy of the site's pages: only this origin, plus Google Fonts for the stylesheet and the
-/// font files. Inline <c>&lt;script&gt;</c> blocks of a page are allowed by their SHA-256 hashes, computed from the
+/// The Content-Security-Policy of the site's pages: only this origin. The site uses the system font, one stylesheet
+/// and one script module, no inline styles and no third-party resources (website/check.py enforces that). Inline <c>&lt;script&gt;</c> blocks of a page are allowed by their SHA-256 hashes, computed from the
 /// served file (so the policy always matches the page); inline event-handler attributes are not allowed.
 /// </summary>
 public sealed partial class SiteContentSecurityPolicy
@@ -58,8 +58,8 @@ public sealed partial class SiteContentSecurityPolicy
         var scripts = string.Join(' ', new[] { "'self'" }.Concat(scriptHashes));
         return "default-src 'self'; "
             + $"script-src {scripts}; "
-            + "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-            + "font-src 'self' https://fonts.gstatic.com; "
+            + "style-src 'self'; "
+            + "font-src 'self'; "
             + "img-src 'self' data:; "
             + "connect-src 'self'; "
             + "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
@@ -104,6 +104,9 @@ public static partial class StaticSite
         var types = new FileExtensionContentTypeProvider();
         types.Mappings[".webmanifest"] = "application/manifest+json";
         types.Mappings[".avif"] = "image/avif";
+        // Text files are UTF-8: say so, so that no browser guesses another encoding.
+        foreach (var (extension, type) in new[] { (".html", "text/html"), (".css", "text/css"), (".js", "text/javascript"), (".json", "application/json"), (".svg", "image/svg+xml"), (".txt", "text/plain"), (".xml", "text/xml") })
+            types.Mappings[extension] = type + "; charset=utf-8";
 
         app.UseWhen(c => !SecurityHeadersMiddleware.IsApi(c.Request.Path), site =>
         {

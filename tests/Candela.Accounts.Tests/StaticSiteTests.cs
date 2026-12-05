@@ -22,6 +22,7 @@ public sealed class StaticSiteTests(AccountsFactory factory) : IClassFixture<Acc
         Assert.Equal(HttpStatusCode.OK, r.Status);
         Assert.Contains(text, r.Text, StringComparison.Ordinal);
         Assert.Equal("text/html", r.Http.Content.Headers.ContentType?.MediaType);
+        Assert.Equal("utf-8", r.Http.Content.Headers.ContentType?.CharSet);
         Assert.Equal(StaticSite.HtmlCache, r.Header("Cache-Control"));
     }
 

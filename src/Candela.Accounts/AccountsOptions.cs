@@ -96,7 +96,7 @@ public sealed class AccountsOptions
     public string ResetPath { get; set; } = "/account/reset/#token={token}";
 
     /// <summary>Path of the sign-in page, used in the "you already have an account" email.</summary>
-    public string LoginPath { get; set; } = "/account/login/";
+    public string LoginPath { get; set; } = "/account/signin/";
 
     /// <summary>Path of the page that asks for a password reset link.</summary>
     public string ForgotPath { get; set; } = "/account/forgot/";

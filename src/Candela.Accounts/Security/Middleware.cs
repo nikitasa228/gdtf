@@ -6,7 +6,7 @@ namespace Candela.Accounts.Security;
 
 /// <summary>
 /// Adds the security headers to every response: a strict Content-Security-Policy (API: nothing may load; site: only
-/// this origin plus Google Fonts), <c>frame-ancestors 'none'</c>, <c>X-Content-Type-Options</c>,
+/// this origin), <c>frame-ancestors 'none'</c>, <c>X-Content-Type-Options</c>,
 /// <c>Referrer-Policy</c>, and HSTS on https. API responses are never cached.
 /// </summary>
 public sealed class SecurityHeadersMiddleware(RequestDelegate next, IOptions<AccountsOptions> options, SiteContentSecurityPolicy csp)
