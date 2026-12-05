@@ -135,9 +135,28 @@ const MESSAGES = {
   copied: ["Скопировано.", "Copied."],
   copy_select: ["Выделено — нажмите Ctrl+C.", "Selected; press Ctrl+C."],
   joined: ["Вы в очереди. Когда откроется оплата, мы напишем.", "You are on the waiting list. We will email you when payments open."],
+  join_failed: [
+    "Не удалось встать в очередь. Выберите тариф ещё раз на странице тарифов.",
+    "Joining the waiting list did not work. Choose the plan again on the pricing page.",
+  ],
   your_plan: ["Ваш тариф", "Your plan"],
   on_list: ["В очереди", "On the list"],
 };
+
+/** The error codes of the API contract (and of this client) that have their own message. */
+const ERROR_CODES = new Set([
+  "invalid_email",
+  "weak_password",
+  "name_required",
+  "terms_required",
+  "invalid_token",
+  "expired_token",
+  "invalid_credentials",
+  "email_not_verified",
+  "unauthenticated",
+  "csrf",
+  "network",
+]);
 
 /** The message for an API error, with the wait time of a rate limit. */
 function errorMessage(error, overrides = {}) {
@@ -150,8 +169,9 @@ function errorMessage(error, overrides = {}) {
       `Too many attempts. Wait ${minutes} min and try again.`,
     ];
   }
-  if (code === "http_error") return error.status >= 500 ? MESSAGES.server : MESSAGES.unknown;
-  return MESSAGES[code] ?? MESSAGES.unknown;
+  if (ERROR_CODES.has(code)) return MESSAGES[code];
+  // An error code this page does not know (or none): say what the HTTP status means.
+  return error?.status >= 500 ? MESSAGES.server : MESSAGES.unknown;
 }
 
 /* ---------------------------------------------------------------------------------------------------------------
@@ -327,6 +347,23 @@ function formatDate(iso) {
   if (Number.isNaN(date.getTime())) return ["—", "—"];
   const options = { day: "numeric", month: "long", year: "numeric" };
   return [new Intl.DateTimeFormat("ru-RU", options).format(date), new Intl.DateTimeFormat("en-GB", options).format(date)];
+}
+
+/**
+ * After signing in (or when a signed-in visitor opens a sign-in or sign-up link that names a paid plan): puts the
+ * account on the waiting list of the plan in ?plan=pro|studio&billing=… and opens the dashboard, which says whether
+ * that worked. Resolves to false when the address names no paid plan (nothing was done).
+ */
+async function joinRequestedPlan() {
+  const plan = query.get("plan");
+  if (plan !== "pro" && plan !== "studio") return false;
+  const billing = BILLINGS.includes(query.get("billing")) ? query.get("billing") : "monthly";
+  const joined = await api("POST", "/me/plan", { plan, billing }).then(
+    () => true,
+    () => false,
+  );
+  window.location.assign(`${ROOT}account/?${joined ? "joined" : "join_failed"}=${plan}`);
+  return true;
 }
 
 /** A link inside the site for a `next` parameter; anything else (another site, a scheme) falls back to the account. */
@@ -559,10 +596,21 @@ function initPricing() {
       } else if (entry && entry.billing === billing) {
         say(label, MESSAGES.on_list);
         action.setAttribute("aria-disabled", "true");
-        if (status && !status.textContent) say(status, [`Вы в очереди: ${BILLING_TEXT[billing][0]}.`, `On the list: ${BILLING_TEXT[billing][1]}.`]);
       } else {
         action.removeAttribute("aria-disabled");
         label?.replaceChildren(bi(label.dataset.ru ?? "", label.dataset.en ?? ""));
+      }
+      // The waiting-list line under the button follows the entry and the chosen period (an error stays put).
+      if (id !== "free" && status && !status.classList.contains("err")) {
+        const other = entry && BILLING_TEXT[entry.billing] ? BILLING_TEXT[entry.billing] : null;
+        if (!entry) status.replaceChildren();
+        else if (entry.billing === billing) say(status, [`Вы в очереди: ${other[0]}.`, `On the list: ${other[1]}.`]);
+        else if (other) {
+          say(status, [
+            `Вы в очереди: ${other[0]}. Кнопка выше переключит на «${BILLING_TEXT[billing][0]}».`,
+            `On the list: ${other[1]}. The button above switches it to ${BILLING_TEXT[billing][1]}.`,
+          ]);
+        }
       }
     }
   };
@@ -829,13 +877,7 @@ function initSignin(view) {
     form.busy(true);
     try {
       await api("POST", "/auth/login", { email, password, remember: Boolean(form.value("remember")) });
-      const plan = query.get("plan");
-      if (plan === "pro" || plan === "studio") {
-        const billing = BILLINGS.includes(query.get("billing")) ? query.get("billing") : "monthly";
-        await api("POST", "/me/plan", { plan, billing }).catch(() => null);
-        window.location.assign(`${ROOT}account/?joined=${plan}`);
-        return;
-      }
+      if (await joinRequestedPlan()) return;
       window.location.assign(safeNext(query.get("next")));
     } catch (error) {
       form.busy(false);
@@ -883,8 +925,10 @@ function initSignup(view) {
       describe();
     });
   }
+  const pick = view.querySelector("[data-plan-pick]");
   const selectBilling = initBillingSwitch(billingGroup, (value) => {
     billing = value;
+    if (pick) pick.dataset.billing = value; // the picker shows the price per month of the chosen period
     describe();
   });
   selectBilling(billing);
@@ -1021,9 +1065,22 @@ function initVerify(view) {
     badLink(view, MESSAGES.missing_token);
     return;
   }
-  api("POST", "/auth/verify", { token })
-    .then(() => showStep(view, "done"))
-    .catch((error) => badLink(view, errorMessage(error)));
+  const confirm = () => {
+    showStep(view, "loading");
+    api("POST", "/auth/verify", { token })
+      .then(() => showStep(view, "done"))
+      .catch((error) => {
+        if (error.code === "invalid_token" || error.code === "expired_token") {
+          badLink(view, errorMessage(error));
+          return;
+        }
+        // Offline, rate limited or a server fault: the link itself may be fine, so offer to try it again.
+        say(view.querySelector("[data-step=retry] [data-retry-msg]"), errorMessage(error));
+        showStep(view, "retry");
+      });
+  };
+  view.querySelector('[data-step=retry] [data-action="retry"]')?.addEventListener("click", confirm);
+  confirm();
 }
 
 function initDashboard(view) {
@@ -1095,6 +1152,15 @@ function initDashboard(view) {
     setState("ready");
     const joined = query.get("joined");
     if (joined === "pro" || joined === "studio") toast(MESSAGES.joined);
+    const failed = query.get("join_failed");
+    if (failed === "pro" || failed === "studio") toast(MESSAGES.join_failed);
+    if (joined || failed) {
+      try {
+        window.history.replaceState(null, "", window.location.pathname); // a reload does not repeat the message
+      } catch {
+        /* the address keeps the parameter */
+      }
+    }
   };
   view.querySelector('[data-action="reload"]')?.addEventListener("click", load);
   document.addEventListener("candela:lang", render);
@@ -1238,8 +1304,9 @@ function initAccount() {
   // A visitor who is signed in already has no business on the sign-in and sign-up forms.
   if (name === "signin" || name === "signup") {
     currentUser()
-      .then((user) => {
-        if (user) window.location.replace(`${ROOT}account/`);
+      .then(async (user) => {
+        if (!user) return;
+        if (!(await joinRequestedPlan())) window.location.replace(`${ROOT}account/`);
       })
       .catch(() => {
         /* offline: the form shows the error when it is sent */

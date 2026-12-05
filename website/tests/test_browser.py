@@ -65,7 +65,7 @@ class AccountFlowTests(unittest.TestCase):
         self.errors: list[str] = []
         self.page.on("pageerror", lambda error: self.errors.append(str(error)))
         self.page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" and
-                     "status of 4" not in m.text else None)
+                     "Failed to load resource" not in m.text else None)  # API errors the tests provoke
 
     def tearDown(self) -> None:
         self.context.close()
@@ -208,6 +208,72 @@ class AccountFlowTests(unittest.TestCase):
         self.page.goto(self.base + "?lang=en")
         self.assertEqual(self.page.locator("html").get_attribute("lang"), "en")
 
+    def fail_next(self, path: str, status: int, error: str) -> None:
+        """Makes the mock API answer the next call of `path` with that status and error code."""
+        body = json.dumps({"path": path, "status": status, "error": error}).encode()
+        urllib.request.urlopen(urllib.request.Request(self.base + "__mock/fail", data=body, method="POST"))
+
+    def test_verify_link_survives_a_server_fault(self) -> None:
+        # A fault of the server is not a broken link: the page offers to try the same link again.
+        self.sign_up("noor@example.org")
+        link = self.outbox()[-1]["link"]
+        self.fail_next("/auth/verify", 503, "unavailable")
+        self.page.goto(link)
+        retry = self.visible('[data-view="verify"] [data-step="retry"]')
+        self.assertIn("server", retry.inner_text().lower())
+        self.assertTrue(self.page.locator('[data-view="verify"] [data-step="bad-link"]').is_hidden())
+        retry.locator('[data-action="retry"]').click()
+        self.visible('[data-view="verify"] [data-step="done"]')
+
+    def test_unknown_server_error_code_reads_as_a_server_fault(self) -> None:
+        self.fail_next("/me", 500, "internal")
+        self.page.goto(self.base + "account/")
+        error = self.visible('[data-dash-state="error"]')
+        self.assertIn("server could not handle", error.inner_text().lower())
+
+    def test_sign_in_with_a_plan_reports_a_failed_join(self) -> None:
+        self.sign_up("ola@example.org")
+        self.verify_last_link()
+        self.fail_next("/me/plan", 500, "internal")
+        self.sign_in("ola@example.org", query="?plan=pro&billing=yearly")
+        self.page.wait_for_url(re.compile(r"/account/$"))
+        toast = self.visible("[data-toast]").inner_text().lower()
+        self.assertIn("did not work", toast)
+        self.assertNotIn("you are on the waiting list", toast)
+        self.visible('[data-dash-state="ready"]')
+        self.assertEqual((self.page.locator("[data-waitlist]").text_content() or "").strip(), "")
+
+    def test_signed_in_visitor_following_a_plan_link_joins(self) -> None:
+        self.sign_up("ivo@example.org")
+        self.verify_last_link()
+        self.sign_in("ivo@example.org")
+        self.page.wait_for_url(re.compile(r"/account/$"))
+        self.page.goto(self.base + "account/signup/?plan=studio&billing=monthly")
+        self.page.wait_for_url(re.compile(r"/account/$"))
+        self.assertIn("Studio", self.visible("[data-waitlist] li").inner_text())
+        self.assertNotIn("joined", self.page.url)  # a reload does not repeat the message
+
+    def test_pricing_shows_an_entry_of_the_other_period(self) -> None:
+        self.sign_up("eli@example.org", plan="pro")  # yearly
+        self.verify_last_link()
+        self.sign_in("eli@example.org")
+        self.page.wait_for_url(re.compile(r"/account/$"))
+        self.page.goto(self.base + "pricing/?billing=monthly")
+        status = self.page.locator('.plan[data-plan="pro"] [data-plan-status]')
+        self.page.wait_for_function(
+            "document.querySelector('.plan[data-plan=\"pro\"] [data-plan-status]').textContent.length > 0")
+        self.assertIn("yearly", status.inner_text())
+        self.page.locator('[data-billing-switch] [data-billing="yearly"]').click()
+        self.assertEqual(self.page.locator('[data-plan-action="pro"]').get_attribute("aria-disabled"), "true")
+
+    def test_sign_up_picker_follows_the_billing_period(self) -> None:
+        self.page.goto(self.base + "account/signup/?plan=pro&billing=yearly")
+        pick = self.visible("[data-plan-pick]")
+        self.assertIn("€23.20/mo", pick.inner_text())
+        self.page.locator('[data-signup-billing] [data-billing="monthly"]').click()
+        self.assertIn("€29/mo", pick.inner_text())
+        self.assertNotIn("€23.20", pick.inner_text())
+
     def test_billing_switch(self) -> None:
         self.page.goto(self.base + "pricing/")
         card = self.page.locator('.plan[data-plan="pro"]')
@@ -253,6 +319,9 @@ class LayoutTests(unittest.TestCase):
             toggle.focus()
             page.keyboard.press("Enter")
             self.assertEqual(toggle.get_attribute("aria-expanded"), "true")
+            # The open menu is opaque: the page must not show through its links.
+            background = page.evaluate("getComputedStyle(document.querySelector('.gn-links')).backgroundColor")
+            self.assertRegex(background, r"^rgb\(", background)
             page.keyboard.press("Escape")
             self.assertEqual(toggle.get_attribute("aria-expanded"), "false")
             context.close()

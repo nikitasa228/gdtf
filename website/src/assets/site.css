@@ -31,6 +31,7 @@
   --line-soft: #e8e8ed;
   --link: #b35300;           /* the amber as text on near-white (4.9:1) */
   --nav-bg: rgba(251, 251, 253, .78);
+  --nav-solid: #fbfbfd;      /* the open phone menu: opaque, so the page never shows through its links */
   --nav-text: #1d1d1f;
   --nav-line: rgba(0, 0, 0, .12);
   --danger: #c4001a;
@@ -56,6 +57,7 @@
     --line-soft: #26262a;
     --link: #ff9f45;
     --nav-bg: rgba(22, 22, 23, .78);
+    --nav-solid: #161617;
     --nav-text: #f5f5f7;
     --nav-line: rgba(255, 255, 255, .14);
     --danger: #ff6b6b;
@@ -112,6 +114,9 @@ button, input, select, textarea { font: inherit; letter-spacing: inherit; color:
 code, kbd, samp, pre { font-family: var(--mono); font-size: .9em; letter-spacing: 0; }
 /* The focus ring uses the text amber of the ground it is on (3:1 or more against it, WCAG 1.4.11). */
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+/* Headings and notices that the script focuses (tabindex="-1") so a screen reader reads them: no ring, they are not
+   controls. */
+[tabindex="-1"]:focus { outline: none; }
 ::selection { background: rgba(255, 122, 0, .28); }
 
 /* Languages: the root element's lang picks the texts; every text is written twice (lang="ru" / lang="en"). */
@@ -206,7 +211,7 @@ html[lang="ru"] [lang="en"]:not(html), html[lang="en"] [lang="ru"]:not(html) { d
 /* The translucent dark bars of a dark-topped page sit on black, not on the light page ground, before anything scrolls
    under them. */
 body.dark-top { background: linear-gradient(#000, #000) top / 100% 160px no-repeat, var(--bg); }
-.gn.dark { --nav-bg: rgba(22, 22, 23, .8); --nav-text: #e8e8ed; --nav-line: rgba(255, 255, 255, .1); color-scheme: dark; }
+.gn.dark { --nav-bg: rgba(22, 22, 23, .8); --nav-solid: #161617; --nav-text: #e8e8ed; --nav-line: rgba(255, 255, 255, .1); color-scheme: dark; }
 .gn-inner {
   height: 100%; display: flex; align-items: center; gap: 8px;
   width: min(1024px, 100% - var(--gutter) - var(--gutter-r)); margin-inline: auto;
@@ -245,10 +250,12 @@ body.dark-top { background: linear-gradient(#000, #000) top / 100% 160px no-repe
   .gn-menu-btn { display: block; }
   .gn-links {
     position: absolute; left: 0; right: 0; top: 47px; display: none; flex-direction: column; align-items: stretch;
-    gap: 0; padding: 8px var(--gutter-r) 28px var(--gutter); background: var(--nav-bg);
-    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid var(--nav-line); max-height: calc(100vh - 48px); overflow-y: auto;
+    gap: 0; padding: 8px var(--gutter-r) 28px var(--gutter); background: var(--nav-solid);
+    border-bottom: 1px solid var(--nav-line); height: calc(100vh - 47px); height: calc(100dvh - 47px); overflow-y: auto;
+    overscroll-behavior: contain;
   }
+  /* The bar itself turns opaque with the menu (a backdrop filter does not reach through to a nested panel). */
+  .gn[data-open="true"] { background: var(--nav-solid); }
   .gn[data-open="true"] .gn-links { display: flex; }
   .gn-links a { font: 600 26px/1.2 var(--font); letter-spacing: -.02em; padding: 12px 0; opacity: 1; }
   .gn-links li.lang-item { padding-top: 18px; }
@@ -366,7 +373,14 @@ body.dark-top { background: linear-gradient(#000, #000) top / 100% 160px no-repe
 .segmented button[aria-pressed="true"], .segmented button[aria-checked="true"] {
   background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .16);
 }
-.tone-dark .segmented button[aria-pressed="true"] { background: #3a3a3e; }
+.tone-dark .segmented button[aria-pressed="true"], .tone-dark .segmented button[aria-checked="true"] { background: #3a3a3e; }
+/* On a dark page the chosen segment is lighter than the track (a darker one would read as unselected). */
+@media (prefers-color-scheme: dark) {
+  .segmented button[aria-pressed="true"], .segmented button[aria-checked="true"] { background: #3a3a3e; }
+  .tone-light .segmented button[aria-pressed="true"], .tone-light .segmented button[aria-checked="true"],
+  .tone-gray .segmented button[aria-pressed="true"], .tone-gray .segmented button[aria-checked="true"],
+  .tone-white .segmented button[aria-pressed="true"], .tone-white .segmented button[aria-checked="true"] { background: var(--surface); }
+}
 .segmented .save { color: var(--link); font-weight: 600; margin-left: 4px; }
 .compare-stage { position: relative; margin-top: 28px; border-radius: var(--radius-lg); overflow: hidden; background: #000; }
 .compare-stage img { width: 100%; }
@@ -484,6 +498,7 @@ body.dark-top { background: linear-gradient(#000, #000) top / 100% 160px no-repe
 .plan-features li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15px; line-height: 1.4; }
 .plan-features svg, .cmp svg { width: 18px; height: 18px; margin-top: 1px; color: var(--link); }
 .plans:not([data-billing="yearly"]) [data-when="yearly"], .plans[data-billing="yearly"] [data-when="monthly"] { display: none; }
+.plan-pick:not([data-billing="yearly"]) [data-when="yearly"], .plan-pick[data-billing="yearly"] [data-when="monthly"] { display: none; }
 .plan .btn { margin-top: 4px; }
 .plan .btn[aria-disabled="true"] { opacity: 1; cursor: default; background: var(--surface-2); color: var(--text-2); border-color: transparent; }
 .plan .btn[aria-busy="true"] { opacity: .7; }

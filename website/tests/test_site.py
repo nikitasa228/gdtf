@@ -351,6 +351,11 @@ class BuildTests(unittest.TestCase):
             ["--write-release"],
             ["--base-url", "ftp://example.org/"],
             ["--site-url", "javascript:alert(1)"],
+            ["--site-url", 'https://example.org/a"onmouseover="x'],  # would break out of an href attribute
+            ["--site-url", "https://example.org/<b>"],
+            ["--site-url", "https://example.org/?from=pages"],  # the account paths are appended to it
+            ["--base-url", "https://example.org/#top"],
+            ["--download-url", "https://example.org/setup .exe"],
             ["--download-url", "http://example.org/setup.exe"],
             ["--repo-url", "not a url"],
             ["--api", "https://api.example.org/"],

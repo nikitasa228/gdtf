@@ -201,6 +201,15 @@
       <h1 class="title" id="verify-title"><span lang="ru">Подтверждаем адрес…</span><span lang="en">Confirming your address…</span></h1>
     </div>
   </div>
+  <div class="auth-card" data-step="retry" hidden>
+    <div class="status-panel">
+      <span class="status-icon err">{{icon:alert}}</span>
+      <h1 class="title" tabindex="-1" data-focus><span lang="ru">Пока не получилось подтвердить.</span><span lang="en">Could not confirm yet.</span></h1>
+      <p class="body-l" data-retry-msg></p>
+      <p class="small"><span lang="ru">Ссылка из письма при этом может быть в порядке.</span><span lang="en">The link in your email may still be fine.</span></p>
+      <button class="btn btn-primary btn-l" type="button" data-action="retry"><span lang="ru">Попробовать снова</span><span lang="en">Try again</span></button>
+    </div>
+  </div>
   <div class="auth-card" data-step="done" hidden>
     <div class="status-panel">
       <span class="status-icon ok">{{icon:check}}</span>

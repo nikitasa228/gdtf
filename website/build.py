@@ -573,6 +573,15 @@ def prepare_out_dir(out: Path) -> None:
     (out / "build-info.json").write_text('{"complete": false}\n', encoding="utf-8")
 
 
+def site_root_url(value: str, option: str) -> str:
+    """A site address option (--base-url, --site-url): an http(s) URL without query or fragment, ending in '/'."""
+    value = normalise_url(value, option, require_https=False)
+    parsed = urllib.parse.urlparse(value)
+    if parsed.query or parsed.fragment or value.endswith(("?", "#")):
+        raise BuildError(f"{option}: '{value}' must be the site's address without '?…' or '#…'")
+    return value if value.endswith("/") else value + "/"
+
+
 def normalise_url(value: str, option: str, require_https: bool) -> str:
     """Checks an http(s) URL option; returns it unchanged apart from surrounding blanks."""
     value = value.strip()
@@ -580,6 +589,12 @@ def normalise_url(value: str, option: str, require_https: bool) -> str:
     schemes = ("https",) if require_https else ("http", "https")
     if parsed.scheme not in schemes or not parsed.netloc:
         raise BuildError(f"{option}: '{value}' is not an {' or '.join(schemes)} URL")
+    # The URL goes into HTML attributes and sitemap.xml as it is: characters that a URL never holds unescaped
+    # (quotes, angle brackets, blanks, backslashes, control characters) would break the markup.
+    bad = sorted({ch for ch in value if ch in "\"'<>`\\{}|^" or ch.isspace() or ord(ch) < 0x20 or ord(ch) == 0x7F})
+    if bad:
+        shown = " ".join(repr(ch) for ch in bad)
+        raise BuildError(f"{option}: '{value}' holds characters a URL cannot contain unescaped: {shown}")
     return value
 
 
@@ -821,13 +836,19 @@ def render_plan_table(plans: dict) -> str:
 def render_plan_pick(plans: dict) -> str:
     """The plan radio buttons of the sign-up form."""
     currency = plans["currency"]
+    discount = float(plans["yearlyDiscountPercent"])
     items = []
     for plan in plans["plans"]:
-        price = float(plan["monthly"])
-        per = bi(
-            f"{format_money(price, currency, 'ru')}/мес." if price else "бесплатно",
-            f"{format_money(price, currency, 'en')}/mo" if price else "free",
-        )
+        prices = plan_prices(plan, discount)
+        if prices["monthly"]:
+            per = "".join(
+                f'<span data-when="{when}">'
+                + bi(f"{format_money(value, currency, 'ru')}/мес.", f"{format_money(value, currency, 'en')}/mo")
+                + "</span>"
+                for when, value in (("monthly", prices["monthly"]), ("yearly", prices["yearly-month"]))
+            )
+        else:
+            per = bi("бесплатно", "free")
         checked = " checked" if plan["id"] == "free" else ""
         items.append(
             f'<label><input type="radio" name="plan" value="{plan["id"]}"{checked}>'
@@ -1265,12 +1286,8 @@ def build(args: argparse.Namespace, log: Log) -> Path:
         log.info(f"Wrote {RELEASE_JSON.relative_to(REPO)} for {release.installer}")
 
     repo_url = normalise_url(args.repo_url, "--repo-url", require_https=True).rstrip("/")
-    base_url = normalise_url(args.base_url, "--base-url", require_https=False) if args.base_url else None
-    if base_url and not base_url.endswith("/"):
-        base_url += "/"
-    site_url = normalise_url(args.site_url, "--site-url", require_https=False) if args.site_url else None
-    if site_url and not site_url.endswith("/"):
-        site_url += "/"
+    base_url = site_root_url(args.base_url, "--base-url") if args.base_url else None
+    site_url = site_root_url(args.site_url, "--site-url") if args.site_url else None
     if args.download_url:
         download_url = normalise_url(args.download_url, "--download-url", require_https=True)
     else:
@@ -1430,7 +1447,10 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     ):
         if value is not None:
             try:
-                normalise_url(value, option, require_https=https_only)
+                if option in ("--base-url", "--site-url"):
+                    site_root_url(value, option)
+                else:
+                    normalise_url(value, option, require_https=https_only)
             except BuildError as exc:
                 parser.error(str(exc))
     if args.api is not None:
