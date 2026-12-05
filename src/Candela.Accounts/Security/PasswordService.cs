@@ -38,6 +38,7 @@ public sealed class PasswordService
     public const int MaxLength = 256;
 
     private static readonly Lazy<FrozenSet<string>> CommonPasswords = new(LoadCommonPasswords);
+    private static readonly object Subject = new();
 
     private readonly PasswordHasher<object> _hasher;
     private readonly string _dummyHash;
@@ -55,8 +56,6 @@ public sealed class PasswordService
         _dummyHash = _hasher.HashPassword(Subject, Secrets.NewToken());
     }
 
-    private static readonly object Subject = new();
-
     /// <summary>Checks the rules: length, the common-password list, not equal to the email address.</summary>
     public static PasswordProblem Check(string? password, string? email)
     {
@@ -64,12 +63,39 @@ public sealed class PasswordService
             return PasswordProblem.TooShort;
         if (password.Length > MaxLength)
             return PasswordProblem.TooLong;
-        if (CommonPasswords.Value.Contains(password.ToLowerInvariant()))
+        if (IsCommon(password.ToLowerInvariant()))
             return PasswordProblem.Common;
         if (email is not null && string.Equals(password.Trim(), email.Trim(), StringComparison.OrdinalIgnoreCase))
             return PasswordProblem.SameAsEmail;
         return PasswordProblem.None;
     }
+
+    // Most of the 10 000 common passwords are shorter than the minimum length, so the list is also matched after
+    // removing the digits and symbols people pad them with ("Password123!", "2024qwerty"), as long as the listed word
+    // is at least half of the password. Very repetitive passwords and plain runs ("abcdefghij") count as common too.
+    private static bool IsCommon(string lower)
+    {
+        var list = CommonPasswords.Value;
+        if (list.Contains(lower))
+            return true;
+        var core = lower.Trim(Padding);
+        if (core.Length * 2 >= lower.Length && list.Contains(core))
+            return true;
+        if (lower.Distinct().Count() < 4)
+            return true;
+        var step = lower[1] - lower[0];
+        if (step is 1 or -1)
+        {
+            var run = true;
+            for (var i = 2; i < lower.Length && run; i++)
+                run = lower[i] - lower[i - 1] == step;
+            if (run)
+                return true;
+        }
+        return false;
+    }
+
+    private static readonly char[] Padding = "0123456789!@#$%^&*()-_=+.,;:?~`'\"[]{}<>/\\| ".ToCharArray();
 
     /// <summary>An English explanation of a refusal, for the error's <c>message</c>.</summary>
     public static string Describe(PasswordProblem problem) => problem switch
