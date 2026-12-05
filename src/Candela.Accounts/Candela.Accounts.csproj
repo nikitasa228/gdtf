@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- The server is run as `candela-accounts` (and `candela-accounts admin …` for the owner's commands). -->
+    <AssemblyName>candela-accounts</AssemblyName>
+    <RootNamespace>Candela.Accounts</RootNamespace>
+    <AssemblyTitle>Candela accounts server</AssemblyTitle>
+    <Description>Candela website and accounts server: registration, sign-in, plans and the waiting list.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- The site and the accounts server do not need the culture data of the desktop program either. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="MailKit" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/common-passwords.txt" LogicalName="Candela.Accounts.common-passwords.txt" />
+    <None Include="NOTICE" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Candela.Accounts.Tests" />
+  </ItemGroup>
+</Project>

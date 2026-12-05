@@ -1,0 +1,55 @@
+{
+  "currency": "EUR",
+  "yearlyDiscountPercent": 20,
+  "paymentsEnabled": false,
+  "plans": [
+    {
+      "id": "free",
+      "name": { "ru": "Free", "en": "Free" },
+      "monthly": 0,
+      "tagline": {
+        "ru": "Редактор и свет в реальном времени — бесплатно.",
+        "en": "The editor and real-time light, free."
+      },
+      "features": [
+        { "ru": "Редактор сцены: MVR, библиотека GDTF, кабели и питание", "en": "The stage editor: MVR, the GDTF library, cables and power" },
+        { "ru": "Рендер в реальном времени: свет в канделах и люксах, лучи в дыму", "en": "Real-time rendering: light in candela and lux, beams in haze" },
+        { "ru": "Управление с пульта: 1 вселенная DMX (Art-Net, sACN, OSC, EntTec)", "en": "Console control: 1 DMX universe (Art-Net, sACN, OSC, EntTec)" },
+        { "ru": "Симуляция дыма, хейза и огня", "en": "Smoke, haze and fire simulation" }
+      ],
+      "limits": { "liveUniverses": 1, "finalRender": false, "seats": 1 }
+    },
+    {
+      "id": "pro",
+      "name": { "ru": "Pro", "en": "Pro" },
+      "monthly": 29,
+      "highlight": true,
+      "tagline": {
+        "ru": "Вся программа без ограничений и финальный рендер.",
+        "en": "The whole program, no limits, and the final render."
+      },
+      "features": [
+        { "ru": "Всё, что есть в Free", "en": "Everything in Free" },
+        { "ru": "Вселенные DMX с пульта без ограничений", "en": "Unlimited DMX universes from the console" },
+        { "ru": "Финальный рендер трассировкой пути: многократное рассеяние в дыму, отражённый свет", "en": "Path-traced final render: multiple scattering in haze, bounced light" },
+        { "ru": "Кадры PNG и линейный OpenEXR, рендер диапазона таймкода", "en": "PNG and linear OpenEXR frames, timecode-range renders" }
+      ],
+      "limits": { "liveUniverses": null, "finalRender": true, "seats": 1 }
+    },
+    {
+      "id": "studio",
+      "name": { "ru": "Studio", "en": "Studio" },
+      "monthly": 79,
+      "tagline": {
+        "ru": "Для команды: несколько мест и приоритетная поддержка.",
+        "en": "For a team: several seats and priority support."
+      },
+      "features": [
+        { "ru": "Всё, что есть в Pro", "en": "Everything in Pro" },
+        { "ru": "До 5 мест для команды", "en": "Up to 5 seats for the team" },
+        { "ru": "Приоритетная поддержка", "en": "Priority support" }
+      ],
+      "limits": { "liveUniverses": null, "finalRender": true, "seats": 5 }
+    }
+  ]
+}

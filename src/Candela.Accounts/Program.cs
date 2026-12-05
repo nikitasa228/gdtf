@@ -1,0 +1,13 @@
+using Candela.Accounts;
+using Candela.Accounts.Admin;
+
+// `candela-accounts admin …` runs an owner's command; anything else starts the server.
+if (args.Length > 0 && args[0] == "admin")
+    return await AdminCli.RunAsync(args[1..], Console.Out, Console.Error);
+
+var app = AccountsApplication.Build(args);
+await app.RunAsync();
+return 0;
+
+/// <summary>The entry point (public so that the tests' WebApplicationFactory can start the server).</summary>
+public partial class Program;

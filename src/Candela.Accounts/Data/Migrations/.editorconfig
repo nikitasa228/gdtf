@@ -1,0 +1,3 @@
+# Written by `dotnet ef migrations add`; keep them as the tool writes them.
+[*.cs]
+generated_code = true
