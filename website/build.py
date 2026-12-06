@@ -806,7 +806,7 @@ def render_plan_cards(plans: dict, links: PlanLinks) -> str:
                 f'<span class="price-unit">{bi("/мес.", "/mo")}</span></div>'
             )
             if prices["monthly"] == 0:
-                note = bi("Скачайте и работайте — аккаунт не обязателен.", "Download and work; no account required.")
+                note = bi("Скачайте и работайте — без регистрации.", "Download and work, no sign-up.")
             elif billing == "monthly":
                 note = bi("при помесячной оплате", "billed monthly")
             else:
