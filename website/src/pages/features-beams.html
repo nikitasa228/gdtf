@@ -159,23 +159,16 @@
     <h2 class="headline" id="scale-title"><span lang="ru">Больше тысячи лучей в&nbsp;одном кадре.</span><span lang="en">More than a thousand beams in one frame.</span></h2>
     <p class="lede"><span lang="ru">Когда лучей в кадре сотни, Candela плавно снижает подробность, а не останавливается. <strong>Движущиеся головы не оставляют шлейфа:</strong> положение луча берётся из текущего кадра, а копятся только рисунок гобо, тени и дым.</span><span lang="en">With hundreds of beams in view, Candela lowers the detail gracefully instead of stalling. <strong>Moving heads leave no trail:</strong> where a beam is comes from the current frame, and only the gobo pattern, shadows and smoke build up over frames.</span></p>
   </div>
-  <div class="compare wrap-wide reveal" data-compare>
-    <div class="compare-stage" data-show="rt">
-      <img src="{{root}}img/beams-fokina-front-after.webp" alt="Фокина.mvr спереди в дымке 0,08 1/м: чёткие лучи" data-en-alt="Фокина.mvr from the front in 0.08 1/m of haze: clean beams" loading="lazy">
-      <img src="{{root}}img/beams-fokina-front-before.webp" alt="Тот же вид раньше: молочная пелена от пиксельных лучей" data-en-alt="The same view before: a milky veil from the pixel beams" loading="lazy">
-    </div>
-    <div class="compare-labels">
-      <div class="segmented" role="group" aria-label="Версия" data-en-aria-label="Version">
-        <button type="button" aria-pressed="true" data-compare-show="rt"><span lang="ru">Сейчас</span><span lang="en">Now</span></button>
-        <button type="button" aria-pressed="false" data-compare-show="pt"><span lang="ru">Раньше</span><span lang="en">Before</span></button>
-      </div>
-    </div>
-    <p class="caption center"><span lang="ru">Фокина.mvr спереди, дымка 0,08&nbsp;1/м. Пиксельные лучи панелей Zonda описаны в GDTF как широкие светящиеся излучатели и заливали дымку молочным светом; теперь они читаются правильно.</span><span lang="en">Фокина.mvr from the front, haze of 0.08&nbsp;1/m. The pixel beams of the Zonda units are written in their GDTF as wide glowing emitters and flooded the haze with milky light; now they read correctly.</span></p>
+  <div class="wrap-wide reveal">
+    <figure class="shot fig narrow-1000">
+      <img src="{{root}}img/render-final-fokina-realtime.webp" alt="Фокина.mvr в демо-картинке: сотни цветных лучей в дымке крест-накрест над сценой и залом" data-en-alt="Фокина.mvr in the demo look: hundreds of coloured beams crossing in haze over the stage and the house" loading="lazy">
+    </figure>
+    <p class="caption center"><span lang="ru">Фокина.mvr, демо-картинка: 1291 луч в дымке от хейзеров, реальное время.</span><span lang="en">Фокина.mvr in the demo look: 1,291 beams in the hazers' haze, real time.</span></p>
   </div>
   <div class="wrap">
     <div class="facts rule reveal">
       <div><span class="fact-value">1291</span><span class="fact-label"><span lang="ru">луч в демо-картинке Фокина.mvr — в одном кадре.</span><span lang="en">beams in the demo look of Фокина.mvr, in one frame.</span></span></div>
-      <div><span class="fact-value">0,75&nbsp;<small>px</small></span><span class="fact-label"><span lang="ru">Наибольший сдвиг луча при панораме камеры против неподвижного кадра.</span><span lang="en">The most a beam shifts while the camera pans, against a still frame.</span></span></div>
+      <div><span class="fact-value"><span lang="ru">0,75</span><span lang="en">0.75</span>&nbsp;<small>px</small></span><span class="fact-label"><span lang="ru">Наибольший сдвиг луча при панораме камеры против неподвижного кадра.</span><span lang="en">The most a beam shifts while the camera pans, against a still frame.</span></span></div>
       <div><span class="fact-value">32&nbsp;×&nbsp;32</span><span class="fact-label"><span lang="ru">пикселя — плитка кадра; каждая считает только те лучи, что через неё проходят.</span><span lang="en">pixels make a tile of the frame; each works only on the beams that cross it.</span></span></div>
     </div>
     <div class="callout planned">

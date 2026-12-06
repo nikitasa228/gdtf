@@ -3,45 +3,203 @@
   "out": "features/rendering/index.html",
   "nav": "features",
   "section": "features",
-  "draft": true,
+  "nav_class": " dark",
+  "styles": ["feature-pages.css"],
   "label": {"ru": "Рендер", "en": "Rendering"},
-  "blurb": {"ru": "Реалтайм в работе, трассировка путей для сдачи.", "en": "Real time to work, path tracing to deliver."},
-  "title": {"ru": "Рендер — Candela", "en": "Rendering — Candela"},
-  "description": {"ru": "Рендер в реальном времени и финальный рендер с трассировкой путей, экспорт в PNG и OpenEXR, рендер диапазона таймкода.", "en": "Real-time rendering and the path-traced final render, export to PNG and OpenEXR, rendering a timecode range."}
+  "blurb": {"ru": "Реалтайм и финальный рендер с трассировкой путей.", "en": "Real time and the path-traced final render."},
+  "title": {"ru": "Реалтайм и финальный рендер — Candela", "en": "Real time and final render — Candela"},
+  "description": {"ru": "Рендер в Candela: вьюпорт в реальном времени с тенями, дымкой и отражённым светом; финальный рендер с трассировкой путей, многократным рассеянием и шумоподавлением; PNG и линейный OpenEXR, кадр или диапазон таймкода из записи DMX.", "en": "Rendering in Candela: a real-time viewport with shadows, haze and bounced light; a path-traced final render with multiple scattering and denoising; PNG and linear OpenEXR, a single frame or a timecode range from a DMX recording."}
 }
 -->
 <main id="main">
-<section class="page-head" aria-labelledby="page-title">
+<section class="hero tone-dark" aria-labelledby="page-title">
   <div class="wrap">
     {{crumbs}}
-    <p class="eyebrow accent"><span lang="ru">Рендер</span><span lang="en">Rendering</span></p>
-    <h1 class="display" id="page-title"><span lang="ru">Работайте вживую. Сдавайте с трассировкой путей.</span><span lang="en">Work live. Deliver path traced.</span></h1>
-    <p class="lede"><span lang="ru">Вьюпорт рисует в реальном времени, финальный рендер добавляет многократное рассеяние и отражённый свет.</span><span lang="en">The viewport draws in real time; the final render adds multiple scattering and bounced light.</span></p>
+    <p class="eyebrow"><span lang="ru">Реалтайм и финальный рендер</span><span lang="en">Real time and final render</span></p>
+    <h1 class="display" id="page-title"><span lang="ru">Работайте вживую. Сдавайте кадр.</span><span lang="en">Work live. Deliver the frame.</span></h1>
+    <p class="lede"><span lang="ru">Вьюпорт рисует свет в реальном времени, пока вы ставите приборы. <strong>Финальный рендер с трассировкой путей</strong> досчитывает то, на что у реального времени нет секунд: свет, рассеянный в дымке много раз, и свет, отражённый от стен и пола.</span><span lang="en">The viewport draws the light in real time while you place fixtures. <strong>The path-traced final render</strong> adds what real time has no seconds for: light scattered many times in the haze, and light bounced off walls and floor.</span></p>
+    <div class="actions">
+      <a class="btn btn-primary btn-l" href="{{link:download}}"><span lang="ru">Скачать бесплатно</span><span lang="en">Download free</span></a>
+      <a class="more" href="{{link:gallery}}"><span lang="ru">Галерея рендеров</span><span lang="en">See the gallery</span></a>
+    </div>
   </div>
+  <figure class="hero-figure">
+    <img src="{{root}}img/render-final-fokina.webp" alt="Фокина.mvr, финальный рендер с трассировкой путей: цветные лучи в дымке и мягкое свечение над сценой" data-en-alt="Фокина.mvr, a path-traced final render: coloured beams in haze and a soft glow over the stage" fetchpriority="high">
+    <figcaption><span lang="ru">Фокина.mvr · 1291 луч · трассировка путей, 32 сэмпла, шумоподавление</span><span lang="en">Фокина.mvr · 1,291 beams · path traced, 32 samples, denoised</span></figcaption>
+  </figure>
 </section>
 
-<section class="section tight" id="realtime" aria-labelledby="realtime-title">
+<section class="section tone-dark tight hero-facts" aria-label="Коротко" data-en-aria-label="In short">
   <div class="wrap">
-    <h2 class="headline" id="realtime-title"><span lang="ru">Реалтайм</span><span lang="en">Real time</span></h2>
+    <div class="facts rule reveal">
+      <div><span class="fact-value">PNG · EXR</span><span class="fact-label"><span lang="ru">Картинка для показа и линейный OpenEXR в кд/м² для композитинга.</span><span lang="en">A picture to show, and a linear OpenEXR in cd/m² for compositing.</span></span></div>
+      <div><span class="fact-value"><span lang="ru">16&nbsp;384</span><span lang="en">16,384</span></span><span class="fact-label"><span lang="ru">пикселя — наибольшая сторона кадра.</span><span lang="en">pixels: the longest side of a frame.</span></span></div>
+      <div><span class="fact-value">F12</span><span class="fact-label"><span lang="ru">Рендер с текущими настройками, а редактор остаётся в работе.</span><span lang="en">Renders with the current settings while the editor stays usable.</span></span></div>
+      <div><span class="fact-value"><span lang="ru">Повтор</span><span lang="en">Repeatable</span></span><span class="fact-label"><span lang="ru">Та же сцена, настройки и зерно — те же файлы, что и из командной строки.</span><span lang="en">The same scene, settings and seed give the same file as the command line.</span></span></div>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="path-tracing" aria-labelledby="path-tracing-title">
+<section class="section tone-light" id="realtime" aria-labelledby="realtime-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Реальное время</span><span lang="en">Real time</span></p>
+    <h2 class="headline" id="realtime-title"><span lang="ru">Вьюпорт, в котором светят приборы.</span><span lang="en">A viewport lit by the fixtures.</span></h2>
+    <p class="lede"><span lang="ru">В режиме «Полный» сцену освещают только её приборы — в канделах, с тенями, дымкой и отражённым светом. <strong>Двигаете голову — пятно и луч идут за ней сразу.</strong></span><span lang="en">In Full shading the stage is lit by its fixtures alone: in candela, with shadows, haze and bounced light. <strong>Move a head and its pool and beam follow at once.</strong></span></p>
+  </div>
+  <div class="wrap-wide reveal">
+    <figure class="shot fig narrow-1000 spaced">
+      <img src="{{root}}img/render-test-full.webp" alt="Встроенная тестовая сцена в реальном времени: цветные пятна света на полу, предметы и стена" data-en-alt="The built-in test stage in real time: coloured pools of light on the floor, objects and a wall" loading="lazy">
+    </figure>
+    <p class="caption center"><span lang="ru">Встроенная тестовая сцена, реальное время.</span><span lang="en">The built-in test stage, in real time.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="path-tracing-title"><span lang="ru">Трассировка путей</span><span lang="en">Path tracing</span></h2>
+    <ul class="feature-list reveal">
+      <li><h3><span lang="ru">Отражённый свет</span><span lang="en">Bounced light</span></h3><p><span lang="ru">Один отскок рассеянного света от пятен на полу и стенах. Два способа: карты отражённого света или, на видеокартах с трассировкой лучей, лучи.</span><span lang="en">One bounce of diffuse light from the pools on floors and walls. Two ways: reflective shadow maps or, on GPUs with ray tracing, traced rays.</span></p></li>
+      <li><h3><span lang="ru">Блум и автоэкспозиция</span><span lang="en">Bloom and auto exposure</span></h3><p><span lang="ru">Блум только перераспределяет свет — энергия кадра сохраняется. Автоэкспозиция мерит освещённую часть сцены, а не тёмный зал.</span><span lang="en">Bloom only redistributes light, so the frame keeps its energy. Auto exposure meters the lit part of the stage, not the dark house.</span></p></li>
+      <li><h3><span lang="ru">Масштаб разрешения</span><span lang="en">Resolution scale</span></h3><p><span lang="ru">От 0,5 до 1. На 0,75 работы почти вдвое меньше, а сетка, контуры и оверлеи остаются резкими.</span><span lang="en">From 0.5 to 1. At 0.75 there is nearly half the work, while the grid, outlines and overlays stay sharp.</span></p></li>
+      <li><h3><span lang="ru">Три режима</span><span lang="en">Three shadings</span></h3><p><span lang="ru">«Полный» — свет сцены; «Без цвета» — серые объёмы при ровном рабочем свете; «Каркас» — рёбра без скрытых линий.</span><span lang="en">Full shows the stage's light; Colorless shows grey volumes under an even key; Wireframe shows edges with hidden lines removed.</span></p></li>
+      <li><h3><span lang="ru">Накопление по кадрам</span><span lang="en">Accumulation over frames</span></h3><p><span lang="ru">Шум дымки и отражённого света за несколько кадров превращается в гладкую картинку; движение камеры это учитывает.</span><span lang="en">The noise of haze and bounced light becomes a smooth picture within a few frames, and camera moves are accounted for.</span></p></li>
+      <li><h3><span lang="ru">До 16 вьюпортов</span><span lang="en">Up to 16 viewports</span></h3><p><span lang="ru">У каждого своя камера, режим и оверлей; тени планируются для всех вьюпортов сразу.</span><span lang="en">Each with its own camera, shading and overlay; shadows are planned for all viewports together.</span></p></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="looks" aria-labelledby="looks-title">
+<section class="section tone-dark" id="pathtracer" aria-labelledby="pathtracer-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Трассировка путей</span><span lang="en">Path tracing</span></p>
+    <h2 class="headline" id="pathtracer-title"><span lang="ru">Свет, прослеженный до&nbsp;конца.</span><span lang="en">Light, followed all the way.</span></h2>
+    <p class="lede"><span lang="ru">Финальный рендер берёт ту же сцену, те же материалы, приборы, гобо и дымку и прослеживает свет дальше. <strong>То, что луч потерял в дымке, не исчезает:</strong> оно уходит на стены, на пол и обратно в воздух — и освещает зал.</span><span lang="en">The final render takes the same scene, materials, fixtures, gobos and haze and follows the light further. <strong>What a beam loses to the haze does not vanish:</strong> it goes on to the walls, the floor and back into the air, and lights the room.</span></p>
+  </div>
+  <div class="compare wrap reveal" data-compare>
+    <div class="compare-stage" data-show="rt">
+      <img src="{{root}}img/render-final-stage-realtime.webp" alt="Тестовая сцена в дымке 0,05 1/м в реальном времени: лучи и пятна, стены тёмные" data-en-alt="The test stage in 0.05 1/m of haze in real time: beams and pools, the walls dark" loading="lazy">
+      <img src="{{root}}img/render-final-stage.webp" alt="Тот же кадр с трассировкой путей: свет из дымки и от пятен освещает стены и воздух" data-en-alt="The same frame path traced: light from the haze and the pools lights the walls and the air" loading="lazy">
+    </div>
+    <div class="compare-labels">
+      <div class="segmented" role="group" aria-label="Способ рендера" data-en-aria-label="Rendering method">
+        <button type="button" aria-pressed="true" data-compare-show="rt"><span lang="ru">Реалтайм</span><span lang="en">Real time</span></button>
+        <button type="button" aria-pressed="false" data-compare-show="pt"><span lang="ru">Трассировка путей</span><span lang="en">Path traced</span></button>
+      </div>
+    </div>
+    <p class="caption center"><span lang="ru">Та же камера и экспозиция, дымка 0,05&nbsp;1/м; трассировка — 512 сэмплов с шумоподавлением. На пяти метрах до пола каждый луч отдаёт дымке около пятой части света.</span><span lang="en">The same camera and exposure, haze of 0.05&nbsp;1/m; path traced with 512 samples, denoised. Over its five metres to the floor each beam gives about a fifth of its light to the haze.</span></p>
+  </div>
+  <div class="wrap-wide">
+    <div class="bento">
+      <article class="tile w3 reveal">
+        <span class="k"><span lang="ru">Дымка</span><span lang="en">Haze</span></span>
+        <h3><span lang="ru">Многократное рассеяние.</span><span lang="en">Multiple scattering.</span></h3>
+        <p><span lang="ru">Свет рассеивается в дымке и дыму столько раз, сколько вы разрешите. В пределе одного рассеяния результат совпадает с реальным временем в пределах нескольких процентов — это проверяется тестами.</span><span lang="en">Light scatters in haze and smoke as many times as you allow. In the single-scattering limit it agrees with the real-time beams within a few percent, and tests check it.</span></p>
+      </article>
+      <article class="tile w3 reveal">
+        <span class="k"><span lang="ru">Тени</span><span lang="en">Shadows</span></span>
+        <h3><span lang="ru">Размером с линзу.</span><span lang="en">The size of the lens.</span></h3>
+        <p><span lang="ru">Каждая линза — светящийся диск. Тени от неё мягкие ровно настолько, насколько велика линза, а в зеркале и глянцевом полу линза видна с яркостью, которая даёт силу света прибора.</span><span lang="en">Every lens is a glowing disc. Its shadows are exactly as soft as the lens is large, and a mirror or a glossy floor shows the lens at the luminance that gives the fixture's intensity.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Стекло и плёнки</span><span lang="en">Glass and gels</span></span>
+        <h3><span lang="ru">Красная плёнка красит свет.</span><span lang="en">A red gel colours the light.</span></h3>
+        <p><span lang="ru">Прозрачные материалы пропускают и окрашивают свет под собой.</span><span lang="en">Transmissive materials pass and tint the light behind them.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Экраны</span><span lang="en">Screens</span></span>
+        <h3><span lang="ru">Светятся сами.</span><span lang="en">Glow by themselves.</span></h3>
+        <p><span lang="ru">Светодиодные стены и экраны излучают свою яркость и освещают сцену.</span><span lang="en">LED walls and screens emit their luminance and light the stage.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Фон зала</span><span lang="en">The venue</span></span>
+        <h3><span lang="ru">Окружение светит.</span><span lang="en">The surroundings light.</span></h3>
+        <p><span lang="ru">Фоновый свет зала в кд/м² освещает поверхности с тенями и отскоками.</span><span lang="en">The venue's ambient light in cd/m² lights surfaces, with shadows and bounces.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section tone-white" id="settings" aria-labelledby="settings-title">
+  <div class="wrap-wide split">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Панель «Рендер»</span><span lang="en">The Render panel</span></p>
+      <h2 class="headline" id="settings-title"><span lang="ru">Нажали F12. Продолжили работать.</span><span lang="en">Press F12. Keep working.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">Рендер идёт небольшими порциями между кадрами редактора, поэтому окна, панели и меню остаются живыми. <strong>Камера — активного вьюпорта,</strong> экспозиция и замер — из «Превью». Сцена на время рендера замирает.</span><span lang="en">The render runs in small portions between the editor's frames, so windows, panels and menus stay responsive. <strong>The camera is the active viewport's,</strong> the exposure and metering come from Preview. The stage holds still while it renders.</span></p>
+      <ul class="feature-list">
+        <li><h3><span lang="ru">Отскоки и рассеяния</span><span lang="en">Bounces and scattering</span></h3><p><span lang="ru">Отскоки от поверхностей: 0 — без света, 1 — только прямой. Рассеяния в дымке: 0 — воздух не светится, 1 — однократное, 2 и больше — многократное.</span><span lang="en">Surface bounces: 0 is no light, 1 is direct light only. Volume bounces: 0 is no glow in the air, 1 single scattering, 2 or more multiple scattering.</span></p></li>
+        <li><h3><span lang="ru">Остановить и сохранить</span><span lang="en">Stop and save</span></h3><p><span lang="ru">Прогресс-бар показывает кадр и сэмплы, время прошло и осталось. «Остановить и сохранить» запишет то, что уже набралось.</span><span lang="en">The progress bar shows the frame and samples, the time spent and left. Stop and save writes what has been gathered so far.</span></p></li>
+        <li><h3><span lang="ru">Без дежурного света</span><span lang="en">No work light</span></h3><p><span lang="ru">По умолчанию финальный кадр показывает только свет приборов, что бы ни стояло в превью.</span><span lang="en">By default the final frame shows the fixtures' light only, whatever the preview uses.</span></p></li>
+      </ul>
+    </div>
+    <figure class="panel-shot reveal">
+      <div class="shot"><img src="{{root}}img/editor-render-panel.webp" alt="Панель «Рендер» во время трассировки: папка и формат PNG + EXR, 320 × 180, 32 сэмпла, AgX, 6 отскоков, 2 рассеяния, шумоподавление, прогресс 28 из 32" data-en-alt="The Render panel during a path-traced render: folder and PNG + EXR format, 320 × 180, 32 samples, AgX, 6 light bounces, 2 volume bounces, denoise, progress 28 of 32" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">Идёт рендер: кадр 1 из 1, 28 из 32 сэмплов.</span><span lang="en">Rendering: frame 1 of 1, 28 of 32 samples.</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap gap-top-l">
+    <div class="duo reveal">
+      <figure>
+        <div class="shot pixelated"><img src="{{root}}img/editor-render-result.webp" alt="Результат: три движущиеся головы в дымке 0,04 1/м, свет рассеян в воздухе и отражён от пола на заднюю стену" data-en-alt="The result: three moving heads in 0.04 1/m of haze, light scattered in the air and bounced off the floor onto the back wall" loading="lazy"></div>
+        <figcaption><span lang="ru">PNG, который записала эта панель: 320&nbsp;×&nbsp;180, 32 сэмпла, с шумоподавлением.</span><span lang="en">The PNG this panel wrote: 320&nbsp;×&nbsp;180, 32 samples, denoised.</span></figcaption>
+      </figure>
+      <div class="formula-col">
+        <p class="small"><span lang="ru">Панель заранее пишет, что получится:</span><span lang="en">The panel states the plan before you start:</span></p>
+        <p class="formula">Path traced, 256 samples per pixel → 1920 × 1080 PNG + EXR</p>
+        <p class="caption"><span lang="ru">Разрешение — с готовыми размерами, до 16&nbsp;384&nbsp;пикселей по стороне. Папка по умолчанию — «Изображения\Candela».</span><span lang="en">Resolution comes with common sizes, up to 16,384&nbsp;pixels a side. The default folder is Pictures\Candela.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tone-gray" id="timecode" aria-labelledby="timecode-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Кадр или таймкод</span><span lang="en">A frame or a timecode range</span></p>
+    <h2 class="headline" id="timecode-title"><span lang="ru">Шоу с пульта — в&nbsp;последовательность кадров.</span><span lang="en">The show from the console, as an image sequence.</span></h2>
+    <p class="lede"><span lang="ru">Запишите входящий DMX вместе с таймкодом, отпустите пульт — и отрендерьте любой отрезок шоу кадр за кадром. <strong>Головы и фейды приходят на место</strong>, потому что запись проигрывается с запасом в две секунды до начала.</span><span lang="en">Record the incoming DMX with its timecode, let the console go, and render any part of the show frame by frame. <strong>Heads and fades arrive where they should,</strong> because the recording plays from two seconds before the start.</span></p>
+  </div>
+  <div class="wrap-wide">
+    <ol class="flow reveal">
+      <li><h3><span lang="ru">Запись</span><span lang="en">Record</span></h3><p><span lang="ru">Панель «Внешняя связь» пишет каждое изменение юниверса в момент прихода пакета, вместе с ArtTimeCode.</span><span lang="en">The External Control panel records every universe change the moment the packet arrives, with the ArtTimeCode.</span></p></li>
+      <li><h3><span lang="ru">Файл .cdmx</span><span lang="en">A .cdmx file</span></h3><p><span lang="ru">Запись сохраняется и открывается снова; перемотка — по времени или по таймкоду.</span><span lang="en">Save the recording and load it again; seek by time or by timecode.</span></p></li>
+      <li><h3><span lang="ru">Диапазон</span><span lang="en">The range</span></h3><p><span lang="ru">Начало и конец в формате ЧЧ:ММ:СС:КК или в секундах, частота кадров.</span><span lang="en">Start and end as HH:MM:SS:FF or in seconds, and the frame rate.</span></p></li>
+      <li><h3><span lang="ru">Последовательность</span><span lang="en">The sequence</span></h3><p><span lang="ru">name_0001.png, name_0002.png… и EXR рядом. Экспозиция первого кадра держится до конца — без мерцания.</span><span lang="en">name_0001.png, name_0002.png… with the EXRs beside them. The first frame's exposure holds to the end, so nothing flickers.</span></p></li>
+    </ol>
+    <p class="caption center reveal"><span lang="ru">Дым на время последовательности считается кадр за кадром, так что каждый кадр видит дым своего момента.</span><span lang="en">During a sequence the smoke is simulated frame by frame, so every frame sees the smoke of its own moment.</span></p>
+  </div>
+</section>
+
+<section class="section tone-light" id="output" aria-labelledby="output-title">
+  <div class="wrap reveal">
+    <p class="eyebrow accent"><span lang="ru">Что на выходе</span><span lang="en">What comes out</span></p>
+    <h2 class="headline" id="output-title"><span lang="ru">Каждый пиксель — в&nbsp;канделах на&nbsp;метр².</span><span lang="en">Every pixel in candela per square metre.</span></h2>
+    <p class="lede"><span lang="ru">PNG — для показа. <strong>OpenEXR — для композитинга и проверки:</strong> линейные значения, по которым восстанавливается яркость сцены.</span><span lang="en">PNG is for showing. <strong>OpenEXR is for compositing and checking:</strong> linear values that give back the scene's luminance.</span></p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <caption><span lang="ru">Слои файла EXR</span><span lang="en">The layers of the EXR file</span></caption>
+        <thead><tr><th scope="col"><span lang="ru">Слой</span><span lang="en">Layer</span></th><th scope="col"><span lang="ru">Что в нём</span><span lang="en">What it holds</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="mono">R, G, B, A</th><td><span lang="ru">Результат, 32-битные числа, линейный Rec.2020. Атрибут whiteLuminance переводит значения обратно в кд/м².</span><span lang="en">The result as 32-bit floats in linear Rec.2020. The whiteLuminance attribute turns the values back into cd/m².</span></td></tr>
+          <tr><th scope="row" class="mono">raw.*</th><td><span lang="ru">Результат до шумоподавления — эталон, если шумоподавление включено.</span><span lang="en">The result before denoising: the reference, when denoising is on.</span></td></tr>
+          <tr><th scope="row" class="mono">albedo.*</th><td><span lang="ru">Цвет первой поверхности.</span><span lang="en">The colour of the first surface.</span></td></tr>
+          <tr><th scope="row" class="mono">N.*</th><td><span lang="ru">Нормаль поверхности в мире.</span><span lang="en">The surface normal in world space.</span></td></tr>
+          <tr><th scope="row" class="mono">Z</th><td><span lang="ru">Глубина от камеры, в метрах.</span><span lang="en">Depth from the camera, in metres.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="looks-title"><span lang="ru">Образы рендера</span><span lang="en">Render looks</span></h2>
+    <ul class="feature-list reveal">
+      <li>{{icon:check}}<h3><span lang="ru">Шумоподавление с краями</span><span lang="en">Edge-aware denoising</span></h3><p><span lang="ru">Шум усредняется только в пределах одной поверхности и материала: края, рисунок гобо и текстуры остаются резкими. На 8 сэмплах ошибка внутри поверхностей падает втрое.</span><span lang="en">Noise is averaged only within one surface and material, so edges, gobo patterns and textures stay sharp. At 8 samples the error inside surfaces drops threefold.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Один вид с реальным временем</span><span lang="en">The same look as real time</span></h3><p><span lang="ru">Те же тональные кривые и та же экспозиция: сошедшийся рендер и реальное время на сцене без шума совпадают с точностью ±2 из 255.</span><span lang="en">The same tone curves and exposure: a converged render and the real-time view of a noise-free scene match to ±2 out of 255.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Быстрый режим</span><span lang="en">The Fast mode</span></h3><p><span lang="ru">Реальное время на наивысшем качестве в двойном разрешении с накоплением кадров — секунды вместо минут.</span><span lang="en">Real time at its highest quality, at twice the resolution with frames accumulated: seconds instead of minutes.</span></p></li>
+    </ul>
+    <div class="callout">
+      <strong><span lang="ru">Какая видеокарта нужна</span><span lang="en">Which graphics card</span></strong>
+      <span lang="ru">Трассировке путей нужна видеокарта с аппаратной трассировкой лучей: NVIDIA RTX, AMD RX 6000 и новее, Intel Arc. На других картах панель скажет об этом и отрендерит в быстром режиме; всё остальное в Candela работает на любой карте с Vulkan&nbsp;1.3.</span><span lang="en">Path tracing needs a GPU with hardware ray tracing: NVIDIA RTX, AMD RX 6000 or newer, Intel Arc. On other cards the panel says so and renders in the Fast mode; everything else in Candela runs on any card with Vulkan&nbsp;1.3.</span>
+      <a href="{{link:docs/install}}"><span lang="ru">Системные требования</span><span lang="en">System requirements</span></a>
+    </div>
+    <div class="callout planned">
+      <strong><span lang="ru">Пока нет</span><span lang="en">Not yet</span></strong>
+      <span lang="ru">В финальном рендере нет блума. Светящиеся экраны пока не выбираются как источники света напрямую, поэтому сцены со светодиодными стенами сходятся медленнее. Приборы фиксируются на момент старта рендера.</span><span lang="en">The final render has no bloom. Glowing screens are not yet sampled as light sources directly, so scenes with LED walls converge more slowly. Fixtures are taken as they are when the render starts.</span>
+    </div>
+    <p class="more-row"><a class="more" href="{{link:docs/cli}}"><span lang="ru">Рендер из командной строки</span><span lang="en">Rendering from the command line</span></a></p>
   </div>
 </section>
 
-<section class="section tight" id="export" aria-labelledby="export-title">
-  <div class="wrap">
-    <h2 class="headline" id="export-title"><span lang="ru">PNG, OpenEXR и таймкод</span><span lang="en">PNG, OpenEXR and timecode</span></h2>
-  </div>
-</section>
-
+<div class="wrap">{{prevnext}}</div>
 </main>

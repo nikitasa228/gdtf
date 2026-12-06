@@ -3,45 +3,163 @@
   "out": "features/library/index.html",
   "nav": "features",
   "section": "features",
-  "draft": true,
+  "nav_class": " dark",
+  "styles": ["feature-pages.css"],
   "label": {"ru": "Библиотека", "en": "Library"},
-  "blurb": {"ru": "1 091 прибор GDTF с моделями и режимами.", "en": "1,091 GDTF fixtures with models and modes."},
-  "title": {"ru": "Библиотека приборов — Candela", "en": "Fixture library — Candela"},
-  "description": {"ru": "Библиотека приборов GDTF: файлы производителей с 3D-моделями, DMX-режимами, колёсами и гобо; импорт своих файлов.", "en": "The GDTF fixture library: manufacturers' files with 3D models, DMX modes, wheels and gobos; import your own files."}
+  "blurb": {"ru": "Библиотека GDTF внутри программы.", "en": "The GDTF library inside the program."},
+  "title": {"ru": "Библиотека приборов GDTF — Candela", "en": "The GDTF fixture library — Candela"},
+  "description": {"ru": "Библиотека приборов внутри Candela: файлы GDTF производителей с 3D-моделью, DMX-режимами, колёсами и гобо; поиск по категориям, превью при наведении, перетаскивание на сцену с автоматическим патчем, импорт своих файлов.", "en": "The fixture library inside Candela: manufacturers' GDTF files with their 3D model, DMX modes, wheels and gobos; search by category, a preview on hover, drag onto the stage with automatic patching, import of your own files."}
 }
 -->
 <main id="main">
-<section class="page-head" aria-labelledby="page-title">
+<section class="hero tone-dark" aria-labelledby="page-title">
   <div class="wrap">
     {{crumbs}}
-    <p class="eyebrow accent"><span lang="ru">Библиотека</span><span lang="en">Library</span></p>
-    <h1 class="display" id="page-title"><span lang="ru">Больше тысячи приборов. Настоящих.</span><span lang="en">Over a thousand fixtures. Real ones.</span></h1>
-    <p class="lede"><span lang="ru">Приборы берутся из файлов GDTF производителей — с моделью, режимами, колёсами и гобо.</span><span lang="en">Fixtures come from the manufacturers' GDTF files — with their model, modes, wheels and gobos.</span></p>
+    <p class="eyebrow"><span lang="ru">Библиотека GDTF</span><span lang="en">GDTF library</span></p>
+    <h1 class="display" id="page-title"><span lang="ru">Приборы из файлов производителей.</span><span lang="en">Fixtures from the makers' own files.</span></h1>
+    <p class="lede"><span lang="ru">Candela строит каждый прибор по его файлу GDTF: корпус, режимы DMX, колёса, гобо, луч и разъёмы. <strong>Найдите прибор, наведите — он повернётся, перетащите — он уже в патче.</strong></span><span lang="en">Candela builds every fixture from its GDTF file: body, DMX modes, wheels, gobos, beam and connectors. <strong>Find a fixture, hover and it turns, drag it out and it is already patched.</strong></span></p>
+    <ul class="jump" aria-label="На этой странице" data-en-aria-label="On this page">
+      <li><a href="#what"><span lang="ru">Что в файле</span><span lang="en">What is read</span></a></li>
+      <li><a href="#browse"><span lang="ru">Поиск</span><span lang="en">Browsing</span></a></li>
+      <li><a href="#place"><span lang="ru">На сцену</span><span lang="en">Onto the stage</span></a></li>
+      <li><a href="#yours"><span lang="ru">Свои файлы</span><span lang="en">Your files</span></a></li>
+      <li><a href="#sources"><span lang="ru">Данные прибора</span><span lang="en">Fixture data</span></a></li>
+    </ul>
   </div>
+  <figure class="hero-figure">
+    <img src="{{root}}img/editor-library-import.webp" alt="Редактор Candela: слева панель «Библиотека» с плитками приборов и выделенным новым прибором, справа вьюпорт и панели" data-en-alt="The Candela editor: the Library panel on the left with fixture tiles and a newly added fixture selected, the viewport and panels on the right" fetchpriority="high">
+    <figcaption><span lang="ru">Файл GDTF, брошенный в окно, сразу выделен в библиотеке.</span><span lang="en">A GDTF file dropped onto the window, selected in the library at once.</span></figcaption>
+  </figure>
 </section>
 
-<section class="section tight" id="gdtf" aria-labelledby="gdtf-title">
+<section class="section tone-dark tight hero-facts" aria-label="Коротко" data-en-aria-label="In short">
   <div class="wrap">
-    <h2 class="headline" id="gdtf-title"><span lang="ru">Файлы GDTF</span><span lang="en">GDTF files</span></h2>
+    <div class="facts rule reveal">
+      <div><span class="fact-value gradient-amber"><span lang="ru" data-fill="fixtures-ru">1 091</span><span lang="en" data-fill="fixtures-en">1,091</span></span><span class="fact-label"><span lang="ru">файл GDTF в полной библиотеке проекта.</span><span lang="en">GDTF files in the project's full library.</span></span></div>
+      <div><span class="fact-value">18</span><span class="fact-label"><span lang="ru">категорий — от PROFILE до GENERATOR FIRE.</span><span lang="en">categories, from PROFILE to GENERATOR FIRE.</span></span></div>
+      <div><span class="fact-value">1.0–1.2</span><span class="fact-label"><span lang="ru">Версии GDTF (DIN SPEC 15800), которые читает Candela.</span><span lang="en">GDTF versions (DIN SPEC 15800) that Candela reads.</span></span></div>
+      <div><span class="fact-value"><span lang="ru">0,4&nbsp;с</span><span lang="en">0.4&nbsp;s</span></span><span class="fact-label"><span lang="ru">чтобы проиндексировать всю библиотеку.</span><span lang="en">to index the whole library.</span></span></div>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="browse" aria-labelledby="browse-title">
+<section class="section tone-light" id="what" aria-labelledby="what-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Что в файле</span><span lang="en">What is read</span></p>
+    <h2 class="headline" id="what-title"><span lang="ru">Всё, что знает файл GDTF.</span><span lang="en">Everything a GDTF file knows.</span></h2>
+    <p class="lede"><span lang="ru">GDTF — открытый формат описания прибора: производитель кладёт в один файл модель, каналы и оптику. <strong>Candela читает его целиком</strong> и строит из него и картинку, и поведение прибора.</span><span lang="en">GDTF is the open format for describing a fixture: the maker puts the model, the channels and the optics into one file. <strong>Candela reads all of it</strong> and builds both the picture and the behaviour of the fixture from it.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="browse-title"><span lang="ru">Плитки и поиск</span><span lang="en">Tiles and search</span></h2>
+    <ul class="feature-list reveal">
+      <li>{{icon:check}}<h3><span lang="ru">Корпус и оси</span><span lang="en">Body and axes</span></h3><p><span lang="ru">3D-модель (3DS или glTF), подогнанная под размеры из файла, и дерево частей: база, лира, голова, линза двигаются, как на приборе.</span><span lang="en">The 3D model (3DS or glTF), fitted to the sizes in the file, and the tree of parts: base, yoke, head and lens move as on the fixture.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Режимы DMX</span><span lang="en">DMX modes</span></h3><p><span lang="ru">Каналы, функции и наборы значений, 8–32-битное разрешение, мульти-адресные приборы с несколькими разрывами, пиксели светодиодных панелей.</span><span lang="en">Channels, functions and channel sets, 8 to 32-bit resolution, multi-break fixtures, the pixels of LED bars.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Колёса</span><span lang="en">Wheels</span></h3><p><span lang="ru">Слоты цвета с их цветностью, картинки гобо, призмы с гранями, анимационные колёса.</span><span lang="en">Colour slots with their chromaticity, gobo images, prisms with their facets, animation wheels.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Луч и цвет</span><span lang="en">Beam and colour</span></h3><p><span lang="ru">Поток, углы луча и поля, тип луча, излучатели и фильтры, цветовое пространство — основа <a href="{{link:features/light}}">фотометрии</a>.</span><span lang="en">Flux, beam and field angles, beam type, emitters and filters, the colour space: the basis of the <a href="{{link:features/light}}">photometry</a>.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Скорость моторов</span><span lang="en">Motor speeds</span></h3><p><span lang="ru">Время разворота из файла: голова идёт к цели с разгоном и торможением, а не прыгает между кадрами DMX.</span><span lang="en">Travel times from the file: a head moves to its target with acceleration and braking instead of jumping between DMX frames.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Разъёмы и питание</span><span lang="en">Connectors and power</span></h3><p><span lang="ru">Входы и выходы DMX и питания, потребление, вес — для <a href="{{link:features/cabling}}">кабелей и нагрузки</a>.</span><span lang="en">DMX and power inputs and outputs, consumption, weight: for <a href="{{link:features/cabling}}">cabling and loads</a>.</span></p></li>
+    </ul>
+    <p class="caption center reveal"><span lang="ru">Неполный или кривой файл не роняет загрузку: каждая проблема становится предупреждением, а прибор получает разумные значения. В тестах через вычисления проходит каждый режим всех 1091 файлов.</span><span lang="en">An incomplete or broken file does not stop a load: every problem becomes a warning and the fixture gets sensible values. The tests run every mode of all 1,091 files through the evaluation.</span></p>
   </div>
 </section>
 
-<section class="section tight" id="import" aria-labelledby="import-title">
+<section class="section tone-white" id="browse" aria-labelledby="browse-title">
+  <div class="wrap-wide split">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Панель «Библиотека»</span><span lang="en">The Library panel</span></p>
+      <h2 class="headline" id="browse-title"><span lang="ru">Наведите — прибор повернётся.</span><span lang="en">Hover and the fixture turns.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">Плитка под курсором за 0,18&nbsp;секунды вырастает вверх в карточку вдвое больше: <strong>прибор вращается, а под ним — категория, число режимов DMX, вес и мощность.</strong> Миниатюры рисуются в фоне на видеокарте и сохраняются, так что каждый прибор рисуется на компьютере один раз.</span><span lang="en">The tile under the cursor grows upward in 0.18&nbsp;seconds into a card twice its size: <strong>the fixture turns, and under it are its category, the number of DMX modes, its weight and power.</strong> Thumbnails are drawn in the background on the GPU and kept, so each fixture is drawn once per computer.</span></p>
+      <p class="body-l gap-top-s"><span lang="ru">Категории — кнопками, а поиск находит модель, производителя и имя файла в любом регистре. На каждую модель — одна плитка с самой свежей ревизией.</span><span lang="en">Categories are buttons, and search matches model, manufacturer and file name in any case. Each model gets one tile, with its newest revision.</span></p>
+      <ul class="cats" aria-label="Файлы библиотеки проекта по категориям" data-en-aria-label="The project library's files by category">
+        <li><span>PROFILE</span><span data-fill="cat-PROFILE">0</span></li>
+        <li><span>WASH</span><span data-fill="cat-WASH">0</span></li>
+        <li><span>WASH BEAM</span><span data-fill="cat-WASH-BEAM">0</span></li>
+        <li><span>BEAM</span><span data-fill="cat-BEAM">0</span></li>
+        <li><span>SPOT</span><span data-fill="cat-SPOT">0</span></li>
+        <li><span>LED BAR</span><span data-fill="cat-LED-BAR">0</span></li>
+        <li><span>PAR</span><span data-fill="cat-PAR">0</span></li>
+        <li><span>BSW</span><span data-fill="cat-BSW">0</span></li>
+        <li><span>STROBE</span><span data-fill="cat-STROBE">0</span></li>
+        <li><span>BLINDER</span><span data-fill="cat-BLINDER">0</span></li>
+        <li><span>FOG · HAZE</span><span><span data-fill="cat-FOG">0</span> · <span data-fill="cat-HAZE">0</span></span></li>
+        <li><span>FOLLOW SPOT · SCANER</span><span><span data-fill="cat-FOLLOW-SPOT">0</span> · <span data-fill="cat-SCANER">0</span></span></li>
+      </ul>
+    </div>
+    <figure class="panel-shot reveal">
+      <div class="shot"><img src="{{root}}img/editor-library-hover.webp" alt="Панель «Библиотека»: плитка AM-WASH300 выросла в карточку с моделью прибора, ниже WASH, 4 режима, 6,9 кг, 190 Вт" data-en-alt="The Library panel: the AM-WASH300 tile has grown into a card with the fixture's model, and below it WASH, 4 modes, 6.9 kg, 190 W" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">Карточка при наведении: модель вращается, ниже — факты.</span><span lang="en">The hover card: the model turns, the facts below.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tone-dark" id="place" aria-labelledby="place-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">На сцену</span><span lang="en">Onto the stage</span></p>
+    <h2 class="headline" id="place-title"><span lang="ru">Перетащили — прибор в&nbsp;патче.</span><span lang="en">Drag it out. It is patched.</span></h2>
+    <p class="lede"><span lang="ru">Пока вы тянете прибор, вьюпорт показывает его силуэт на поверхности под курсором с подписью вида <span class="nowrap">«Robin T1 · Mode 1 · 38 ch · 1.001»</span>. <strong>Отпустите — прибор встанет, повиснет или прижмётся к стене</strong> и займёт первый свободный адрес.</span><span lang="en">While you drag a fixture, the viewport shows its outline on the surface under the cursor with a label such as <span class="nowrap">“Robin T1 · Mode 1 · 38 ch · 1.001”</span>. <strong>Let go and it stands, hangs or sits against the wall</strong> and takes the first free address.</span></p>
+  </div>
+  <div class="wrap-wide reveal">
+    <figure class="shot fig narrow-1000 spaced">
+      <img src="{{root}}img/editor-placement-ru.webp" alt="Русский интерфейс: прибор AECO 15 только что поставлен на сцену, рядом окно выбора режима DMX «Mode 1, 38 DMX, 38 кан.» и адрес 1.001" data-en-alt="The Russian interface: an AECO 15 has just been placed on the stage, with the DMX mode popup “Mode 1, 38 DMX, 38 ch” and the address 1.001 beside it" loading="lazy">
+    </figure>
+    <p class="caption center"><span lang="ru">После броска: окно выбора режима прямо у прибора. Русский интерфейс, масштаб 150&nbsp;%.</span><span lang="en">After the drop: the mode popup right at the fixture. Russian interface at 150&nbsp;% scale.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="import-title"><span lang="ru">Импорт своих приборов</span><span lang="en">Importing your own fixtures</span></h2>
+    <ul class="feature-list reveal">
+      <li><h3><span lang="ru">Пол, ферма, стена</span><span lang="en">Floor, truss, wall</span></h3><p><span lang="ru">На полу прибор переворачивается и стоит на базе, под фермой или потолком висит, на стене упирается базой, а луч смотрит в зал.</span><span lang="en">On a floor the fixture turns over and stands on its base, under a truss or ceiling it hangs, on a wall its base is against the wall and the beam faces into the room.</span></p></li>
+      <li><h3><span lang="ru">Свободный адрес</span><span lang="en">A free address</span></h3><p><span lang="ru">Каждый разрыв режима ложится на наименьший адрес, где весь его отпечаток помещается в один юниверс и ни с чем не пересекается.</span><span lang="en">Each break of the mode goes to the lowest address where its whole footprint fits into one universe without overlapping anything.</span></p></li>
+      <li><h3><span lang="ru">Другой режим</span><span lang="en">Another mode</span></h3><p><span lang="ru">Если у прибора несколько режимов, рядом всплывает список с числом каналов. Выбор другого режима перепатчит прибор — отдельный шаг отмены.</span><span lang="en">If the fixture has several modes, a list with their channel counts pops up beside it. Choosing another re-patches it, as a separate undo step.</span></p></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="devices" aria-labelledby="devices-title">
+<section class="section tone-light" id="yours" aria-labelledby="yours-title">
+  <div class="wrap reveal">
+    <p class="eyebrow accent"><span lang="ru">Ваши файлы</span><span lang="en">Your files</span></p>
+    <h2 class="headline" id="yours-title"><span lang="ru">Ваша библиотека — это папка.</span><span lang="en">Your library is a folder.</span></h2>
+    <p class="lede"><span lang="ru">Библиотека Candela — обычная папка с файлами <code>.gdtf</code>. <strong>При первом запуске программа предложит её выбрать или создать.</strong> Файлы GDTF выпускают производители — на gdtf-share.com и на своих сайтах.</span><span lang="en">Candela's library is an ordinary folder of <code>.gdtf</code> files. <strong>At the first start the program asks you to choose one or create it.</strong> GDTF files are published by the manufacturers, on gdtf-share.com and on their own sites.</span></p>
+  </div>
+  <div class="wrap-wide reveal">
+    <figure class="shot fig narrow-1000 spaced">
+      <img src="{{root}}img/install-first-run.webp" alt="Окно «Библиотека приборов» при первом запуске: что такое GDTF, кнопки «Выбрать папку», «Использовать Документы\Candela\Fixture Library», «Показать в проводнике», «Обновить», «Открыть пример сцены»" data-en-alt="The Fixture Library window at the first start: what GDTF is, and the buttons Choose Folder, Use Documents\Candela\Fixture Library, Show in File Manager, Rescan and Open Sample Scene" loading="lazy">
+    </figure>
+    <p class="caption center"><span lang="ru">Окно «Библиотека приборов»: папка выбрана, шесть файлов уже в панели рядом с приборами примера.</span><span lang="en">The Fixture Library window: a folder chosen, its six files already in the panel beside the sample scene's fixtures.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="devices-title"><span lang="ru">Пульты, сплиттеры, дистрибьюторы</span><span lang="en">Consoles, splitters, distros</span></h2>
+    <ol class="flow reveal">
+      <li><h3><span lang="ru">Выберите папку</span><span lang="en">Choose a folder</span></h3><p><span lang="ru">Или нажмите «Использовать Документы\Candela\Fixture Library» — папка создастся сама.</span><span lang="en">Or press Use Documents\Candela\Fixture Library and the folder is created for you.</span></p></li>
+      <li><h3><span lang="ru">Положите файлы</span><span lang="en">Add files</span></h3><p><span lang="ru">«Обновить» читает папку снова: новые файлы появятся без перезапуска.</span><span lang="en">Rescan reads the folder again: new files appear without a restart.</span></p></li>
+      <li><h3><span lang="ru">Или бросьте в окно</span><span lang="en">Or drop one in</span></h3><p><span lang="ru">Файл <code>.gdtf</code>, брошенный в окно, копируется в библиотеку и остаётся там после удаления оригинала.</span><span lang="en">A <code>.gdtf</code> dropped onto the window is copied into the library and stays after the original is deleted.</span></p></li>
+    </ol>
+    <ul class="feature-list reveal">
+      <li><h3><span lang="ru">Ничего не перезаписывается</span><span lang="en">Nothing is overwritten</span></h3><p><span lang="ru">Файл с тем же именем, но другим содержимым, остаётся нетронутым.</span><span lang="en">A file with the same name but different contents is left untouched.</span></p></li>
+      <li><h3><span lang="ru">Плохой файл — с причиной</span><span lang="en">A bad file, with the reason</span></h3><p><span lang="ru">Если файл не читается или в нём нет ни одного режима DMX, Candela скажет почему и не добавит его — в библиотеке не бывает приборов, которые нельзя поставить.</span><span lang="en">If a file cannot be read or has no DMX mode, Candela says why and does not add it, so the library never lists a fixture that cannot be placed.</span></p></li>
+      <li><h3><span lang="ru">Что в установке</span><span lang="en">What the installer brings</span></h3><p><span lang="ru">Четыре прибора для примера сцены. Полная библиотека проекта — около 1,8&nbsp;ГБ — в установку не входит.</span><span lang="en">Four fixtures for the sample scene. The project's full library, about 1.8&nbsp;GB, is not in the installer.</span></p></li>
+    </ul>
   </div>
 </section>
 
+<section class="section tone-white" id="sources" aria-labelledby="sources-title">
+  <div class="wrap-wide split reverse">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Данные прибора</span><span lang="en">Fixture data</span></p>
+      <h2 class="headline" id="sources-title"><span lang="ru">Каждое число — с&nbsp;источником.</span><span lang="en">Every number has a source.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">В «Свойствах» прибора — производитель, модель, категория, источник света, вес, мощность, сила света, поток, углы и зум, цветовая температура, CRI, смешение цвета, шум, IP, питание, диапазоны панорамы и наклона, протоколы и режимы DMX. <strong>При наведении видно, откуда значение:</strong> из файла GDTF, из паспорта производителя или это оценка — тогда оно бледнее и со знаком ≈.</span><span lang="en">A fixture's Properties list the manufacturer, model, category, light source, weight, power, intensity, flux, angles and zoom, colour temperature, CRI, colour mixing, noise, IP rating, supply, pan and tilt ranges, protocols and DMX modes. <strong>Hover a value to see where it comes from:</strong> the GDTF file, the manufacturer's data sheet, or an estimate, shown dimmed with a ≈.</span></p>
+      <h3 class="subtitle gap-top-l"><span lang="ru">Замена, о которой вы знаете.</span><span lang="en">A stand-in you know about.</span></h3>
+      <p class="body-l gap-top-s"><span lang="ru">Если в сцене MVR есть прибор, которого нет в библиотеке, Candela подставит самую похожую модель того же производителя, подберёт режим под патч и честно скажет об этом. Положите настоящий GDTF в библиотеку — и сцена переключится на него.</span><span lang="en">If an MVR scene holds a fixture the library lacks, Candela stands in the most similar model of the same maker, picks a mode that fits the patch, and says so plainly. Put the real GDTF into the library and the scene switches to it.</span></p>
+    </div>
+    <figure class="panel-shot reveal">
+      <div class="shot"><img src="{{root}}img/editor-properties-provenance.webp" alt="Раздел «Тип прибора»: предупреждение, что MagicBlade R заменён на MagicPanel 602, ниже данные прибора, часть значений со знаком ≈" data-en-alt="The Fixture type section: a warning that MagicBlade R is replaced by MagicPanel 602, the fixture's data below, some values marked with ≈" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">MagicBlade R из Фокина.mvr: его заменяет MagicPanel 602, оценки отмечены ≈.</span><span lang="en">MagicBlade R from Фокина.mvr: MagicPanel 602 stands in, estimates marked ≈.</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="callout planned">
+      <strong><span lang="ru">Только чтение</span><span lang="en">Read only</span></strong>
+      <span lang="ru">Candela читает файлы GDTF, но не редактирует и не создаёт их. Удобное управление библиотекой внутри программы — в планах.</span><span lang="en">Candela reads GDTF files but does not edit or create them. Better library management inside the program is planned.</span>
+      <a href="{{link:roadmap}}"><span lang="ru">Планы</span><span lang="en">Roadmap</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">{{prevnext}}</div>
 </main>
