@@ -3,11 +3,10 @@
   "out": "docs/first-scene/index.html",
   "nav": "docs",
   "section": "docs",
-  "draft": true,
   "label": {"ru": "Первая сцена", "en": "First scene"},
   "blurb": {"ru": "От пустого проекта до рендера.", "en": "From an empty project to a render."},
   "title": {"ru": "Первая сцена — документация Candela", "en": "Your first scene — Candela docs"},
-  "description": {"ru": "Первая сцена в Candela по шагам: открыть MVR или поставить приборы, направить свет, включить дымку, сделать рендер.", "en": "Your first scene in Candela step by step: open an MVR or place fixtures, aim the light, add haze, render."}
+  "description": {"ru": "Первая сцена в Candela по шагам: открыть MVR или пример на 91 прибор, поставить приборы из библиотеки GDTF, направить свет, добавить дымку, сделать рендер в PNG или EXR и сохранить проект .candela.", "en": "Your first scene in Candela step by step: open an MVR or the 91-fixture sample, place fixtures from the GDTF library, aim the light, add haze, render to PNG or EXR and save a .candela project."}
 }
 -->
 <main id="main">
@@ -16,39 +15,165 @@
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Документация</span><span lang="en">Documentation</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Первая сцена.</span><span lang="en">Your first scene.</span></h1>
-    <p class="lede"><span lang="ru">Пошагово: от пустого проекта до первого рендера.</span><span lang="en">Step by step: from an empty project to the first render.</span></p>
+    <p class="lede"><span lang="ru">Шесть шагов: открыть сцену, поставить приборы, направить свет, добавить дымку, сделать рендер и сохранить.</span><span lang="en">Six steps: open a stage, place fixtures, aim the light, add haze, render and save.</span></p>
   </div>
 </section>
 
-<section class="section tight" id="open" aria-labelledby="open-title">
-  <div class="wrap">
-    <h2 class="headline" id="open-title"><span lang="ru">Откройте сцену</span><span lang="en">Open a scene</span></h2>
-  </div>
-</section>
+<div class="wrap doc">
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title"><span lang="ru">Шаги</span><span lang="en">Steps</span></h2>
+    <ol>
+      <li><a href="#open"><span lang="ru">Откройте сцену</span><span lang="en">Open a stage</span></a></li>
+      <li><a href="#place"><span lang="ru">Поставьте приборы</span><span lang="en">Place fixtures</span></a></li>
+      <li><a href="#aim"><span lang="ru">Направьте свет</span><span lang="en">Aim the light</span></a></li>
+      <li><a href="#haze"><span lang="ru">Добавьте дымку</span><span lang="en">Add haze</span></a></li>
+      <li><a href="#render"><span lang="ru">Сделайте рендер</span><span lang="en">Render</span></a></li>
+      <li><a href="#save"><span lang="ru">Сохраните проект</span><span lang="en">Save the project</span></a></li>
+    </ol>
+  </nav>
 
-<section class="section tight" id="place" aria-labelledby="place-title">
-  <div class="wrap">
-    <h2 class="headline" id="place-title"><span lang="ru">Поставьте приборы</span><span lang="en">Place fixtures</span></h2>
+  <div class="callout">
+    <strong><span lang="ru">Перед началом</span><span lang="en">Before you start</span></strong>
+    <span lang="ru">Candela установлена (см. </span><span lang="en">Candela is installed (see </span><a href="{{link:docs/install}}"><span lang="ru">«Установка»</span><span lang="en">Installation</span></a><span lang="ru">). Свою библиотеку GDTF подключать не обязательно: пример сцены приносит свои приборы.</span><span lang="en">). Your own GDTF library is optional: the sample scene brings its own fixtures.</span>
   </div>
-</section>
 
-<section class="section tight" id="aim" aria-labelledby="aim-title">
-  <div class="wrap">
-    <h2 class="headline" id="aim-title"><span lang="ru">Направьте свет</span><span lang="en">Aim the light</span></h2>
-  </div>
-</section>
+  <section id="open" aria-labelledby="open-title">
+    <h2 id="open-title"><span lang="ru">1. Откройте сцену</span><span lang="en">1. Open a stage</span></h2>
+    <p><span lang="ru">Есть три пути. <strong>Файл → Открыть</strong> (<kbd>Ctrl</kbd>+<kbd>O</kbd>) открывает проект <code>.candela</code> или сцену <code>.mvr</code> — например, экспорт из другой программы визуализации. Файл можно и просто перетащить в окно. А при первом запуске окно «Библиотека приборов» предлагает <strong>Открыть пример сцены</strong> — Фокина.mvr, театральную партитуру на 91&nbsp;прибор.</span><span lang="en">There are three ways. <strong>File → Open</strong> (<kbd>Ctrl</kbd>+<kbd>O</kbd>) opens a <code>.candela</code> project or an <code>.mvr</code> scene, such as an export from another visualiser. You can also drop the file onto the window. And on the first start the Fixture Library window offers <strong>Open Sample Scene</strong>: Фокина.mvr, a theatre rig with 91&nbsp;fixtures.</span></p>
+    <figure>
+      <img src="{{root}}img/editor-file-browser.webp" alt="Окно открытия файла: избранные места, путь, столбцы имени, размера и даты, фильтр по типу" data-en-alt="The open dialog: places, a path bar, name, size and date columns, a type filter" loading="lazy">
+      <figcaption><span lang="ru">Окно файлов одинаково на любом компьютере: избранные места, недавние папки, строка пути, сортировка по имени, размеру и дате.</span><span lang="en">The file dialog is the same on every computer: places, recent folders, a path bar, sorting by name, size and date.</span></figcaption>
+    </figure>
+    <div lang="ru">
+      <p>Пока файл открывается, окно показывает, что происходит («Открывается Фокина.mvr…»), а потом строка состояния подводит итог: сколько приборов, ошибок и предупреждений. Все замечания — в панели <strong>«Проблемы»</strong>; щелчок по замечанию выделяет и показывает объекты, о которых оно.</p>
+      <p>MVR открывается как новый, ещё не сохранённый проект. Если в сцене нет пола — экспорт часто содержит только подвес, — Candela подкладывает под всё содержимое деревянный планшет сцены, на 3&nbsp;м шире с каждой стороны. Это первый шаг истории: <kbd>Ctrl</kbd>+<kbd>Z</kbd> его убирает.</p>
+      <p>Пока ни один прибор не светит, превью добавляет <strong>дежурный свет</strong> — мягкий верхний свет с отражением, — чтобы сцена не была просто чёрной. Он работает в режиме «Авто» и выключается сам, как только загорится хотя бы один прибор; в финальный рендер он не попадает, если вы не попросите.</p>
+    </div>
+    <div lang="en">
+      <p>While the file opens, the window says what it is doing (“Opening Фокина.mvr…”), and then the status bar sums it up: the number of fixtures, errors and warnings. Every remark goes to the <strong>Issues</strong> panel; clicking one selects and frames the objects it is about.</p>
+      <p>An MVR opens as a new, unsaved project. If the scene has no floor (exports often hold only the rig), Candela puts a wooden stage floor under all of it, 3&nbsp;m wider on every side. That is the first step of the history: <kbd>Ctrl</kbd>+<kbd>Z</kbd> removes it.</p>
+      <p>While no fixture emits, the preview adds a <strong>work light</strong>, a soft key from above with its bounce, so the stage is never just black. It runs on Auto and steps aside as soon as any fixture lights up; a final render never uses it unless you ask.</p>
+    </div>
+    <div class="callout">
+      <strong><span lang="ru">С чистого листа</span><span lang="en">From scratch</span></strong>
+      <span lang="ru"><strong>Файл → Создать</strong> (<kbd>Ctrl</kbd>+<kbd>N</kbd>) даёт пустую сцену с сеткой. Инструмент «Пол» (<kbd>Shift</kbd>+<kbd>B</kbd>) рисует планшет протяжкой мыши, инструмент «Стена» (<kbd>B</kbd>) — стену высотой 3&nbsp;м и толщиной 10&nbsp;см. Размер меняется ручками на краях; материал — в панели «Свойства».</span><span lang="en"><strong>File → New</strong> (<kbd>Ctrl</kbd>+<kbd>N</kbd>) gives an empty stage with its grid. The Floor tool (<kbd>Shift</kbd>+<kbd>B</kbd>) draws a deck with a mouse drag, the Wall tool (<kbd>B</kbd>) a wall 3&nbsp;m high and 10&nbsp;cm thick. Handles on the edges change the size; the Properties panel sets the material.</span>
+    </div>
+  </section>
 
-<section class="section tight" id="haze" aria-labelledby="haze-title">
-  <div class="wrap">
-    <h2 class="headline" id="haze-title"><span lang="ru">Добавьте дымку</span><span lang="en">Add haze</span></h2>
-  </div>
-</section>
+  <section id="place" aria-labelledby="place-title">
+    <h2 id="place-title"><span lang="ru">2. Поставьте приборы</span><span lang="en">2. Place fixtures</span></h2>
+    <p><span lang="ru">Панель <strong>«Библиотека»</strong>, вкладка «Приборы». Кнопки категорий — PROFILE, WASH, BEAM, SPOT, LED BAR и другие — сужают список, поле поиска ищет по модели, производителю и имени файла. Задержите курсор на плитке: она вырастет в карточку, где прибор поворачивается, а рядом — категория, число DMX-режимов, вес и мощность.</span><span lang="en">The <strong>Library</strong> panel, Fixtures tab. Category chips (PROFILE, WASH, BEAM, SPOT, LED BAR and more) narrow the list; the search field matches model, manufacturer and file name. Rest the cursor on a tile and it grows into a card with the fixture turning, next to its category, number of DMX modes, weight and power.</span></p>
+    <figure>
+      <img src="{{root}}img/editor-placement-ru.webp" alt="Прибор, перетащенный на сцену, и меню выбора DMX-режима с числом каналов, русский интерфейс" data-en-alt="A fixture dropped on the stage and the DMX mode menu with channel counts, Russian interface" loading="lazy">
+      <figcaption><span lang="ru">После броска: меню режимов с числом каналов у каждого. Другой режим — и прибор перепатчится сам.</span><span lang="en">After the drop: the mode menu with each mode's channel count. Pick another and the fixture is patched again.</span></figcaption>
+    </figure>
+    <ol class="steps">
+      <li><div>
+        <h3><span lang="ru">Перетащите плитку во вьюпорт</span><span lang="en">Drag the tile into a viewport</span></h3>
+        <p><span lang="ru">Пока вы тащите, сцена показывает призрак прибора на поверхности под курсором и подпись вроде «Robin T1 · Mode 1 · 38 ch · 1.001». На полу прибор встаёт на основание, под потолком или фермой висит, на стене смотрит лучом в зал.</span><span lang="en">While you drag, the stage shows a ghost of the fixture on the surface under the cursor and a label such as “Robin T1 · Mode 1 · 38 ch · 1.001”. On a floor the fixture stands on its base, under a ceiling or truss it hangs, on a wall its beam points into the room.</span></p>
+      </div></li>
+      <li><div>
+        <h3><span lang="ru">Выберите режим</span><span lang="en">Choose the mode</span></h3>
+        <p><span lang="ru">Прибор получает первый режим GDTF, следующий свободный номер и адрес: каждый DMX-разрыв режима встаёт на первый адрес, где он целиком помещается в юниверс и ни с кем не пересекается, — начиная с 1.001. Если режимов несколько, появится меню; выбор другого режима перепатчит прибор.</span><span lang="en">The fixture gets the GDTF's first mode, the next free fixture ID and an address: each DMX break of the mode goes to the first address where it fits into one universe without overlapping anyone, starting at 1.001. When there are several modes a menu appears; picking another one patches the fixture again.</span></p>
+      </div></li>
+      <li><div>
+        <h3><span lang="ru">Подвиньте и поверните</span><span lang="en">Move and rotate</span></h3>
+        <p><span lang="ru"><kbd>W</kbd> — перемещение, <kbd>E</kbd> — поворот, по трём осям. Привязка (<kbd>Alt</kbd>+<kbd>S</kbd>) двигает шагом в половину сетки и поворачивает по&nbsp;15°; <kbd>Ctrl</kbd> во время перетаскивания временно её инвертирует. Точные числа — в панели «Свойства», в метрах и градусах.</span><span lang="en"><kbd>W</kbd> moves and <kbd>E</kbd> rotates, on three axes. Snapping (<kbd>Alt</kbd>+<kbd>S</kbd>) moves by half the grid and turns by&nbsp;15°; holding <kbd>Ctrl</kbd> while dragging inverts it. Exact numbers go in the Properties panel, in metres and degrees.</span></p>
+      </div></li>
+      <li><div>
+        <h3><span lang="ru">Размножьте</span><span lang="en">Make copies</span></h3>
+        <p><span lang="ru"><kbd>Ctrl</kbd>+<kbd>D</kbd> дублирует выделенное. Candela спросит, перепатчить ли копии на свободные адреса или оставить адреса оригиналов, — ответ можно запомнить в «Настройки → Правка».</span><span lang="en"><kbd>Ctrl</kbd>+<kbd>D</kbd> duplicates the selection. Candela asks whether to patch the copies to free addresses or keep the originals' addresses; you can make the answer permanent in Settings → Editing.</span></p>
+      </div></li>
+    </ol>
+    <p><span lang="ru">Каждое действие — один шаг отмены. Щелчок выделяет прибор целиком, <kbd>Shift</kbd>+щелчок добавляет к выделению, рамка выделяет всё, что целиком внутри неё. <kbd>F</kbd> показывает выделенное во весь вьюпорт.</span><span lang="en">Every action is one undo step. A click selects the whole fixture, <kbd>Shift</kbd>+click adds to the selection, and a box selects whatever lies entirely inside it. <kbd>F</kbd> frames the selection.</span></p>
+  </section>
 
-<section class="section tight" id="render" aria-labelledby="render-title">
-  <div class="wrap">
-    <h2 class="headline" id="render-title"><span lang="ru">Сделайте рендер</span><span lang="en">Render</span></h2>
-  </div>
-</section>
+  <section id="aim" aria-labelledby="aim-title">
+    <h2 id="aim-title"><span lang="ru">3. Направьте свет</span><span lang="en">3. Aim the light</span></h2>
+    <p><span lang="ru">Выделите прибор. Панель <strong>«Свойства»</strong> сначала показывает, что он излучает прямо сейчас: интенсивность в процентах, пиковую силу света в канделах, световой поток в люменах, цвет с координатами CIE&nbsp;1931 <i>x y</i> и цветовой температурой, pan и tilt в градусах, углы луча и поля.</span><span lang="en">Select a fixture. The <strong>Properties</strong> panel first shows what it emits right now: intensity in percent, peak luminous intensity in candela, luminous flux in lumens, colour with CIE&nbsp;1931 <i>x y</i> and colour temperature, pan and tilt in degrees, beam and field angles.</span></p>
+    <figure>
+      <img src="{{root}}img/editor-properties-fixture.webp" alt="Панель «Свойства» прибора Rivale: текущее состояние и ручное управление по группам" data-en-alt="The Properties panel of a Rivale fixture: its current state and manual controls in groups" loading="lazy">
+      <figcaption><span lang="ru">Текущее состояние прибора и ручные регуляторы, сгруппированные по смыслу.</span><span lang="en">The fixture's current state and its manual controls, grouped by purpose.</span></figcaption>
+    </figure>
+    <div lang="ru">
+      <p>Ниже — регуляторы всех атрибутов режима, по группам: Интенсивность, Положение, Цвет, Луч, Гобо и эффекты, Шторки, Атмосфера. Значения физические: градусы для pan, tilt и зума, проценты для уровней, кельвины для фильтров цветовой температуры, герцы для стробоскопа; колёса — выпадающие списки слотов с их названиями.</p>
+      <p>Ручное значение помечается оранжевой полоской слева; правый щелчок по нему его сбрасывает, «Сбросить ручные значения» — все сразу. Если выделено несколько приборов, изменение получают все, у кого есть этот атрибут.</p>
+      <p>Чтобы быстро увидеть весь подвес, выберите <strong>Инструменты → Открытый белый</strong>: все приборы на полную в открытом белом, головы направлены на сцену — одним шагом отмены.</p>
+    </div>
+    <div lang="en">
+      <p>Below come the controls for every attribute of the mode, in groups: Intensity, Position, Colour, Beam, Gobos and effects, Shapers, Atmosphere. Values are physical: degrees for pan, tilt and zoom, percent for levels, kelvin for colour-temperature filters, hertz for strobes; wheels are drop-downs of their slots with the slot names.</p>
+      <p>A manual value is marked with an orange bar on the left; right-click it to clear it, and Reset manual values clears them all. With several fixtures selected, every one that has the attribute gets the change.</p>
+      <p>To see the whole rig quickly, choose <strong>Tools → Open White</strong>: every fixture at full in open white, moving heads aimed at the stage, as one undo step.</p>
+    </div>
+    <div class="callout">
+      <strong><span lang="ru">Проверьте уровни в люксах</span><span lang="en">Check the levels in lux</span></strong>
+      <span lang="ru">Оверлей «Освещённость» (<kbd>Alt</kbd>+<kbd>L</kbd>) раскрашивает поверхности по люксам; шкала в углу вьюпорта настраивается. Кнопка «Замер» в панели «Превью» ставит экспозицию по освещённости в центре сцены.</span><span lang="en">The Illuminance overlay (<kbd>Alt</kbd>+<kbd>L</kbd>) colours surfaces by lux; the scale in the corner of the viewport can be edited. The Meter button of the Preview panel sets the exposure from the light at the centre of the stage.</span>
+    </div>
+    <p class="small"><span lang="ru">Если приборами управляет пульт по сети или кабелем, регуляторы заблокированы и показывают значения пульта. Как подключить пульт — в разделе </span><span lang="en">When a console drives the fixtures over the network or by cable, the controls are locked and show the console's values. Connecting a console is covered in </span><a href="{{link:docs/protocols}}"><span lang="ru">«Пульты и протоколы»</span><span lang="en">Consoles and protocols</span></a>.</p>
+  </section>
 
-<div class="wrap">{{prevnext}}</div>
+  <section id="haze" aria-labelledby="haze-title">
+    <h2 id="haze-title"><span lang="ru">4. Добавьте дымку</span><span lang="en">4. Add haze</span></h2>
+    <p><span lang="ru">Лучи видны в воздухе только там, где есть дымка. Откройте панель <strong>«Превью»</strong>, раздел «Сцена», и задайте <strong>плотность дымки</strong> — коэффициент рассеяния в 1/м. Видимость примерно равна 3, делённому на это число: 0,01&nbsp;1/м — лёгкая дымка, 0,1&nbsp;1/м — густая.</span><span lang="en">Beams show in the air only where there is haze. Open the <strong>Preview</strong> panel, the Stage section, and set the <strong>haze density</strong>, a scattering coefficient in 1/m. Visibility is roughly 3 divided by that number: 0.01&nbsp;1/m is a light haze, 0.1&nbsp;1/m a thick one.</span></p>
+    <figure>
+      <img src="{{root}}img/editor-preview-render.webp" alt="Панель «Превью» с выпадающим списком пресетов" data-en-alt="The Preview panel with its preset drop-down" loading="lazy">
+      <figcaption><span lang="ru">Панель «Превью»: качество вьюпорта, экспозиция, дымка и окружающий свет сцены, пресеты.</span><span lang="en">The Preview panel: viewport quality, exposure, haze and the stage's ambient light, presets.</span></figcaption>
+    </figure>
+    <div lang="ru">
+      <p>Плотность дымки — свойство сцены: она сохраняется с проектом и отменяется, как любое изменение. Там же — <strong>окружающий свет</strong> зала (0…100&nbsp;кд/м²: тёмный зал — около 0,05, освещённый — 30 и больше) и рассеяние вперёд.</p>
+      <p>Можно пойти дальше и поставить из библиотеки хейзер (категория HAZE) или дым-машину (FOG): дым от них Candela считает в реальном времени, и он стелется и рассеивается по сцене. Где воздух плотнее, покажет оверлей «Дым и дымка» (<kbd>Alt</kbd>+<kbd>H</kbd>).</p>
+    </div>
+    <div lang="en">
+      <p>Haze density belongs to the stage: it is saved with the project and undone like any edit. The same section holds the venue's <strong>ambient light</strong> (0…100&nbsp;cd/m²: a dark venue is about 0.05, a lit hall 30 or more) and the forward scattering.</p>
+      <p>You can go further and place a hazer (category HAZE) or a fog machine (FOG) from the library: Candela simulates their smoke in real time as it drifts and thins across the stage. The Smoke and haze overlay (<kbd>Alt</kbd>+<kbd>H</kbd>) shows where the air is densest.</p>
+    </div>
+  </section>
+
+  <section id="render" aria-labelledby="render-title">
+    <h2 id="render-title"><span lang="ru">5. Сделайте рендер</span><span lang="en">5. Render</span></h2>
+    <p><span lang="ru">Поставьте камеру активного вьюпорта так, как хотите видеть кадр, и откройте панель <strong>«Рендер»</strong>. Кнопка «Рендер», пункт <strong>Файл → Рендер</strong> и клавиша <kbd>F12</kbd> делают одно и то же.</span><span lang="en">Set up the active viewport's camera the way you want the frame, and open the <strong>Render</strong> panel. The Render button, <strong>File → Render</strong> and <kbd>F12</kbd> all do the same.</span></p>
+    <figure>
+      <img src="{{root}}img/editor-render-panel.webp" alt="Панель «Рендер» во время трассировки путей: прогресс, время, кнопки «Отмена» и «Остановить и сохранить»" data-en-alt="The Render panel while path tracing: progress, time, the Cancel and Stop and save buttons" loading="lazy">
+      <figcaption><span lang="ru">Идёт трассировка путей: кадр и выборки, прошедшее и оставшееся время, картинка прогресса.</span><span lang="en">Path tracing in progress: frame and samples, time spent and left, the progress picture.</span></figcaption>
+    </figure>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Параметр</span><span lang="en">Setting</span></th><th scope="col"><span lang="ru">Что выбрать</span><span lang="en">What to choose</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Рендерер</span><span lang="en">Renderer</span></th><td><span lang="ru">«Трассировка путей» — отражённый свет между поверхностями и многократное рассеяние в дымке; «Быстрый» — реалтайм на максимальном качестве, секунды вместо минут.</span><span lang="en">Path traced: bounced light between surfaces and multiple scattering in haze. Fast: real time at its highest quality, seconds instead of minutes.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Формат</span><span lang="en">Format</span></th><td><span lang="ru">PNG или PNG + EXR — рядом с PNG ляжет линейный HDR OpenEXR.</span><span lang="en">PNG, or PNG + EXR, which adds a linear HDR OpenEXR next to the PNG.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Разрешение и выборки</span><span lang="en">Resolution and samples</span></th><td><span lang="ru">До 16&nbsp;384&nbsp;пикселей по стороне; больше выборок на пиксель — меньше шума.</span><span lang="en">Up to 16&nbsp;384&nbsp;pixels per side; more samples per pixel means less noise.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Отскоки</span><span lang="en">Bounces</span></th><td><span lang="ru">Отскоки от поверхностей и в объёме (в дымке), шумоподавление.</span><span lang="en">Surface bounces, volume bounces (in haze), denoising.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Кадр или диапазон</span><span lang="en">Frame or range</span></th><td><span lang="ru">Один кадр или диапазон таймкода записи DMX — тогда получится последовательность кадров.</span><span lang="en">One frame, or a timecode range of a DMX recording, which gives an image sequence.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><span lang="ru">Файлы ложатся в папку <code>Pictures\Candela</code> (в проводнике — «Изображения»), кнопка «Открыть папку» показывает её. «Остановить и сохранить» записывает кадр с уже готовыми выборками, «Отмена» останавливает сразу. Редактор во время рендера остаётся отзывчивым.</span><span lang="en">Files go to <code>Pictures\Candela</code>; Open folder shows it. Stop and save writes the frame with the samples done so far, Cancel stops at once. The editor stays responsive while it renders.</span></p>
+    <div class="callout warn">
+      <strong><span lang="ru">Нет аппаратной трассировки лучей?</span><span lang="en">No hardware ray tracing?</span></strong>
+      <span lang="ru">Тогда панель говорит об этом и рендерит в быстром режиме, только в PNG. Всё остальное работает как обычно.</span><span lang="en">Then the panel says so and renders in the Fast mode, PNG only. Everything else works as usual.</span>
+    </div>
+  </section>
+
+  <section id="save" aria-labelledby="save-title">
+    <h2 id="save-title"><span lang="ru">6. Сохраните проект</span><span lang="en">6. Save the project</span></h2>
+    <div lang="ru">
+      <p><kbd>Ctrl</kbd>+<kbd>S</kbd> сохраняет проект <code>.candela</code>: сцену, модели и картинки, копии всех нужных файлов GDTF, настройки превью и рендера и камеру активного вьюпорта. Такой файл открывается на другом компьютере без вашей библиотеки и папок с моделями.</p>
+      <p>Пока вы работаете, Candela сохраняет проект автоматически (интервал — в «Настройки → Файлы»). После сбоя при следующем запуске она предложит восстановить работу. Точка «•» в заголовке окна значит, что есть несохранённые изменения.</p>
+      <p>Чтобы передать сцену в другую программу или пульт, выберите <strong>Файл → Экспорт → MVR</strong>: MVR&nbsp;1.6 с файлами GDTF приборов, моделями в GLB, стенами и полами.</p>
+    </div>
+    <div lang="en">
+      <p><kbd>Ctrl</kbd>+<kbd>S</kbd> saves a <code>.candela</code> project: the scene, models and images, copies of every GDTF file it uses, the preview and render settings and the active viewport's camera. The file opens on another computer without your library or model folders.</p>
+      <p>While you work, Candela saves the project automatically (set the interval in Settings → Files). After a crash, the next start offers to recover the work. A “•” in the window title means there are unsaved changes.</p>
+      <p>To hand the stage to another program or a console, choose <strong>File → Export → MVR</strong>: MVR&nbsp;1.6 with the fixtures' GDTF files, the models as GLB, and the walls and floors.</p>
+    </div>
+    <figure>
+      <img src="{{root}}img/editor-unsaved-ru.webp" alt="Вопрос «Сохранить изменения?» с кнопками «Сохранить», «Не сохранять» и «Отмена», русский интерфейс" data-en-alt="The “Save the changes?” question with Save, Don't Save and Cancel, Russian interface" loading="lazy">
+      <figcaption><span lang="ru">Перед «Создать», «Открыть» и закрытием окна Candela спросит о несохранённых изменениях.</span><span lang="en">Before New, Open or closing the window, Candela asks about unsaved changes.</span></figcaption>
+    </figure>
+    <p><span lang="ru">Дальше: устройство редактора — в разделе </span><span lang="en">Next: the editor in detail is in </span><a href="{{link:docs/editor}}"><span lang="ru">«Редактор»</span><span lang="en">The editor</span></a><span lang="ru">, все клавиши — в </span><span lang="en">, and every key is in </span><a href="{{link:docs/shortcuts}}"><span lang="ru">«Клавиши»</span><span lang="en">Shortcuts</span></a>.</p>
+  </section>
+
+  {{prevnext}}
+</div>
 </main>

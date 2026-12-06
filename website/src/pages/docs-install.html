@@ -3,11 +3,10 @@
   "out": "docs/install/index.html",
   "nav": "docs",
   "section": "docs",
-  "draft": true,
   "label": {"ru": "Установка", "en": "Installation"},
   "blurb": {"ru": "Скачать, установить, запустить.", "en": "Download, install, start."},
   "title": {"ru": "Установка — документация Candela", "en": "Installation — Candela docs"},
-  "description": {"ru": "Как установить Candela на Windows 10/11 x64: требования, установщик, первый запуск, обновление и удаление.", "en": "How to install Candela on Windows 10/11 x64: requirements, the installer, the first start, updating and removing."}
+  "description": {"ru": "Как установить Candela на Windows 10/11 x64: требования (Vulkan 1.3, 8 ГБ памяти), установщик, правило брандмауэра для Art-Net и sACN, первый запуск и библиотека приборов, обновление, удаление и неполадки.", "en": "How to install Candela on Windows 10/11 x64: requirements (Vulkan 1.3, 8 GB of memory), the installer, the firewall rule for Art-Net and sACN, the first start and the fixture library, updating, removing and troubleshooting."}
 }
 -->
 <main id="main">
@@ -16,39 +15,245 @@
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Документация</span><span lang="en">Documentation</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Установка.</span><span lang="en">Installation.</span></h1>
-    <p class="lede"><span lang="ru">Candela ставится обычным установщиком для Windows 10/11 x64.</span><span lang="en">Candela installs with an ordinary installer for Windows 10/11 x64.</span></p>
+    <p class="lede"><span lang="ru">Candela ставится обычным установщиком для Windows 10/11 x64 — за несколько минут, без аккаунта и без интернета во время установки.</span><span lang="en">Candela installs with an ordinary installer for Windows 10/11 x64: a few minutes, no account, and no internet needed while it installs.</span></p>
+    <div class="facts rule facts-tight">
+      <div><span class="fact-value">10&thinsp;/&thinsp;11</span><span class="fact-label"><span lang="ru">Windows, 64-бит (x64)</span><span lang="en">Windows, 64-bit (x64)</span></span></div>
+      <div><span class="fact-value">1.3</span><span class="fact-label"><span lang="ru">Vulkan — версия драйвера видеокарты</span><span lang="en">Vulkan: the graphics driver version</span></span></div>
+      <div><span class="fact-value"><span lang="ru">8<small>ГБ</small></span><span lang="en">8<small>GB</small></span></span><span class="fact-label"><span lang="ru">памяти, лучше 16&nbsp;ГБ</span><span lang="en">of memory, 16&nbsp;GB recommended</span></span></div>
+      <div><span class="fact-value"><span lang="ru">160<small>МБ</small></span><span lang="en">160<small>MB</small></span></span><span class="fact-label"><span lang="ru">на диске для программы</span><span lang="en">on disk for the program</span></span></div>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="requirements" aria-labelledby="requirements-title">
-  <div class="wrap">
-    <h2 class="headline" id="requirements-title"><span lang="ru">Требования</span><span lang="en">Requirements</span></h2>
-  </div>
-</section>
+<div class="wrap doc">
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title"><span lang="ru">На этой странице</span><span lang="en">On this page</span></h2>
+    <ol>
+      <li><a href="#requirements"><span lang="ru">Требования</span><span lang="en">Requirements</span></a></li>
+      <li><a href="#install"><span lang="ru">Установка по шагам</span><span lang="en">Installing step by step</span></a></li>
+      <li><a href="#firewall"><span lang="ru">Брандмауэр и пульт</span><span lang="en">The firewall and your console</span></a></li>
+      <li><a href="#first-run"><span lang="ru">Первый запуск: библиотека приборов</span><span lang="en">First start: the fixture library</span></a></li>
+      <li><a href="#files"><span lang="ru">Где лежат файлы</span><span lang="en">Where your files are</span></a></li>
+      <li><a href="#update"><span lang="ru">Обновление и удаление</span><span lang="en">Updating and removing</span></a></li>
+      <li><a href="#silent"><span lang="ru">Тихая установка</span><span lang="en">Silent install</span></a></li>
+      <li><a href="#troubleshooting"><span lang="ru">Если что-то не так</span><span lang="en">If something goes wrong</span></a></li>
+      <li><a href="#limits"><span lang="ru">Ограничения предварительной версии</span><span lang="en">Limitations of the preview</span></a></li>
+    </ol>
+  </nav>
 
-<section class="section tight" id="install" aria-labelledby="install-title">
-  <div class="wrap">
-    <h2 class="headline" id="install-title"><span lang="ru">Установка</span><span lang="en">Installing</span></h2>
-  </div>
-</section>
+  <section id="requirements" aria-labelledby="requirements-title">
+    <h2 id="requirements-title"><span lang="ru">Требования</span><span lang="en">Requirements</span></h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Система</span><span lang="en">System</span></th><td><span lang="ru">Windows 10 или Windows 11, 64-бит (x64). Windows на ARM не поддерживается.</span><span lang="en">Windows 10 or Windows 11, 64-bit (x64). Windows on ARM is not supported.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Видеокарта</span><span lang="en">Graphics</span></th><td><span lang="ru">Драйвер с поддержкой Vulkan&nbsp;1.3: NVIDIA GeForce GTX&nbsp;900 и новее, AMD Radeon RX&nbsp;400 и новее, Intel UHD/Iris&nbsp;Xe (11-е поколение) или Arc.</span><span lang="en">A driver with Vulkan&nbsp;1.3: NVIDIA GeForce GTX&nbsp;900 or newer, AMD Radeon RX&nbsp;400 or newer, Intel UHD/Iris&nbsp;Xe (11th generation) or Arc.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Финальный рендер</span><span lang="en">Final render</span></th><td><span lang="ru">Видеокарта с аппаратной трассировкой лучей: NVIDIA RTX, AMD RX&nbsp;6000 и новее, Intel Arc. Всё остальное работает и без неё.</span><span lang="en">A GPU with hardware ray tracing: NVIDIA RTX, AMD RX&nbsp;6000 or newer, Intel Arc. Everything else works without one.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Память</span><span lang="en">Memory</span></th><td><span lang="ru">8&nbsp;ГБ, рекомендуется 16&nbsp;ГБ.</span><span lang="en">8&nbsp;GB, 16&nbsp;GB recommended.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Диск</span><span lang="en">Disk</span></th><td><span lang="ru">Около 160&nbsp;МБ для программы и место для кэша миниатюр приборов — до нескольких сотен МБ.</span><span lang="en">About 160&nbsp;MB for the program, plus room for the fixture thumbnail cache, up to a few hundred MB.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Права</span><span lang="en">Rights</span></th><td><span lang="ru">Права администратора нужны только для установки «для всех пользователей».</span><span lang="en">Administrator rights are needed only for an all-users install.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <strong><span lang="ru">Поставьте драйвер с сайта производителя.</span><span lang="en">Install the driver from the GPU maker.</span></strong>
+      <span lang="ru">Драйвер, который Windows ставит сама, часто не содержит Vulkan. Без Vulkan&nbsp;1.3 Candela не запустится — в том числе в виртуальной машине без подходящей видеокарты.</span><span lang="en">The driver Windows installs by itself often lacks Vulkan. Without Vulkan&nbsp;1.3 Candela does not start, and that includes a virtual machine without a suitable GPU.</span>
+    </div>
+  </section>
 
-<section class="section tight" id="first-run" aria-labelledby="first-run-title">
-  <div class="wrap">
-    <h2 class="headline" id="first-run-title"><span lang="ru">Первый запуск</span><span lang="en">The first start</span></h2>
-  </div>
-</section>
+  <section id="install" aria-labelledby="install-title">
+    <h2 id="install-title"><span lang="ru">Установка по шагам</span><span lang="en">Installing step by step</span></h2>
+    <ol class="steps">
+      <li><div>
+        <h3><span lang="ru">Скачайте установщик</span><span lang="en">Download the installer</span></h3>
+        <p><span lang="ru">Файл <code data-fill="installer">Candela-Setup-0.0.0-win-x64.exe</code> лежит на </span><span lang="en">The file <code data-fill="installer">Candela-Setup-0.0.0-win-x64.exe</code> is on the </span><a href="{{link:download}}"><span lang="ru">странице загрузки</span><span lang="en">download page</span></a><span lang="ru"> и в релизе на GitHub, рядом с файлом <code>.sha256</code>. Проверить загрузку можно в PowerShell:</span><span lang="en"> and in the GitHub release, next to a <code>.sha256</code> file. Check the download in PowerShell:</span></p>
+        <div class="codeblock"><pre><code id="cmd-hash">Get-FileHash .\<span data-fill="installer">Candela-Setup-0.0.0-win-x64.exe</span> -Algorithm SHA256</code></pre><button class="copy" type="button" data-copy="#cmd-hash"><span lang="ru">Копировать</span><span lang="en">Copy</span></button><span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+      </div></li>
+      <li><div>
+        <h3><span lang="ru">Запустите его</span><span lang="en">Run it</span></h3>
+        <p><span lang="ru">Предварительная версия не подписана, поэтому Windows SmartScreen может сказать «Система Windows защитила ваш компьютер». Нажмите «Подробнее», затем «Выполнить в любом случае».</span><span lang="en">The preview is not code-signed, so Windows SmartScreen may say “Windows protected your PC”. Click More info, then Run anyway.</span></p>
+      </div></li>
+      <li><div>
+        <h3><span lang="ru">Выберите язык и прочтите «Прочтите»</span><span lang="en">Choose the language and read the Read Me</span></h3>
+        <p><span lang="ru">Установщик говорит по-русски и по-английски.</span><span lang="en">The installer speaks English and Russian.</span></p>
+      </div></li>
+      <li><div>
+        <h3><span lang="ru">Выберите, для кого</span><span lang="en">Choose who it is for</span></h3>
+        <p><span lang="ru">«Для всех пользователей» — в <code>C:\Program Files\Candela</code>, Windows спросит разрешение администратора. «Только для меня» — в <code>%LOCALAPPDATA%\Programs\Candela</code>, без прав администратора. Папку можно изменить; русские буквы и пробелы в пути подходят.</span><span lang="en">“Anyone using this computer” installs into <code>C:\Program Files\Candela</code>, and Windows asks for administrator approval. “Just for me” installs into <code>%LOCALAPPDATA%\Programs\Candela</code> without it. You can change the folder; spaces and non-Latin letters are fine.</span></p>
+      </div></li>
+      <li><div>
+        <h3><span lang="ru">Отметьте компоненты</span><span lang="en">Pick the components</span></h3>
+        <p><span lang="ru">Программа (обязательно), ярлык на рабочем столе, открытие проектов <code>.candela</code> в Candela и пункт «Открыть с помощью Candela» для сцен <code>.mvr</code>. Если <code>.mvr</code> уже открывает другая программа, она остаётся программой по умолчанию.</span><span lang="en">The program (required), a desktop shortcut, opening <code>.candela</code> projects with Candela, and an “Open with Candela” entry for <code>.mvr</code> scenes. A program that already opens <code>.mvr</code> files stays the default.</span></p>
+      </div></li>
+      <li><div>
+        <h3><span lang="ru">Оставьте правило брандмауэра</span><span lang="en">Keep the firewall rule</span></h3>
+        <p><span lang="ru">Страница «Управление с пульта» добавляет правило для приёма Art-Net, sACN, OSC и PSN. Подробно — ниже, в разделе </span><span lang="en">The Control from a Lighting Console page adds a rule for receiving Art-Net, sACN, OSC and PSN. Details below, in </span><a href="#firewall"><span lang="ru">«Брандмауэр и пульт»</span><span lang="en">The firewall and your console</span></a>.</p>
+      </div></li>
+      <li><div>
+        <h3><span lang="ru">Дождитесь конца</span><span lang="en">Let it finish</span></h3>
+        <p><span lang="ru">Установщик копирует файлы, при необходимости ставит среду Microsoft Visual C++ 2015–2022 (x64) — она внутри установщика, интернет не нужен — и создаёт ярлыки. На последней странице можно сразу запустить Candela.</span><span lang="en">Setup copies the files, installs the Microsoft Visual C++ 2015–2022 (x64) runtime when it is missing (it is inside the installer, no internet needed) and creates the shortcuts. The last page can start Candela.</span></p>
+      </div></li>
+    </ol>
+    <p><span lang="ru">В меню «Пуск» → Candela появятся: <strong>Candela</strong> (редактор), <strong>Командная строка Candela</strong> (утилита <a href="{{link:docs/cli}}"><code>candela</code></a>), <strong>Прочтите</strong>, <strong>Документация</strong> и <strong>Удалить Candela</strong>.</span><span lang="en">The Start menu → Candela gets <strong>Candela</strong> (the editor), <strong>Candela Command Prompt</strong> (for the <a href="{{link:docs/cli}}"><code>candela</code></a> tool), <strong>Read Me</strong>, <strong>Documentation</strong> and <strong>Uninstall Candela</strong>.</span></p>
+  </section>
 
-<section class="section tight" id="update" aria-labelledby="update-title">
-  <div class="wrap">
-    <h2 class="headline" id="update-title"><span lang="ru">Обновление и удаление</span><span lang="en">Updating and removing</span></h2>
-  </div>
-</section>
+  <section id="firewall" aria-labelledby="firewall-title">
+    <h2 id="firewall-title"><span lang="ru">Брандмауэр и пульт</span><span lang="en">The firewall and your console</span></h2>
+    <p><span lang="ru">Candela может следовать за пультом в реальном времени: пульт передаёт DMX по сети как Art-Net (UDP 6454) или sACN (UDP 5568), позиции и данные шоу — как PSN (UDP 56565) и OSC (UDP 8000, для ETC Eos — 8001). Брандмауэр Windows не пропускает такие входящие данные, пока их не разрешит правило.</span><span lang="en">Candela can follow a console live: the console sends DMX over the network as Art-Net (UDP 6454) or sACN (UDP 5568), and position and show data as PSN (UDP 56565) and OSC (UDP 8000; 8001 for ETC Eos). Windows Firewall blocks such incoming data until a rule allows it.</span></p>
+    <div lang="ru">
+      <ul>
+        <li>Когда установщик работает с правами администратора, страница «Управление с пульта» предлагает правило <strong>«Candela (Art-Net, sACN, OSC, PSN)»</strong>: только для <code>candela-app.exe</code>, только UDP и только для частных и доменных сетей — не для общественных, вроде Wi-Fi в кафе. Флажок включён по умолчанию.</li>
+        <li>Без прав администратора правило добавить нельзя. Когда Candela впервые получит данные из сети, Windows спросит, разрешить ли доступ, — разрешите для частных сетей.</li>
+        <li>При удалении Candela правило удаляется тоже.</li>
+      </ul>
+    </div>
+    <div lang="en">
+      <ul>
+        <li>When Setup runs with administrator rights, the Control from a Lighting Console page offers the rule <strong>“Candela (Art-Net, sACN, OSC, PSN)”</strong>: for <code>candela-app.exe</code> only, UDP only, and on private and domain networks only, not on public ones such as a café Wi-Fi. It is ticked by default.</li>
+        <li>Without administrator rights no rule can be added. The first time Candela receives network data, Windows asks whether to allow it: allow it for private networks.</li>
+        <li>Uninstalling Candela removes the rule too.</li>
+      </ul>
+    </div>
+    <p><span lang="ru">Проверить правило можно в командной строке администратора:</span><span lang="en">Check the rule in an administrator command prompt:</span></p>
+    <div class="codeblock"><pre><code id="cmd-rule">netsh advfirewall firewall show rule name="Candela (Art-Net, sACN, OSC, PSN)"</code></pre><button class="copy" type="button" data-copy="#cmd-rule"><span lang="ru">Копировать</span><span lang="en">Copy</span></button><span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+    <div class="callout">
+      <strong><span lang="ru">Сеть пульта должна быть «частной».</span><span lang="en">The console's network must be “private”.</span></strong>
+      <span lang="ru">Сеть без выхода в интернет — ноутбук прямо в пульте или в сплиттере — Windows часто считает «неопознанной» и общественной, и правило на неё не действует. Отметьте её как частную: «Параметры → Сеть и Интернет → свойства сети → Частная сеть».</span><span lang="en">A network without internet access (a laptop cabled straight to the console or a node) is often an “unidentified network”, which Windows treats as public, so the rule does not apply. Mark it private: Settings → Network &amp; Internet → the network's properties → Private network.</span>
+    </div>
+  </section>
 
-<section class="section tight" id="troubleshooting" aria-labelledby="troubleshooting-title">
-  <div class="wrap">
-    <h2 class="headline" id="troubleshooting-title"><span lang="ru">Если что-то не так</span><span lang="en">If something goes wrong</span></h2>
-  </div>
-</section>
+  <section id="first-run" aria-labelledby="first-run-title">
+    <h2 id="first-run-title"><span lang="ru">Первый запуск: библиотека приборов</span><span lang="en">First start: the fixture library</span></h2>
+    <p><span lang="ru">Candela строит приборы по файлам GDTF — описаниям от производителей с 3D-моделью, DMX-режимами, лучом, цветами и гобо. Полная библиотека — около 1100 приборов, 1,8&nbsp;ГБ — в установщик не входит; в него входят четыре прибора, нужные примеру сцены.</span><span lang="en">Candela builds fixtures from GDTF files: the manufacturers' descriptions with the 3D model, DMX modes, beam, colours and gobos. The full library (about 1100 fixtures, 1.8&nbsp;GB) is not part of the installer; the four fixtures the sample scene needs are.</span></p>
+    <figure lang="ru">
+      <img src="{{root}}img/install-first-run-ru.webp" alt="Окно «Библиотека приборов» при первом запуске: выбрана папка Документы\Candela\Fixture Library с шестью файлами GDTF" data-en-alt="The Fixture Library window on the first start: the Documents\Candela\Fixture Library folder with six GDTF files is chosen" loading="lazy">
+      <figcaption>Первый запуск: выбрана папка с шестью файлами GDTF — они сразу появились в панели «Библиотека» рядом с четырьмя приборами примера.</figcaption>
+    </figure>
+    <figure lang="en">
+      <img src="{{root}}img/install-first-run.webp" alt="Окно «Библиотека приборов» при первом запуске, английский интерфейс" data-en-alt="The Fixture Library window on the first start: the Documents\Candela\Fixture Library folder with six GDTF files is chosen" loading="lazy">
+      <figcaption>The first start: a folder with six GDTF files is chosen, and they join the sample's four fixtures in the Library panel at once.</figcaption>
+    </figure>
+    <p><span lang="ru">Пока в библиотеке нет ваших приборов, Candela открывает окно «Библиотека приборов»:</span><span lang="en">While the library holds none of your fixtures, Candela opens the Fixture Library window:</span></p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Кнопка</span><span lang="en">Button</span></th><th scope="col"><span lang="ru">Что делает</span><span lang="en">What it does</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Выбрать папку…</span><span lang="en">Choose Folder…</span></th><td><span lang="ru">Укажите папку с файлами <code>.gdtf</code>: Candela сразу их сосчитает и добавит в библиотеку. Читаются файлы прямо в папке; если они во вложенных папках, окно скажет, сколько их.</span><span lang="en">Pick the folder with your <code>.gdtf</code> files: Candela counts them and adds them to the library at once. Files directly in the folder are read; when they sit in subfolders, the window says how many.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Использовать Документы\Candela\Fixture Library</span><span lang="en">Use Documents\Candela\Fixture Library</span></th><td><span lang="ru">Создаёт эту папку; файлы GDTF можно скопировать в неё позже.</span><span lang="en">Creates that folder; copy GDTF files into it later.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Обновить</span><span lang="en">Rescan</span></th><td><span lang="ru">Читает папку снова: файлы, скопированные в неё в проводнике, появятся без перезапуска.</span><span lang="en">Reads the folder again: files copied into it in Explorer appear without a restart.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Открыть пример сцены</span><span lang="en">Open Sample Scene</span></th><td><span lang="ru">Открывает Фокина.mvr — театральную световую партитуру на 91 прибор.</span><span lang="en">Opens Фокина.mvr, a theatre lighting rig with 91 fixtures.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Продолжить без библиотеки</span><span lang="en">Continue Without a Library</span></th><td><span lang="ru">Сцены MVR со своими файлами GDTF и пример открываются и так.</span><span lang="en">MVR scenes that contain their GDTF files, and the sample, open anyway.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div lang="ru">
+      <p>Выбранная папка запоминается. Снова открыть окно: <strong>Справка → Настройка библиотеки приборов…</strong> Папки меняются в <strong>Файл → Настройки → Библиотека</strong>: добавленная читается сразу, удаление вступает в силу после перезапуска.</p>
+      <p><strong>Файл → Импорт → Прибор GDTF</strong> — или файл <code>.gdtf</code>, перетащенный в окно, — копирует прибор в папку библиотеки, так что он остаётся и после перезапуска, даже если исходный файл из «Загрузок» удалён. Файл с тем же именем, но другим содержимым не перезаписывается. Файлы GDTF публикуют производители — на gdtf-share.com и на своих сайтах.</p>
+    </div>
+    <div lang="en">
+      <p>The chosen folder is remembered. To open the window again: <strong>Help → Fixture Library Setup…</strong> Change the folders in <strong>File → Settings → Library</strong>: an added folder is read at once, a removed one is dropped at the next start.</p>
+      <p><strong>File → Import → GDTF Fixture</strong>, or a <code>.gdtf</code> file dropped onto the window, copies the fixture into the library folder, so it is still there after a restart even if the original in Downloads is deleted. A different file with the same name is never overwritten. Manufacturers publish GDTF files on gdtf-share.com and on their own websites.</p>
+    </div>
+    <p><span lang="ru">Язык интерфейса при первом запуске берётся из Windows — русский или английский; поменять его можно в <strong>Файл → Настройки → Интерфейс</strong>.</span><span lang="en">The first start takes the interface language from Windows, English or Russian; change it in <strong>File → Settings → Interface</strong>.</span></p>
+  </section>
 
-<div class="wrap">{{prevnext}}</div>
+  <section id="files" aria-labelledby="files-title">
+    <h2 id="files-title"><span lang="ru">Где лежат файлы</span><span lang="en">Where your files are</span></h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Что</span><span lang="en">What</span></th><th scope="col"><span lang="ru">Где</span><span lang="en">Where</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Программа</span><span lang="en">The program</span></th><td><code>C:\Program Files\Candela</code> <span lang="ru">или</span><span lang="en">or</span> <code>%LOCALAPPDATA%\Programs\Candela</code></td></tr>
+          <tr><th scope="row"><span lang="ru">Пример сцены и его приборы</span><span lang="en">Sample scene and its fixtures</span></th><td><code>samples\Фокина.mvr</code>, <code>samples\fixtures</code> <span lang="ru">в папке программы</span><span lang="en">in the program folder</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Настройки, раскладки, клавиши</span><span lang="en">Settings, layouts, key bindings</span></th><td><code>%APPDATA%\Candela</code></td></tr>
+          <tr><th scope="row"><span lang="ru">Кэш и автосохранения</span><span lang="en">Cache and autosaves</span></th><td><code>%LOCALAPPDATA%\Candela</code></td></tr>
+          <tr><th scope="row"><span lang="ru">Журнал и отчёты о сбоях</span><span lang="en">Log and crash reports</span></th><td><code>%LOCALAPPDATA%\Candela\logs</code> — <code>candela-app.log</code>, <code>candela-app.previous.log</code>, <code>crash-*.txt</code></td></tr>
+          <tr><th scope="row"><span lang="ru">Библиотека приборов</span><span lang="en">Fixture library</span></th><td><span lang="ru">Папки из настроек; по умолчанию <code>Документы\Candela\Fixture Library</code></span><span lang="en">The folders of the settings; by default <code>Documents\Candela\Fixture Library</code></span></td></tr>
+          <tr><th scope="row"><span lang="ru">Ваши проекты</span><span lang="en">Your projects</span></th><td><span lang="ru">Там, где вы их сохраняете</span><span lang="en">Wherever you save them</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><span lang="ru">Чтобы открыть папку, вставьте путь, например <code>%LOCALAPPDATA%\Candela\logs</code>, в адресную строку проводника или в окно «Выполнить» (<kbd>Win</kbd>+<kbd>R</kbd>).</span><span lang="en">To open a folder, paste its path, such as <code>%LOCALAPPDATA%\Candela\logs</code>, into Explorer's address bar or the Run box (<kbd>Win</kbd>+<kbd>R</kbd>).</span></p>
+  </section>
+
+  <section id="update" aria-labelledby="update-title">
+    <h2 id="update-title"><span lang="ru">Обновление и удаление</span><span lang="en">Updating and removing</span></h2>
+    <div lang="ru">
+      <p><strong>Обновление.</strong> Автоматического обновления пока нет. Скачайте новую версию и запустите её установщик поверх старой: старые файлы программы удаляются, а настройки, раскладки окон, проекты и библиотека приборов остаются.</p>
+      <p><strong>Удаление.</strong> «Параметры → Приложения → Установленные приложения → Candela → Удалить» или «Пуск» → Candela → Удалить Candela. Программа удаления убирает файлы программы, ярлыки, ассоциации файлов и правило брандмауэра. Настройки, кэш и журналы удаляются, только если отметить «Удалить также мои настройки, кэш и журналы» — по умолчанию пункт выключен.</p>
+    </div>
+    <div lang="en">
+      <p><strong>Updating.</strong> There are no automatic updates yet. Download the new version and run its setup over the old one: the old program files go, while settings, window layouts, projects and the fixture library stay.</p>
+      <p><strong>Removing.</strong> Settings → Apps → Installed apps → Candela → Uninstall, or Start → Candela → Uninstall Candela. The uninstaller removes the program files, shortcuts, file associations and the firewall rule. Settings, caches and logs go only when “Also remove my settings, caches and logs” is ticked; it is off by default.</p>
+    </div>
+    <div class="callout ok">
+      <strong><span lang="ru">Ваши проекты в безопасности.</span><span lang="en">Your projects are safe.</span></strong>
+      <span lang="ru">Проекты и папка библиотеки приборов не удаляются никогда. Среда Visual C++ тоже остаётся: ею пользуются и другие программы.</span><span lang="en">Your projects and the fixture library folder are never removed. The Visual C++ runtime stays too: other programs share it.</span>
+    </div>
+  </section>
+
+  <section id="silent" aria-labelledby="silent-title">
+    <h2 id="silent-title"><span lang="ru">Тихая установка</span><span lang="en">Silent install</span></h2>
+    <p><span lang="ru">Для администраторов. Параметр <code>/D=</code> — последним и без кавычек, даже если в пути есть пробелы.</span><span lang="en">For administrators. <code>/D=</code> must come last and must not be quoted, even when the path has spaces.</span></p>
+    <div class="codeblock"><pre><code id="cmd-silent"><span data-fill="installer">Candela-Setup-0.0.0-win-x64.exe</span> /S /AllUsers
+<span data-fill="installer">Candela-Setup-0.0.0-win-x64.exe</span> /S /CurrentUser /D=D:\Apps\Candela</code></pre><button class="copy" type="button" data-copy="#cmd-silent"><span lang="ru">Копировать</span><span lang="en">Copy</span></button><span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+    <p><span lang="ru">Тихая установка добавляет ярлык на рабочем столе, ассоциации файлов и — при правах администратора — правило брандмауэра. Установщик более старой версии в тихом режиме заменяет установленную более новую без вопроса; так делается откат. Тихое удаление:</span><span lang="en">A silent install adds the desktop shortcut, the file associations and, with administrator rights, the firewall rule. A silent setup of an older version replaces a newer installed one without asking; that is how you roll back. Silent removal:</span></p>
+    <div class="codeblock"><pre><code id="cmd-uninstall">"C:\Program Files\Candela\Uninstall Candela.exe" /S</code></pre><button class="copy" type="button" data-copy="#cmd-uninstall"><span lang="ru">Копировать</span><span lang="en">Copy</span></button><span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+  </section>
+
+  <section id="troubleshooting" aria-labelledby="troubleshooting-title">
+    <h2 id="troubleshooting-title"><span lang="ru">Если что-то не так</span><span lang="en">If something goes wrong</span></h2>
+    <div class="accordion">
+      <details>
+        <summary><span lang="ru">«Candela не может запуститься … нужна видеокарта с драйвером Vulkan 1.3»</span><span lang="en">“Candela cannot start … needs a graphics card with a Vulkan 1.3 driver”</span></summary>
+        <div class="answer"><p><span lang="ru">Установите свежий драйвер с сайта производителя видеокарты — сообщение называет вашу видеокарту и предлагает открыть страницу загрузки драйвера — и запустите Candela снова. Без подходящей видеокарты, например в виртуальной машине, Candela не работает.</span><span lang="en">Install a current driver from the GPU maker (the message names your graphics card and offers to open the driver download page) and start Candela again. Without a suitable GPU, in a virtual machine for example, Candela does not run.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">«Не найдена среда выполнения Microsoft Visual C++ 2015-2022 (x64)»</span><span lang="en">“The Microsoft Visual C++ 2015-2022 runtime (x64) is missing”</span></summary>
+        <div class="answer"><p><span lang="ru">Установщик ставит её сам, но не тогда, когда запрос прав администратора был отклонён или её собственная установка не удалась. Сообщение предлагает скачать её у Microsoft; установите и запустите Candela снова.</span><span lang="en">Setup installs it, but not when its administrator prompt was declined or its own setup failed. The message offers to download it from Microsoft; install it and start Candela again.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">«Candela остановлена из-за ошибки»</span><span lang="en">“Candela stopped because of an error”</span></summary>
+        <div class="answer"><p><span lang="ru">Редактор записал отчёт <code>crash-&lt;дата&gt;-&lt;время&gt;.txt</code> в <code>%LOCALAPPDATA%\Candela\logs</code> и предлагает открыть эту папку. Несохранённая работа из автосохранения — оно идёт каждые 5&nbsp;минут — будет предложена к восстановлению при следующем запуске.</span><span lang="en">The editor wrote <code>crash-&lt;date&gt;-&lt;time&gt;.txt</code> into <code>%LOCALAPPDATA%\Candela\logs</code> and offers to open the folder. Work kept by the autosave, which runs every 5&nbsp;minutes, is offered for recovery at the next start.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Антивирус задерживает установку или запуск</span><span lang="en">An antivirus holds up the setup or the start</span></summary>
+        <div class="answer"><p><span lang="ru">Файлы предварительной версии не подписаны. Если антивирус блокирует программу, добавьте её папку в исключения.</span><span lang="en">The preview's files are not signed. If an antivirus blocks the program, add its folder to the exclusions.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Candela не видит пульт</span><span lang="en">Candela does not see the console</span></summary>
+        <div class="answer"><p><span lang="ru">Проверьте, что сеть пульта отмечена как частная и правило брандмауэра есть (см. выше). Остальное — в разделе </span><span lang="en">Check that the console's network is marked private and that the firewall rule exists (see above). The rest is in </span><a href="{{link:docs/protocols}}#troubleshooting"><span lang="ru">«Если приборы не реагируют»</span><span lang="en">If the fixtures do not respond</span></a>.</p></div>
+      </details>
+    </div>
+    <p><span lang="ru">Сообщить о проблеме: </span><span lang="en">To report a problem: </span><a href="{{repo_url}}/issues" target="_blank" rel="noopener">GitHub Issues</a><span lang="ru">. Опишите, что вы делали, и приложите <code>candela-app.log</code> (после перезапуска журнал прошлого запуска — <code>candela-app.previous.log</code>) или <code>crash-*.txt</code>. Версия программы — в «Справка → О программе Candela».</span><span lang="en">. Say what you were doing and attach <code>candela-app.log</code> (after a restart the previous run's log is <code>candela-app.previous.log</code>) or <code>crash-*.txt</code>. The version is in Help → About Candela.</span></p>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title"><span lang="ru">Ограничения предварительной версии</span><span lang="en">Limitations of the preview</span></h2>
+    <div lang="ru">
+      <ul>
+        <li>Установщик и программа не подписаны — отсюда предупреждение SmartScreen.</li>
+        <li>Автоматического обновления нет: новую версию ставят поверх старой.</li>
+        <li>Полная библиотека приборов в установку не входит, только приборы примера.</li>
+        <li>Правило брандмауэра — только для UDP и только при установке с правами администратора.</li>
+        <li>Можно запустить несколько копий редактора одновременно; настройки у них общие, раскладку окон сохраняет копия, закрытая последней.</li>
+        <li>Сообщения движка о проблемах сцены (патч, импорт MVR) и тексты ошибок системы пока только на английском.</li>
+        <li>Финальному рендеру с трассировкой путей нужна видеокарта с трассировкой лучей; без неё панель «Рендер» работает в быстром режиме.</li>
+      </ul>
+    </div>
+    <div lang="en">
+      <ul>
+        <li>Setup and the program are not code-signed, hence the SmartScreen warning.</li>
+        <li>No automatic updates: install the new version over the old one.</li>
+        <li>The full fixture library is not included, only the sample's fixtures.</li>
+        <li>The firewall rule covers UDP only, and only when Setup runs with administrator rights.</li>
+        <li>Several copies of the editor can run at once; they share the settings, and the copy closed last keeps its window layout.</li>
+        <li>The engine's scene messages (patch, MVR import) and operating-system error texts are English only for now.</li>
+        <li>The path-traced final render needs a ray-tracing GPU; without one the Render panel uses the Fast mode.</li>
+      </ul>
+    </div>
+  </section>
+
+  {{prevnext}}
+</div>
 </main>

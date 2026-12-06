@@ -3,37 +3,122 @@
   "out": "docs/index.html",
   "nav": "docs",
   "section": "docs",
-  "draft": true,
   "label": {"ru": "Документация", "en": "Docs"},
   "title": {"ru": "Документация — Candela", "en": "Documentation — Candela"},
-  "description": {"ru": "Руководство пользователя Candela: установка, первая сцена, интерфейс, клавиши, командная строка, пульты.", "en": "The Candela user guide: installation, the first scene, the interface, shortcuts, the command line, consoles."}
+  "description": {"ru": "Руководство пользователя Candela для Windows 10/11: установка, первая сцена, редактор, сочетания клавиш, командная строка candela, подключение пульта по Art-Net, sACN, OSC и PSN.", "en": "The Candela user guide for Windows 10/11: installation, your first scene, the editor, keyboard shortcuts, the candela command line, connecting a console over Art-Net, sACN, OSC and PSN."}
 }
 -->
 <main id="main">
-<section class="page-head" aria-labelledby="page-title">
+<section class="hero tone-dark" aria-labelledby="page-title">
   <div class="wrap">
     {{crumbs}}
-    <p class="eyebrow accent"><span lang="ru">Документация</span><span lang="en">Documentation</span></p>
+    <p class="eyebrow"><span lang="ru">Документация</span><span lang="en">Documentation</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Руководство Candela.</span><span lang="en">The Candela guide.</span></h1>
-    <p class="lede"><span lang="ru">От установки до первого рендера — по шагам.</span><span lang="en">From installation to the first render, step by step.</span></p>
+    <p class="lede"><span lang="ru">От установщика до первого рендера — по шагам. Шесть руководств о том, как собрать сцену, направить свет и подключить пульт.</span><span lang="en">From the installer to your first render, step by step. Six guides on building a stage, aiming the light and connecting a console.</span></p>
+    <div class="actions">
+      <a class="btn btn-primary btn-l" href="{{link:docs/install}}"><span lang="ru">Начать с установки</span><span lang="en">Start with installation</span></a>
+      <a class="btn btn-secondary btn-l" href="{{link:docs/first-scene}}"><span lang="ru">Первая сцена</span><span lang="en">Your first scene</span></a>
+    </div>
+  </div>
+  <figure class="hero-figure">
+    <img src="{{root}}img/editor-default-layout.webp" alt="Редактор Candela при запуске: библиотека приборов слева, пустая сцена с сеткой в центре, панели свойств, превью и рендера справа" data-en-alt="The Candela editor at start-up: the fixture library on the left, an empty stage with its grid in the middle, the Properties, Preview and Render panels on the right" fetchpriority="high">
+  </figure>
+</section>
+
+<section class="section tone-light" id="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <p class="eyebrow accent"><span lang="ru">С чего начать</span><span lang="en">Where to start</span></p>
+    <h2 class="headline" id="start-title"><span lang="ru">Три шага до&nbsp;первой картинки.</span><span lang="en">Three steps to your first picture.</span></h2>
+    <ol class="steps">
+      <li><div>
+        <h3><span lang="ru">Установите</span><span lang="en">Install</span></h3>
+        <p><span lang="ru">Обычный установщик для Windows 10/11 x64, бесплатно и без аккаунта. Нужна видеокарта с драйвером Vulkan&nbsp;1.3.</span><span lang="en">An ordinary installer for Windows 10/11 x64, free and without an account. You need a graphics card with a Vulkan&nbsp;1.3 driver.</span></p>
+        <p class="gap-top-s"><a href="{{link:docs/install}}"><span lang="ru">Установка</span><span lang="en">Installation</span> ›</a></p>
+      </div></li>
+      <li><div>
+        <h3><span lang="ru">Откройте сцену</span><span lang="en">Open a stage</span></h3>
+        <p><span lang="ru">Откройте свой MVR или пример Фокина.mvr на 91 прибор, расставьте приборы из библиотеки, направьте свет и добавьте дымку.</span><span lang="en">Open your own MVR or the sample Фокина.mvr with 91 fixtures, place fixtures from the library, aim the light and add haze.</span></p>
+        <p class="gap-top-s"><a href="{{link:docs/first-scene}}"><span lang="ru">Первая сцена</span><span lang="en">Your first scene</span> ›</a></p>
+      </div></li>
+      <li><div>
+        <h3><span lang="ru">Подключите пульт</span><span lang="en">Connect a console</span></h3>
+        <p><span lang="ru">Включите Art-Net или sACN, и приборы пойдут за пультом. Нет пульта под рукой — встроенный тестовый пульт сыграет шоу сам.</span><span lang="en">Switch on Art-Net or sACN and the fixtures follow the console. No console at hand: the built-in test console plays a show by itself.</span></p>
+        <p class="gap-top-s"><a href="{{link:docs/protocols}}"><span lang="ru">Пульты и протоколы</span><span lang="en">Consoles and protocols</span> ›</a></p>
+      </div></li>
+    </ol>
   </div>
 </section>
 
-<section class="section tight" id="start" aria-labelledby="start-title">
-  <div class="wrap">
-    <h2 class="headline" id="start-title"><span lang="ru">С чего начать</span><span lang="en">Where to start</span></h2>
+<section class="section tone-gray" id="guides" aria-labelledby="guides-title">
+  <div class="wrap center">
+    <p class="eyebrow accent"><span lang="ru">Руководства</span><span lang="en">Guides</span></p>
+    <h2 class="headline" id="guides-title"><span lang="ru">Всё, что нужно в&nbsp;работе.</span><span lang="en">Everything you need at work.</span></h2>
+  </div>
+  <div class="wrap-wide">
+    <ul class="area-grid">
+      <li class="area reveal"><a href="{{link:docs/install}}">
+        <img src="{{root}}img/install-first-run.webp" alt="Окно «Библиотека приборов» при первом запуске" data-en-alt="The Fixture Library window on the first start" loading="lazy">
+        <span class="area-k"><span lang="ru">Установка</span><span lang="en">Installation</span></span>
+        <span class="area-t"><span lang="ru">Требования, установщик, брандмауэр, первый запуск и библиотека приборов.</span><span lang="en">Requirements, the installer, the firewall, the first start and the fixture library.</span></span>
+        <span class="more"><span lang="ru">Читать</span><span lang="en">Read</span></span>
+      </a></li>
+      <li class="area reveal"><a href="{{link:docs/first-scene}}">
+        <img src="{{root}}img/editor-placement-ru.webp" alt="Прибор, перетащенный из библиотеки на сцену, и меню выбора DMX-режима" data-en-alt="A fixture dragged from the library onto the stage, with the DMX mode menu" loading="lazy">
+        <span class="area-k"><span lang="ru">Первая сцена</span><span lang="en">First scene</span></span>
+        <span class="area-t"><span lang="ru">Открыть MVR, поставить приборы, направить свет, добавить дымку, сделать рендер.</span><span lang="en">Open an MVR, place fixtures, aim the light, add haze, render.</span></span>
+        <span class="more"><span lang="ru">Читать</span><span lang="en">Read</span></span>
+      </a></li>
+      <li class="area reveal"><a href="{{link:docs/editor}}">
+        <img src="{{root}}img/editor-undocked.webp" alt="Панели «Свойства» и «Консоль», вынесенные в отдельные окна" data-en-alt="The Properties and Console panels torn off into windows of their own" loading="lazy">
+        <span class="area-k"><span lang="ru">Редактор</span><span lang="en">The editor</span></span>
+        <span class="area-t"><span lang="ru">Вьюпорты, панели и раскладки, выделение, инструменты, оверлеи и настройки.</span><span lang="en">Viewports, panels and layouts, selection, tools, overlays and settings.</span></span>
+        <span class="more"><span lang="ru">Читать</span><span lang="en">Read</span></span>
+      </a></li>
+      <li class="area reveal"><a href="{{link:docs/shortcuts}}">
+        <img src="{{root}}img/editor-settings-keyboard.webp" alt="Настройки, раздел «Клавиатура»: редактор сочетаний клавиш" data-en-alt="Settings, the Keyboard section: the key binding editor" loading="lazy">
+        <span class="area-k"><span lang="ru">Клавиши</span><span lang="en">Shortcuts</span></span>
+        <span class="area-t"><span lang="ru">Все сочетания по умолчанию и как назначить свои.</span><span lang="en">Every default shortcut, and how to set your own.</span></span>
+        <span class="more"><span lang="ru">Читать</span><span lang="en">Read</span></span>
+      </a></li>
+      <li class="area reveal"><a href="{{link:docs/cli}}">
+        <img src="{{root}}img/render-stage2-noise.webp" alt="Оверлей шума тестовой сцены, записанный командой candela render-test" data-en-alt="The noise overlay of the test stage, written by candela render-test" loading="lazy">
+        <span class="area-k"><span lang="ru">Командная строка</span><span lang="en">Command line</span></span>
+        <span class="area-t"><span lang="ru">Рендер, проверка сцены и тест Art-Net без окна редактора.</span><span lang="en">Renders, scene checks and an Art-Net test without the editor window.</span></span>
+        <span class="more"><span lang="ru">Читать</span><span lang="en">Read</span></span>
+      </a></li>
+      <li class="area reveal"><a href="{{link:docs/protocols}}">
+        <img src="{{root}}img/editor-external-status.webp" alt="Панель «Внешняя связь»: статус Art-Net и подсказка об ошибке OSC" data-en-alt="The External Control panel: the Art-Net status and a hint for an OSC error" loading="lazy">
+        <span class="area-k"><span lang="ru">Пульты и протоколы</span><span lang="en">Consoles and protocols</span></span>
+        <span class="area-t"><span lang="ru">grandMA3, ETC Eos, Onyx: Art-Net, sACN, OSC, PSN и EntTec USB, порты и сеть.</span><span lang="en">grandMA3, ETC Eos, Onyx: Art-Net, sACN, OSC, PSN and EntTec USB, ports and the network.</span></span>
+        <span class="more"><span lang="ru">Читать</span><span lang="en">Read</span></span>
+      </a></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="guides" aria-labelledby="guides-title">
+<section class="section tone-light" id="reference" aria-labelledby="reference-title">
   <div class="wrap">
-    <h2 class="headline" id="guides-title"><span lang="ru">Руководства</span><span lang="en">Guides</span></h2>
+    <p class="eyebrow accent"><span lang="ru">Справка</span><span lang="en">Reference</span></p>
+    <h2 class="headline" id="reference-title"><span lang="ru">Короткие ответы.</span><span lang="en">Short answers.</span></h2>
+    <ul class="cards">
+      <li class="card"><a href="{{link:specs}}"><span class="card-k"><span lang="ru">Характеристики</span><span lang="en">Tech specs</span></span><span class="card-t"><span lang="ru">Требования, форматы файлов, протоколы, порты и единицы.</span><span lang="en">Requirements, file formats, protocols, ports and units.</span></span></a></li>
+      <li class="card"><a href="{{link:faq}}"><span class="card-k"><span lang="ru">Вопросы и ответы</span><span lang="en">FAQ</span></span><span class="card-t"><span lang="ru">Цена, компьютер, форматы, пульты и приборы.</span><span lang="en">Price, your computer, formats, consoles and fixtures.</span></span></a></li>
+      <li class="card"><a href="{{link:releases}}"><span class="card-k"><span lang="ru">Что нового</span><span lang="en">What's new</span></span><span class="card-t"><span lang="ru">Что изменилось в предварительной версии <span data-fill="version">0.0.0</span>.</span><span lang="en">What changed in preview <span data-fill="version">0.0.0</span>.</span></span></a></li>
+      <li class="card"><a href="{{link:roadmap}}"><span class="card-k"><span lang="ru">Планы</span><span lang="en">Roadmap</span></span><span class="card-t"><span lang="ru">Над чем работа идёт дальше.</span><span lang="en">The work still ahead.</span></span></a></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="help" aria-labelledby="help-title">
+<section class="section tone-gray" id="help" aria-labelledby="help-title">
   <div class="wrap">
-    <h2 class="headline" id="help-title"><span lang="ru">Помощь</span><span lang="en">Help</span></h2>
+    <p class="eyebrow accent"><span lang="ru">Помощь</span><span lang="en">Help</span></p>
+    <h2 class="headline" id="help-title"><span lang="ru">Если что-то пошло не&nbsp;так.</span><span lang="en">If something goes wrong.</span></h2>
+    <ul class="feature-list">
+      <li>{{icon:info}}<h3><span lang="ru">Версия</span><span lang="en">The version</span></h3><p><span lang="ru">Справка → О программе Candela. Версия записана и в первой строке журнала.</span><span lang="en">Help → About Candela. The version is also the first line of the log.</span></p></li>
+      <li>{{icon:alert}}<h3><span lang="ru">Журнал и отчёты</span><span lang="en">Log and reports</span></h3><p><span lang="ru">Журнал и отчёты о сбоях лежат в <code>%LOCALAPPDATA%\Candela\logs</code>. Работа из автосохранения предлагается к восстановлению при следующем запуске.</span><span lang="en">The log and crash reports are in <code>%LOCALAPPDATA%\Candela\logs</code>. Work kept by the autosave is offered for recovery at the next start.</span></p></li>
+      <li>{{icon:mail}}<h3><span lang="ru">Сообщить о проблеме</span><span lang="en">Report a problem</span></h3><p><span lang="ru">Опишите, что вы делали, и приложите журнал <code>candela-app.log</code> или отчёт <code>crash-*.txt</code> на </span><span lang="en">Say what you were doing and attach the <code>candela-app.log</code> log or the <code>crash-*.txt</code> report on </span><a href="{{repo_url}}/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p></li>
+    </ul>
+    <p class="body-l gap-top-l"><span lang="ru">Подробно о неполадках при запуске — в разделе </span><span lang="en">Start-up problems are covered in </span><a href="{{link:docs/install}}#troubleshooting"><span lang="ru">«Если что-то не так»</span><span lang="en">If something goes wrong</span></a><span lang="ru"> руководства по установке.</span><span lang="en"> of the installation guide.</span></p>
   </div>
 </section>
 
