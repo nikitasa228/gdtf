@@ -3,7 +3,6 @@
   "out": "privacy/index.html",
   "nav": "privacy",
   "modes": ["static"],
-  "draft": true,
   "label": {"ru": "Конфиденциальность", "en": "Privacy"},
   "title": {"ru": "Конфиденциальность — Candela", "en": "Privacy — Candela"},
   "description": {"ru": "Политика конфиденциальности сайта Candela: без аккаунтов и cookie; язык хранится только в вашем браузере.", "en": "Privacy policy of the Candela website: no accounts and no cookies; the language is stored in your browser only."}
@@ -11,42 +10,60 @@
 -->
 <main id="main">
 <section class="page-head" aria-labelledby="page-title">
-  <div class="wrap">
+  <div class="wrap-narrow">
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Правовая информация</span><span lang="en">Legal</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Конфиденциальность.</span><span lang="en">Privacy.</span></h1>
-    <p class="lede"><span lang="ru">Сайт не собирает данные: нет аккаунтов, форм, cookie и аналитики.</span><span lang="en">The site collects no data: no accounts, forms, cookies or analytics.</span></p>
+    <p class="lede"><span lang="ru">Этот сайт ничего о вас не собирает: нет аккаунтов, форм, cookie, счётчиков и аналитики.</span><span lang="en">This site collects nothing about you: no accounts, forms, cookies, counters or analytics.</span></p>
+    <div class="notice gap-top-l">{{icon:info}}<p><span lang="ru"><strong>Шаблон.</strong> Выделенные поля заполняет владелец сайта. Текст описывает сайт таким, какой он есть: статические страницы без сбора данных.</span><span lang="en"><strong>Template.</strong> The site owner fills in the highlighted fields. The text describes the site as it is: static pages that collect no data.</span></p></div>
   </div>
 </section>
 
-<section class="section tight" id="summary" aria-labelledby="summary-title">
+<section class="section tight tone-gray" id="summary" aria-labelledby="summary-title">
   <div class="wrap">
     <h2 class="headline" id="summary-title"><span lang="ru">Коротко</span><span lang="en">In short</span></h2>
+    <div class="area-grid gap-top">
+      <div class="area"><h3 class="title"><span lang="ru">Без cookie</span><span lang="en">No cookies</span></h3><p><span lang="ru">Сайт не ставит cookie — ни свои, ни чужие.</span><span lang="en">The site sets no cookies, neither its own nor anyone else's.</span></p></div>
+      <div class="area"><h3 class="title"><span lang="ru">Без аналитики</span><span lang="en">No analytics</span></h3><p><span lang="ru">Нет счётчиков, пикселей, рекламы и сторонних скриптов. Шрифты — системные, картинки — с этого же сайта.</span><span lang="en">No counters, pixels, adverts or third-party scripts. Fonts are your system's own; pictures come from this site itself.</span></p></div>
+      <div class="area"><h3 class="title"><span lang="ru">Без аккаунтов</span><span lang="en">No accounts</span></h3><p><span lang="ru">Регистрации, входа и форм нет. Программу можно скачать без адреса почты.</span><span lang="en">There is no sign-up, sign-in or form. The program downloads without an email address.</span></p></div>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="storage" aria-labelledby="storage-title">
-  <div class="wrap">
-    <h2 class="headline" id="storage-title"><span lang="ru">Что хранится в браузере</span><span lang="en">What your browser stores</span></h2>
-  </div>
-</section>
-
-<section class="section tight" id="hosting" aria-labelledby="hosting-title">
-  <div class="wrap">
-    <h2 class="headline" id="hosting-title"><span lang="ru">Хостинг и журналы сервера</span><span lang="en">Hosting and server logs</span></h2>
-  </div>
-</section>
-
-<section class="section tight" id="links" aria-labelledby="links-title">
-  <div class="wrap">
-    <h2 class="headline" id="links-title"><span lang="ru">Внешние ссылки</span><span lang="en">External links</span></h2>
-  </div>
-</section>
-
-<section class="section tight" id="rights" aria-labelledby="rights-title">
-  <div class="wrap">
-    <h2 class="headline" id="rights-title"><span lang="ru">Ваши права</span><span lang="en">Your rights</span></h2>
-  </div>
-</section>
-
+<article class="prose wrap-narrow">
+<div lang="ru">
+  <h2 id="operator">Кто отвечает за сайт</h2>
+  <p><mark class="placeholder" data-legal="operator">[имя или название организации]</mark>, <mark class="placeholder" data-legal="address">[адрес]</mark>. Почта для вопросов о данных: <mark class="placeholder" data-legal="email">[адрес электронной почты]</mark>.</p>
+  <h2 id="storage">Что хранится в браузере</h2>
+  <p>Одна запись в локальном хранилище браузера (localStorage): <code>candela-lang</code> — выбранный язык, <code>ru</code> или <code>en</code>. Она нужна, чтобы следующая страница открылась на том же языке. Запись не уходит на сервер и не содержит ничего о вас. Удалить её можно, очистив данные сайта в настройках браузера.</p>
+  <p>Тема (светлая или тёмная) берётся из настроек системы и нигде не сохраняется.</p>
+  <h2 id="hosting">Хостинг и журналы сервера</h2>
+  <p>Страницы раздаёт хостинг <mark class="placeholder" data-legal="hosting">[название и адрес хостинг-провайдера]</mark>. Как любой веб-сервер, он может записывать в журнал IP-адрес, время, запрошенную страницу и сведения о браузере — это нужно для доставки страниц и защиты от атак. Записи хранятся <mark class="placeholder" data-legal="log_retention.ru">[срок хранения журналов]</mark> и не используются для анализа посетителей.</p>
+  <h2 id="links">Внешние ссылки</h2>
+  <p>Ссылки на GitHub (исходный код, сообщения о проблемах, файлы установщика) открывают сайт GitHub. Там действует политика конфиденциальности GitHub. Скачивание установщика — тоже запрос к GitHub.</p>
+  <h2 id="program">Программа</h2>
+  <p>Candela не обращается к интернету: не проверяет обновления, не отправляет статистику и отчёты о сбоях. Журнал и отчёты о сбоях остаются на вашем компьютере в <code>%LOCALAPPDATA%\Candela\logs</code>. По сети программа только принимает данные от пульта — Art-Net, sACN, OSC, PSN — в вашей локальной сети.</p>
+  <h2 id="rights">Ваши права</h2>
+  <p>Если сведения о вас всё же попали к нам — например, вы написали письмо, — вы вправе узнать, что хранится, исправить или удалить это, ограничить обработку и возразить против неё, а также пожаловаться в надзорный орган: <mark class="placeholder" data-legal="authority.ru">[надзорный орган по защите данных]</mark>. Пишите на <mark class="placeholder" data-legal="email">[адрес электронной почты]</mark>.</p>
+  <h2 id="changes">Изменения</h2>
+  <p>Если сайт начнёт собирать данные, этот текст изменится раньше. Редакция от <mark class="placeholder" data-legal="privacy_date.ru">[дата]</mark>.</p>
+</div>
+<div lang="en">
+  <h2 id="operator-en">Who is responsible for the site</h2>
+  <p><mark class="placeholder" data-legal="operator">[name or organisation]</mark>, <mark class="placeholder" data-legal="address">[address]</mark>. Email for data questions: <mark class="placeholder" data-legal="email">[email address]</mark>.</p>
+  <h2 id="storage-en">What your browser stores</h2>
+  <p>One entry in the browser's local storage (localStorage): <code>candela-lang</code>, the language you chose, <code>ru</code> or <code>en</code>. It lets the next page open in the same language. It never goes to a server and holds nothing about you. You can remove it by clearing the site's data in your browser settings.</p>
+  <p>The theme (light or dark) follows your system settings and is not stored anywhere.</p>
+  <h2 id="hosting-en">Hosting and server logs</h2>
+  <p>The pages are served by <mark class="placeholder" data-legal="hosting">[name and address of the hosting provider]</mark>. Like any web server it may log the IP address, the time, the page requested and browser details, which it needs to deliver pages and fend off attacks. The logs are kept for <mark class="placeholder" data-legal="log_retention.en">[log retention period]</mark> and are not used to analyse visitors.</p>
+  <h2 id="links-en">External links</h2>
+  <p>Links to GitHub (the source code, problem reports, installer files) open GitHub's site, where GitHub's privacy policy applies. Downloading the installer is a request to GitHub too.</p>
+  <h2 id="program-en">The program</h2>
+  <p>Candela does not go online: it does not check for updates or send statistics or crash reports. Its log and crash reports stay on your computer in <code>%LOCALAPPDATA%\Candela\logs</code>. On the network the program only receives data from your console (Art-Net, sACN, OSC, PSN) on your local network.</p>
+  <h2 id="rights-en">Your rights</h2>
+  <p>If information about you does reach us (say, you send an email), you may ask what is stored, have it corrected or erased, restrict or object to its processing, and complain to a supervisory authority: <mark class="placeholder" data-legal="authority.en">[data protection authority]</mark>. Write to <mark class="placeholder" data-legal="email">[email address]</mark>.</p>
+  <h2 id="changes-en">Changes</h2>
+  <p>Should the site ever start collecting data, this text changes first. Version of <mark class="placeholder" data-legal="privacy_date.en">[date]</mark>.</p>
+</div>
+</article>
 </main>
