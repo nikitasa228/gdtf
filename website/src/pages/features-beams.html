@@ -3,45 +3,188 @@
   "out": "features/beams/index.html",
   "nav": "features",
   "section": "features",
-  "draft": true,
+  "nav_class": " dark",
+  "styles": ["feature-pages.css"],
   "label": {"ru": "Лучи", "en": "Beams"},
-  "blurb": {"ru": "Объёмные лучи в дымке, гобо, призмы, зум.", "en": "Volumetric beams in haze, gobos, prisms, zoom."},
+  "blurb": {"ru": "Объёмные лучи в дымке: гобо, призмы, шторки.", "en": "Volumetric beams in haze: gobos, prisms, shutters."},
   "title": {"ru": "Лучи в дымке — Candela", "en": "Beams in haze — Candela"},
-  "description": {"ru": "Объёмные лучи в дымке: гобо, призмы, ирис, шторки, фрост и зум формируют и луч в воздухе, и пятно на полу.", "en": "Volumetric beams in haze: gobos, prisms, iris, shutters, frost and zoom shape both the beam in the air and the spot on the floor."}
+  "description": {"ru": "Объёмные лучи Candela: до 4096 лучей в кадре, рассеяние в дымке, посчитанное для каждого пикселя, гобо, шторки, призма до 16 граней, ирис и фрост в воздухе и на полу, мягкие тени от линзы.", "en": "Candela's volumetric beams: up to 4,096 beams in a frame, haze scattering computed per pixel, gobos, shutters, prisms of up to 16 facets, iris and frost in the air and on the floor, soft shadows from the lens."}
 }
 -->
 <main id="main">
-<section class="page-head" aria-labelledby="page-title">
+<section class="hero tone-dark" aria-labelledby="page-title">
   <div class="wrap">
     {{crumbs}}
-    <p class="eyebrow accent"><span lang="ru">Лучи</span><span lang="en">Beams</span></p>
-    <h1 class="display" id="page-title"><span lang="ru">Лучи такими, какими их увидит зал.</span><span lang="en">Beams the way the audience will see them.</span></h1>
-    <p class="lede"><span lang="ru">Гобо, призмы, ирис, шторки, фрост и зум — в воздухе и на полу.</span><span lang="en">Gobos, prisms, iris, shutters, frost and zoom — in the air and on the floor.</span></p>
+    <p class="eyebrow"><span lang="ru">Лучи в дымке</span><span lang="en">Beams in haze</span></p>
+    <h1 class="display" id="page-title"><span lang="ru">Луч, который видно в&nbsp;воздухе.</span><span lang="en">A beam you can see in the air.</span></h1>
+    <p class="lede"><span lang="ru">Свет каждого прибора рассеивается в дымке так, как рассеивается настоящий. <strong>Гобо, призма, шторки и фрост лепят и луч в воздухе, и пятно на полу.</strong></span><span lang="en">Every fixture's light scatters in the haze the way real light does. <strong>Gobos, prisms, shutters and frost shape both the beam in the air and the pool on the floor.</strong></span></p>
+    <ul class="jump" aria-label="На этой странице" data-en-aria-label="On this page">
+      <li><a href="#air"><span lang="ru">Рассеяние</span><span lang="en">Scattering</span></a></li>
+      <li><a href="#cookies"><span lang="ru">Гобо и шторки</span><span lang="en">Gobos and shutters</span></a></li>
+      <li><a href="#thin"><span lang="ru">Тонкие лучи</span><span lang="en">Thin beams</span></a></li>
+      <li><a href="#shadows"><span lang="ru">Тени</span><span lang="en">Shadows</span></a></li>
+      <li><a href="#scale"><span lang="ru">Тысяча лучей</span><span lang="en">A thousand beams</span></a></li>
+    </ul>
   </div>
+  <figure class="hero-figure">
+    <img src="{{root}}img/beams-300-after.webp" alt="Триста цветных лучей в дымке веером над сценой, внизу пятна на полу" data-en-alt="Three hundred coloured beams fanning out in haze above a stage, their pools on the floor below" fetchpriority="high">
+    <figcaption><span lang="ru">300 лучей в дымке, рендер в реальном времени.</span><span lang="en">300 beams in haze, rendered in real time.</span></figcaption>
+  </figure>
 </section>
 
-<section class="section tight" id="haze" aria-labelledby="haze-title">
+<section class="section tone-dark tight hero-facts" aria-label="Коротко" data-en-aria-label="In short">
   <div class="wrap">
-    <h2 class="headline" id="haze-title"><span lang="ru">Лучи в дымке</span><span lang="en">Beams in haze</span></h2>
+    <div class="facts rule reveal">
+      <div><span class="fact-value">4096</span><span class="fact-label"><span lang="ru">объёмных лучей в кадре по умолчанию, до 8192.</span><span lang="en">volumetric beams in a frame by default, up to 8,192.</span></span></div>
+      <div><span class="fact-value">1/<small><span lang="ru">м</span><span lang="en">m</span></small></span><span class="fact-label"><span lang="ru">Плотность дымки — коэффициент рассеяния, как в физике.</span><span lang="en">Haze density is a scattering coefficient, as in physics.</span></span></div>
+      <div><span class="fact-value">16</span><span class="fact-label"><span lang="ru">граней призмы, разлёт до 60°, общий поток не меняется.</span><span lang="en">prism facets, a spread of up to 60°, the total flux unchanged.</span></span></div>
+      <div><span class="fact-value">A–D</span><span class="fact-label"><span lang="ru">Четыре шторки с вводом, наклоном и поворотом модуля.</span><span lang="en">Four shutter blades with insertion, angle and module rotation.</span></span></div>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="optics" aria-labelledby="optics-title">
+<section class="section tone-light" id="air" aria-labelledby="air-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Рассеяние в дымке</span><span lang="en">Scattering in haze</span></p>
+    <h2 class="headline" id="air-title"><span lang="ru">Каждый луч посчитан, а не нарисован.</span><span lang="en">Every beam computed, not painted.</span></h2>
+    <p class="lede"><span lang="ru">Для каждого пикселя Candela складывает свет, который дымка рассеивает в сторону зрителя по всей длине луча. <strong>В ровной дымке без гобо результат точный и без шума</strong> — мягкие края луча проходят ровно через его 50&nbsp;% и 10&nbsp;%.</span><span lang="en">For every pixel Candela adds up the light the haze scatters towards the viewer along the whole length of the beam. <strong>In even haze without a gobo the result is exact and noise-free</strong>, and the soft edges of the beam pass exactly through its 50&nbsp;% and 10&nbsp;% points.</span></p>
+  </div>
+  <div class="compare wrap-wide reveal" data-compare>
+    <div class="compare-stage" data-show="rt">
+      <img src="{{root}}img/beams-lab-after.webp" alt="Пять приборов в дымке 0,05 1/м: спот с гобо, синий спот, вош-прибор под фермой, призма на три грани и луч 2°; лучи ровные и чёткие" data-en-alt="Five fixtures in 0.05 1/m of haze: a gobo spot, a blue spot, a wash under a truss bar, a three-facet prism and a 2° beam; the beams are smooth and clean" loading="lazy">
+      <img src="{{root}}img/beams-lab-before.webp" alt="Те же пять приборов в прежней версии рендера: лучи грубее и шумнее" data-en-alt="The same five fixtures in the earlier renderer: coarser, noisier beams" loading="lazy">
+    </div>
+    <div class="compare-labels">
+      <div class="segmented" role="group" aria-label="Версия рендера лучей" data-en-aria-label="Beam renderer version">
+        <button type="button" aria-pressed="true" data-compare-show="rt"><span lang="ru">Сейчас</span><span lang="en">Now</span></button>
+        <button type="button" aria-pressed="false" data-compare-show="pt"><span lang="ru">Раньше</span><span lang="en">Before</span></button>
+      </div>
+    </div>
+    <p class="caption center"><span lang="ru">Дымка 0,05&nbsp;1/м, пять приборов: спот с гобо, синий спот, вош под фермой, призма на три грани и луч&nbsp;2°. Раньше лучи шли шагами трассировки, и только шестнадцать самых заметных; теперь — каждый, точно.</span><span lang="en">Haze of 0.05&nbsp;1/m, five fixtures: a gobo spot, a blue spot, a wash under a truss bar, a three-facet prism and a 2° beam. Before, beams were marched in steps, and only the sixteen most visible; now every one is integrated exactly.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="optics-title"><span lang="ru">Гобо, призмы и зум</span><span lang="en">Gobos, prisms and zoom</span></h2>
+    <ul class="feature-list reveal">
+      <li><h3><span lang="ru">Дымка в физических единицах</span><span lang="en">Haze in physical units</span></h3><p><span lang="ru">Плотность — коэффициент рассеяния в 1/м; видимость около 3, делённых на него. 0,01 — лёгкая дымка, 0,1 — густая.</span><span lang="en">Density is the scattering coefficient in 1/m; visibility is about 3 divided by it. 0.01 is a light haze, 0.1 a thick one.</span></p></li>
+      <li><h3><span lang="ru">Рассеяние вперёд</span><span lang="en">Forward scattering</span></h3><p><span lang="ru">Дымка сильнее светит вдоль луча, чем вбок: луч, направленный в зал, ярче. Степень задаётся в панели «Превью».</span><span lang="en">Haze glows more along the beam than to the side, so a beam aimed into the house is brighter. Set how much in the Preview panel.</span></p></li>
+      <li><h3><span lang="ru">Дымка забирает свет</span><span lang="en">Haze takes its share</span></h3><p><span lang="ru">Свет, который ушёл на видимый луч, не дойдёт до пола: на пяти метрах в дымке 0,05&nbsp;1/м луч теряет около пятой части.</span><span lang="en">Light spent on the visible beam never reaches the floor: over five metres of 0.05&nbsp;1/m haze a beam loses about a fifth.</span></p></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="before-after" aria-labelledby="before-after-title">
+<section class="section tone-dark" id="cookies" aria-labelledby="cookies-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Оптика прибора</span><span lang="en">The fixture's optics</span></p>
+    <h2 class="headline" id="cookies-title"><span lang="ru">Гобо, шторки, призма, ирис, фрост.</span><span lang="en">Gobos, shutters, prism, iris, frost.</span></h2>
+    <p class="lede"><span lang="ru">Всё, что стоит в оптике прибора, работает одинаково на стене, в оверлее люксов и в дымке. <strong>Рисунок гобо, который лёг на пол, виден и в самом луче.</strong></span><span lang="en">Everything in a fixture's optics works the same on a wall, in the lux overlay and in the haze. <strong>The gobo pattern that lands on the floor is there in the beam too.</strong></span></p>
+  </div>
+  <div class="wrap-wide">
+    <div class="bento">
+      <article class="tile w3 reveal">
+        <span class="k"><span lang="ru">Гобо</span><span lang="en">Gobos</span></span>
+        <h3><span lang="ru">Картинка из колеса прибора.</span><span lang="en">The picture from the fixture's wheel.</span></h3>
+        <p><span lang="ru">Прозрачность картинки пропускает свет, цвет — подкрашивает его. Вращение, расфокус до 12&nbsp;% ширины рисунка, и фильтрация по размеру пикселя: мелкий рисунок вдали не рябит.</span><span lang="en">The picture's transparency lets light through and its colour tints it. Rotation, defocus of up to 12&nbsp;% of the pattern's width, and filtering by pixel size so fine patterns far away do not shimmer.</span></p>
+      </article>
+      <article class="tile w3 reveal">
+        <span class="k"><span lang="ru">Шторки</span><span lang="en">Framing shutters</span></span>
+        <h3><span lang="ru">A, B, C, D — как на приборе.</span><span lang="en">A, B, C, D, as on the fixture.</span></h3>
+        <p><span lang="ru">Ввод каждой шторки от края поля до оси, её наклон и поворот всего модуля. Край мягкий и размывается вместе с фокусом.</span><span lang="en">Each blade's insertion from the edge of the field to the axis, its angle, and the rotation of the whole module. The edge is soft and blurs with the focus.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Призма</span><span lang="en">Prism</span></span>
+        <span class="big gradient-amber">1/N</span>
+        <p><span lang="ru">До 16 копий луча вместе с гобо, разлёт до 60°, вращение. Каждая копия получает свою долю света — поток не растёт.</span><span lang="en">Up to 16 copies of the beam, gobo included, spread up to 60°, rotating. Each copy gets its share of the light, so the flux does not grow.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Ирис</span><span lang="en">Iris</span></span>
+        <h3><span lang="ru">Закрывается по полю.</span><span lang="en">Closes along the field.</span></h3>
+        <p><span lang="ru">Мягкий край в воздухе такой же, как на поверхности; центр луча не теряет силу.</span><span lang="en">The soft edge in the air matches the one on surfaces; the centre of the beam keeps its intensity.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Фрост</span><span lang="en">Frost</span></span>
+        <h3><span lang="ru">Шире и мягче.</span><span lang="en">Wider and softer.</span></h3>
+        <p><span lang="ru">Луч расплывается, пик падает, поток сохраняется. Гобо и шторки размываются вместе с ним.</span><span lang="en">The beam spreads, the peak drops, the flux stays. Gobos and shutters blur with it.</span></p>
+      </article>
+    </div>
+  </div>
+  <div class="wrap-wide gap-top-l">
+    <figure class="bleed soft reveal">
+      <img src="{{root}}img/beams-fokina-low-after.webp" alt="Фокина.mvr с низкой точки в партере: веер цветных лучей с рисунком гобо в дымке" data-en-alt="Фокина.mvr from a low seat in the stalls: a fan of coloured gobo beams in haze" loading="lazy">
+    </figure>
+    <p class="caption center"><span lang="ru">Фокина.mvr из партера: EV&nbsp;9, дымка 0,05&nbsp;1/м, реальное время.</span><span lang="en">Фокина.mvr from the stalls: EV&nbsp;9, haze of 0.05&nbsp;1/m, real time.</span></p>
+  </div>
+</section>
+
+<section class="section tone-white" id="thin" aria-labelledby="thin-title">
+  <div class="wrap reveal">
+    <p class="eyebrow accent"><span lang="ru">Тонкие лучи</span><span lang="en">Thin beams</span></p>
+    <h2 class="headline" id="thin-title"><span lang="ru">Тонкий луч не&nbsp;рассыпается.</span><span lang="en">A thin beam stays whole.</span></h2>
+    <p class="lede"><span lang="ru">Узкий луч вдали, пиксели светодиодной панели, начало луча у линзы бывают тоньше пикселя. <strong>Такой луч Candela расширяет ровно до видимого и сохраняет его поток</strong> — шахта света на экране остаётся сплошной.</span><span lang="en">A narrow beam far away, the pixels of an LED bar, the start of a beam at its lens can be thinner than a pixel. <strong>Candela widens such a beam just enough to be seen and keeps its flux,</strong> so the shaft of light on screen stays solid.</span></p>
+  </div>
+  <div class="wrap-wide">
+    <div class="duo reveal">
+      <figure>
+        <div class="shot pixelated"><img src="{{root}}img/beams-thin-before.webp" alt="Раньше: тонкие лучи светодиодных панелей с 22 метров распадаются на точки и пропадают к источнику" data-en-alt="Before: the thin beams of LED bars seen from 22 metres break into dots and vanish towards the source" loading="lazy"></div>
+        <figcaption><strong><span lang="ru">Раньше.</span><span lang="en">Before.</span></strong> <span lang="ru">Лучи-пунктиры, пропадающие к прибору.</span><span lang="en">Dotted shafts that vanish towards the fixture.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="shot pixelated"><img src="{{root}}img/beams-thin-after.webp" alt="Сейчас: те же лучи сплошные от линзы до пола" data-en-alt="Now: the same beams are solid from the lens to the floor" loading="lazy"></div>
+        <figcaption><strong><span lang="ru">Сейчас.</span><span lang="en">Now.</span></strong> <span lang="ru">Панели с пикселями 4° и 6° и линзами 2&nbsp;см, 22&nbsp;м, 480&nbsp;×&nbsp;270.</span><span lang="en">Bars with 4° and 6° pixels and 2&nbsp;cm lenses, 22&nbsp;m away, 480&nbsp;×&nbsp;270.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section tone-gray" id="shadows" aria-labelledby="shadows-title">
+  <div class="wrap reveal">
+    <p class="eyebrow accent"><span lang="ru">Тени</span><span lang="en">Shadows</span></p>
+    <h2 class="headline" id="shadows-title"><span lang="ru">Тень с мягким краем от&nbsp;линзы.</span><span lang="en">A shadow softened by the lens.</span></h2>
+    <p class="lede"><span lang="ru">Ширина полутени зависит от размера линзы прибора и от того, насколько предмет далеко от пола. <strong>Тени ложатся и на поверхности, и в сам луч</strong> — фермы и декорации вырезают из дымки тёмные полосы.</span><span lang="en">The width of the penumbra depends on the size of the fixture's lens and on how far the object is from the floor. <strong>Shadows fall on surfaces and into the beam itself,</strong> so trusses and scenery cut dark strips out of the haze.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="before-after-title"><span lang="ru">До и после</span><span lang="en">Before and after</span></h2>
+    <ul class="feature-list reveal">
+      <li>{{icon:check}}<h3><span lang="ru">Только когда нужно</span><span lang="en">Only when needed</span></h3><p><span lang="ru">Карта тени перерисовывается, только если в луче что-то сдвинулось. Цвет, яркость, гобо, шторки и ирис её не трогают.</span><span lang="en">A shadow map is redrawn only when something in the beam has moved. Colour, intensity, gobo, shutters and iris leave it alone.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Важным — больше</span><span lang="en">More for what matters</span></h3><p><span lang="ru">Самые заметные в кадре приборы получают самые подробные тени. Сколько приборов с тенями и какой размер карты — решаете вы в «Превью».</span><span lang="en">The fixtures that matter most in the frame get the most detailed shadows. How many fixtures cast shadows and how large the maps are is yours to set in Preview.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Свечение линзы</span><span lang="en">Lens glow</span></h3><p><span lang="ru">Линза светит в камеру с яркостью луча, а блум добавляет ореол — как у прибора, направленного в объектив.</span><span lang="en">The lens shines into the camera with the beam's brightness, and bloom adds the glare, as with a fixture aimed into a lens.</span></p></li>
+    </ul>
+    <div class="callout planned">
+      <strong><span lang="ru">В планах</span><span lang="en">Planned</span></strong>
+      <span lang="ru">Если в сцене MVR у приборов выключены тени (так в Фокина.mvr), их свет проходит сквозь пол, стены и декорации. Тени для таких сцен и для очень широких приборов — следующие шаги.</span><span lang="en">When the fixtures of an MVR scene have shadows switched off (as in Фокина.mvr), their light passes through floors, walls and scenery. Shadows for such scenes and for very wide floods are next.</span>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="density" aria-labelledby="density-title">
+<section class="section tone-ink" id="scale" aria-labelledby="scale-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Большой риг</span><span lang="en">A big rig</span></p>
+    <h2 class="headline" id="scale-title"><span lang="ru">Больше тысячи лучей в&nbsp;одном кадре.</span><span lang="en">More than a thousand beams in one frame.</span></h2>
+    <p class="lede"><span lang="ru">Когда лучей в кадре сотни, Candela плавно снижает подробность, а не останавливается. <strong>Движущиеся головы не оставляют шлейфа:</strong> положение луча берётся из текущего кадра, а копятся только рисунок гобо, тени и дым.</span><span lang="en">With hundreds of beams in view, Candela lowers the detail gracefully instead of stalling. <strong>Moving heads leave no trail:</strong> where a beam is comes from the current frame, and only the gobo pattern, shadows and smoke build up over frames.</span></p>
+  </div>
+  <div class="compare wrap-wide reveal" data-compare>
+    <div class="compare-stage" data-show="rt">
+      <img src="{{root}}img/beams-fokina-front-after.webp" alt="Фокина.mvr спереди в дымке 0,08 1/м: чёткие лучи" data-en-alt="Фокина.mvr from the front in 0.08 1/m of haze: clean beams" loading="lazy">
+      <img src="{{root}}img/beams-fokina-front-before.webp" alt="Тот же вид раньше: молочная пелена от пиксельных лучей" data-en-alt="The same view before: a milky veil from the pixel beams" loading="lazy">
+    </div>
+    <div class="compare-labels">
+      <div class="segmented" role="group" aria-label="Версия" data-en-aria-label="Version">
+        <button type="button" aria-pressed="true" data-compare-show="rt"><span lang="ru">Сейчас</span><span lang="en">Now</span></button>
+        <button type="button" aria-pressed="false" data-compare-show="pt"><span lang="ru">Раньше</span><span lang="en">Before</span></button>
+      </div>
+    </div>
+    <p class="caption center"><span lang="ru">Фокина.mvr спереди, дымка 0,08&nbsp;1/м. Пиксельные лучи панелей Zonda описаны в GDTF как широкие светящиеся излучатели и заливали дымку молочным светом; теперь они читаются правильно.</span><span lang="en">Фокина.mvr from the front, haze of 0.08&nbsp;1/m. The pixel beams of the Zonda units are written in their GDTF as wide glowing emitters and flooded the haze with milky light; now they read correctly.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="density-title"><span lang="ru">Плотность дымки</span><span lang="en">Haze density</span></h2>
+    <div class="facts rule reveal">
+      <div><span class="fact-value">1291</span><span class="fact-label"><span lang="ru">луч в демо-картинке Фокина.mvr — в одном кадре.</span><span lang="en">beams in the demo look of Фокина.mvr, in one frame.</span></span></div>
+      <div><span class="fact-value">0,75&nbsp;<small>px</small></span><span class="fact-label"><span lang="ru">Наибольший сдвиг луча при панораме камеры против неподвижного кадра.</span><span lang="en">The most a beam shifts while the camera pans, against a still frame.</span></span></div>
+      <div><span class="fact-value">32&nbsp;×&nbsp;32</span><span class="fact-label"><span lang="ru">пикселя — плитка кадра; каждая считает только те лучи, что через неё проходят.</span><span lang="en">pixels make a tile of the frame; each works only on the beams that cross it.</span></span></div>
+    </div>
+    <div class="callout planned">
+      <strong><span lang="ru">Реалтайм и финальный рендер</span><span lang="en">Real time and the final render</span></strong>
+      <span lang="ru">В реальном времени луч рассеивается в дымке один раз. Многократное рассеяние — ореол вокруг лучей и свечение над сценой — добавляет финальный рендер с трассировкой путей.</span><span lang="en">In real time a beam scatters in the haze once. Multiple scattering, the glow around the beams and over the stage, is added by the path-traced final render.</span>
+      <a href="{{link:features/rendering}}"><span lang="ru">О рендере</span><span lang="en">About rendering</span></a>
+    </div>
   </div>
 </section>
 
+<div class="wrap">{{prevnext}}</div>
 </main>

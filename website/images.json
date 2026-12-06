@@ -18,6 +18,10 @@
       "source": "docs/images/editor-library-hover.png",
       "crop": [0, 50, 290, 645]
     },
+    "editor-properties-fixture-top": {
+      "source": "docs/images/editor-properties-fixture.png",
+      "crop": [0, 0, 393, 560]
+    },
     "editor-external-universes-top": {
       "source": "docs/images/editor-external-universes.png",
       "crop": [0, 0, 915, 262]

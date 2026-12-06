@@ -1,0 +1,113 @@
+/* Candela website: helpers for the feature pages (features/*), the gallery and the use cases.
+   Loaded after site.css by the pages that list it in their header ("styles": ["feature-pages.css"]). Only layout and
+   small visual pieces that these pages need beyond the shared components; colours come from the section tones. */
+
+/* Long words in the big headings break at word boundaries only, never with a hyphen. */
+.hero .display, .page-head .display, .headline { hyphens: manual; }
+
+/* Two pictures side by side (before / now, English / Russian), one column on a phone. */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); margin-top: clamp(36px, 4vw, 56px); }
+.duo figure { margin: 0; }
+.duo .shot img, .duo .framed img { width: 100%; }
+.duo figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--text-2); }
+.duo figcaption strong { color: var(--text); font-weight: 600; }
+@media (max-width: 700px) { .duo { grid-template-columns: 1fr; } }
+
+/* A pixel-exact small render shown larger: keep its hard pixels instead of a blur. */
+.pixelated img { image-rendering: pixelated; }
+
+/* A formula set apart from the text. */
+.formula {
+  margin: 28px 0 0; padding: 22px 24px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line-soft);
+  font: 500 clamp(16px, 1.7vw, 20px)/1.5 var(--mono); letter-spacing: 0; color: var(--text); overflow-x: auto; white-space: nowrap;
+}
+.formula + .caption { margin-top: 12px; }
+.center .formula { display: inline-block; text-align: left; }
+
+/* Colour dots in tables and lists: the emitter colours of the photometry page, the cable colours of the cabling page.
+   Each colour is a class (no inline styles anywhere, so the strict Content-Security-Policy keeps working). */
+.swatch {
+  display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin-right: 9px; flex: none;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18);
+}
+.tone-dark .swatch, .tone-ink .swatch { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.sw-r { background: #e8201c; } .sw-g { background: #20c43c; } .sw-b { background: #2a35ff; }
+.sw-a { background: #ffa21a; } .sw-l { background: #b7e21a; } .sw-c { background: #00c3d6; }
+.sw-i { background: #3d1eff; } .sw-v { background: #6a17e0; } .sw-bg { background: #00b2a0; }
+.sw-uv { background: #4b0d9e; } .sw-cw { background: #f3f6ff; } .sw-nw { background: #fff1dd; } .sw-ww { background: #ffd39a; }
+/* Cable legend colours, exactly as the cable catalogue in docs/electrical.md defines them. */
+.cab-dmx-xlr3 { background: #a855f7; } .cab-dmx-xlr5 { background: #7c3aed; } .cab-ethernet { background: #10b981; }
+.cab-powercon { background: #1e3a8a; } .cab-true1 { background: #facc15; } .cab-true1-top { background: #ca8a04; }
+.cab-schuko { background: #14b8a6; } .cab-iec { background: #ec4899; } .cab-cee16 { background: #3b82f6; }
+.cab-cee32 { background: #38bdf8; } .cab-cee16-3p { background: #f97316; } .cab-cee32-3p { background: #ef4444; }
+.cab-cee63-3p { background: #991b1b; } .cab-cee125-3p { background: #b45309; } .cab-powerlock { background: #e879f9; }
+.cab-socapex { background: #84cc16; } .cab-harting16 { background: #65a30d; }
+/* Smoke overlay emitter colours (docs/rendering.md, Analysis overlays). */
+.em-hazer { background: #22d3ee; } .em-fog { background: #ffffff; } .em-lowfog { background: #a9c8ff; }
+.em-fan { background: #34d399; } .em-flame { background: #ff7a1a; }
+
+/* A list of colours with a name and a value on each row. */
+.swatch-list { list-style: none; margin: clamp(28px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 0 28px; }
+.swatch-list li { display: flex; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line-soft); font-size: 15px; }
+.swatch-list .v { margin-left: auto; padding-left: 12px; color: var(--text-2); font: 13px/1.3 var(--mono); letter-spacing: 0; white-space: nowrap; }
+
+/* A diagram drawn as inline SVG (the beam profile): it scales with its column, strokes stay thin. */
+.diagram { margin: clamp(32px, 4vw, 48px) 0 0; }
+.diagram svg { width: 100%; height: auto; display: block; overflow: visible; }
+.diagram .axis { stroke: var(--line); stroke-width: 1; fill: none; }
+.diagram .grid { stroke: var(--line-soft); stroke-width: 1; fill: none; }
+.diagram .curve { stroke: var(--amber); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.diagram .area { fill: rgba(255, 122, 0, .12); stroke: none; }
+.diagram .guide { stroke: var(--text-2); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+.diagram .dot { fill: var(--bg); stroke: var(--amber); stroke-width: 2.5; }
+.diagram text { fill: var(--text-2); font: 13px var(--font-text); letter-spacing: 0; }
+.diagram text.strong { fill: var(--text); font-weight: 600; }
+.diagram figcaption { margin-top: 14px; font-size: 14px; line-height: 1.45; color: var(--text-2); }
+
+/* Words over a tall screenshot of a panel: the panel stands narrow beside the text. */
+.panel-shot { justify-self: center; width: min(100%, 400px); margin: 0; }
+.panel-shot.wide { width: min(100%, 520px); }
+
+/* Steps of a pipeline in a row ("GDTF → DMX → light"), wrapping on narrow screens. */
+.flow { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 16px; counter-reset: flow; }
+.flow li {
+  position: relative; padding: 22px 22px 24px; border-radius: 20px; background: var(--surface-2); border: 1px solid var(--line-soft);
+  counter-increment: flow;
+}
+.flow li::before {
+  content: counter(flow, decimal-leading-zero); display: block; margin-bottom: 12px; font: 600 13px/1 var(--mono);
+  letter-spacing: .04em; color: var(--link);
+}
+.flow h3 { font-size: 19px; line-height: 1.2; letter-spacing: -.016em; }
+.flow p { margin-top: 6px; color: var(--text-2); font-size: 15px; line-height: 1.45; }
+
+/* Page-internal jump links under a page head: chips that are links. */
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 30px 0 0; }
+.jump a {
+  display: inline-block; padding: 8px 15px; border-radius: 980px; font-size: 14px; color: var(--text);
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16);
+}
+.tone-light .jump a, .tone-gray .jump a, .tone-white .jump a { background: var(--surface-2); border-color: var(--line-soft); }
+.jump a:hover { text-decoration: none; border-color: var(--link); color: var(--link); }
+
+/* A short line of numbers under a hero picture. */
+.hero-facts { padding-bottom: clamp(56px, 8vw, 96px); }
+.hero-facts .facts { margin-top: clamp(24px, 3vw, 40px); }
+
+/* Numbers in fact tables line up; status badges in dark sections keep their contrast. */
+.spec-table td.num, .spec-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tone-dark .badge.ok, .tone-ink .badge.ok { color: #5fd38a; background: #0c2416; }
+.tone-dark .badge.warn, .tone-ink .badge.warn { color: #ff9f45; background: #22160a; }
+
+/* Gallery: the section titles with a counter, and a quiet line of section links. */
+.gallery-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+.gallery-head .headline { font-size: clamp(32px, 4.4vw, 56px); }
+.gallery-head .small { max-width: 520px; }
+.gallery figcaption strong { color: var(--text); font-weight: 600; }
+
+/* Use cases: a numbered row of what each kind of work gets. */
+.uc { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+.uc .headline { font-size: clamp(34px, 4.2vw, 56px); }
+.uc .feature-list { margin-top: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.uc .more-row { margin-top: 26px; }
+@media (max-width: 833px) { .uc { grid-template-columns: 1fr; } }

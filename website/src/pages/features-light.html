@@ -3,51 +3,239 @@
   "out": "features/light/index.html",
   "nav": "features",
   "section": "features",
-  "draft": true,
+  "nav_class": " dark",
+  "styles": ["feature-pages.css"],
   "label": {"ru": "Свет", "en": "Light"},
   "blurb": {"ru": "Канделы, люксы и цвет — по данным прибора.", "en": "Candela, lux and colour from the fixture's data."},
   "title": {"ru": "Свет и фотометрия — Candela", "en": "Light and photometry — Candela"},
-  "description": {"ru": "Как Candela считает свет: сила света в канделах, освещённость в люксах, фотометрия из данных GDTF (световой поток, угол луча и поля), цвет излучателей и фильтров.", "en": "How Candela computes light: luminous intensity in candela, illuminance in lux, photometry from the GDTF data (luminous flux, beam and field angle), the colour of emitters and filters."}
+  "description": {"ru": "Как Candela считает свет: сила света в канделах по углу луча и поля из GDTF, освещённость в люксах по закону обратных квадратов, смешение излучателей в CIE XYZ, CMY и CTO, оверлей люксов и экспозиция EV100.", "en": "How Candela computes light: intensity in candela from the GDTF beam and field angles, illuminance in lux by the inverse-square law, emitters mixed in CIE XYZ, CMY and CTO, the lux overlay and EV100 exposure."}
 }
 -->
 <main id="main">
-<section class="page-head" aria-labelledby="page-title">
+<section class="hero tone-dark" aria-labelledby="page-title">
   <div class="wrap">
     {{crumbs}}
-    <p class="eyebrow accent"><span lang="ru">Свет</span><span lang="en">Light</span></p>
+    <p class="eyebrow"><span lang="ru">Свет и фотометрия</span><span lang="en">Light and photometry</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Свет, посчитанный по-настоящему.</span><span lang="en">Light, computed for real.</span></h1>
-    <p class="lede"><span lang="ru">Каждый прибор светит с силой света из своего паспорта, а сцена показывает освещённость в люксах.</span><span lang="en">Every fixture shines with the intensity of its data sheet, and the stage shows illuminance in lux.</span></p>
+    <p class="lede"><span lang="ru">Каждый прибор светит с силой света из своего файла GDTF, а сцена показывает освещённость в люксах. <strong>Те же числа, что на люксметре, — до монтажа.</strong></span><span lang="en">Every fixture shines with the intensity its GDTF file describes, and the stage shows illuminance in lux. <strong>The numbers of a light meter, before load-in.</strong></span></p>
+    <ul class="jump" aria-label="На этой странице" data-en-aria-label="On this page">
+      <li><a href="#units"><span lang="ru">Единицы</span><span lang="en">Units</span></a></li>
+      <li><a href="#photometry"><span lang="ru">Луч из GDTF</span><span lang="en">The beam from GDTF</span></a></li>
+      <li><a href="#colour"><span lang="ru">Цвет</span><span lang="en">Colour</span></a></li>
+      <li><a href="#lux-overlay"><span lang="ru">Оверлей люксов</span><span lang="en">Lux overlay</span></a></li>
+      <li><a href="#exposure"><span lang="ru">Экспозиция</span><span lang="en">Exposure</span></a></li>
+      <li><a href="#checked"><span lang="ru">Проверка</span><span lang="en">Checks</span></a></li>
+    </ul>
   </div>
+  <figure class="hero-figure">
+    <img src="{{root}}img/render-stage2-lux.webp" alt="Оверлей освещённости на тестовой сцене: пятна света на полу и предметах раскрашены от синего к жёлтому по люксам" data-en-alt="The illuminance overlay on the test stage: the pools of light on the floor and objects coloured from blue to yellow by lux" fetchpriority="high">
+    <figcaption><span lang="ru">Оверлей освещённости: цвет каждой поверхности — её люксы.</span><span lang="en">The illuminance overlay: every surface coloured by its lux.</span></figcaption>
+  </figure>
 </section>
 
-<section class="section tight" id="units" aria-labelledby="units-title">
+<section class="section tone-dark tight hero-facts" aria-label="Коротко" data-en-aria-label="In short">
   <div class="wrap">
-    <h2 class="headline" id="units-title"><span lang="ru">Канделы, люмены, люксы</span><span lang="en">Candela, lumens, lux</span></h2>
+    <div class="facts rule reveal">
+      <div><span class="fact-value">cd</span><span class="fact-label"><span lang="ru">Сила света прибора — на оси луча, с зумом, фильтрами и диммером.</span><span lang="en">A fixture's intensity on its beam axis, after zoom, filters and dimmer.</span></span></div>
+      <div><span class="fact-value">lm</span><span class="fact-label"><span lang="ru">Световой поток излучателей; зум и фрост его сохраняют.</span><span lang="en">The emitters' luminous flux; zoom and frost keep it.</span></span></div>
+      <div><span class="fact-value">lx</span><span class="fact-label"><span lang="ru">Освещённость любой поверхности сцены.</span><span lang="en">The illuminance on any surface of the stage.</span></span></div>
+      <div><span class="fact-value">K</span><span class="fact-label"><span lang="ru">Цветовая температура 1000–25&nbsp;000&nbsp;K с точностью лучше 0,2&nbsp;K.</span><span lang="en">Colour temperature from 1,000 to 25,000&nbsp;K, accurate to better than 0.2&nbsp;K.</span></span></div>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="photometry" aria-labelledby="photometry-title">
+<section class="section tone-light" id="units" aria-labelledby="units-title">
+  <div class="wrap reveal">
+    <p class="eyebrow accent"><span lang="ru">Единицы</span><span lang="en">Units</span></p>
+    <h2 class="headline" id="units-title"><span lang="ru">Канделы, люмены, люксы.</span><span lang="en">Candela, lumens, lux.</span></h2>
+    <p class="lede"><span lang="ru">Candela работает в единицах СИ от первого прибора до финального кадра. <strong>Свет прибора — это его цвет и его сила в канделах,</strong> отдельно. Поэтому яркость пятна не зависит от того, каким цветом оно светит.</span><span lang="en">Candela works in SI units from the first fixture to the final frame. <strong>A fixture's light is its colour and its intensity in candela,</strong> kept apart. So the brightness of a pool does not depend on the colour it shines in.</span></p>
+    <p class="formula" aria-label="Освещённость E равна силе света I на угле тета, умноженной на косинус альфа и делённой на квадрат расстояния d" data-en-aria-label="Illuminance E equals the intensity I at the angle theta times cosine alpha divided by the distance d squared">E = I(θ) · cos α / d²</p>
+    <p class="caption"><span lang="ru">Закон обратных квадратов — без искусственного затухания. Где свет прибора виден, он не тронут.</span><span lang="en">The inverse-square law, with no artificial falloff. Wherever a fixture's light is visible, it is untouched.</span></p>
+  </div>
+  <div class="wrap reveal">
+    <div class="table-scroll">
+      <table class="spec-table">
+        <caption><span lang="ru">Что и в чём показывает Candela</span><span lang="en">What Candela shows, and in what</span></caption>
+        <thead><tr><th scope="col"><span lang="ru">Величина</span><span lang="en">Quantity</span></th><th scope="col"><span lang="ru">Единица</span><span lang="en">Unit</span></th><th scope="col"><span lang="ru">Где вы её видите</span><span lang="en">Where you see it</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Сила света</span><span lang="en">Luminous intensity</span></th><td><span lang="ru">кд</span><span lang="en">cd</span></td><td><span lang="ru">«Текущее состояние» прибора в панели «Свойства»</span><span lang="en">The fixture's current state in the Properties panel</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Световой поток</span><span lang="en">Luminous flux</span></th><td><span lang="ru">лм</span><span lang="en">lm</span></td><td><span lang="ru">Там же, и в данных типа прибора</span><span lang="en">The same panel, and the fixture type's data</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Освещённость</span><span lang="en">Illuminance</span></th><td><span lang="ru">лк (1&nbsp;фк = 10,7639&nbsp;лк)</span><span lang="en">lx (1&nbsp;fc = 10.7639&nbsp;lx)</span></td><td><span lang="ru">Оверлей освещённости, кнопка «Замер» экспозиции</span><span lang="en">The illuminance overlay, the exposure Meter button</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Яркость</span><span lang="en">Luminance</span></th><td><span lang="ru">кд/м²</span><span lang="en">cd/m²</span></td><td><span lang="ru">Весь кадр: рендер хранит яркость, а не условные цвета; фоновый свет зала</span><span lang="en">The whole frame: the renderer stores luminance, not arbitrary colours; the venue's ambient light</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Цветовая температура</span><span lang="en">Colour temperature</span></th><td>K</td><td><span lang="ru">Цвет прибора, фильтры CTO и CTB</span><span lang="en">The fixture's colour, CTO and CTB filters</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Углы луча и поля</span><span lang="en">Beam and field angles</span></th><td>°</td><td><span lang="ru">Текущее состояние: с зумом, ирисом и фростом</span><span lang="en">The current state, with zoom, iris and frost</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section tone-white" id="photometry" aria-labelledby="photometry-title">
+  <div class="wrap reveal">
+    <p class="eyebrow accent"><span lang="ru">Распределение луча</span><span lang="en">Beam distribution</span></p>
+    <h2 class="headline" id="photometry-title"><span lang="ru">Фотометрия из данных GDTF.</span><span lang="en">Photometry from the GDTF data.</span></h2>
+    <p class="lede"><span lang="ru">Из файла прибора Candela берёт световой поток, угол луча — где сила света падает до 50&nbsp;%, — и угол поля, где она падает до 10&nbsp;%. <strong>Профиль луча проходит через обе точки точно.</strong></span><span lang="en">From the fixture file Candela takes the luminous flux, the beam angle (where intensity falls to 50&nbsp;%) and the field angle (where it falls to 10&nbsp;%). <strong>The beam profile passes through both points exactly.</strong></span></p>
+    <figure class="diagram">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Профиль силы света: 100 % на оси, 50 % на ±10°, 10 % на ±15°, ноль за ±16,75°" data-en-aria-label="Intensity profile: 100 % on the axis, 50 % at ±10°, 10 % at ±15°, zero beyond ±16.75°">
+        <path class="grid" d="M40 30 H600 M40 140 H600 M40 228 H600"/>
+        <path class="area" d="M40 250.0 L46 250.0 L51 250.0 L57 250.0 L62 250.0 L68 250.0 L74 250.0 L79 250.0 L85 250.0 L90 248.9 L96 244.7 L102 237.9 L107 230.7 L113 225.9 L118 221.4 L124 216.3 L130 210.7 L135 204.5 L141 197.9 L146 190.7 L152 183.0 L158 175.0 L163 166.6 L169 157.9 L174 149.0 L180 140.0 L186 131.0 L191 122.0 L197 113.1 L202 104.5 L208 96.2 L214 88.2 L219 80.7 L225 73.7 L230 67.1 L236 61.2 L242 55.8 L247 50.9 L253 46.7 L258 43.0 L264 39.9 L270 37.3 L275 35.2 L281 33.5 L286 32.2 L292 31.3 L298 30.7 L303 30.3 L309 30.1 L314 30.0 L320 30.0 L326 30.0 L331 30.1 L337 30.3 L342 30.7 L348 31.3 L354 32.2 L359 33.5 L365 35.2 L370 37.3 L376 39.9 L382 43.0 L387 46.7 L393 50.9 L398 55.8 L404 61.2 L410 67.1 L415 73.7 L421 80.7 L426 88.2 L432 96.2 L438 104.5 L443 113.1 L449 122.0 L454 131.0 L460 140.0 L466 149.0 L471 157.9 L477 166.6 L482 175.0 L488 183.0 L494 190.7 L499 197.9 L505 204.5 L510 210.7 L516 216.3 L522 221.4 L527 225.9 L533 230.7 L538 237.9 L544 244.7 L550 248.9 L555 250.0 L600 250.0 Z"/>
+        <path class="axis" d="M40 250 H600 M320 250 V22"/>
+        <path class="guide" d="M180 140 V250 M460 140 V250 M110 228 V250 M530 228 V250"/>
+        <path class="curve" d="M40 250.0 L46 250.0 L51 250.0 L57 250.0 L62 250.0 L68 250.0 L74 250.0 L79 250.0 L85 250.0 L90 248.9 L96 244.7 L102 237.9 L107 230.7 L113 225.9 L118 221.4 L124 216.3 L130 210.7 L135 204.5 L141 197.9 L146 190.7 L152 183.0 L158 175.0 L163 166.6 L169 157.9 L174 149.0 L180 140.0 L186 131.0 L191 122.0 L197 113.1 L202 104.5 L208 96.2 L214 88.2 L219 80.7 L225 73.7 L230 67.1 L236 61.2 L242 55.8 L247 50.9 L253 46.7 L258 43.0 L264 39.9 L270 37.3 L275 35.2 L281 33.5 L286 32.2 L292 31.3 L298 30.7 L303 30.3 L309 30.1 L314 30.0 L320 30.0 L326 30.0 L331 30.1 L337 30.3 L342 30.7 L348 31.3 L354 32.2 L359 33.5 L365 35.2 L370 37.3 L376 39.9 L382 43.0 L387 46.7 L393 50.9 L398 55.8 L404 61.2 L410 67.1 L415 73.7 L421 80.7 L426 88.2 L432 96.2 L438 104.5 L443 113.1 L449 122.0 L454 131.0 L460 140.0 L466 149.0 L471 157.9 L477 166.6 L482 175.0 L488 183.0 L494 190.7 L499 197.9 L505 204.5 L510 210.7 L516 216.3 L522 221.4 L527 225.9 L533 230.7 L538 237.9 L544 244.7 L550 248.9 L555 250.0 L600 250.0"/>
+        <circle class="dot" cx="180" cy="140" r="5"/><circle class="dot" cx="460" cy="140" r="5"/>
+        <circle class="dot" cx="110" cy="228" r="5"/><circle class="dot" cx="530" cy="228" r="5"/>
+        <text x="34" y="34" text-anchor="end">100 %</text>
+        <text x="34" y="144" text-anchor="end">50 %</text>
+        <text x="34" y="232" text-anchor="end">10 %</text>
+        <text x="320" y="274" text-anchor="middle">0°</text>
+        <text x="180" y="274" text-anchor="middle">−10°</text><text x="460" y="274" text-anchor="middle">+10°</text>
+        <text x="110" y="292" text-anchor="middle">−15°</text><text x="530" y="292" text-anchor="middle">+15°</text>
+        <g lang="ru"><text class="strong" x="472" y="128">угол луча 20°</text><text class="strong" x="542" y="216">угол поля 30°</text><text x="332" y="20">ось луча</text></g>
+        <g lang="en"><text class="strong" x="472" y="128">beam angle 20°</text><text class="strong" x="542" y="216">field angle 30°</text><text x="332" y="20">beam axis</text></g>
+      </svg>
+      <figcaption><span lang="ru">Профиль прибора с углом луча 20° и полем 30°: 50&nbsp;% ровно на краю луча, 10&nbsp;% ровно на краю поля, дальше — мягкий спад до нуля. Пиковая сила света — это поток, делённый на телесный угол такого профиля.</span><span lang="en">The profile of a fixture with a 20° beam and a 30° field: exactly 50&nbsp;% at the edge of the beam, exactly 10&nbsp;% at the edge of the field, then a soft fall to zero. The peak intensity is the flux divided by the solid angle of that profile.</span></figcaption>
+    </figure>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="photometry-title"><span lang="ru">Фотометрия из данных GDTF</span><span lang="en">Photometry from the GDTF data</span></h2>
+    <ul class="feature-list reveal">
+      <li>{{icon:check}}<h3><span lang="ru">Пятно, как в паспорте</span><span lang="en">The pool of the data sheet</span></h3><p><span lang="ru">Для 840 приборов с известным потоком и углами расчётная пиковая сила света в среднем (медиана) составляет 0,92 от канделы из паспорта.</span><span lang="en">For 840 fixtures with a known flux and angles, the computed peak intensity is 0.92 of the published candela (median).</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Зум хранит поток</span><span lang="en">Zoom keeps the flux</span></h3><p><span lang="ru">Шире луч — ниже пик: прибор не становится ярче от зума, как и настоящий.</span><span lang="en">A wider beam means a lower peak: zooming does not make a fixture brighter, just as with a real one.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Фрост и ирис</span><span lang="en">Frost and iris</span></h3><p><span lang="ru">Фрост размывает луч и рисунок и сохраняет поток; ирис закрывается по углу поля с мягким краем, центр не теряет силу.</span><span lang="en">Frost softens the beam and its pattern and keeps the flux; the iris closes along the field angle with a soft edge while the centre keeps its intensity.</span></p></li>
+      <li>{{icon:info}}<h3><span lang="ru">Пустые поля в файле</span><span lang="en">Gaps in the file</span></h3><p><span lang="ru">Часто в GDTF угол поля просто повторяет угол луча. Тогда поле оценивается по типу луча: ×1,30 у спота, ×1,82 у вош-прибора, ×1,60 у PC, ×2,0 у френеля.</span><span lang="en">GDTF files often just repeat the beam angle as the field angle. Then the field is estimated from the beam type: ×1.30 for a spot, ×1.82 for a wash, ×1.60 for a PC, ×2.0 for a Fresnel.</span></p></li>
+    </ul>
+  </div>
+  <div class="wrap-wide split gap-top-l">
+    <div class="reveal">
+      <h3 class="title"><span lang="ru">Что прибор излучает прямо сейчас.</span><span lang="en">What the fixture emits right now.</span></h3>
+      <p class="body-l gap-top"><span lang="ru">Панель «Свойства» начинается с текущего состояния прибора: <strong>интенсивность в процентах, пиковая сила света в канделах, поток в люменах, цвет с координатами CIE&nbsp;1931 x&nbsp;y и цветовой температурой,</strong> панорама и наклон, углы луча и поля, фокус, ирис и фрост.</span><span lang="en">The Properties panel starts with the fixture's current state: <strong>intensity in percent, peak intensity in candela, flux in lumens, colour with its CIE&nbsp;1931 x&nbsp;y and colour temperature,</strong> pan and tilt, beam and field angles, focus, iris and frost.</span></p>
+      <p class="body-l gap-top-s"><span lang="ru">Ниже — данные типа прибора. У каждого значения есть источник: файл GDTF, паспорт производителя или оценка. Оценки показаны бледнее и со знаком ≈.</span><span lang="en">Below come the fixture type's data. Every value names its source: the GDTF file, the manufacturer's data sheet or an estimate. Estimates are shown dimmed, with a ≈.</span></p>
+    </div>
+    <figure class="panel-shot reveal">
+      <div class="shot"><img src="{{root}}img/editor-properties-fixture-top.webp" alt="Панель «Свойства» прибора Rivale: 100 %, 39 056 кд, 83 880 лм, x 0,309 y 0,319, 6785 K, ниже ползунки интенсивности, положения и цвета" data-en-alt="The Properties panel of a Rivale fixture: 100 %, 39,056 cd, 83,880 lm, x 0.309 y 0.319, 6785 K, with intensity, position and colour sliders below" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">39&nbsp;056&nbsp;кд, 83&nbsp;880&nbsp;лм, 6785&nbsp;K — прибор под ручным управлением.</span><span lang="en">39,056&nbsp;cd, 83,880&nbsp;lm, 6785&nbsp;K: a fixture under manual control.</span></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="section tight" id="colour" aria-labelledby="colour-title">
+<section class="section tone-dark" id="colour" aria-labelledby="colour-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Цвет</span><span lang="en">Colour</span></p>
+    <h2 class="headline" id="colour-title"><span lang="ru">Цвет излучателей и фильтров.</span><span lang="en">Emitter and filter colour.</span></h2>
+    <p class="lede"><span lang="ru">Светодиоды смешиваются так, как смешивается свет, — в пространстве CIE&nbsp;XYZ, а не в обрезанных RGB-значениях. <strong>Янтарь с белым даёт тот же оттенок, что и на сцене.</strong></span><span lang="en">LEDs mix the way light mixes, in CIE&nbsp;XYZ, never in clipped RGB values. <strong>Amber with white gives the shade you see on stage.</strong></span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="colour-title"><span lang="ru">Цвет излучателей и фильтров</span><span lang="en">Emitter and filter colour</span></h2>
+    <ul class="swatch-list reveal" aria-label="Типичные цветности светодиодов, CIE x, y" data-en-aria-label="Typical LED chromaticities, CIE x, y">
+      <li><span class="swatch sw-r"></span><span lang="ru">Красный</span><span lang="en">Red</span><span class="v">0.700, 0.299</span></li>
+      <li><span class="swatch sw-g"></span><span lang="ru">Зелёный</span><span lang="en">Green</span><span class="v">0.170, 0.700</span></li>
+      <li><span class="swatch sw-b"></span><span lang="ru">Синий</span><span lang="en">Blue</span><span class="v">0.150, 0.030</span></li>
+      <li><span class="swatch sw-a"></span><span lang="ru">Янтарный</span><span lang="en">Amber</span><span class="v">0.575, 0.424</span></li>
+      <li><span class="swatch sw-l"></span><span lang="ru">Лайм</span><span lang="en">Lime</span><span class="v">0.405, 0.545</span></li>
+      <li><span class="swatch sw-c"></span><span lang="ru">Циан</span><span lang="en">Cyan</span><span class="v">0.060, 0.520</span></li>
+      <li><span class="swatch sw-bg"></span><span lang="ru">Сине-зелёный</span><span lang="en">Blue-green</span><span class="v">0.075, 0.330</span></li>
+      <li><span class="swatch sw-i"></span><span lang="ru">Индиго</span><span lang="en">Indigo</span><span class="v">0.160, 0.016</span></li>
+      <li><span class="swatch sw-v"></span><span lang="ru">Фиолетовый</span><span lang="en">Violet</span><span class="v">0.170, 0.006</span></li>
+      <li><span class="swatch sw-uv"></span><span lang="ru">Ультрафиолет</span><span lang="en">UV</span><span class="v">0.172, 0.005</span></li>
+      <li><span class="swatch sw-cw"></span><span lang="ru">Холодный белый</span><span lang="en">Cool white</span><span class="v">6500 K</span></li>
+      <li><span class="swatch sw-ww"></span><span lang="ru">Тёплый белый</span><span lang="en">Warm white</span><span class="v">3000 K</span></li>
+    </ul>
+    <p class="caption reveal"><span lang="ru">Типичные цветности, которые Candela берёт, когда в файле GDTF нет данных излучателей. Если данные есть, используются они.</span><span lang="en">The typical chromaticities Candela uses when a GDTF file has no emitter data. When it has, those are used.</span></p>
+  </div>
+  <div class="wrap-wide">
+    <div class="bento">
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Смешение CMY</span><span lang="en">CMY mixing</span></span>
+        <span class="big gradient-amber">0,8&nbsp;%</span>
+        <p><span lang="ru">Пропускает полный CMY — практически чёрный, как у настоящего прибора. Флажки — дихроичные фильтры со спектральными полосами поглощения.</span><span lang="en">is what full CMY lets through: practically black, as on a real fixture. The flags are dichroic filters with spectral absorption bands.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k">CTO · CTB</span>
+        <h3><span lang="ru">6500 → 3200&nbsp;K</span><span lang="en">6500 → 3200&nbsp;K</span></h3>
+        <p><span lang="ru">Конверсионный фильтр переводит источник точно на линию Планка: пропускание 33&nbsp;%, сдвиг +159&nbsp;майред.</span><span lang="en">A conversion filter puts the source exactly on the Planckian locus: 33&nbsp;% transmission, a shift of +159&nbsp;mired.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Колёса цвета</span><span lang="en">Colour wheels</span></span>
+        <h3><span lang="ru">Честное пропускание.</span><span lang="en">Honest transmission.</span></h3>
+        <p><span lang="ru">Глубокий синий, записанный в файле со «100&nbsp;%», физически пропускает около 8&nbsp;% — Candela так его и покажет.</span><span lang="en">A deep blue written in the file as “100&nbsp;%” physically passes about 8&nbsp;%, and that is how Candela shows it.</span></p>
+      </article>
+      <article class="tile w3 reveal">
+        <span class="k"><span lang="ru">Баланс белого</span><span lang="en">White balance</span></span>
+        <h3><span lang="ru">Белый из паспорта, даже если файл неполный.</span><span lang="en">The data-sheet white, even from an incomplete file.</span></h3>
+        <p><span lang="ru">Когда у излучателей в файле одинаковые условные значения, Candela подстраивает их так, чтобы все вместе давали белый из паспорта, — сохраняя общий поток.</span><span lang="en">When a file gives every emitter the same placeholder output, Candela trims them so that together they mix to the data-sheet white, keeping the total flux.</span></p>
+      </article>
+      <article class="tile w3 reveal">
+        <span class="k"><span lang="ru">Яркие насыщенные цвета</span><span lang="en">Bright saturated colours</span></span>
+        <h3><span lang="ru">Уходят в белый, а не в другой оттенок.</span><span lang="en">Turn white, not another hue.</span></h3>
+        <p><span lang="ru">Рабочее пространство — линейный Rec.2020, вывод — через тональную кривую AgX: пересвеченный синий светлеет, а не становится фиолетовым.</span><span lang="en">The working space is linear Rec.2020 and the output goes through the AgX tone curve: an overexposed blue gets lighter instead of turning purple.</span></p>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="lux-overlay" aria-labelledby="lux-overlay-title">
+<section class="section tone-light" id="lux-overlay" aria-labelledby="lux-overlay-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Оверлей освещённости</span><span lang="en">The illuminance overlay</span></p>
+    <h2 class="headline" id="lux-overlay-title"><span lang="ru">Люксметр на каждой поверхности.</span><span lang="en">A light meter on every surface.</span></h2>
+    <p class="lede"><span lang="ru">Включите оверлей «Освещённость», и сцена окрасится по люксам. <strong>Это показание люксметра, положенного на поверхность:</strong> прямой свет приборов, без отражений и без дымки.</span><span lang="en">Switch on the Illuminance overlay and the stage is coloured by lux. <strong>It is what a light meter laid on the surface would read:</strong> the fixtures' direct light, without reflections or haze.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="lux-overlay-title"><span lang="ru">Оверлей освещённости</span><span lang="en">The illuminance overlay</span></h2>
+    <div class="facts rule reveal">
+      <div><span class="fact-value">1–5000</span><span class="fact-label"><span lang="ru">лк — шкала по умолчанию, логарифмическая; диапазон меняется прямо в легенде.</span><span lang="en">lx: the default scale, logarithmic; change the range right in the legend.</span></span></div>
+      <div><span class="fact-value">1&nbsp;%</span><span class="fact-label"><span lang="ru">Расхождение с эталонным люксметром программы, даже под 1320 перекрывающимися лучами.</span><span lang="en">The difference from the program's reference light meter, even under 1,320 overlapping beams.</span></span></div>
+      <div><span class="fact-value"><span lang="ru">Серый</span><span lang="en">Grey</span></span><span class="fact-label"><span lang="ru">Всё, что за пределами диапазона: сразу видно, где света мало или слишком много.</span><span lang="en">Everything outside the range: where there is too little or too much light shows at once.</span></span></div>
+    </div>
+    <ul class="feature-list reveal">
+      <li><h3><span lang="ru">Градиент во вьюпорте</span><span lang="en">The gradient in the viewport</span></h3><p><span lang="ru">Щелчок по полосе добавляет точку цвета, точки перетаскиваются, скобки задают минимум и максимум, правый щелчок перекрашивает или удаляет точку.</span><span lang="en">A click on the bar adds a colour stop, stops are dragged, brackets set the minimum and maximum, and a right-click recolours or removes a stop.</span></p></li>
+      <li><h3><span lang="ru">Свои пресеты</span><span lang="en">Your own presets</span></h3><p><span lang="ru">«По умолчанию», «Свой» и пресеты под вашими именами. Градиент сохраняется в проекте и действует во всех вьюпортах.</span><span lang="en">Default, Custom and presets under your own names. The gradient is saved in the project and applies to every viewport.</span></p></li>
+      <li><h3><span lang="ru">Только свет приборов</span><span lang="en">Only the fixtures' light</span></h3><p><span lang="ru">Дежурный свет, который подсвечивает тёмную сцену в редакторе, в люксы не попадает: цифры — только от вашего рига.</span><span lang="en">The work light that shows a dark stage in the editor is left out of the lux: the numbers come from your rig alone.</span></p></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="exposure" aria-labelledby="exposure-title">
-  <div class="wrap">
-    <h2 class="headline" id="exposure-title"><span lang="ru">Экспозиция как у камеры</span><span lang="en">Exposure like a camera</span></h2>
+<section class="section tone-gray" id="exposure" aria-labelledby="exposure-title">
+  <div class="wrap-wide split reverse">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Экспозиция</span><span lang="en">Exposure</span></p>
+      <h2 class="headline" id="exposure-title"><span lang="ru">Экспозиция как у&nbsp;камеры.</span><span lang="en">Exposure like a camera.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">Кадр снимается так, как его сняла бы камера: <strong>экспозиция задаётся в EV100,</strong> как на экспонометре. По умолчанию вьюпорт стоит на EV&nbsp;8 — экспозиция освещённой сцены.</span><span lang="en">A frame is taken the way a camera would take it: <strong>exposure is set in EV100,</strong> as on an exposure meter. The viewport starts at EV&nbsp;8, the exposure of a lit stage.</span></p>
+      <ul class="feature-list">
+        <li><h3><span lang="ru">Кнопка «Замер»</span><span lang="en">The Meter button</span></h3><p><span lang="ru">Ставит экспозицию по падающему свету в центре сцены — по встроенному люксметру — сразу во всех вьюпортах.</span><span lang="en">Sets the exposure from the incident light at the centre of the stage, read by the built-in light meter, in every viewport at once.</span></p></li>
+        <li><h3><span lang="ru">Автоэкспозиция «Сцена»</span><span lang="en">Stage auto exposure</span></h3><p><span lang="ru">Мерит освещённую часть картинки и ставит её на 1,5&nbsp;ступени ниже среднего серого: пятна не выбиваются в белое, лучи в дымке видны, тёмный зал остаётся тёмным.</span><span lang="en">Meters the lit part of the picture and places it 1.5&nbsp;stops below middle grey: pools stay below white, beams in haze stay visible, the dark venue stays dark.</span></p></li>
+        <li><h3><span lang="ru">Три тональные кривые</span><span lang="en">Three tone curves</span></h3><p><span lang="ru">AgX по умолчанию, ACES и Neutral. Поправка экспозиции — в ступенях: +1 вдвое светлее.</span><span lang="en">AgX by default, ACES and Neutral. Exposure compensation is in stops: +1 is twice as bright.</span></p></li>
+      </ul>
+    </div>
+    <figure class="panel-shot reveal">
+      <div class="shot"><img src="{{root}}img/editor-preview-render.webp" alt="Панель «Превью»: качество, тональная кривая AgX, поправка экспозиции, экспозиция камеры EV 8 с кнопкой «Замер», плотность дымки и фоновый свет" data-en-alt="The Preview panel: quality, the AgX tone mapper, exposure compensation, camera exposure EV 8 with the Meter button, haze density and ambient light" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">Панель «Превью»: экспозиция камеры с кнопкой «Замер», дымка и фоновый свет зала.</span><span lang="en">The Preview panel: camera exposure with the Meter button, haze and the venue's ambient light.</span></figcaption>
+    </figure>
   </div>
 </section>
 
+<section class="section tone-white" id="checked" aria-labelledby="checked-title">
+  <div class="wrap reveal">
+    <p class="eyebrow accent"><span lang="ru">Проверка</span><span lang="en">Checks</span></p>
+    <h2 class="headline" id="checked-title"><span lang="ru">Сверено со справочниками.</span><span lang="en">Checked against the references.</span></h2>
+    <p class="lede"><span lang="ru">Вся светотехника Candela проверяется около двумястами автоматическими тестами по опубликованным значениям CIE. <strong>Цвета и лучи всех 1091 файлов библиотеки прогоняются через тот же код.</strong></span><span lang="en">All of Candela's light maths is checked by about two hundred automated tests against published CIE values. <strong>The colours and beams of all 1,091 library files run through the same code.</strong></span></p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Проверка</span><span lang="en">Check</span></th><th scope="col"><span lang="ru">Эталон</span><span lang="en">Reference</span></th><th scope="col"><span lang="ru">Candela</span><span lang="en">Candela</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Белая точка D65, x y</span><span lang="en">D65 white point, x y</span></th><td class="mono">0.3127, 0.3290</td><td class="mono">0.31271, 0.32901</td></tr>
+          <tr><th scope="row"><span lang="ru">Источник A, x y</span><span lang="en">Illuminant A, x y</span></th><td class="mono">0.44757, 0.40745</td><td class="mono">0.44757, 0.40744</td></tr>
+          <tr><th scope="row"><span lang="ru">Чёрное тело 3200&nbsp;K, x y</span><span lang="en">Blackbody at 3200&nbsp;K, x y</span></th><td class="mono">0.4234, 0.3990</td><td class="mono">0.42336, 0.39895</td></tr>
+          <tr><th scope="row"><span lang="ru">Цветовая температура D65</span><span lang="en">Colour temperature of D65</span></th><td class="mono">6504 K</td><td class="mono">6504.2 K</td></tr>
+          <tr><th scope="row"><span lang="ru">RGB-светодиоды, смешанные в D65</span><span lang="en">RGB LEDs mixed to D65</span></th><td class="mono">Δxy &lt; 0.003</td><td class="mono">&lt; 0.0001</td></tr>
+          <tr><th scope="row"><span lang="ru">Полный CMY</span><span lang="en">Full CMY</span></th><td class="mono">&lt; 2 %</td><td class="mono">0.8 %</td></tr>
+          <tr><th scope="row"><span lang="ru">Точки 50&nbsp;% и 10&nbsp;% луча</span><span lang="en">The beam's 50&nbsp;% and 10&nbsp;% points</span></th><td><span lang="ru">на половине угла луча и поля</span><span lang="en">at half the beam and field angle</span></td><td><span lang="ru">точно</span><span lang="en">exact</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout planned">
+      <strong><span lang="ru">Чего здесь нет</span><span lang="en">What is not here</span></strong>
+      <span lang="ru">Фотометрия берётся только из данных GDTF: файлы IES и LDT программа не читает. Люксметр и оверлей не учитывают тени и отражённый свет, а профиль луча круглый — прямоугольные лучи, гобо, шторки и призмы рисует рендер поверх него.</span><span lang="en">Photometry comes from the GDTF data only: the program does not read IES or LDT files. The light meter and the overlay ignore shadows and reflected light, and the beam profile is round; rectangular beams, gobos, shutters and prisms are drawn by the renderer on top of it.</span>
+    </div>
+    <p class="more-row"><a class="more" href="{{link:features/beams}}"><span lang="ru">Дальше: лучи в дымке</span><span lang="en">Next: beams in haze</span></a></p>
+  </div>
+</section>
+
+<div class="wrap">{{prevnext}}</div>
 </main>
