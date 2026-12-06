@@ -3,51 +3,191 @@
   "out": "features/atmosphere/index.html",
   "nav": "features",
   "section": "features",
-  "draft": true,
+  "nav_class": " dark",
+  "styles": ["feature-pages.css"],
   "label": {"ru": "Атмосфера", "en": "Atmosphere"},
-  "blurb": {"ru": "Дым, дымка и огонь в симуляции.", "en": "Smoke, haze and fire, simulated."},
-  "title": {"ru": "Дым, дымка и огонь — Candela", "en": "Smoke, haze and fire — Candela"},
-  "description": {"ru": "Симуляция дыма, дымки и огня: хейзеры и дым-машины по DMX, тяжёлый дым, оверлей плотности в 1/м.", "en": "Smoke, haze and fire simulation: hazers and fog machines over DMX, low fog, a density overlay in 1/m."}
+  "blurb": {"ru": "Дымка, дым, огонь и шум.", "en": "Haze, smoke, fire and noise."},
+  "title": {"ru": "Дымка, дым, огонь и шум — Candela", "en": "Haze, smoke, fire and noise — Candela"},
+  "description": {"ru": "Дымка сцены в 1/м, симуляция дыма от хейзеров, дым-машин, тяжёлого дыма и вентиляторов по их DMX, оверлей плотности воздуха, модель пламени по Хескестаду и карта шума в дБ(А). Что уже работает и что в планах.", "en": "Scene haze in 1/m, a smoke simulation driven by the DMX of hazers, fog and low-fog machines and fans, an air density overlay, a flame model after Heskestad and a dB(A) noise map. What works and what is planned."}
 }
 -->
 <main id="main">
-<section class="page-head" aria-labelledby="page-title">
+<section class="hero tone-dark" aria-labelledby="page-title">
   <div class="wrap">
     {{crumbs}}
-    <p class="eyebrow accent"><span lang="ru">Атмосфера</span><span lang="en">Atmosphere</span></p>
-    <h1 class="display" id="page-title"><span lang="ru">Дым, который видно в цифрах.</span><span lang="en">Smoke you can see in numbers.</span></h1>
-    <p class="lede"><span lang="ru">Хейзеры и дым-машины работают от DMX, а дым движется по физической симуляции.</span><span lang="en">Hazers and fog machines run on DMX, and the smoke moves by a physical simulation.</span></p>
+    <p class="eyebrow"><span lang="ru">Атмосфера</span><span lang="en">Atmosphere</span></p>
+    <h1 class="display" id="page-title"><span lang="ru">Дым, который видно в&nbsp;цифрах.</span><span lang="en">Smoke you can see in numbers.</span></h1>
+    <p class="lede"><span lang="ru">Свет без дыма — половина картины. В Candela дымка — это физическая величина, коэффициент рассеяния в 1/м, <strong>а хейзеры, дым-машины и вентиляторы выпускают воздух и дым по своему DMX</strong>.</span><span lang="en">Light without smoke is half the picture. In Candela haze is a physical quantity, a scattering coefficient in 1/m, <strong>and hazers, fog machines and fans push air and smoke according to their DMX</strong>.</span></p>
+    <ul class="jump" aria-label="На этой странице" data-en-aria-label="On this page">
+      <li><a href="#machines"><span lang="ru">Машины</span><span lang="en">Machines</span></a></li>
+      <li><a href="#simulation"><span lang="ru">Симуляция</span><span lang="en">Simulation</span></a></li>
+      <li><a href="#overlay"><span lang="ru">Оверлей</span><span lang="en">Overlay</span></a></li>
+      <li><a href="#fire"><span lang="ru">Огонь</span><span lang="en">Fire</span></a></li>
+      <li><a href="#noise"><span lang="ru">Шум</span><span lang="en">Noise</span></a></li>
+      <li><a href="#limits"><span lang="ru">В работе</span><span lang="en">In progress</span></a></li>
+    </ul>
   </div>
+  <figure class="hero-figure">
+    <img src="{{root}}img/render-stage2-haze.webp" alt="Тестовая сцена рендера в дымке 0,05 на метр: красный, зелёный и синий лучи над кубом и шарами, пятна света на полу" data-en-alt="The renderer's test scene in haze of 0.05 per metre: red, green and blue beams over a cube and spheres, pools of light on the floor" fetchpriority="high">
+    <figcaption><span lang="ru">Дымка 0,05&nbsp;1/м: видно метров на шестьдесят, но лучи уже стоят в воздухе.</span><span lang="en">Haze of 0.05&nbsp;1/m: you can see about sixty metres, yet the beams already stand in the air.</span></figcaption>
+  </figure>
 </section>
 
-<section class="section tight" id="machines" aria-labelledby="machines-title">
+<section class="section tone-dark tight hero-facts" aria-label="Коротко" data-en-aria-label="In short">
   <div class="wrap">
-    <h2 class="headline" id="machines-title"><span lang="ru">Хейзеры и дым-машины</span><span lang="en">Hazers and fog machines</span></h2>
+    <div class="facts rule reveal">
+      <div><span class="fact-value gradient-amber">1/<span lang="ru">м</span><span lang="en">m</span></span><span class="fact-label"><span lang="ru">Плотность воздуха как коэффициент рассеяния. Видимость ≈ 3 ÷ значение.</span><span lang="en">Air density as a scattering coefficient. Visibility ≈ 3 ÷ the value.</span></span></div>
+      <div><span class="fact-value"><span lang="ru">0,25&nbsp;м</span><span lang="en">0.25&nbsp;m</span></span><span class="fact-label"><span lang="ru">Ячейка сетки симуляции дыма по умолчанию.</span><span lang="en">The smoke simulation's default grid cell.</span></span></div>
+      <div><span class="fact-value">4</span><span class="fact-label"><span lang="ru">вида источников: хейзер, дым-машина, тяжёлый дым, вентилятор.</span><span lang="en">kinds of emitter: hazer, fog machine, low fog, fan.</span></span></div>
+      <div><span class="fact-value"><span lang="ru">дБ(А)</span><span lang="en">dB(A)</span></span><span class="fact-label"><span lang="ru">Карта шума приборов и машин.</span><span lang="en">A noise map of fixtures and machines.</span></span></div>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="simulation" aria-labelledby="simulation-title">
+<section class="section tone-light" id="haze" aria-labelledby="haze-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Дымка сцены</span><span lang="en">Scene haze</span></p>
+    <h2 class="headline" id="haze-title"><span lang="ru">Одно число — и лучи в&nbsp;воздухе.</span><span lang="en">One number, and beams in the air.</span></h2>
+    <p class="lede"><span lang="ru">В «Превью → Сцена» задайте плотность дымки и рассеяние вперёд. <strong>Ровная дымка заполняет весь зал</strong>, рендер рисует в ней каждый луч, а финальный рендер добавляет многократное рассеяние — свечение над сценой.</span><span lang="en">Set the haze density and forward scattering in Preview → Stage. <strong>An even haze fills the whole room</strong>, the renderer draws every beam in it, and the final render adds multiple scattering, the glow over the stage.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="simulation-title"><span lang="ru">Симуляция</span><span lang="en">Simulation</span></h2>
+    <div class="table-scroll gap-top reveal" tabindex="0" role="region" aria-label="Плотность и видимость" data-en-aria-label="Density and visibility">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Плотность</span><span lang="en">Density</span></th><th scope="col"><span lang="ru">Как выглядит</span><span lang="en">What it looks like</span></th><th scope="col" class="num"><span lang="ru">Видимость</span><span lang="en">Visibility</span></th></tr></thead>
+        <tbody>
+          <tr><td class="num"><span lang="ru">0,01&nbsp;1/м</span><span lang="en">0.01&nbsp;1/m</span></td><td><span lang="ru">Лёгкая дымка</span><span lang="en">A light haze</span></td><td class="num"><span lang="ru">≈&nbsp;300&nbsp;м</span><span lang="en">≈&nbsp;300&nbsp;m</span></td></tr>
+          <tr><td class="num"><span lang="ru">0,1&nbsp;1/м</span><span lang="en">0.1&nbsp;1/m</span></td><td><span lang="ru">Густая дымка</span><span lang="en">A thick haze</span></td><td class="num"><span lang="ru">≈&nbsp;30&nbsp;м</span><span lang="en">≈&nbsp;30&nbsp;m</span></td></tr>
+          <tr><td class="num"><span lang="ru">1&nbsp;1/м и больше</span><span lang="en">1&nbsp;1/m and more</span></td><td><span lang="ru">Облако дыма</span><span lang="en">A cloud of fog</span></td><td class="num"><span lang="ru">≈&nbsp;3&nbsp;м и меньше</span><span lang="en">≈&nbsp;3&nbsp;m or less</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="more-row center"><a class="more" href="{{link:features/beams}}"><span lang="ru">Лучи в дымке</span><span lang="en">Beams in haze</span></a></p>
   </div>
 </section>
 
-<section class="section tight" id="overlay" aria-labelledby="overlay-title">
+<section class="section tone-white" id="machines" aria-labelledby="machines-title">
+  <div class="wrap reveal">
+    <p class="eyebrow accent"><span lang="ru">Хейзеры и дым-машины</span><span lang="en">Hazers and fog machines</span></p>
+    <h2 class="headline" id="machines-title"><span lang="ru">Машины работают по своему DMX.</span><span lang="en">Machines run on their own DMX.</span></h2>
+    <p class="lede"><span lang="ru">Хейзер, дым-машина, тяжёлый дым и вентилятор из библиотеки становятся источниками по своим каналам Haze, Fog и Fan. <strong>Пульт открыл выход на 70&nbsp;% — машина выпускает 70&nbsp;%.</strong> Параметры по умолчанию взяты из паспортов и физики жидкостей.</span><span lang="en">A hazer, fog machine, low-fog machine or fan from the library becomes an emitter through its Haze, Fog and Fan channels. <strong>The console opens the output to 70&nbsp;%, the machine emits 70&nbsp;%.</strong> The defaults come from data sheets and the physics of the fluids.</span></p>
+  </div>
+  <div class="wrap reveal">
+    <div class="table-scroll gap-top" tabindex="0" role="region" aria-label="Источники дыма" data-en-aria-label="Smoke emitters">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Источник</span><span lang="en">Emitter</span></th><th scope="col"><span lang="ru">На полном выходе</span><span lang="en">At full output</span></th><th scope="col"><span lang="ru">Откуда</span><span lang="en">Where it comes from</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="swatch em-hazer" aria-hidden="true"></span><span lang="ru">Хейзер</span><span lang="en">Hazer</span></th><td><span lang="ru">сопло 80&nbsp;мм, 3&nbsp;м/с, +2&nbsp;K, 0,04&nbsp;г/с аэрозоля</span><span lang="en">80&nbsp;mm outlet, 3&nbsp;m/s, +2&nbsp;K, 0.04&nbsp;g/s of aerosol</span></td><td><span lang="ru">гастрольные хейзеры: 3–8&nbsp;ч на литр</span><span lang="en">touring hazers: 3–8&nbsp;h per litre</span></td></tr>
+          <tr><th scope="row"><span class="swatch em-fog" aria-hidden="true"></span><span lang="ru">Дым-машина</span><span lang="en">Fog machine</span></th><td><span lang="ru">сопло 20&nbsp;мм, 10&nbsp;м/с, 0,5&nbsp;г/с при 1,5&nbsp;кВт</span><span lang="en">20&nbsp;mm nozzle, 10&nbsp;m/s, 0.5&nbsp;g/s at 1.5&nbsp;kW</span></td><td><span lang="ru">≈&nbsp;15 минут на литр, бросает дым на 2–4&nbsp;м</span><span lang="en">≈&nbsp;15 minutes per litre, throws the fog 2–4&nbsp;m</span></td></tr>
+          <tr><th scope="row"><span class="swatch em-lowfog" aria-hidden="true"></span><span lang="ru">Тяжёлый дым</span><span lang="en">Low fog</span></th><td><span lang="ru">рукав 150&nbsp;мм, 1&nbsp;м/с, −15&nbsp;K</span><span lang="en">150&nbsp;mm duct, 1&nbsp;m/s, −15&nbsp;K</span></td><td><span lang="ru">охлаждён льдом или CO₂: опускается и стелется по полу</span><span lang="en">chilled with ice or CO₂: sinks and spreads over the floor</span></td></tr>
+          <tr><th scope="row"><span class="swatch em-fan" aria-hidden="true"></span><span lang="ru">Вентилятор</span><span lang="en">Fan</span></th><td><span lang="ru">400&nbsp;мм, 10&nbsp;м/с, ≈&nbsp;1,3&nbsp;м³/с</span><span lang="en">400&nbsp;mm, 10&nbsp;m/s, ≈&nbsp;1.3&nbsp;m³/s</span></td><td><span lang="ru">типичная сценическая ветродуйка; дыма не даёт</span><span lang="en">a typical stage wind machine; no smoke</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section tone-dark" id="simulation" aria-labelledby="simulation-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Симуляция</span><span lang="en">Simulation</span></p>
+    <h2 class="headline" id="simulation-title"><span lang="ru">Воздух, который движется.</span><span lang="en">Air that moves.</span></h2>
+    <p class="lede"><span lang="ru">Над сценой считается поток воздуха: скорость, плотность дыма и температура в каждой ячейке. <strong>Тёплый дым поднимается, холодный стелется, струя вентилятора уносит его и останавливается у стены.</strong></span><span lang="en">The air over the stage is simulated as a flow: velocity, smoke density and temperature in every cell. <strong>Warm smoke rises, chilled smoke spreads low, a fan's jet carries it along and stops at a wall.</strong></span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="overlay-title"><span lang="ru">Оверлей дыма</span><span lang="en">The smoke overlay</span></h2>
+    <div class="bento reveal">
+      <div class="tile w2">
+        <h3 class="title"><span lang="ru">Стены держат дым</span><span lang="en">Walls hold smoke</span></h3>
+        <p><span lang="ru">Стены и полы сцены — препятствия. Даже стенка в 2&nbsp;см не протекает: это проверено тестом.</span><span lang="en">The scene's walls and floors are obstacles. Even a 2&nbsp;cm wall does not leak; a test checks it.</span></p>
+      </div>
+      <div class="tile w2">
+        <h3 class="title"><span lang="ru">Не тормозит кадр</span><span lang="en">Never stalls the frame</span></h3>
+        <p><span lang="ru">Решатель работает в своих потоках. На слабом компьютере ячейки укрупняются, а не падает частота кадров — строка состояния об этом скажет.</span><span lang="en">The solver runs on threads of its own. On a slow computer the cells grow coarser instead of the frame rate dropping, and the status bar says so.</span></p>
+      </div>
+      <div class="tile w2">
+        <h3 class="title"><span lang="ru">Повторяемо</span><span lang="en">Repeatable</span></h3>
+        <p><span lang="ru">Одинаковые входные данные дают бит-в-бит одинаковый дым при любом числе потоков. Рендер по таймкоду гонит дым кадр за кадром.</span><span lang="en">Identical inputs give bit-identical smoke whatever the thread count. A timecode render steps the smoke frame by frame.</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="fire" aria-labelledby="fire-title">
+<section class="section tone-light" id="overlay" aria-labelledby="overlay-title">
+  <div class="wrap-wide split">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Оверлей «Дым и дымка»</span><span lang="en">The Smoke and haze overlay</span></p>
+      <h2 class="headline" id="overlay-title"><span lang="ru">Где воздух плотнее.</span><span lang="en">Where the air is denser.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">Alt+H окрашивает поверхности и воздух по плотности рядом с ними, от 0,005 до 2&nbsp;1/м на логарифмической шкале. <strong>Каждая машина отмечена стрелкой из сопла</strong>: чем больше выход, тем она длиннее и ярче, а подпись называет прибор и его выходы.</span><span lang="en">Alt+H colours surfaces and the air by the density next to them, from 0.005 to 2&nbsp;1/m on a log scale. <strong>Every machine is marked by an arrow from its nozzle</strong>: the higher its output, the longer and brighter, and a label names the device and its outputs.</span></p>
+      <ul class="swatch-list">
+        <li><span class="swatch em-hazer" aria-hidden="true"></span><span lang="ru">Хейзер</span><span lang="en">Hazer</span></li>
+        <li><span class="swatch em-fog" aria-hidden="true"></span><span lang="ru">Дым</span><span lang="en">Fog</span></li>
+        <li><span class="swatch em-lowfog" aria-hidden="true"></span><span lang="ru">Тяжёлый дым</span><span lang="en">Low fog</span></li>
+        <li><span class="swatch em-fan" aria-hidden="true"></span><span lang="ru">Вентилятор</span><span lang="en">Fan</span></li>
+        <li><span class="swatch em-flame" aria-hidden="true"></span><span lang="ru">Пламя</span><span lang="en">Flame</span></li>
+      </ul>
+    </div>
+    <figure class="reveal">
+      <div class="shot"><img src="{{root}}img/editor-overlay-smoke-ru.webp" alt="Оверлей плотности дыма: хейзер, дым-машина и машина тяжёлого дыма со стрелками и подписями выходов, облако дыма справа окрашено красным, легенда от 0,005 до 2 на метр" data-en-alt="The smoke density overlay: a hazer, a fog machine and a low-fog machine with arrows and output labels, the fog cloud on the right coloured red, a legend from 0.005 to 2 per metre" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">Хейзер на 100&nbsp;%, дым-машина на 70&nbsp;%, тяжёлый дым на 1&nbsp;%.</span><span lang="en">A hazer at 100&nbsp;%, a fog machine at 70&nbsp;%, low fog at 1&nbsp;% (Russian interface).</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tone-ink" id="fire" aria-labelledby="fire-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Огонь</span><span lang="en">Fire</span></p>
+    <h2 class="headline" id="fire-title"><span lang="ru">Пламя, посчитанное по&nbsp;формуле.</span><span lang="en">Flames from a formula.</span></h2>
+    <p class="lede"><span lang="ru">Огневые машины (категория GENERATOR FIRE) выбрасывают столбы пропана высотой 3–8&nbsp;м. <strong>Высоту и тепло связывает корреляция Хескестада, свет — излучение сажи при 1800&nbsp;K</strong>; пламя светит на сцену, греет воздух и даёт дым. Проверка: свеча даёт 0,99&nbsp;кд — как и положено единице, которая от неё произошла.</span><span lang="en">Flame projectors (category GENERATOR FIRE) fire propane columns 3–8&nbsp;m high. <strong>Heskestad's correlation links height and heat, and the light is the glow of soot at 1800&nbsp;K</strong>; the flame lights the stage, heats the air and makes smoke. A check: a candle gives 0.99&nbsp;cd, as the unit named after it should.</span></p>
+  </div>
+  <div class="wrap reveal">
+    <div class="table-scroll gap-top" tabindex="0" role="region" aria-label="Пламя по высоте" data-en-aria-label="Flames by height">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Высота</span><span lang="en">Height</span></th><th scope="col" class="num"><span lang="ru">Тепло</span><span lang="en">Heat</span></th><th scope="col" class="num"><span lang="ru">Пропан</span><span lang="en">Propane</span></th><th scope="col" class="num"><span lang="ru">Световой поток</span><span lang="en">Luminous flux</span></th><th scope="col" class="num"><span lang="ru">Сила света</span><span lang="en">Intensity</span></th><th scope="col" class="num"><span lang="ru">Мерцание</span><span lang="en">Flicker</span></th></tr></thead>
+        <tbody>
+          <tr><td class="num">3&nbsp;<span lang="ru">м</span><span lang="en">m</span></td><td class="num"><span lang="ru">0,61&nbsp;МВт</span><span lang="en">0.61&nbsp;MW</span></td><td class="num"><span lang="ru">13&nbsp;г/с</span><span lang="en">13&nbsp;g/s</span></td><td class="num"><span lang="ru">94&nbsp;клм</span><span lang="en">94&nbsp;klm</span></td><td class="num"><span lang="ru">7,5&nbsp;ккд</span><span lang="en">7.5&nbsp;kcd</span></td><td class="num"><span lang="ru">2,0&nbsp;Гц</span><span lang="en">2.0&nbsp;Hz</span></td></tr>
+          <tr><td class="num">5&nbsp;<span lang="ru">м</span><span lang="en">m</span></td><td class="num"><span lang="ru">2,14&nbsp;МВт</span><span lang="en">2.14&nbsp;MW</span></td><td class="num"><span lang="ru">46&nbsp;г/с</span><span lang="en">46&nbsp;g/s</span></td><td class="num"><span lang="ru">332&nbsp;клм</span><span lang="en">332&nbsp;klm</span></td><td class="num"><span lang="ru">26&nbsp;ккд</span><span lang="en">26&nbsp;kcd</span></td><td class="num"><span lang="ru">1,6&nbsp;Гц</span><span lang="en">1.6&nbsp;Hz</span></td></tr>
+          <tr><td class="num">8&nbsp;<span lang="ru">м</span><span lang="en">m</span></td><td class="num"><span lang="ru">6,87&nbsp;МВт</span><span lang="en">6.87&nbsp;MW</span></td><td class="num"><span lang="ru">148&nbsp;г/с</span><span lang="en">148&nbsp;g/s</span></td><td class="num"><span lang="ru">1,07&nbsp;Млм</span><span lang="en">1.07&nbsp;Mlm</span></td><td class="num"><span lang="ru">85&nbsp;ккд</span><span lang="en">85&nbsp;kcd</span></td><td class="num"><span lang="ru">1,3&nbsp;Гц</span><span lang="en">1.3&nbsp;Hz</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption gap-top-s"><span lang="ru">Половина выхода — 0,76 высоты. Сила света средняя по всем направлениям.</span><span lang="en">Half output gives 0.76 of the height. Intensity is the mean over all directions.</span></p>
+    <div class="formula gap-top"><span lang="ru">Φ = 0,25 · Q · K(1800&nbsp;K) ≈ 0,155&nbsp;лм на ватт тепла</span><span lang="en">Φ = 0.25 · Q · K(1800&nbsp;K) ≈ 0.155&nbsp;lm per watt of heat</span></div>
+  </div>
+</section>
+
+<section class="section tone-white" id="noise" aria-labelledby="noise-title">
+  <div class="wrap-wide split reverse">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Шум</span><span lang="en">Noise</span></p>
+      <h2 class="headline" id="noise-title"><span lang="ru">Сколько шумит подвес.</span><span lang="en">How loud the rig is.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">У каждого прибора с известным уровнем шума — вентиляторы, хейзеры около 50&nbsp;дБ(А), дым-машины около 60 — есть источник звука, громкость которого следует за его работой. <strong>Оверлей «Шум» показывает уровень на каждой поверхности</strong>, по умолчанию от 25 до 80&nbsp;дБ(А).</span><span lang="en">Every fixture with a known noise level (fans, hazers around 50&nbsp;dB(A), fog machines around 60) is a sound source whose level follows its activity. <strong>The Noise overlay shows the level on every surface</strong>, 25 to 80&nbsp;dB(A) by default.</span></p>
+      <p class="body-l gap-top-s"><span lang="ru">Модель — свободное поле: без направленности, экранирования и реверберации зала.</span><span lang="en">The model is a free field: no directivity, screening or room reverberation.</span></p>
+    </div>
+    <figure class="reveal">
+      <div class="shot"><img src="{{root}}img/render-stage2-noise.webp" alt="Оверлей шума на тестовой сцене: поверхности окрашены от жёлтого к оранжевому, громче всего у источника слева" data-en-alt="The noise overlay on the test scene: surfaces coloured from yellow to orange, loudest near the source on the left" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">Оверлей «Шум»: громче — оранжевее.</span><span lang="en">The Noise overlay: louder is more orange.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tone-gray" id="limits" aria-labelledby="limits-title">
+  <div class="wrap reveal">
+    <p class="eyebrow accent"><span lang="ru">Что ещё дорабатывается</span><span lang="en">What is still in progress</span></p>
+    <h2 class="headline" id="limits-title"><span lang="ru">Честно о&nbsp;дыме.</span><span lang="en">Straight about smoke.</span></h2>
+    <p class="lede"><span lang="ru">Ровная дымка сцены работает и в реальном времени, и в финальном рендере. Симуляция дыма от машин считается, но пока не готова к ежедневной работе.</span><span lang="en">The scene's even haze works in real time and in the final render. The smoke simulation of the machines runs, but is not yet ready for everyday work.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="fire-title"><span lang="ru">Огонь</span><span lang="en">Fire</span></h2>
+    <div class="callout planned">
+      <strong><span lang="ru">В планах</span><span lang="en">Planned</span></strong>
+      <ul>
+        <li><span lang="ru">Объём дыма выветривается за секунды, а видимая дымка набирается слишком долго; декорации и модели пока не задерживают дым.</span><span lang="en">The smoke volume vents within seconds and visible haze takes too long to build up; set pieces and models do not block smoke yet.</span></li>
+        <li><span lang="ru">Нет управления объёмом дыма в редакторе: размер, ячейка, рассеяние, сквозняк.</span><span lang="en">The editor has no controls for the smoke volume yet: size, cell, dissipation, airflow.</span></li>
+        <li><span lang="ru">Тяжёлый дым не разрешается при ячейке по умолчанию.</span><span lang="en">Low fog is not resolved at the default cell size.</span></li>
+        <li><span lang="ru">Дым не затеняет свет; решатель работает на процессоре, версии для видеокарты нет.</span><span lang="en">Smoke does not shadow light; the solver runs on the CPU, with no GPU version.</span></li>
+        <li><span lang="ru">Пламя не реагирует на ветер и препятствия. В библиотеке нет ни одного GDTF огневой машины.</span><span lang="en">Flames do not react to wind or obstacles. The library holds no flame projector GDTF.</span></li>
+      </ul>
+      <a href="{{link:roadmap}}"><span lang="ru">Планы</span><span lang="en">Roadmap</span></a>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="limits" aria-labelledby="limits-title">
-  <div class="wrap">
-    <h2 class="headline" id="limits-title"><span lang="ru">Что ещё дорабатывается</span><span lang="en">What is still in progress</span></h2>
-  </div>
-</section>
-
+<div class="wrap">{{prevnext}}</div>
 </main>
