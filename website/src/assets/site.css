@@ -713,6 +713,8 @@ dialog h2 { font-size: 24px; letter-spacing: -.02em; }
 
 /* ---- Download -------------------------------------------------------------------------------------------------- */
 .dl-hero { text-align: center; }
+.dl-hero .lede { margin-inline: auto; }
+.dl-hero .actions { justify-content: center; }
 .dl-hero .mark { width: 96px; height: 96px; margin: 0 auto 26px; }
 .dl-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 18px; color: var(--text-2); font-size: 15px; }
 .sha { margin: 30px auto 0; max-width: 680px; padding: 18px 20px; border-radius: 16px; background: var(--surface-2); text-align: left; display: grid; gap: 10px; }
