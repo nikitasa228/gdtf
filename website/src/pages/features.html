@@ -1,0 +1,166 @@
+<!--page
+{
+  "out": "features/index.html",
+  "nav": "features",
+  "section": "features",
+  "nav_class": " dark",
+  "label": {"ru": "Возможности", "en": "Features"},
+  "blurb": {"ru": "Все возможности Candela на одной странице.", "en": "Everything Candela does, on one page."},
+  "title": {"ru": "Возможности — Candela", "en": "Features — Candela"},
+  "description": {
+    "ru": "Что умеет Candela: фотометрия в канделах и люксах, лучи в дымке, реалтайм и трассировка путей, библиотека GDTF, сцены MVR, пульты по Art-Net и sACN, кабели и питание, дым и огонь.",
+    "en": "What Candela does: photometry in candela and lux, beams in haze, real time and path tracing, the GDTF library, MVR scenes, consoles over Art-Net and sACN, cabling and power, smoke and fire."
+  }
+}
+-->
+<main id="main">
+<section class="hero tone-dark" aria-labelledby="page-title">
+  <div class="wrap">
+    {{crumbs}}
+    <p class="eyebrow"><span lang="ru">Возможности</span><span lang="en">Features</span></p>
+    <h1 class="display" id="page-title"><span lang="ru">Вся сцена — в&nbsp;одной программе.</span><span lang="en">The whole stage in one program.</span></h1>
+    <p class="lede"><span lang="ru">Приборы из GDTF, сцена из MVR, свет в физических единицах, лучи в дымке и ваш пульт по сети. <strong>Восемь областей — одна сцена.</strong></span><span lang="en">Fixtures from GDTF, the stage from MVR, light in physical units, beams in haze and your console over the network. <strong>Eight areas, one stage.</strong></span></p>
+  </div>
+  <figure class="hero-figure">
+    <img src="{{root}}img/render-final-stage.webp" alt="Финальный рендер сцены с трассировкой путей: цветные лучи в дымке и отражённый свет на полу" data-en-alt="A path-traced final render of a stage: coloured beams in haze and bounced light on the floor" fetchpriority="high">
+    <figcaption><span lang="ru">Финальный рендер с трассировкой путей, снят в Candela.</span><span lang="en">A path-traced final render, made in Candela.</span></figcaption>
+  </figure>
+</section>
+
+<section class="section tone-light" id="areas" aria-labelledby="areas-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Восемь областей</span><span lang="en">Eight areas</span></p>
+    <h2 class="headline" id="areas-title"><span lang="ru">Выберите, с чего начать.</span><span lang="en">Choose where to start.</span></h2>
+  </div>
+  <div class="wrap-wide">
+    <ul class="area-grid">
+      <li class="area reveal"><a href="{{link:features/light}}">
+        <img src="{{root}}img/editor-overlay-lux.webp" alt="Оверлей освещённости: сцена раскрашена по люксам" data-en-alt="The illuminance overlay: the stage coloured by lux" loading="lazy">
+        <span class="area-k"><span lang="ru">Свет</span><span lang="en">Light</span></span>
+        <span class="area-t"><span lang="ru">Сила света в канделах, освещённость в люксах, цвет излучателей и фильтров.</span><span lang="en">Intensity in candela, illuminance in lux, emitter and filter colour.</span></span>
+        <span class="more"><span lang="ru">Подробнее</span><span lang="en">Learn more</span></span>
+      </a></li>
+      <li class="area reveal"><a href="{{link:features/beams}}">
+        <img src="{{root}}img/beams-fokina-front-after.webp" alt="Лучи с гобо в дымке над сценой Фокина.mvr" data-en-alt="Gobo beams in haze above the Фокина.mvr stage" loading="lazy">
+        <span class="area-k"><span lang="ru">Лучи</span><span lang="en">Beams</span></span>
+        <span class="area-t"><span lang="ru">Объёмные лучи в дымке: гобо, призмы, ирис, шторки, фрост и зум.</span><span lang="en">Volumetric beams in haze: gobos, prisms, iris, shutters, frost and zoom.</span></span>
+        <span class="more"><span lang="ru">Подробнее</span><span lang="en">Learn more</span></span>
+      </a></li>
+      <li class="area reveal"><a href="{{link:features/rendering}}">
+        <img src="{{root}}img/render-final-fokina.webp" alt="Фокина.mvr, финальный рендер с трассировкой путей" data-en-alt="Фокина.mvr, a path-traced final render" loading="lazy">
+        <span class="area-k"><span lang="ru">Рендер</span><span lang="en">Rendering</span></span>
+        <span class="area-t"><span lang="ru">Реалтайм для работы, трассировка путей для сдачи; PNG и OpenEXR.</span><span lang="en">Real time to work, path tracing to deliver; PNG and OpenEXR.</span></span>
+        <span class="more"><span lang="ru">Подробнее</span><span lang="en">Learn more</span></span>
+      </a></li>
+      <li class="area reveal"><a href="{{link:features/library}}">
+        <img src="{{root}}img/editor-library-import.webp" alt="Панель «Библиотека» с плитками приборов" data-en-alt="The Library panel with fixture tiles" loading="lazy">
+        <span class="area-k"><span lang="ru">Библиотека</span><span lang="en">Library</span></span>
+        <span class="area-t"><span lang="ru"><span data-fill="fixtures-ru">1 091</span> файл GDTF с моделями, режимами, колёсами и гобо.</span><span lang="en"><span data-fill="fixtures-en">1,091</span> GDTF files with models, modes, wheels and gobos.</span></span>
+        <span class="more"><span lang="ru">Подробнее</span><span lang="en">Learn more</span></span>
+      </a></li>
+      <li class="area reveal"><a href="{{link:features/mvr}}">
+        <img src="{{root}}img/editor-fokina.webp" alt="Редактор Candela со сценой Фокина.mvr" data-en-alt="The Candela editor with the Фокина.mvr scene" loading="lazy">
+        <span class="area-k"><span lang="ru">Сцены MVR</span><span lang="en">MVR scenes</span></span>
+        <span class="area-t"><span lang="ru">Открытие и экспорт MVR, проект .candela, декорации OBJ, FBX, glTF.</span><span lang="en">MVR import and export, .candela projects, set pieces in OBJ, FBX, glTF.</span></span>
+        <span class="more"><span lang="ru">Подробнее</span><span lang="en">Learn more</span></span>
+      </a></li>
+      <li class="area reveal"><a href="{{link:features/control}}">
+        <img src="{{root}}img/editor-external-universes-top.webp" alt="Панель «Внешняя связь»: юниверсы принимают данные" data-en-alt="The External Control panel: universes receiving data" loading="lazy">
+        <span class="area-k"><span lang="ru">Пульт</span><span lang="en">Console</span></span>
+        <span class="area-t"><span lang="ru">Art-Net, sACN, OSC, PSN, EntTec USB, запись DMX с таймкодом.</span><span lang="en">Art-Net, sACN, OSC, PSN, EntTec USB, DMX recording with timecode.</span></span>
+        <span class="more"><span lang="ru">Подробнее</span><span lang="en">Learn more</span></span>
+      </a></li>
+      <li class="area reveal"><a href="{{link:features/cabling}}">
+        <img src="{{root}}img/editor-cable-tool.webp" alt="Инструмент «Кабель»: DMX-кабель до прибора на ферме" data-en-alt="The Cable tool: a DMX run to a fixture on the truss" loading="lazy">
+        <span class="area-k"><span lang="ru">Кабели</span><span lang="en">Cabling</span></span>
+        <span class="area-t"><span lang="ru">DMX и питание: длина и вес кабелей, нагрузка на линии и фазы.</span><span lang="en">DMX and power: cable length and weight, line and phase loads.</span></span>
+        <span class="more"><span lang="ru">Подробнее</span><span lang="en">Learn more</span></span>
+      </a></li>
+      <li class="area reveal"><a href="{{link:features/atmosphere}}">
+        <img src="{{root}}img/editor-overlay-smoke.webp" alt="Оверлей дыма: хейзер, дым-машина и тяжёлый дым" data-en-alt="The smoke overlay: a hazer, a fog machine and low fog" loading="lazy">
+        <span class="area-k"><span lang="ru">Атмосфера</span><span lang="en">Atmosphere</span></span>
+        <span class="area-t"><span lang="ru">Дым, дымка и огонь в симуляции; оверлей плотности в 1/м.</span><span lang="en">Smoke, haze and fire, simulated; a density overlay in 1/m.</span></span>
+        <span class="more"><span lang="ru">Подробнее</span><span lang="en">Learn more</span></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section tone-dark statement" aria-labelledby="statement-title">
+  <div class="wrap reveal">
+    <h2 class="statement-text" id="statement-title"><span lang="ru">Свет в Candela — не картинка «на глаз». <em>Это канделы, люксы и цвет из паспорта прибора.</em> Поэтому то, что вы видите до монтажа, можно проверить люксметром после.</span><span lang="en">Light in Candela is not a picture made by eye. <em>It is candela, lux and colour from the fixture's data sheet.</em> So what you see before load-in can be checked with a light meter after.</span></h2>
+  </div>
+</section>
+
+<section class="section tone-gray" id="editor" aria-labelledby="editor-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Редактор</span><span lang="en">The editor</span></p>
+    <h2 class="headline" id="editor-title"><span lang="ru">Рабочее место под&nbsp;ваш монитор.</span><span lang="en">A workspace that fits your screens.</span></h2>
+  </div>
+  <div class="wrap-wide">
+    <div class="bento">
+      <article class="tile w4 reveal">
+        <span class="k"><span lang="ru">Вьюпорты</span><span lang="en">Viewports</span></span>
+        <h3><span lang="ru">До 16 вьюпортов, у каждого своя камера.</span><span lang="en">Up to 16 viewports, each with its own camera.</span></h3>
+        <p><span lang="ru">Перспектива или ортография, режимы «Полный», «Без цвета» и «Каркас».</span><span lang="en">Perspective or orthographic, Full, No colour and Wireframe modes.</span></p>
+        <span class="big gradient-amber">16</span>
+      </article>
+      <article class="tile w2 dark reveal">
+        <span class="k"><span lang="ru">Панели</span><span lang="en">Panels</span></span>
+        <h3><span lang="ru">Любая панель — вкладка.</span><span lang="en">Any panel is a tab.</span></h3>
+        <p><span lang="ru">Пристыкуйте к краю или вынесите окном на второй монитор.</span><span lang="en">Dock it to an edge or float it onto a second monitor.</span></p>
+      </article>
+      <article class="tile w3 img-bottom reveal">
+        <span class="k"><span lang="ru">Четыре вида</span><span lang="en">Four views</span></span>
+        <h3><span lang="ru">Сверху, спереди, сбоку и в перспективе.</span><span lang="en">Top, front, side and perspective.</span></h3>
+        <img src="{{root}}img/editor-four-viewports-ru.webp" alt="Редактор с четырьмя вьюпортами" data-en-alt="The editor with four viewports" loading="lazy">
+      </article>
+      <article class="tile w3 img-bottom reveal">
+        <span class="k"><span lang="ru">Свойства</span><span lang="en">Properties</span></span>
+        <h3><span lang="ru">Каждый параметр прибора — под рукой.</span><span lang="en">Every fixture parameter at hand.</span></h3>
+        <img src="{{root}}img/editor-properties-type-specs.webp" alt="Панель «Свойства»: данные типа прибора" data-en-alt="The Properties panel: the fixture type's data" loading="lazy">
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Язык и масштаб</span><span lang="en">Language and scale</span></span>
+        <span class="big">RU&thinsp;/&thinsp;EN</span>
+        <p><span lang="ru">Интерфейс на русском и английском, масштаб от 100 до 300&nbsp;%.</span><span lang="en">The interface in Russian and English, scaled from 100 to 300&nbsp;%.</span></p>
+      </article>
+      <article class="tile w2 reveal">
+        <span class="k"><span lang="ru">Автосохранение</span><span lang="en">Autosave</span></span>
+        <span class="big"><span lang="ru">5&nbsp;мин</span><span lang="en">5&nbsp;min</span></span>
+        <p><span lang="ru">Автосохранение каждые 5 минут и восстановление после сбоя.</span><span lang="en">Autosave every 5 minutes and recovery after a crash.</span></p>
+      </article>
+      <article class="tile w2 dark reveal">
+        <span class="k"><span lang="ru">Клавиши</span><span lang="en">Shortcuts</span></span>
+        <h3><span lang="ru">Свои сочетания клавиш.</span><span lang="en">Your own shortcuts.</span></h3>
+        <p><a href="{{link:docs/shortcuts}}"><span lang="ru">Все клавиши</span><span lang="en">Every shortcut</span></a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section tone-white" id="formats" aria-labelledby="formats-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Открытые форматы</span><span lang="en">Open formats</span></p>
+    <h2 class="headline" id="formats-title"><span lang="ru">Работает с тем, что у вас уже есть.</span><span lang="en">Works with what you already have.</span></h2>
+    <p class="lede"><span lang="ru">Приборы — GDTF, сцены — MVR, сеть — Art-Net и sACN. Никаких закрытых форматов между вами и вашим пультом.</span><span lang="en">Fixtures in GDTF, scenes in MVR, the network over Art-Net and sACN. No closed formats between you and your console.</span></p>
+    <ul class="chips chips-center" aria-label="Форматы и протоколы" data-en-aria-label="Formats and protocols">
+      <li class="chip">GDTF</li><li class="chip">MVR</li><li class="chip">.candela</li><li class="chip">OBJ · FBX · DAE · glTF · 3DS · STL</li>
+      <li class="chip">PNG · OpenEXR</li><li class="chip">Art-Net 4</li><li class="chip">sACN</li><li class="chip">OSC</li><li class="chip">PSN</li><li class="chip">EntTec DMX USB Pro</li>
+    </ul>
+    <p class="more-row"><a class="more" href="{{link:specs}}"><span lang="ru">Все характеристики</span><span lang="en">All tech specs</span></a></p>
+  </div>
+</section>
+
+<section class="section tone-dark closing" aria-labelledby="closing-title">
+  <div class="wrap reveal">
+    <div class="mark">{{mark:closing}}</div>
+    <h2 class="headline" id="closing-title"><span lang="ru">Посмотрите сами.</span><span lang="en">See for yourself.</span></h2>
+    <p class="lede"><span lang="ru">Предварительная версия для Windows 10/11 x64 — бесплатно, со всеми функциями.</span><span lang="en">The preview for Windows 10/11 x64 is free, with every feature.</span></p>
+    <div class="actions">
+      <a class="btn btn-primary btn-l" href="{{link:download}}"><span lang="ru">Скачать</span><span lang="en">Download</span></a>
+      <a class="more" href="{{link:gallery}}"><span lang="ru">Галерея</span><span lang="en">Gallery</span></a>
+    </div>
+  </div>
+</section>
+</main>

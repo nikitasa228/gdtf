@@ -1,0 +1,80 @@
+{
+  "_about": "Site navigation. 'menu' is the global bar (top items in order; 'panel' lists the pages of the item's drop-down panel, shown with each page's label and blurb; 'button' draws the item as a button). 'sections' are the sticky section bars: a page whose header says \"section\": \"<name>\" gets that bar, with the first page of 'pages' as its title; 'action' is the bar's button; the order of 'pages' is also the order of {{prevnext}}. 'footer' is the site map at the bottom of every page: groups of pages, or {\"repo\": \"/path\", \"label\": {…}} for a link into the GitHub repository. Pages are named by their output path; labels and blurbs come from each page's header. A page missing in a build (another build mode) is left out.",
+  "menu": [
+    {"id": "home", "page": "index.html"},
+    {"id": "features", "page": "features/index.html", "panel": [
+      "features/light/index.html",
+      "features/beams/index.html",
+      "features/rendering/index.html",
+      "features/library/index.html",
+      "features/mvr/index.html",
+      "features/control/index.html",
+      "features/cabling/index.html",
+      "features/atmosphere/index.html"
+    ]},
+    {"id": "fixtures", "page": "fixtures/index.html"},
+    {"id": "gallery", "page": "gallery/index.html"},
+    {"id": "docs", "page": "docs/index.html", "panel": [
+      "docs/install/index.html",
+      "docs/first-scene/index.html",
+      "docs/editor/index.html",
+      "docs/shortcuts/index.html",
+      "docs/cli/index.html",
+      "docs/protocols/index.html",
+      "faq/index.html"
+    ]},
+    {"id": "pricing", "page": "pricing/index.html"},
+    {"id": "download", "page": "download/index.html", "button": true}
+  ],
+  "sections": {
+    "features": {
+      "pages": [
+        "features/index.html",
+        "features/light/index.html",
+        "features/beams/index.html",
+        "features/rendering/index.html",
+        "features/library/index.html",
+        "features/mvr/index.html",
+        "features/control/index.html",
+        "features/cabling/index.html",
+        "features/atmosphere/index.html"
+      ],
+      "action": "download/index.html"
+    },
+    "docs": {
+      "pages": [
+        "docs/index.html",
+        "docs/install/index.html",
+        "docs/first-scene/index.html",
+        "docs/editor/index.html",
+        "docs/shortcuts/index.html",
+        "docs/cli/index.html",
+        "docs/protocols/index.html"
+      ],
+      "action": "download/index.html"
+    }
+  },
+  "footer": [
+    {"title": {"ru": "Candela", "en": "Candela"}, "items": [
+      "index.html", "features/index.html", "fixtures/index.html", "gallery/index.html", "use-cases/index.html",
+      "specs/index.html", "pricing/index.html", "download/index.html"
+    ]},
+    {"title": {"ru": "Возможности", "en": "Features"}, "items": [
+      "features/light/index.html", "features/beams/index.html", "features/rendering/index.html",
+      "features/library/index.html", "features/mvr/index.html", "features/control/index.html",
+      "features/cabling/index.html", "features/atmosphere/index.html"
+    ]},
+    {"title": {"ru": "Документация", "en": "Documentation"}, "items": [
+      "docs/index.html", "docs/install/index.html", "docs/first-scene/index.html", "docs/editor/index.html",
+      "docs/shortcuts/index.html", "docs/cli/index.html", "docs/protocols/index.html", "faq/index.html"
+    ]},
+    {"title": {"ru": "О проекте", "en": "Project"}, "items": [
+      "about/index.html", "releases/index.html", "roadmap/index.html", "contact/index.html",
+      {"repo": "", "label": {"ru": "Исходный код на GitHub", "en": "Source code on GitHub"}},
+      {"repo": "/issues", "label": {"ru": "Сообщить о проблеме", "en": "Report a problem"}}
+    ]},
+    {"title": {"ru": "Правовая информация", "en": "Legal"}, "items": [
+      "privacy/index.html", "terms/index.html", "imprint/index.html"
+    ]}
+  ]
+}

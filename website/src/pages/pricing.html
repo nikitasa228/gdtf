@@ -2,103 +2,48 @@
 {
   "out": "pricing/index.html",
   "nav": "pricing",
+  "modes": ["static"],
+  "draft": true,
+  "label": {"ru": "Тарифы", "en": "Pricing"},
   "title": {"ru": "Тарифы — Candela", "en": "Pricing — Candela"},
-  "description": {
-    "ru": "Тарифы Candela: Free — редактор и реалтайм-рендер, Pro — без ограничений и с финальным рендером, Studio — для команды. Оплата пока не открыта: можно встать в очередь.",
-    "en": "Candela plans: Free with the editor and real-time renderer, Pro without limits and with the final render, Studio for teams. Payments are not open yet: join the waiting list."
-  }
+  "description": {"ru": "Тарифы Candela: Free — бесплатно, Pro и Studio появятся позже. Пока идёт превью, все функции доступны всем бесплатно.", "en": "Candela plans: Free costs nothing, Pro and Studio come later. During the preview every feature is free for everyone."}
 }
 -->
-<nav class="sn" aria-label="Тарифы" data-en-aria-label="Pricing">
-  <div class="sn-inner">
-    <a class="sn-title" href="#top"><span lang="ru">Тарифы</span><span lang="en">Pricing</span></a>
-    <ul class="sn-links">
-      <li><a href="#plans"><span lang="ru">Тарифы</span><span lang="en">Plans</span></a></li>
-      <li><a href="#compare"><span lang="ru">Сравнение</span><span lang="en">Compare</span></a></li>
-      <li><a href="#faq"><span lang="ru">Вопросы</span><span lang="en">Questions</span></a></li>
-    </ul>
-    <a class="btn btn-primary" href="#plans"><span lang="ru">Купить</span><span lang="en">Buy</span></a>
-  </div>
-</nav>
-
 <main id="main">
-<section class="page-head center" id="top" aria-labelledby="pricing-title">
+<section class="page-head" aria-labelledby="page-title">
   <div class="wrap">
-    <p class="eyebrow accent"><span lang="ru">Тарифы Candela</span><span lang="en">Candela plans</span></p>
-    <h1 class="display" id="pricing-title"><span lang="ru">Тариф под вашу сцену.</span><span lang="en">A plan for every stage.</span></h1>
-    <p class="lede"><span lang="ru">Начните бесплатно с редактором и реалтайм-рендером. <strong>Pro и Studio</strong> — когда нужны финальный рендер, больше юниверсов и команда.</span><span lang="en">Start free with the editor and the real-time renderer. <strong>Pro and Studio</strong> are for when you need the final render, more universes and a team.</span></p>
+    {{crumbs}}
+    <p class="eyebrow accent"><span lang="ru">Тарифы</span><span lang="en">Pricing</span></p>
+    <h1 class="display" id="page-title"><span lang="ru">Тариф под вашу сцену.</span><span lang="en">A plan for every stage.</span></h1>
+    <p class="lede"><span lang="ru">Пока идёт превью, все функции программы бесплатны для всех.</span><span lang="en">During the preview every feature of the program is free for everyone.</span></p>
   </div>
 </section>
 
 <section class="section tight" id="plans" aria-labelledby="plans-title">
-  <h2 class="sr-only" id="plans-title"><span lang="ru">Выбор тарифа</span><span lang="en">Choose a plan</span></h2>
   <div class="wrap-wide">
-    <div class="notice wrap-narrow" data-payments-note>
-      {{icon:info}}
-      <p><span lang="ru"><strong>Оплата пока не открыта.</strong> Выбрав Pro или Studio, вы встаёте в очередь на этот тариф; когда откроется оплата, мы напишем вам на почту. Пока идёт превью, все функции программы доступны всем бесплатно.</span><span lang="en"><strong>Payments are not open yet.</strong> Choosing Pro or Studio puts you on the waiting list for that plan; when payments open, we will email you. During the preview every feature of the program is free for everyone.</span></p>
-    </div>
+    <h2 class="headline" id="plans-title"><span lang="ru">Тарифы</span><span lang="en">Plans</span></h2>
     <div class="billing">
       <div class="segmented" role="radiogroup" aria-label="Период оплаты" data-en-aria-label="Billing period" data-billing-switch>
         <button type="button" role="radio" aria-checked="true" data-billing="monthly"><span lang="ru">Помесячно</span><span lang="en">Monthly</span></button>
         <button type="button" role="radio" aria-checked="false" data-billing="yearly"><span lang="ru">За год</span><span lang="en">Yearly</span> <span class="save">−{{discount}}&nbsp;%</span></button>
       </div>
-      <p class="small"><span lang="ru">При оплате за год — скидка {{discount}}&nbsp;%.</span><span lang="en">Pay yearly and save {{discount}}&nbsp;%.</span></p>
     </div>
     {{plans:cards}}
-    <p class="small center gap-top-l"><span lang="ru">Цены в евро. Программа пока не проверяет тариф: во время превью всё доступно всем, а тарифы начнут действовать вместе с оплатой.</span><span lang="en">Prices in euros. The program does not check plans yet: during the preview everything is available to everyone, and plans take effect once payments open.</span></p>
   </div>
 </section>
 
 <section class="section tight" id="compare" aria-labelledby="compare-title">
   <div class="wrap">
-    <h2 class="headline" id="compare-title"><span lang="ru">Сравните тарифы.</span><span lang="en">Compare plans.</span></h2>
+    <h2 class="headline" id="compare-title"><span lang="ru">Сравнение</span><span lang="en">Compare</span></h2>
     <div class="cmp-wrap">{{plans:table}}</div>
   </div>
 </section>
 
 <section class="section tight" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
-    <h2 class="headline" id="faq-title"><span lang="ru">Вопросы о тарифах.</span><span lang="en">Questions about plans.</span></h2>
-    <div class="faq">
-      <details>
-        <summary><span lang="ru">Можно пользоваться Candela бесплатно?</span><span lang="en">Can I use Candela for free?</span></summary>
-        <div class="answer">
-          <p><span lang="ru">Да. Скачайте программу и работайте — аккаунт для этого не нужен. Сейчас, пока идёт превью, бесплатны все функции, включая финальный рендер.</span><span lang="en">Yes. Download the program and work; you do not need an account for that. Right now, during the preview, every feature is free, the final render included.</span></p>
-        </div>
-      </details>
-      <details>
-        <summary><span lang="ru">Что значит «встать в очередь»?</span><span lang="en">What does joining the waiting list mean?</span></summary>
-        <div class="answer">
-          <p><span lang="ru">Оплаты на сайте ещё нет. Выбрав Pro или Studio, вы записываетесь на этот тариф и период оплаты. Деньги не списываются, тариф в аккаунте остаётся Free. Когда оплата откроется, мы напишем на почту аккаунта.</span><span lang="en">There are no payments on the site yet. Choosing Pro or Studio records your interest in that plan and billing period. Nothing is charged and your account stays on Free. When payments open, we will write to your account's email address.</span></p>
-        </div>
-      </details>
-      <details>
-        <summary><span lang="ru">Можно передумать?</span><span lang="en">Can I change my mind?</span></summary>
-        <div class="answer">
-          <p><span lang="ru">Да. Запись в очереди ни к чему не обязывает и ничего не стоит; выберите тот же тариф с другим периодом — и запись обновится. Аккаунт можно удалить в любой момент на странице аккаунта: вместе с ним удаляются все его данные.</span><span lang="en">Yes. A waiting-list entry commits you to nothing and costs nothing; choose the same plan with another billing period and the entry is updated. You can delete your account at any time on the account page, and all its data goes with it.</span></p>
-        </div>
-      </details>
-      <details>
-        <summary><span lang="ru">Сколько я сэкономлю при оплате за год?</span><span lang="en">How much does paying yearly save?</span></summary>
-        <div class="answer">
-          <p><span lang="ru">{{discount}}&nbsp;% от помесячной цены: Pro — {{price:pro:yearly-month:ru}} в месяц ({{price:pro:yearly:ru}} в год), Studio — {{price:studio:yearly-month:ru}} в месяц ({{price:studio:yearly:ru}} в год).</span><span lang="en">{{discount}}&nbsp;% of the monthly price: Pro is {{price:pro:yearly-month:en}} a month ({{price:pro:yearly:en}} a year), Studio is {{price:studio:yearly-month:en}} a month ({{price:studio:yearly:en}} a year).</span></p>
-        </div>
-      </details>
-      <details>
-        <summary><span lang="ru">Программа проверяет тариф?</span><span lang="en">Does the program check my plan?</span></summary>
-        <div class="answer">
-          <p><span lang="ru">Пока нет. Аккаунты сейчас есть только на сайте, а программа ничего не проверяет. Как тарифы будут работать в программе, мы расскажем до того, как откроется оплата.</span><span lang="en">Not yet. Accounts live on the website only for now, and the program checks nothing. We will explain how plans work in the program before payments open.</span></p>
-        </div>
-      </details>
-      <details>
-        <summary><span lang="ru">Что такое рабочие места в Studio?</span><span lang="en">What are seats in Studio?</span></summary>
-        <div class="answer">
-          <p><span lang="ru">Studio рассчитан на команду: до {{seats:studio}} человек работают по одному тарифу, а поддержка отвечает в первую очередь.</span><span lang="en">Studio is meant for a team: up to {{seats:studio}} people work under one plan, and support answers them first.</span></p>
-        </div>
-      </details>
-    </div>
-    <p class="body-l gap-top-l"><span lang="ru">Остался вопрос? </span><span lang="en">Another question? </span><a href="{{repo_url}}/issues" target="_blank" rel="noopener"><span lang="ru">Спросите на GitHub</span><span lang="en">Ask on GitHub</span></a></p>
+    <h2 class="headline" id="faq-title"><span lang="ru">Вопросы о тарифах</span><span lang="en">Questions about plans</span></h2>
   </div>
 </section>
+
 </main>
 {{plans:json}}

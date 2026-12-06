@@ -1,29 +1,41 @@
 #!/usr/bin/env python3
 """Builds the Candela website into website/dist.
 
-The site is a handful of static pages (home, pricing, account, download, privacy, terms, imprint) made from:
+Two builds come from the same sources:
 
-* website/src/pages/*.html — each page's body, starting with a <!--page {…}--> header (JSON: output path, title
-  and description in Russian and English, navigation entry; the account page lists one output per view);
-* website/src/partials/header.html and footer.html — the global navigation and the footer around every page;
-* website/src/assets/ — the one stylesheet (site.css), the one script module (site.js) and the tiny language
-  picker that runs before the page is drawn (boot.js); copied to dist/assets with a content hash in their URLs;
+* the static site (the default, or --static): plain HTML, CSS, JavaScript and pictures for any ordinary host
+  (shared hosting, Netlify, GitHub Pages, a sub-folder of a domain) and for opening straight from disk. No server,
+  no accounts, no forms that send anything. Every link is relative and names its file ("../pricing/index.html"),
+  scripts are classic deferred files (browsers refuse module scripts from file://), and data a script needs is a
+  .js file that sets a global (assets/fixtures-data.js), never a fetch(). --zip also packs it for upload;
+* the build with accounts (--api [/api]): the same pages plus the account pages, served by the accounts server
+  (src/Candela.Accounts) together with its API at that same-origin path.
+
+The sources:
+
+* website/src/pages/*.html — each page's body, starting with a <!--page {…}--> header (JSON: output path, title,
+  description and short label in Russian and English, global navigation entry, section, build modes, draft flag,
+  extra scripts and styles; the account page lists one output per view);
+* website/nav.json — the global menu and its panels, the section bars, the footer's site map;
+* website/src/partials/header.html and footer.html — the frame around every page;
+* website/src/assets/ — site.css, boot.js (picks the language before the page is drawn), site.js (every page),
+  account.js (the build with accounts only) and page-specific files; copied to dist/assets with a content hash in
+  their URLs;
 * website/plans.json — prices and plan features (the pricing page's cards, comparison table and the plan picker of
   the sign-up form; the accounts server serves the same file at /api/plans);
-* website/legal.json — the operator's details filled into the legal pages' placeholders (empty values stay marked);
+* website/legal.json — the operator's details filled into the legal pages' placeholders (empty values stay marked)
+  and the contact address ("email") of the contact and pricing pages;
 * website/release.json (or --installer) — the installer's version, name, size and SHA-256, filled into the
   elements marked data-fill="…" and the links marked data-fill-href="download"; the version must match
   Directory.Build.props;
-* _specs/fixtures_index.json — the fixture library counts (data-fill="fixtures-…", "cat-…");
+* _specs/fixtures_index.json — the fixture library counts (data-fill="fixtures-…", "cat-…") and the fixture
+  catalogue data (assets/fixtures-data.js, written when a page lists it in "scripts");
 * docs/images — every picture referenced as img/<name>.webp, converted to WebP at most 1600 px wide (or as
   website/images.json says), with each <img>'s width and height set to the picture's real size.
 
-Templates use {{name}} or {{name:argument}} placeholders (the page's relative root, links, plan prices, icons…)
-and <!--if:flag-->…<!--/if:flag--> blocks (flags: accounts, site_url; <!--if:!flag--> for the opposite).
-
-Accounts: built with --api [/api] the pages talk to the accounts server at that same-origin path (the server
-serves this build and the API together). Without --api, or with --no-accounts (the GitHub Pages copy), the account
-pages show a notice instead of forms, and sign-in links lead to --site-url (the main site) when it is given.
+Templates use {{name}} or {{name:argument}} placeholders (the page's relative root, {{link:features/light}},
+{{crumbs}}, {{prevnext}}, {{contact}}, plan prices, icons…) and <!--if:flag-->…<!--/if:flag--> blocks (flags:
+static, accounts, site_url; <!--if:!flag--> for the opposite).
 
 Python 3.9+ standard library; Pillow (pip install Pillow) for WebP pictures. Exit codes: 0 built, 1 build error
 (every problem is listed on stderr), 2 usage error.
@@ -43,6 +55,7 @@ import shutil
 import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
+import zipfile
 from collections import Counter
 from collections.abc import Callable, Mapping
 from pathlib import Path
@@ -64,9 +77,11 @@ RELEASE_JSON = WEBSITE / "release.json"
 IMAGES_JSON = WEBSITE / "images.json"
 PLANS_JSON = WEBSITE / "plans.json"
 LEGAL_JSON = WEBSITE / "legal.json"
+NAV_JSON = WEBSITE / "nav.json"
 PROPS = REPO / "Directory.Build.props"
 SPECS_INDEX = REPO / "_specs" / "fixtures_index.json"
 DEFAULT_OUT = WEBSITE / "dist"
+DEFAULT_ZIP = REPO / "artifacts" / "candela-website.zip"
 
 #: The repository the pages link to (--repo-url replaces it).
 DEFAULT_REPO_URL = "https://github.com/nikitasa228/gdtf"
@@ -74,8 +89,6 @@ DEFAULT_REPO_URL = "https://github.com/nikitasa228/gdtf"
 DEFAULT_SITE_URL = "https://nikitasa228.github.io/gdtf/"
 #: The API path of a build with accounts (--api without a value).
 DEFAULT_API = "/api"
-#: Files of website/src/assets copied into dist/assets.
-ASSETS = ("site.css", "site.js", "boot.js")
 INSTALLER_PATTERN = re.compile(r"^Candela-Setup-(?P<version>[0-9][0-9A-Za-z.+-]*)-win-x64\.exe$")
 SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 IMAGE_REF = re.compile(r"\bimg/(?P<name>[A-Za-z0-9][A-Za-z0-9_-]*)\.(?P<ext>webp|jpg|png)\b")
@@ -748,11 +761,27 @@ class PlanLinks:
         free: the Free button's link (sign up, or the download page when there are no accounts anywhere).
         paid: the base link of the Pro and Studio buttons (sign up); the plan and billing are added as a query.
         free_label: the Free button's text (ru, en).
+        contact: the static build's contact address for Pro and Studio (they are "coming soon" there and the
+            button writes an email instead of signing up); None in a build with sign-up links, "" when the
+            address is not filled in website/legal.json yet (the card then shows the highlighted placeholder).
     """
 
     free: str
     paid: str
     free_label: tuple[str, str]
+    contact: str | None = None
+
+
+def contact_placeholder() -> str:
+    """The highlighted placeholder for the contact address while website/legal.json has no "email"."""
+    return ('<span lang="ru"><mark class="placeholder" data-legal="email">[почта для связи]</mark></span>'
+            '<span lang="en"><mark class="placeholder" data-legal="email">[contact email]</mark></span>')
+
+
+def mailto(email: str, subject: str = "") -> str:
+    """A mailto: address (the subject percent-encoded)."""
+    query = "?subject=" + urllib.parse.quote(subject) if subject else ""
+    return "mailto:" + html.escape(email, quote=True) + query
 
 
 def render_plan_cards(plans: dict, links: PlanLinks) -> str:
@@ -788,17 +817,31 @@ def render_plan_cards(plans: dict, links: PlanLinks) -> str:
                     f"{format_money(prices['saving'], currency, 'en')}",
                 )
             parts.append(f'<p class="price-note" data-when="{billing}">{note}</p>')
-        if plan["id"] == "free":
-            href, label = links.free, links.free_label
-        else:
-            href = f"{links.paid}?plan={plan['id']}&amp;billing=monthly"
-            label = ("Встать в очередь", "Join the waiting list")
         style = "btn-primary" if highlight else "btn-secondary"
-        parts.append(
-            f'<a class="btn {style} btn-l btn-block" href="{href}" data-plan-action="{plan["id"]}">'
-            f'<span data-label>{bi(*label)}</span></a>'
-        )
-        parts.append('<p class="plan-status" role="status" aria-live="polite" data-plan-status></p>')
+        if plan["id"] != "free" and links.contact is not None:
+            # The static build: no sign-up; the paid plans are announced, and the button writes to the owner.
+            name = plan["name"]["en"]
+            parts.append(f'<p class="plan-soon">{bi("Скоро", "Coming soon")}</p>')
+            if links.contact:
+                parts.append(
+                    f'<a class="btn {style} btn-l btn-block" href="{mailto(links.contact, "Candela " + name)}" '
+                    f'data-plan-action="{plan["id"]}"><span data-label>{bi("Написать нам", "Email us")}</span></a>'
+                )
+            else:
+                parts.append(f'<span class="btn {style} btn-l btn-block" aria-disabled="true" '
+                             f'data-plan-action="{plan["id"]}">{bi("Скоро", "Coming soon")}</span>')
+                parts.append(f'<p class="plan-status">{contact_placeholder()}</p>')
+        else:
+            if plan["id"] == "free":
+                href, label = links.free, links.free_label
+            else:
+                href = f"{links.paid}?plan={plan['id']}&amp;billing=monthly"
+                label = ("Встать в очередь", "Join the waiting list")
+            parts.append(
+                f'<a class="btn {style} btn-l btn-block" href="{href}" data-plan-action="{plan["id"]}">'
+                f'<span data-label>{bi(*label)}</span></a>'
+            )
+            parts.append('<p class="plan-status" role="status" aria-live="polite" data-plan-status></p>')
         features = "".join(
             f"<li>{CHECK_SVG}<span>{bi(feature['ru'], feature['en'])}</span></li>" for feature in plan["features"]
         )
@@ -909,6 +952,9 @@ def fill_legal(page: str, legal: Mapping[str, object]) -> str:
 # Pages
 
 
+MODES = ("static", "api")
+
+
 @dataclasses.dataclass(frozen=True)
 class Page:
     """One HTML file of the site.
@@ -916,13 +962,19 @@ class Page:
     Attributes:
         source: the page source in website/src/pages.
         out: the output path inside dist, e.g. "pricing/index.html".
-        nav: the navigation entry marked as the current page.
+        nav: the global navigation entry marked as the current page.
         view: the account view the page opens with (account pages only), else None.
         title: (ru, en) document title.
         description: (ru, en) meta description.
         nav_class: extra classes of the global navigation (" dark", " sticky").
-        noindex: kept out of search engines and the sitemap (account pages).
+        noindex: kept out of search engines and the sitemap (account pages, drafts).
         body: the page body (after its header comment), still with placeholders.
+        label: (ru, en) the page's short name in menus, breadcrumbs, the section bar and the footer.
+        blurb: (ru, en) one line about the page for the menu panels and cards, or None.
+        section: the section (website/nav.json "sections") whose bar is shown above the page, or None.
+        draft: the page is still a skeleton; check.py refuses drafts unless --allow-drafts.
+        scripts: extra script files of website/src/assets this page loads (deferred, after site.js).
+        styles: extra stylesheets of website/src/assets this page loads (after site.css).
     """
 
     source: Path
@@ -934,6 +986,12 @@ class Page:
     nav_class: str
     noindex: bool
     body: str
+    label: tuple[str, str] = ("", "")
+    blurb: tuple[str, str] | None = None
+    section: str | None = None
+    draft: bool = False
+    scripts: tuple[str, ...] = ()
+    styles: tuple[str, ...] = ()
 
     @property
     def root(self) -> str:
@@ -949,8 +1007,21 @@ class Page:
         return self.out[: -len("index.html")]
 
 
-def load_pages(directory: Path) -> list[Page]:
-    """Reads every website/src/pages/*.html with its <!--page {…}--> header."""
+ASSET_NAME = re.compile(r"^[a-z0-9][a-z0-9-]*\.(?:js|css)$")
+
+
+def _asset_list(header: dict, key: str, suffix: str, where: str) -> tuple[str, ...]:
+    """A page header's "scripts" / "styles": file names in website/src/assets (or generated data files)."""
+    value = header.get(key, [])
+    if not isinstance(value, list) or not all(isinstance(v, str) and ASSET_NAME.match(v) and v.endswith(suffix)
+                                              for v in value):
+        raise BuildError(f"{where}: '{key}' must be a list of file names like name{suffix} in website/src/assets")
+    return tuple(value)
+
+
+def load_pages(directory: Path, mode: str = "static") -> list[Page]:
+    """Reads every website/src/pages/*.html with its <!--page {…}--> header; keeps the pages of this build mode
+    ("modes": ["static"] or ["api"] in the header; both when it is missing)."""
     pages: list[Page] = []
     sources = sorted(directory.glob("*.html"))
     if not sources:
@@ -969,6 +1040,11 @@ def load_pages(directory: Path) -> list[Page]:
             raise BuildError(f"{source.name}: the page header is not valid JSON: {exc}") from exc
         if not isinstance(header, dict):
             raise BuildError(f"{source.name}: the page header must be a JSON object")
+        modes = header.get("modes", list(MODES))
+        if not isinstance(modes, list) or not modes or any(m not in MODES for m in modes):
+            raise BuildError(f"{source.name}: 'modes' must list one or both of {', '.join(MODES)}")
+        if mode not in modes:
+            continue
         nav = header.get("nav")
         if not isinstance(nav, str) or not nav:
             raise BuildError(f"{source.name}: the header needs 'nav'")
@@ -977,6 +1053,15 @@ def load_pages(directory: Path) -> list[Page]:
         if header.get("sticky_nav"):
             nav_class += " sticky"
         body = text[match.end():]
+        section = header.get("section")
+        if section is not None and (not isinstance(section, str) or not section):
+            raise BuildError(f"{source.name}: 'section' must be a section name of website/nav.json")
+        blurb = _bilingual(header["blurb"], f"{source.name}: 'blurb'") if "blurb" in header else None
+        draft = header.get("draft", False)
+        if not isinstance(draft, bool):
+            raise BuildError(f"{source.name}: 'draft' must be true or false")
+        scripts = _asset_list(header, "scripts", ".js", source.name)
+        styles = _asset_list(header, "styles", ".css", source.name)
         views = header.get("views")
         outputs: list[tuple[str, str | None, tuple[str, str]]] = []
         if views is not None:
@@ -991,7 +1076,10 @@ def load_pages(directory: Path) -> list[Page]:
         for out, view, title in outputs:
             if not isinstance(out, str) or not OUT_PATTERN.match(out):
                 raise BuildError(f"{source.name}: 'out' must be a path like pricing/index.html (got {out!r})")
-            pages.append(Page(source, out, nav, view, title, description, nav_class, bool(header.get("noindex")), body))
+            label = _bilingual(header["label"], f"{source.name}: 'label'") if "label" in header else title
+            pages.append(Page(source, out, nav, view, title, description, nav_class,
+                              bool(header.get("noindex")) or draft, body, label, blurb, section, draft,
+                              scripts, styles))
     seen = Counter(page.out for page in pages)
     duplicates = [out for out, count in seen.items() if count > 1]
     if duplicates:
@@ -1074,10 +1162,11 @@ class SiteConfig:
     Attributes:
         repo_url: the GitHub repository (no trailing slash).
         base_url: this build's public address (ends with "/"), or None.
-        site_url: the main site with accounts (ends with "/"), or None.
-        api: the accounts API path ("/api"), or None for a build without accounts.
+        site_url: the main site with accounts (ends with "/"), or None; used by a build with accounts only.
+        api: the accounts API path ("/api"), or None for the static build.
         download_url: where the download buttons go.
         lang: the language of a first visit.
+        contact: the contact address from website/legal.json ("" while it is not filled in).
     """
 
     repo_url: str
@@ -1086,12 +1175,323 @@ class SiteConfig:
     api: str | None
     download_url: str
     lang: str
+    contact: str = ""
+
+    @property
+    def static(self) -> bool:
+        """The plain static build: no accounts, no server, relative links to explicit index.html files."""
+        return self.api is None
 
 
-def page_values(page: Page, config: SiteConfig, plans: dict) -> dict[str, Callable[[str | None], str]]:
+# ----------------------------------------------------------------------------------------------------------------
+# Navigation (website/nav.json): the global menu, the section bars, breadcrumbs, previous / next, the footer
+
+
+def load_nav(path: Path, pages: list[Page], mode: str) -> dict:
+    """Reads website/nav.json and checks that every page it names exists in this build (pages of the other build
+    mode are left out of the menus silently)."""
+    try:
+        nav = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise BuildError(f"cannot read {path}: {exc}") from exc
+    if not isinstance(nav, dict) or not isinstance(nav.get("menu"), list) or not isinstance(nav.get("footer"), list):
+        raise BuildError(f"{path.name}: expected an object with 'menu', 'sections' and 'footer'")
+    outs = {page.out for page in pages}
+    known: set[str] = set()
+    for source in sorted(PAGES_DIR.glob("*.html")):
+        match = PAGE_HEADER.match(source.read_text(encoding="utf-8-sig"))
+        if match:
+            try:
+                header = json.loads(match.group("json"))
+            except ValueError:
+                continue
+            if isinstance(header, dict) and isinstance(header.get("out"), str):
+                known.add(header["out"])
+
+    def check_out(out: object, where: str) -> None:
+        if not isinstance(out, str) or out not in known:
+            raise BuildError(f"{path.name}: {where} names {out!r}, which no page in src/pages writes")
+
+    for item in nav["menu"]:
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str):
+            raise BuildError(f"{path.name}: every menu item needs an 'id' and a 'page'")
+        check_out(item.get("page"), f"menu item '{item.get('id')}'")
+        for out in item.get("panel", []):
+            check_out(out, f"the panel of '{item['id']}'")
+    sections = nav.get("sections", {})
+    if not isinstance(sections, dict):
+        raise BuildError(f"{path.name}: 'sections' must map section names to {{pages: [...]}}")
+    for name, section in sections.items():
+        if not isinstance(section, dict) or not isinstance(section.get("pages"), list) or not section["pages"]:
+            raise BuildError(f"{path.name}: section '{name}' needs a non-empty 'pages' list")
+        for out in section["pages"]:
+            check_out(out, f"section '{name}'")
+    for group in nav["footer"]:
+        if not isinstance(group, dict) or not isinstance(group.get("items"), list):
+            raise BuildError(f"{path.name}: every footer group needs 'title' and 'items'")
+        _bilingual(group.get("title"), f"{path.name}: footer group 'title'")
+        for item in group["items"]:
+            if isinstance(item, dict):
+                _bilingual(item.get("label"), f"{path.name}: footer link 'label'")
+                if not isinstance(item.get("repo"), str):
+                    raise BuildError(f"{path.name}: a footer link object needs 'repo' (a path in the repository)")
+            else:
+                check_out(item, "the footer")
+    for page in pages:
+        if page.section is not None and page.section not in sections:
+            raise BuildError(f"{page.source.name}: 'section' names '{page.section}', which {path.name} does not define")
+    nav["_outs"] = outs
+    return nav
+
+
+def page_link(page: Page, out: str) -> str:
+    """The relative link from `page` to the page written at `out` ("../pricing/" style; the static build turns
+    folder links into explicit index.html files afterwards)."""
+    target = out[: -len("index.html")] if out.endswith("index.html") else out
+    return page.root + target if page.root + target else "./"
+
+
+def chevron() -> str:
+    return ('<svg class="chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" '
+            'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+def render_menu(page: Page, nav: dict, by_out: Mapping[str, Page], config: SiteConfig, account_item: str) -> str:
+    """The global menu: top items, the panels of the items that have one (a disclosure button opens them; without
+    the script the top link leads to the section's own page), the account item and the language switch."""
+    items = []
+    for item in nav["menu"]:
+        out = item["page"]
+        if out not in by_out:
+            continue
+        target = by_out[out]
+        current = ' aria-current="page"' if page.out == out else ""
+        marked = " is-current" if item["id"] == page.nav else ""
+        label = bi(*target.label)
+        if item.get("button"):
+            items.append(f'<li class="gn-cta"><a class="btn btn-primary btn-s{marked}" href="{page_link(page, out)}"'
+                         f'{current}>{label}</a></li>')
+            continue
+        panel = [o for o in item.get("panel", []) if o in by_out]
+        if not panel:
+            items.append(f'<li class="gn-item"><a class="gn-top{marked}" href="{page_link(page, out)}"{current}>'
+                         f'{label}</a></li>')
+            continue
+        panel_id = f"gn-panel-{item['id']}"
+        links = []
+        for sub in panel:
+            sub_page = by_out[sub]
+            sub_current = ' aria-current="page"' if page.out == sub else ""
+            blurb = f'<span class="gn-blurb">{bi(*sub_page.blurb)}</span>' if sub_page.blurb else ""
+            links.append(f'<li><a href="{page_link(page, sub)}"{sub_current}><b>{bi(*sub_page.label)}</b>{blurb}</a></li>')
+        all_label = bi(f"{target.label[0]}: обзор", f"{target.label[1]}: overview")
+        items.append(
+            f'<li class="gn-item has-panel" data-panel-item>'
+            f'<a class="gn-top{marked}" href="{page_link(page, out)}"{current}>{label}</a>'
+            f'<button class="gn-panel-btn" type="button" aria-expanded="false" aria-controls="{panel_id}" '
+            f'aria-label="Открыть раздел «{html.escape(target.label[0])}»" '
+            f'data-en-aria-label="Open the {html.escape(target.label[1])} section" data-panel-toggle>{chevron()}</button>'
+            f'<div class="gn-panel" id="{panel_id}"><div class="gn-panel-inner">'
+            f'<a class="gn-panel-all" href="{page_link(page, out)}">{all_label}</a>'
+            f'<ul class="gn-panel-links">{"".join(links)}</ul></div></div></li>'
+        )
+    langs = ('<li class="lang-item"><span class="langs" role="group" aria-label="Язык" data-en-aria-label="Language">'
+             '<button type="button" data-set-lang="ru" aria-pressed="true">RU</button>'
+             '<button type="button" data-set-lang="en" aria-pressed="false">EN</button></span></li>')
+    return f'<ul class="gn-links" id="gn-links">{"".join(items)}{account_item}{langs}</ul>'
+
+
+def render_section_bar(page: Page, nav: dict, by_out: Mapping[str, Page]) -> str:
+    """The sticky bar of the page's section: the section's name (its first page) and its other pages."""
+    if page.section is None:
+        return ""
+    section = nav["sections"][page.section]
+    outs = [o for o in section["pages"] if o in by_out]
+    if not outs:
+        return ""
+    hub = by_out[outs[0]]
+    links = []
+    for out in outs[1:]:
+        current = ' aria-current="page"' if out == page.out else ""
+        links.append(f'<li><a href="{page_link(page, out)}"{current}>{bi(*by_out[out].label)}</a></li>')
+    action = ""
+    if isinstance(section.get("action"), str) and section["action"] in by_out:
+        target = by_out[section["action"]]
+        action = f'<a class="btn btn-primary" href="{page_link(page, section["action"])}">{bi(*target.label)}</a>'
+    hub_current = ' aria-current="page"' if hub.out == page.out else ""
+    dark = " dark" if "dark" in page.nav_class.split() else ""
+    return (
+        f'<nav class="sn{dark}" aria-label="Раздел «{html.escape(hub.label[0])}»" '
+        f'data-en-aria-label="{html.escape(hub.label[1])} section" data-sn><div class="sn-inner">'
+        f'<a class="sn-title" href="{page_link(page, hub.out)}"{hub_current}>{bi(*hub.label)}</a>'
+        f'<ul class="sn-links">{"".join(links)}</ul>{action}</div></nav>'
+    )
+
+
+def render_crumbs(page: Page, by_out: Mapping[str, Page]) -> str:
+    """{{crumbs}}: the breadcrumb trail from the home page through every parent folder that is a page."""
+    parts = page.out.split("/")[:-1]
+    trail = ["index.html"] + ["/".join(parts[: i + 1]) + "/index.html" for i in range(len(parts) - 1)]
+    items = []
+    for out in trail:
+        if out in by_out and out != page.out:
+            label = ("Candela", "Candela") if out == "index.html" else by_out[out].label
+            items.append(f'<li><a href="{page_link(page, out)}">{bi(*label)}</a></li>')
+    items.append(f'<li><span aria-current="page">{bi(*page.label)}</span></li>')
+    return (f'<nav class="crumbs" aria-label="Навигационная цепочка" data-en-aria-label="Breadcrumb">'
+            f'<ol>{"".join(items)}</ol></nav>')
+
+
+def render_prevnext(page: Page, nav: dict, by_out: Mapping[str, Page]) -> str:
+    """{{prevnext}}: links to the previous and next page of the page's section (in nav.json order)."""
+    if page.section is None:
+        raise KeyError("the page has no 'section'")
+    outs = [o for o in nav["sections"][page.section]["pages"] if o in by_out]
+    if page.out not in outs:
+        raise KeyError(page.out)
+    index = outs.index(page.out)
+    links = []
+    if index > 0:
+        prev = by_out[outs[index - 1]]
+        links.append(f'<a class="pn-prev" href="{page_link(page, prev.out)}" rel="prev"><span class="pn-dir">'
+                     f'{bi("Назад", "Previous")}</span><span class="pn-title">{bi(*prev.label)}</span></a>')
+    if index + 1 < len(outs):
+        nxt = by_out[outs[index + 1]]
+        links.append(f'<a class="pn-next" href="{page_link(page, nxt.out)}" rel="next"><span class="pn-dir">'
+                     f'{bi("Далее", "Next")}</span><span class="pn-title">{bi(*nxt.label)}</span></a>')
+    return (f'<nav class="prevnext" aria-label="Соседние страницы" data-en-aria-label="Previous and next pages">'
+            f'{"".join(links)}</nav>')
+
+
+def render_footer_cols(page: Page, nav: dict, by_out: Mapping[str, Page], config: SiteConfig) -> str:
+    """The footer's site map: the groups of website/nav.json (and the account links in a build with accounts)."""
+    groups = []
+    for group in nav["footer"]:
+        links = []
+        for item in group["items"]:
+            if isinstance(item, dict):
+                href = html.escape(config.repo_url + item["repo"], quote=True)
+                links.append(f'<li><a href="{href}" target="_blank" rel="noopener">{bi(*_bilingual(item["label"], "footer"))}'
+                             f'</a></li>')
+            elif item in by_out:
+                links.append(f'<li><a href="{page_link(page, item)}">{bi(*by_out[item].label)}</a></li>')
+        groups.append(f'<div><h2>{bi(*_bilingual(group["title"], "footer"))}</h2><ul>{"".join(links)}</ul></div>')
+    if not config.static:
+        root = page.root
+        groups.append(
+            f'<div><h2>{bi("Аккаунт", "Account")}</h2><ul>'
+            f'<li><a href="{root}account/signin/">{bi("Войти", "Sign in")}</a></li>'
+            f'<li><a href="{root}account/signup/">{bi("Создать аккаунт", "Create an account")}</a></li></ul></div>'
+        )
+    return "".join(groups)
+
+
+def account_menu_item(account_href: str) -> str:
+    """The global menu's account item of a build with accounts (site.js shows the signed-in name in it)."""
+    return (f'<li class="gn-item"><a class="gn-account gn-top" href="{account_href}" data-nav="account" data-account-link>'
+            '<span data-account-name hidden></span><span data-account-signin><span lang="ru">Войти</span>'
+            '<span lang="en">Sign in</span></span></a></li>')
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# Static links
+
+LINK_ATTR = re.compile(r'(?P<pre>\s(?:href|src|data-en-href)=")(?P<url>[^"]*)(?P<post>")')
+
+
+def explicit_index_links(body: str) -> str:
+    """The static build: every relative link to a folder ("pricing/", "../", "") points at its index.html, so the
+    site works from any sub-folder of a host and straight from disk (file://), where folders do not open."""
+
+    def fix(match: re.Match[str]) -> str:
+        url = match.group("url")
+        if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", url) or url.startswith(("#", "//")):
+            return match.group(0)
+        cut = min([i for i in (url.find("?"), url.find("#")) if i >= 0], default=len(url))
+        path, rest = url[:cut], url[cut:]
+        if not path:
+            if rest:
+                return match.group(0)
+            path = "index.html"
+        elif path.endswith("/"):
+            path += "index.html"
+        elif path in (".", "..") or path.endswith(("/.", "/..")):
+            path += "/index.html"
+        else:
+            return match.group(0)
+        return match.group("pre") + path + rest + match.group("post")
+
+    return LINK_ATTR.sub(fix, body)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# Fixture catalogue data (assets/fixtures-data.js)
+
+FIXTURE_FIELDS = (
+    ("file", "file"), ("maker", "manufacturer"), ("name", "longName"),
+    ("short", "shortName"), ("category", "category"), ("subtype", "subType"), ("description", "description"),
+    ("source", "lightSourceType"), ("watts", "powerConsumptionW"), ("candela", "maxLuminousIntensityCd"),
+    ("lumen", "luminousFluxLm"), ("kg", "weightKg"), ("beam", "beamAngleDeg"), ("zoom", "zoom"),
+    ("mixing", "colorMixing"), ("colorWheel", "colorWheel"), ("cct", "colorTemperatureK"), ("gobos", "goboSlots"),
+    ("prism", "prism"), ("frost", "frost"), ("iris", "iris"), ("shutters", "framingShutters"),
+    ("pan", "panRangeDeg"), ("tilt", "tiltRangeDeg"), ("ip", "ipRating"), ("noise", "noiseLevelDb"),
+    ("connectorIn", "powerConnectorIn"), ("signal", "controlSignal"), ("modes", "dmxModes"), ("pixels", "pixelCount"),
+)
+
+
+def fixture_value(key: str, value: object) -> object:
+    """A compact form of one fixture field: ranges as [min, max], DMX modes as [[name, channels], …]."""
+    if isinstance(value, dict) and "min" in value and "max" in value:
+        low, high = value.get("min"), value.get("max")
+        return [low if not isinstance(low, float) or not low.is_integer() else int(low),
+                high if not isinstance(high, float) or not high.is_integer() else int(high)]
+    if key == "modes" and isinstance(value, list):
+        return [[m.get("name", ""), m.get("channels")] for m in value if isinstance(m, dict)]
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return value
+
+
+def fixtures_data(index: Path, log: Log) -> str:
+    """assets/fixtures-data.js: the fixture library as `window.CANDELA_FIXTURES = {fields, est, rows}`; rows are
+    arrays in the order of `fields`, and est[i] lists the fields of row i that are estimates, not data-sheet values."""
+    try:
+        records = json.loads(index.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        log.error(f"cannot read {index} for the fixture catalogue: {exc}")
+        return ""
+    if not isinstance(records, list):
+        log.error(f"{index}: expected a JSON list")
+        return ""
+    rows, estimates = [], []
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        rows.append([fixture_value(key, record.get(field)) for key, field in FIXTURE_FIELDS])
+        source = record.get("_source") if isinstance(record.get("_source"), dict) else {}
+        estimates.append([key for key, field in FIXTURE_FIELDS if source.get(field) == "estimated"])
+    rows_order = sorted(range(len(rows)), key=lambda i: (str(rows[i][1]).lower(), str(rows[i][2]).lower()))
+    data = {
+        "fields": [key for key, _ in FIXTURE_FIELDS],
+        "rows": [rows[i] for i in rows_order],
+        "est": [estimates[i] for i in rows_order],
+    }
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return ("/* Candela fixture library: generated by website/build.py from _specs/fixtures_index.json. */\n"
+            f"window.CANDELA_FIXTURES = {text};\n")
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# Page placeholders
+
+
+def page_values(page: Page, config: SiteConfig, plans: dict, nav: dict | None = None,
+                by_out: Mapping[str, Page] | None = None) -> dict[str, Callable[[str | None], str]]:
     """The placeholder handlers of one page."""
     root = page.root
     accounts = config.api is not None
+    nav = nav or {"menu": [], "sections": {}, "footer": []}
+    by_out = by_out or {page.out: page}
 
     def account_link(path: str) -> str:
         if not accounts and config.site_url:
@@ -1100,11 +1500,11 @@ def page_values(page: Page, config: SiteConfig, plans: dict) -> dict[str, Callab
 
     discount = float(plans["yearlyDiscountPercent"])
     by_id = {plan["id"]: plan for plan in plans["plans"]}
-    if accounts or config.site_url:
+    if accounts:
         links = PlanLinks(account_link("signup/") + "?plan=free", account_link("signup/"),
                           ("Начать бесплатно", "Start free"))
     else:
-        links = PlanLinks(root + "download/", account_link("signup/"), ("Скачать бесплатно", "Download free"))
+        links = PlanLinks(root + "download/", "", ("Скачать бесплатно", "Download free"), contact=config.contact)
 
     def price(arg: str | None) -> str:
         plan_id, kind, lang = (arg or "").split(":")
@@ -1121,13 +1521,33 @@ def page_values(page: Page, config: SiteConfig, plans: dict) -> dict[str, Callab
         }
         return renderers[arg or ""]()
 
-    def no_arg(value: str) -> Callable[[str | None], str]:
+    def no_arg(value: str | Callable[[], str]) -> Callable[[str | None], str]:
         def handler(arg: str | None) -> str:
             if arg is not None:
                 raise ValueError(arg)
-            return value
+            return value() if callable(value) else value
 
         return handler
+
+    def contact(arg: str | None) -> str:
+        """{{contact}}: the contact address as a mailto link; {{contact:href}}: just the mailto: address."""
+        if arg == "href":
+            if not config.contact:
+                raise ValueError("no contact address")
+            return mailto(config.contact)
+        if arg is not None:
+            raise ValueError(arg)
+        if not config.contact:
+            return contact_placeholder()
+        return f'<a href="{mailto(config.contact)}">{html.escape(config.contact)}</a>'
+
+    def link(arg: str | None) -> str:
+        """{{link:features/light}}: the relative link to that page (checked: the page must exist)."""
+        out = (arg or "").strip("/")
+        out = "index.html" if not out else out + "/index.html"
+        if out not in by_out:
+            raise KeyError(out)
+        return page_link(page, out)
 
     view_paths = {"dashboard": "", "signin": "signin/", "signup": "signup/", "forgot": "forgot/", "reset": "reset/",
                   "verify": "verify/"}
@@ -1151,6 +1571,14 @@ def page_values(page: Page, config: SiteConfig, plans: dict) -> dict[str, Callab
         "price": price,
         "seats": lambda arg: str(by_id[arg or ""]["limits"]["seats"]),
         "password_rules": lambda arg: password_rules(arg or ""),
+        "menu": no_arg(lambda: render_menu(page, nav, by_out, config,
+                                           account_menu_item(account_link("")) if accounts else "")),
+        "section_bar": no_arg(lambda: render_section_bar(page, nav, by_out)),
+        "crumbs": no_arg(lambda: render_crumbs(page, by_out)),
+        "prevnext": no_arg(lambda: render_prevnext(page, nav, by_out)),
+        "footer_cols": no_arg(lambda: render_footer_cols(page, nav, by_out, config)),
+        "contact": contact,
+        "link": link,
     }
 
 
@@ -1230,7 +1658,10 @@ def render_document(page: Page, body: str, config: SiteConfig, assets: Mapping[s
         head.insert(1, f'<base href="{esc(base)}">')
     if page.noindex:
         head.append('<meta name="robots" content="noindex">')
-        head.append('<meta name="referrer" content="no-referrer">')  # the email links carry one-time tokens
+        if page.view is not None:
+            head.append('<meta name="referrer" content="no-referrer">')  # the email links carry one-time tokens
+        else:
+            head.append('<meta name="referrer" content="strict-origin-when-cross-origin">')
     else:
         head.append('<meta name="referrer" content="strict-origin-when-cross-origin">')
     dark_nav = "dark" in page.nav_class.split()
@@ -1239,9 +1670,14 @@ def render_document(page: Page, body: str, config: SiteConfig, assets: Mapping[s
         '<meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">',
         f'<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">',
         f'<link rel="stylesheet" href="{root}assets/{assets["site.css"]}">',
-        f'<script src="{root}assets/{assets["boot.js"]}"></script>',
-        f'<script type="module" src="{root}assets/{assets["site.js"]}"></script>',
     ]
+    head += [f'<link rel="stylesheet" href="{root}assets/{assets[name]}">' for name in page.styles]
+    # Classic deferred scripts, not modules: browsers refuse module scripts on pages opened from disk (file://).
+    head.append(f'<script src="{root}assets/{assets["boot.js"]}"></script>')
+    head.append(f'<script defer src="{root}assets/{assets["site.js"]}"></script>')
+    if not config.static:
+        head.append(f'<script defer src="{root}assets/{assets["account.js"]}"></script>')
+    head += [f'<script defer src="{root}assets/{assets[name]}"></script>' for name in page.scripts]
     accounts = "on" if config.api else "off"
     return (
         "<!doctype html>\n"
@@ -1251,25 +1687,53 @@ def render_document(page: Page, body: str, config: SiteConfig, assets: Mapping[s
     )
 
 
-def write_assets(out: Path) -> dict[str, str]:
-    """Copies the stylesheet and scripts into dist/assets; returns name → name?v=<content hash> for the pages."""
+#: Scripts of website/src/assets that only a build with accounts ships.
+ACCOUNT_ASSETS = {"account.js"}
+#: Generated assets: name → (function writing its text). Written only when a page lists them.
+GENERATED_ASSETS = {"fixtures-data.js"}
+
+
+def write_assets(out: Path, config: SiteConfig, wanted: set[str], log: Log) -> dict[str, str]:
+    """Copies the stylesheets and scripts into dist/assets (the account script only with accounts), writes the
+    generated data files the pages ask for; returns name → name?v=<content hash> for the pages."""
     target = out / "assets"
     target.mkdir(parents=True, exist_ok=True)
     versioned: dict[str, str] = {}
-    for name in ASSETS:
-        source = ASSETS_DIR / name
+    sources = sorted(p for p in ASSETS_DIR.iterdir() if p.is_file() and ASSET_NAME.match(p.name))
+    for source in sources:
+        if config.static and source.name in ACCOUNT_ASSETS:
+            continue
         try:
             data = source.read_bytes()
         except OSError as exc:
             raise BuildError(f"cannot read {source}: {exc}") from exc
+        (target / source.name).write_bytes(data)
+        versioned[source.name] = f"{source.name}?v={hashlib.sha256(data).hexdigest()[:10]}"
+    for name in sorted(wanted & GENERATED_ASSETS):
+        text = fixtures_data(SPECS_INDEX, log)
+        data = text.encode("utf-8")
         (target / name).write_bytes(data)
         versioned[name] = f"{name}?v={hashlib.sha256(data).hexdigest()[:10]}"
+    for name in sorted(wanted - set(versioned)):
+        log.error(f"a page loads assets/{name}, which is not in website/src/assets")
+    for name in ("site.css", "site.js", "boot.js") + (() if config.static else ("account.js",)):
+        if name not in versioned:
+            raise BuildError(f"website/src/assets/{name} is missing")
     return versioned
 
 
 def mark_current_nav(body: str, nav: str) -> str:
-    """Adds aria-current="page" to the navigation links of the page's own entry."""
+    """Adds aria-current="page" to the navigation links of the page's own entry (the account item)."""
     return body.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"')
+
+
+def write_zip(out: Path, target: Path) -> None:
+    """Packs the built site into one zip for uploading to a host (without build-info.json, which is for check.py)."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for path in sorted(out.rglob("*")):
+            if path.is_file() and path.name != "build-info.json":
+                archive.write(path, path.relative_to(out).as_posix())
 
 
 def build(args: argparse.Namespace, log: Log) -> Path:
@@ -1304,17 +1768,23 @@ def build(args: argparse.Namespace, log: Log) -> Path:
 
     repo_url = normalise_url(args.repo_url, "--repo-url", require_https=True).rstrip("/")
     base_url = site_root_url(args.base_url, "--base-url") if args.base_url else None
-    site_url = site_root_url(args.site_url, "--site-url") if args.site_url else None
     if args.download_url:
         download_url = normalise_url(args.download_url, "--download-url", require_https=True)
     else:
         download_url = release.download_url or default_download_url(repo_url, release)
-    api = None if args.no_accounts else normalise_api(args.api) if args.api else None
-    config = SiteConfig(repo_url, base_url, site_url, api, download_url, args.lang)
+    api = normalise_api(args.api) if args.api else None
+    mode = "static" if api is None else "api"
+    site_url = site_root_url(args.site_url, "--site-url") if args.site_url and mode == "api" else None
+    if args.site_url and mode == "static":
+        log.warn("--site-url is ignored: the static build has no accounts and no sign-in links")
+    legal = load_legal(LEGAL_JSON, log)
+    contact = legal.get("email") if isinstance(legal.get("email"), str) else ""
+    config = SiteConfig(repo_url, base_url, site_url, api, download_url, args.lang, str(contact).strip())
 
     plans = load_plans(PLANS_JSON)
-    legal = load_legal(LEGAL_JSON, log)
-    pages = load_pages(PAGES_DIR)
+    pages = load_pages(PAGES_DIR, mode)
+    by_out = {page.out: page for page in pages}
+    nav = load_nav(NAV_JSON, pages, mode)
     header, footer = read_partial("header.html"), read_partial("footer.html")
 
     values = release_values(release)
@@ -1329,15 +1799,17 @@ def build(args: argparse.Namespace, log: Log) -> Path:
         for key in set(re.findall(r'data-fill="(cat-[A-Z-]+)"', all_text)) - set(values):
             values[key] = "0"
 
-    flags = {"accounts": api is not None, "site_url": site_url is not None}
+    flags = {"accounts": api is not None, "static": api is None, "site_url": site_url is not None}
     bodies: dict[str, str] = {}
     for page in pages:
         where = f"{page.source.name} ({page.out})"
-        body = expand(header + page.body + footer, flags, page_values(page, config, plans), where, log)
+        body = expand(header + page.body + footer, flags, page_values(page, config, plans, nav, by_out), where, log)
         body = mark_current_nav(body, page.nav)
         body = fill_legal(body, legal)
         body = fill_text(body, values, keep, log)
         body = fill_hrefs(body, {"download": download_url}, log)
+        if config.static:
+            body = explicit_index_links(body)
         bodies[page.out] = body
     if log.errors:
         raise BuildError(f"{len(log.errors)} problem(s) in the page sources")
@@ -1348,7 +1820,10 @@ def build(args: argparse.Namespace, log: Log) -> Path:
     social = build_social_image(out / "img", social_entry, log) if base_url else None
     if log.errors:
         raise BuildError(f"{len(log.errors)} problem(s); the site in {out} is incomplete")
-    assets = write_assets(out)
+    wanted = {name for page in pages for name in page.scripts + page.styles}
+    assets = write_assets(out, config, wanted, log)
+    if log.errors:
+        raise BuildError(f"{len(log.errors)} problem(s); the site in {out} is incomplete")
     for page in pages:
         body = update_picture_refs(bodies[page.out], pictures)
         body = set_image_sizes(body, pictures, log)
@@ -1369,10 +1844,14 @@ def build(args: argparse.Namespace, log: Log) -> Path:
             encoding="utf-8",
         )
         base_path = urllib.parse.urlparse(base_url).path or "/"
-        robots = f"User-agent: *\nAllow: /\nDisallow: {base_path}account/\n\nSitemap: {base_url}sitemap.xml\n"
+        robots = "User-agent: *\nAllow: /\n"
+        if api is not None:
+            robots += f"Disallow: {base_path}account/\n"
+        robots += f"\nSitemap: {base_url}sitemap.xml\n"
         (out / "robots.txt").write_text(robots, encoding="utf-8")
     info = {
         "complete": True,
+        "mode": mode,
         "version": release.version,
         "installer": release.installer,
         "size_bytes": release.size_bytes,
@@ -1386,6 +1865,7 @@ def build(args: argparse.Namespace, log: Log) -> Path:
         "api": api,
         "lang": args.lang,
         "pages": [page.out for page in pages],
+        "drafts": [page.out for page in pages if page.draft],
         "pictures": {
             name: {"file": p.file, "width": p.width, "height": p.height} for name, p in sorted(pictures.items())
         },
@@ -1393,11 +1873,16 @@ def build(args: argparse.Namespace, log: Log) -> Path:
     (out / "build-info.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     total = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
-    accounts_note = f"accounts at {api}" if api else "no accounts" + (f" (sign-in on {site_url})" if site_url else "")
+    accounts_note = f"accounts at {api}" if api else "static, no accounts"
+    drafts = sum(1 for page in pages if page.draft)
     log.info(
-        f"Built {out} — Candela {release.version}, {len(pages)} pages, {len(pictures)} pictures ({picture_format()}), "
-        f"{total / (1024 * 1024):.2f} MB, {accounts_note}, download → {download_url}"
+        f"Built {out} — Candela {release.version}, {len(pages)} pages ({drafts} drafts), {len(pictures)} pictures "
+        f"({picture_format()}), {total / (1024 * 1024):.2f} MB, {accounts_note}, download → {download_url}"
     )
+    if args.zip:
+        target = Path(args.zip).resolve()
+        write_zip(out, target)
+        log.info(f"Wrote {target} ({target.stat().st_size / (1024 * 1024):.2f} MB) — upload its contents to the host")
     return out
 
 
@@ -1416,8 +1901,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         description="Builds the Candela website (website/src → website/dist).",
         epilog=(
             "Examples:\n"
-            "  python3 website/build.py                                  # static copy, no accounts\n"
-            f"  python3 website/build.py --base-url {DEFAULT_SITE_URL} --site-url https://candela.example/\n"
+            "  python3 website/build.py                          # static site: plain HTML/CSS/JS for any host\n"
+            "  python3 website/build.py --zip                    # … and artifacts/candela-website.zip to upload\n"
+            f"  python3 website/build.py --base-url {DEFAULT_SITE_URL}\n"
             "  python3 website/build.py --api --base-url https://candela.example/   # served by the accounts server\n"
             "  python3 website/build.py --installer artifacts/windows/Candela-Setup-0.1.0-preview.3-win-x64.exe "
             "--write-release\n"
@@ -1428,15 +1914,18 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     )
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="output folder (default: website/dist; emptied first)")
     parser.add_argument("--base-url", help=f"public address of this build, e.g. {DEFAULT_SITE_URL}: adds canonical "
-                        "and og:url/og:image tags, sitemap.xml and robots.txt")
+                        "and og:url/og:image tags, sitemap.xml and robots.txt (optional; the site works without it)")
     accounts = parser.add_mutually_exclusive_group()
+    accounts.add_argument("--static", action="store_true",
+                          help="the static site (the default): no server, no accounts, relative links to explicit "
+                          "index.html files, so it works in any folder of any host and opened from disk")
     accounts.add_argument("--api", nargs="?", const=DEFAULT_API, metavar="PATH",
                           help=f"build with accounts: the pages call the accounts API at this same-origin path "
                           f"(default {DEFAULT_API}); the accounts server serves the built site")
-    accounts.add_argument("--no-accounts", action="store_true",
-                          help="build without accounts (the default): account pages show a notice instead of forms")
-    parser.add_argument("--site-url", help="the main site, where accounts live; a build without accounts sends "
-                        "sign-in and sign-up links there")
+    accounts.add_argument("--no-accounts", action="store_true", help="the same as --static (kept for old scripts)")
+    parser.add_argument("--site-url", help="with --api: the main site's address (ignored by the static build)")
+    parser.add_argument("--zip", nargs="?", const=str(DEFAULT_ZIP), metavar="FILE",
+                        help="also pack the built site into a zip for uploading (default: artifacts/candela-website.zip)")
     parser.add_argument("--installer", help="take version, size and SHA-256 from this installer file instead of "
                         "website/release.json")
     parser.add_argument("--write-release", action="store_true",

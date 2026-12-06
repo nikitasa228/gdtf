@@ -2,131 +2,51 @@
 {
   "out": "privacy/index.html",
   "nav": "privacy",
-  "sticky_nav": true,
+  "modes": ["static"],
+  "draft": true,
+  "label": {"ru": "Конфиденциальность", "en": "Privacy"},
   "title": {"ru": "Конфиденциальность — Candela", "en": "Privacy — Candela"},
-  "description": {
-    "ru": "Политика конфиденциальности сайта Candela: какие данные хранит аккаунт, какие cookie используются, ваши права по GDPR.",
-    "en": "Privacy policy of the Candela website: what an account stores, which cookies are used, your rights under the GDPR."
-  }
+  "description": {"ru": "Политика конфиденциальности сайта Candela: без аккаунтов и cookie; язык хранится только в вашем браузере.", "en": "Privacy policy of the Candela website: no accounts and no cookies; the language is stored in your browser only."}
 }
 -->
 <main id="main">
-<section class="page-head">
-  <div class="wrap-narrow">
+<section class="page-head" aria-labelledby="page-title">
+  <div class="wrap">
+    {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Правовая информация</span><span lang="en">Legal</span></p>
-    <h1 class="display"><span lang="ru">Конфиденциальность.</span><span lang="en">Privacy.</span></h1>
-    <p class="lede"><span lang="ru">Мы храним только то, что нужно для аккаунта, и ничего не передаём рекламным или аналитическим сервисам.</span><span lang="en">We store only what an account needs, and we share nothing with advertising or analytics services.</span></p>
-    <div class="notice gap-top-l">{{icon:info}}<p><span lang="ru"><strong>Шаблон.</strong> Выделенные поля заполняет владелец сайта до запуска аккаунтов. Текст не является юридической консультацией — проверьте его с юристом.</span><span lang="en"><strong>Template.</strong> The site owner fills in the highlighted fields before accounts go live. This text is not legal advice; have it reviewed by a lawyer.</span></p></div>
+    <h1 class="display" id="page-title"><span lang="ru">Конфиденциальность.</span><span lang="en">Privacy.</span></h1>
+    <p class="lede"><span lang="ru">Сайт не собирает данные: нет аккаунтов, форм, cookie и аналитики.</span><span lang="en">The site collects no data: no accounts, forms, cookies or analytics.</span></p>
   </div>
 </section>
-<article class="prose wrap-narrow">
-<div lang="ru">
-  <p class="updated small">Действует с <mark class="placeholder" data-legal="privacy_date.ru">[дата]</mark>.</p>
 
-  <h2>Кто отвечает за данные</h2>
-  <p>Оператор (контролёр по GDPR): <mark class="placeholder" data-legal="operator">[имя или название организации]</mark>, <mark class="placeholder" data-legal="address">[адрес]</mark>. Связь по вопросам данных: <mark class="placeholder" data-legal="email">[адрес электронной почты]</mark>. Подробнее — в <a href="{{root}}imprint/">выходных данных</a>.</p>
+<section class="section tight" id="summary" aria-labelledby="summary-title">
+  <div class="wrap">
+    <h2 class="headline" id="summary-title"><span lang="ru">Коротко</span><span lang="en">In short</span></h2>
+  </div>
+</section>
 
-  <h2>Что сайт делает без аккаунта</h2>
-  <p>Сайт не использует аналитику, рекламу, сторонние шрифты и встраиваемые виджеты: все файлы страницы загружаются с этого же сервера. Сервер, как любой веб-сервер, видит IP-адрес и сведения о браузере в каждом запросе; журналы сервера хранятся <mark class="placeholder" data-legal="log_retention.ru">[срок, например 14 дней]</mark> для защиты от атак и поиска ошибок (ст. 6(1)(f) GDPR).</p>
-  <p>Установщик программы скачивается со страницы релиза на GitHub. Скачивание обрабатывает GitHub Inc. по своей политике конфиденциальности. Если вы открыли копию сайта на GitHub Pages, её тоже обслуживает GitHub.</p>
+<section class="section tight" id="storage" aria-labelledby="storage-title">
+  <div class="wrap">
+    <h2 class="headline" id="storage-title"><span lang="ru">Что хранится в браузере</span><span lang="en">What your browser stores</span></h2>
+  </div>
+</section>
 
-  <h2>Что хранит аккаунт</h2>
-  <table>
-    <thead><tr><th>Данные</th><th>Зачем</th><th>Сколько хранятся</th></tr></thead>
-    <tbody>
-      <tr><td>Электронная почта, имя, язык (ru или en)</td><td>Вход, письма на вашем языке, обращение в аккаунте</td><td>Пока существует аккаунт</td></tr>
-      <tr><td>Пароль — только в виде стойкого хеша</td><td>Вход</td><td>Пока существует аккаунт</td></tr>
-      <tr><td>Подтверждена ли почта, дата создания аккаунта</td><td>Защита от регистраций на чужой адрес</td><td>Пока существует аккаунт</td></tr>
-      <tr><td>Тариф и период оплаты; записи в очереди (тариф, период, дата)</td><td>Показать тариф и сообщить, когда откроется оплата</td><td>Пока существует аккаунт</td></tr>
-      <tr><td>Сеансы входа на сервере (с датами создания и истечения)</td><td>Чтобы вы оставались в аккаунте; выход и смена пароля их завершают</td><td>До выхода или 30 дней без активности</td></tr>
-      <tr><td>Ссылки подтверждения почты и сброса пароля — только в виде хеша</td><td>Подтверждение адреса, восстановление пароля</td><td>48 часов и 1 час, одноразовые</td></tr>
-      <tr><td>IP-адрес и число попыток входа</td><td>Защита от подбора пароля (ограничение частоты)</td><td><mark class="placeholder" data-legal="lockout_window.ru">[срок окна блокировки]</mark></td></tr>
-    </tbody>
-  </table>
-  <p>Основание: ст. 6(1)(b) GDPR — аккаунт и очередь вы заводите сами; ст. 6(1)(f) — безопасность сервиса. Данных об оплате нет: оплата ещё не открыта.</p>
+<section class="section tight" id="hosting" aria-labelledby="hosting-title">
+  <div class="wrap">
+    <h2 class="headline" id="hosting-title"><span lang="ru">Хостинг и журналы сервера</span><span lang="en">Hosting and server logs</span></h2>
+  </div>
+</section>
 
-  <h2>Письма</h2>
-  <p>Сайт отправляет только служебные письма: подтверждение почты, сброс пароля, предупреждение «у вас уже есть аккаунт», а когда откроется оплата — письмо тем, кто стоит в очереди. Письма отправляет <mark class="placeholder" data-legal="mail_sender.ru">[почтовый сервис или собственный сервер]</mark>.</p>
+<section class="section tight" id="links" aria-labelledby="links-title">
+  <div class="wrap">
+    <h2 class="headline" id="links-title"><span lang="ru">Внешние ссылки</span><span lang="en">External links</span></h2>
+  </div>
+</section>
 
-  <h2>Cookie и память браузера</h2>
-  <table>
-    <thead><tr><th>Имя</th><th>Что это</th><th>Срок</th></tr></thead>
-    <tbody>
-      <tr><td><code>candela_session</code></td><td>Cookie сеанса после входа; HttpOnly, Secure, SameSite=Lax. Без неё вход невозможен.</td><td>30 дней с последнего визита; без «Запомнить меня» — до закрытия браузера</td></tr>
-      <tr><td><code>candela_csrf</code></td><td>Cookie защиты форм от подделки запросов (CSRF); SameSite=Strict.</td><td>Сеанс браузера</td></tr>
-      <tr><td><code>candela-lang</code> в localStorage</td><td>Выбранный язык сайта (ru или en). Остаётся только в вашем браузере.</td><td>Пока вы его не удалите</td></tr>
-    </tbody>
-  </table>
-  <p>Все три строго необходимы для работы сайта, поэтому баннер согласия не нужен (ст. 5(3) директивы ePrivacy).</p>
+<section class="section tight" id="rights" aria-labelledby="rights-title">
+  <div class="wrap">
+    <h2 class="headline" id="rights-title"><span lang="ru">Ваши права</span><span lang="en">Your rights</span></h2>
+  </div>
+</section>
 
-  <h2>Кто ещё видит данные</h2>
-  <p>Хостинг сервера: <mark class="placeholder" data-legal="hosting">[провайдер, страна]</mark>. Почта: <mark class="placeholder" data-legal="mail_provider">[провайдер, страна]</mark>. С обоими заключены договоры обработки данных (ст. 28 GDPR). Больше никому данные не передаются и не продаются.</p>
-
-  <h2>Ваши права</h2>
-  <ul>
-    <li><strong>Доступ и перенос</strong> — «Выгрузить мои данные» на странице аккаунта: один файл JSON со всем, что хранится.</li>
-    <li><strong>Исправление</strong> — имя и язык меняются в профиле.</li>
-    <li><strong>Удаление</strong> — «Удалить аккаунт»: аккаунт, сеансы и очередь стираются сразу.</li>
-    <li><strong>Возражение и ограничение обработки</strong> — напишите на <mark class="placeholder" data-legal="email">[адрес электронной почты]</mark>.</li>
-    <li><strong>Жалоба</strong> — в надзорный орган по защите данных, например <mark class="placeholder" data-legal="authority.ru">[надзорный орган страны оператора]</mark>.</li>
-  </ul>
-
-  <h2>Изменения</h2>
-  <p>Когда откроется оплата, эта политика дополнится данными об оплате. Об изменениях мы предупредим письмом заранее.</p>
-</div>
-<div lang="en">
-  <p class="updated small">Effective from <mark class="placeholder" data-legal="privacy_date.en">[date]</mark>.</p>
-
-  <h2>Who is responsible</h2>
-  <p>Operator (controller under the GDPR): <mark class="placeholder" data-legal="operator">[name or company]</mark>, <mark class="placeholder" data-legal="address">[address]</mark>. Contact for data questions: <mark class="placeholder" data-legal="email">[email address]</mark>. See also the <a href="{{root}}imprint/">imprint</a>.</p>
-
-  <h2>Without an account</h2>
-  <p>The site uses no analytics, advertising, third-party fonts or embedded widgets: every file of the page comes from this same server. Like any web server, it sees the IP address and browser details of each request; server logs are kept for <mark class="placeholder" data-legal="log_retention.en">[period, e.g. 14 days]</mark> to fend off attacks and find faults (Art. 6(1)(f) GDPR).</p>
-  <p>The installer is downloaded from the release page on GitHub. GitHub Inc. handles the download under its own privacy policy. If you opened the copy of this site on GitHub Pages, GitHub serves that too.</p>
-
-  <h2>What an account stores</h2>
-  <table>
-    <thead><tr><th>Data</th><th>Why</th><th>How long</th></tr></thead>
-    <tbody>
-      <tr><td>Email address, name, language (ru or en)</td><td>Signing in, emails in your language, addressing you in the account</td><td>As long as the account exists</td></tr>
-      <tr><td>Password, as a strong hash only</td><td>Signing in</td><td>As long as the account exists</td></tr>
-      <tr><td>Whether the email is confirmed; when the account was created</td><td>Protection against sign-ups with someone else's address</td><td>As long as the account exists</td></tr>
-      <tr><td>Plan and billing period; waiting-list entries (plan, period, date)</td><td>Showing your plan and telling you when payments open</td><td>As long as the account exists</td></tr>
-      <tr><td>Sign-in sessions on the server (with creation and expiry times)</td><td>Keeping you signed in; signing out and changing the password end them</td><td>Until you sign out, or 30 days without activity</td></tr>
-      <tr><td>Email confirmation and password reset links, as a hash only</td><td>Confirming your address, recovering your password</td><td>48 hours and 1 hour, single use</td></tr>
-      <tr><td>IP address and the number of sign-in attempts</td><td>Protection against password guessing (rate limiting)</td><td><mark class="placeholder" data-legal="lockout_window.en">[lockout window]</mark></td></tr>
-    </tbody>
-  </table>
-  <p>Legal basis: Art. 6(1)(b) GDPR, since you create the account and join the waiting list yourself; Art. 6(1)(f) for the security of the service. There is no payment data: payments are not open yet.</p>
-
-  <h2>Emails</h2>
-  <p>The site sends service emails only: email confirmation, password reset, a “you already have an account” notice and, once payments open, a message to the people on the waiting list. Emails are sent by <mark class="placeholder" data-legal="mail_sender.en">[email provider or own server]</mark>.</p>
-
-  <h2>Cookies and browser storage</h2>
-  <table>
-    <thead><tr><th>Name</th><th>What it is</th><th>Lifetime</th></tr></thead>
-    <tbody>
-      <tr><td><code>candela_session</code></td><td>The session cookie after signing in; HttpOnly, Secure, SameSite=Lax. Signing in does not work without it.</td><td>30 days from your last visit; without “Remember me”, until the browser closes</td></tr>
-      <tr><td><code>candela_csrf</code></td><td>Protects forms against cross-site request forgery (CSRF); SameSite=Strict.</td><td>Browser session</td></tr>
-      <tr><td><code>candela-lang</code> in localStorage</td><td>The site language you chose (ru or en). It stays in your browser only.</td><td>Until you remove it</td></tr>
-    </tbody>
-  </table>
-  <p>All three are strictly necessary for the site to work, so no consent banner is needed (Art. 5(3) of the ePrivacy Directive).</p>
-
-  <h2>Who else sees the data</h2>
-  <p>Server hosting: <mark class="placeholder" data-legal="hosting">[provider, country]</mark>. Email: <mark class="placeholder" data-legal="mail_provider">[provider, country]</mark>. Both have data processing agreements (Art. 28 GDPR). The data is not passed on or sold to anyone else.</p>
-
-  <h2>Your rights</h2>
-  <ul>
-    <li><strong>Access and portability</strong>: “Export my data” on the account page gives one JSON file with everything stored.</li>
-    <li><strong>Rectification</strong>: change your name and language in the profile.</li>
-    <li><strong>Erasure</strong>: “Delete account” erases the account, its sessions and waiting-list entries at once.</li>
-    <li><strong>Objection and restriction</strong>: write to <mark class="placeholder" data-legal="email">[email address]</mark>.</li>
-    <li><strong>Complaint</strong>: to a data protection authority, for example <mark class="placeholder" data-legal="authority.en">[authority of the operator's country]</mark>.</li>
-  </ul>
-
-  <h2>Changes</h2>
-  <p>When payments open, this policy will add the payment data. We will email you about changes in advance.</p>
-</div>
-</article>
 </main>
