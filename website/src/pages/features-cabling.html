@@ -3,45 +3,221 @@
   "out": "features/cabling/index.html",
   "nav": "features",
   "section": "features",
-  "draft": true,
+  "nav_class": " dark",
+  "styles": ["feature-pages.css"],
   "label": {"ru": "Кабели", "en": "Cabling"},
   "blurb": {"ru": "DMX и питание: длины, нагрузки, предупреждения.", "en": "DMX and power: lengths, loads, warnings."},
-  "title": {"ru": "Кабели и питание — Candela", "en": "Cabling and power — Candela"},
-  "description": {"ru": "DMX- и силовые кабели: прокладка по стенам, фермам и полу, длина и вес, нагрузка на линии и фазы, предупреждения.", "en": "DMX and power cables: routing along walls, trusses and floors, length and weight, line and phase loads, warnings."}
+  "title": {"ru": "Кабели, питание и подвес — Candela", "en": "Cabling, power and rigging — Candela"},
+  "description": {"ru": "DMX-, Ethernet-, силовые и многожильные кабели: прокладка по стенам, фермам и полу, длина и вес, пульт управляет только подключёнными приборами, проверка автоматов, фаз, длины линий и нагрузки на фермы.", "en": "DMX, Ethernet, power and multicore cables: routing along walls, trusses and floors, length and weight, a console drives only the fixtures cabled to it, checks of breakers, phases, line lengths and truss loads."}
 }
 -->
 <main id="main">
-<section class="page-head" aria-labelledby="page-title">
+<section class="hero tone-dark" aria-labelledby="page-title">
   <div class="wrap">
     {{crumbs}}
-    <p class="eyebrow accent"><span lang="ru">Кабели</span><span lang="en">Cabling</span></p>
+    <p class="eyebrow"><span lang="ru">Кабели и питание</span><span lang="en">Cabling and power</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Каждый кабель. Каждая фаза.</span><span lang="en">Every cable. Every phase.</span></h1>
-    <p class="lede"><span lang="ru">Инструмент «Кабель» прокладывает DMX и питание и считает длину, вес и нагрузку.</span><span lang="en">The Cable tool routes DMX and power and counts length, weight and load.</span></p>
+    <p class="lede"><span lang="ru">Проложите DMX и питание по сцене так, как их проложат монтировщики. <strong>Candela посчитает метры и килограммы, проверит автоматы и фазы</strong>, а пульт будет управлять только теми приборами, до которых дошёл кабель.</span><span lang="en">Run DMX and power across the stage the way the crew will. <strong>Candela adds up the metres and kilograms, checks the breakers and phases</strong>, and the console drives only the fixtures a cable actually reaches.</span></p>
+    <ul class="jump" aria-label="На этой странице" data-en-aria-label="On this page">
+      <li><a href="#tool"><span lang="ru">Инструмент</span><span lang="en">The tool</span></a></li>
+      <li><a href="#connectors"><span lang="ru">Разъёмы</span><span lang="en">Connectors</span></a></li>
+      <li><a href="#catalogue"><span lang="ru">Каталог</span><span lang="en">Catalogue</span></a></li>
+      <li><a href="#power"><span lang="ru">Нагрузка</span><span lang="en">Loads</span></a></li>
+      <li><a href="#issues"><span lang="ru">Проверки</span><span lang="en">Checks</span></a></li>
+    </ul>
   </div>
+  <figure class="hero-figure">
+    <img src="{{root}}img/editor-cable-tool-ru.webp" alt="Инструмент «Кабель»: фиолетовый DMX-кабель XLR 5-pin проложен по полу сцены к ферме, у курсора разъём и подпись «17,0 м · 0,93 кг»" data-en-alt="The Cable tool: a purple 5-pin XLR DMX cable routed over the stage floor up to the truss, the connector at the cursor and the label 17.0 m · 0.93 kg" fetchpriority="high">
+    <figcaption><span lang="ru">DMX-кабель от пульта по полу к ферме: длина и вес считаются, пока вы ведёте мышь.</span><span lang="en">A DMX cable from the console over the floor to the truss: length and weight add up while you move the mouse.</span></figcaption>
+  </figure>
 </section>
 
-<section class="section tight" id="tool" aria-labelledby="tool-title">
+<section class="section tone-dark tight hero-facts" aria-label="Коротко" data-en-aria-label="In short">
   <div class="wrap">
-    <h2 class="headline" id="tool-title"><span lang="ru">Инструмент «Кабель»</span><span lang="en">The Cable tool</span></h2>
+    <div class="facts rule reveal">
+      <div><span class="fact-value gradient-amber">17</span><span class="fact-label"><span lang="ru">типов кабелей — от DMX XLR&nbsp;3-pin до Powerlock 400&nbsp;А.</span><span lang="en">cable types, from 3-pin DMX XLR to Powerlock 400&nbsp;A.</span></span></div>
+      <div><span class="fact-value">38</span><span class="fact-label"><span lang="ru">рисунков разъёмов: powerCON, XLR, etherCON, CEE, Socapex, Harting…</span><span lang="en">connector drawings: powerCON, XLR, etherCON, CEE, Socapex, Harting…</span></span></div>
+      <div><span class="fact-value">32</span><span class="fact-label"><span lang="ru">устройства на линии DMX — дальше предупреждение.</span><span lang="en">devices on a DMX line; beyond that, a warning.</span></span></div>
+      <div><span class="fact-value">20&nbsp;%</span><span class="fact-label"><span lang="ru">перекоса фаз, после которого Candela об этом скажет.</span><span lang="en">phase imbalance before Candela mentions it.</span></span></div>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="power" aria-labelledby="power-title">
+<section class="section tone-light" id="tool" aria-labelledby="tool-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Инструмент «Кабель»</span><span lang="en">The Cable tool</span></p>
+    <h2 class="headline" id="tool-title"><span lang="ru">Щёлк — прибор. Щёлк — следующий.</span><span lang="en">Click a fixture. Click the next.</span></h2>
+    <p class="lede"><span lang="ru">Нажмите C, выберите тип кабеля и щёлкайте. <strong>Щелчок по устройству подключает кабель, по стене, ферме или полу — ставит точку маршрута</strong>, которая едет вместе с объектом. После прибора следующий кабель сам начинается с его выхода DMX&nbsp;thru — линия прокладывается щелчками подряд.</span><span lang="en">Press C, choose a cable type and click. <strong>A click on a device plugs the cable in; on a wall, truss or floor it adds a route point</strong> that travels with the object. After a fixture the next cable starts from its DMX thru by itself, so a whole line is laid click after click.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="power-title"><span lang="ru">Нагрузка и фазы</span><span lang="en">Loads and phases</span></h2>
+    <ul class="feature-list reveal">
+      <li><h3><span lang="ru">Ветки и соединения</span><span lang="en">Branches and joins</span></h3><p><span lang="ru">Щелчок по середине кабеля начинает ветку, по свободному концу — продолжает кабель, по другому кабелю того же типа — соединяет их.</span><span lang="en">A click on the middle of a cable starts a branch, on its free end continues it, on another cable of the same type joins them.</span></p></li>
+      <li><h3><span lang="ru">Подсказка под курсором</span><span lang="en">A hint under the cursor</span></h3><p><span lang="ru">Порты прибора окрашены: зелёный подходит, жёлтый — через переходник, серый занят, красный не подходит.</span><span lang="en">The fixture's ports are coloured: green fits, amber needs an adapter, grey is in use, red does not fit.</span></p></li>
+      <li><h3><span lang="ru">Длина с запасом</span><span lang="en">Length with slack</span></h3><p><span lang="ru">Длина — маршрут, умноженный на провис от 1,00 до 1,50. Вес — по погонной массе кабеля.</span><span lang="en">Length is the route times a slack of 1.00 to 1.50. Weight comes from the cable's mass per metre.</span></p></li>
+    </ul>
+  </div>
+  <div class="wrap-wide duo reveal">
+    <figure>
+      <div class="shot"><img src="{{root}}img/editor-port-picker.webp" alt="Окно выбора порта на дистрибьюторе: свободные выходы TRUE1 наверху с рисунками разъёмов, ниже вход питания, внизу занятый выход" data-en-alt="The port picker on a distro: the free TRUE1 outlets first with their connector drawings, then the mains input, the outlet in use last" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">Если подходит несколько портов, открывается список: свободные — первыми, у занятых сказано почему.</span><span lang="en">When several ports fit, a list opens: free ones first, and the reason beside those that cannot be used.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><img src="{{root}}img/editor-devices.webp" alt="Вкладка «Устройства» библиотеки: пульты, узлы и сплиттеры, вводы питания, дистрибьюторы и диммеры с рисунками разъёмов" data-en-alt="The Library's Devices tab: consoles, nodes and splitters, mains supplies, distros and dimmers with their connector drawings" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">Пульты, узлы, сплиттеры, вводы, дистрибьюторы и диммеры перетаскиваются на сцену, как приборы.</span><span lang="en">Consoles, nodes, splitters, mains supplies, distros and dimmers drag onto the stage like fixtures.</span></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="section tight" id="connectors" aria-labelledby="connectors-title">
+<section class="section tone-dark" id="lines" aria-labelledby="lines-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Пульт по кабелю</span><span lang="en">The console follows the cable</span></p>
+    <h2 class="headline" id="lines-title"><span lang="ru">Нет кабеля — нет сигнала.</span><span lang="en">No cable, no signal.</span></h2>
+    <p class="lede"><span lang="ru">Пульт на сцене управляет прибором, <strong>только если до него доходит линия DMX</strong> — через проходные порты, сплиттеры и узлы. Выдернули кабель — прибор снова под ручным управлением.</span><span lang="en">A console in the scene drives a fixture <strong>only when a DMX line reaches it</strong>, through thru ports, splitters and nodes. Unplug the cable and the fixture is back under manual control.</span></p>
+  </div>
+  <div class="wrap-wide reveal">
+    <figure class="shot fig narrow-1000 spaced">
+      <img src="{{root}}img/editor-cable-links.webp" alt="Окно «Связи кабеля»: пульт Console 1, выход DMX A, дальше приборы по порядку сигнала с номером, адресом и портом, между ними кабели «DMX A · cable 2»" data-en-alt="The Cable Links window: Console 1, output DMX A, then each fixture in signal order with its number, address and port, the cables between them labelled DMX A · cable 2" loading="lazy">
+    </figure>
+    <p class="caption center"><span lang="ru">Вся линия одной лентой: откуда сигнал, кто за кем, какой кабель где.</span><span lang="en">The whole line as one strip: where the signal starts, who follows whom, which cable is where.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="connectors-title"><span lang="ru">Разъёмы и порты</span><span lang="en">Connectors and ports</span></h2>
+    <ul class="feature-list reveal">
+      <li><h3><span lang="ru">Данные и питание в патче</span><span lang="en">Data and power in the patch</span></h3><p><span lang="ru">У прибора две строки: «Console 1 DMX A · cable 2 · U1» и «Distro 1 TRUE1 1 · L1 · 230 V». Щелчок открывает линию.</span><span lang="en">A fixture has two rows: “Console 1 DMX A · cable 2 · U1” and “Distro 1 TRUE1 1 · L1 · 230 V”. A click opens the line.</span></p></li>
+      <li><h3><span lang="ru">Длины следуют за сценой</span><span lang="en">Lengths follow the scene</span></h3><p><span lang="ru">Сдвинули ферму — длины, веса и нагрузки пересчитаны. Для подвеса Фокина с кабелем к каждому из 91 прибора это около миллисекунды.</span><span lang="en">Move a truss and the lengths, weights and loads are recomputed. For the Фокина rig with a cable to each of its 91 fixtures that takes about a millisecond.</span></p></li>
+      <li><h3><span lang="ru">Оверлей кабелей</span><span lang="en">The cable overlay</span></h3><p><span lang="ru">Alt+C: кабели цветом своего типа, всё остальное серое. В легенде — сколько кабелей каждого типа, их длина и вес.</span><span lang="en">Alt+C: cables in their type's colour, everything else grey. The legend counts the cables of each type with their length and weight.</span></p></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="issues" aria-labelledby="issues-title">
+<section class="section tone-white" id="connectors" aria-labelledby="connectors-title">
+  <div class="wrap-wide split">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Разъёмы и порты</span><span lang="en">Connectors and ports</span></p>
+      <h2 class="headline" id="connectors-title"><span lang="ru">Порты — из&nbsp;файла прибора.</span><span lang="en">Ports from the fixture's file.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">Входы и выходы DMX, Ethernet и питания берутся из GDTF и паспортов приборов. <strong>В «Свойствах» каждый порт нарисован своим разъёмом</strong>, с сигналом, направлением, током и подключённым кабелем — щелчок по кабелю открывает его линию.</span><span lang="en">DMX, Ethernet and power inputs and outputs come from the GDTF and the fixtures' data sheets. <strong>In Properties each port is drawn as its connector</strong>, with signal, direction, current and the cable plugged in; a click on the cable opens its line.</span></p>
+      <ul class="feature-list gap-top">
+        <li><h3><span lang="ru">Не тот разъём</span><span lang="en">The wrong connector</span></h3><p><span lang="ru">Силовой кабель в порт DMX — ошибка. XLR 3-pin в XLR 5-pin — предупреждение: нужен переходник.</span><span lang="en">A power cable in a DMX port is an error. A 3-pin XLR into a 5-pin one is a warning: an adapter is needed.</span></p></li>
+        <li><h3><span lang="ru">Две вилки в одном порту</span><span lang="en">Two plugs in one port</span></h3><p><span lang="ru">Вторая не учитывается, и Candela это показывает.</span><span lang="en">The second one is ignored, and Candela shows it.</span></p></li>
+      </ul>
+    </div>
+    <figure class="panel-shot reveal">
+      <div class="shot"><img src="{{root}}img/editor-properties-connectors.webp" alt="Раздел «Разъёмы» прибора Ayrton Rivale Wash: Power in — powerCON TRUE1 TOP, XLR IN и XLR OUT — XLR 5-pin, ETH OUT и ETH IN 1 — RJ45, Power Out — 16 A, все «not connected»" data-en-alt="The Connectors section of an Ayrton Rivale Wash: Power in, powerCON TRUE1 TOP; XLR IN and XLR OUT, 5-pin XLR; ETH OUT and ETH IN 1, RJ45; Power Out, 16 A; all not connected" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">Разъёмы Ayrton Rivale Wash с рисунками.</span><span lang="en">The connectors of an Ayrton Rivale Wash, drawn.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tone-light" id="catalogue" aria-labelledby="catalogue-title">
+  <div class="wrap reveal">
+    <p class="eyebrow accent"><span lang="ru">Каталог кабелей</span><span lang="en">Cable catalogue</span></p>
+    <h2 class="headline" id="catalogue-title"><span lang="ru">Семнадцать кабелей, у каждого свой цвет.</span><span lang="en">Seventeen cables, each with its own colour.</span></h2>
+    <p class="lede"><span lang="ru">Номинал, сечение и погонная масса — для токов и веса на фермах; цвет — для оверлея и легенды.</span><span lang="en">Rating, cross-section and mass per metre feed the currents and the weight on the trusses; the colour feeds the overlay and its legend.</span></p>
+  </div>
+  <div class="wrap reveal">
+    <div class="table-scroll gap-top" tabindex="0" role="region" aria-label="Каталог кабелей" data-en-aria-label="Cable catalogue">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Кабель</span><span lang="en">Cable</span></th><th scope="col"><span lang="ru">Сигнал</span><span lang="en">Signal</span></th><th scope="col" class="num"><span lang="ru">Номинал</span><span lang="en">Rating</span></th><th scope="col" class="num"><span lang="ru">мм²</span><span lang="en">mm²</span></th><th scope="col" class="num"><span lang="ru">кг/м</span><span lang="en">kg/m</span></th><th scope="col" class="num"><span lang="ru">Макс. линия</span><span lang="en">Max run</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="swatch cab-dmx-xlr3" aria-hidden="true"></span>DMX XLR 3-pin</th><td>DMX512</td><td class="num">—</td><td class="num"><span lang="ru">0,22</span><span lang="en">0.22</span></td><td class="num"><span lang="ru">0,045</span><span lang="en">0.045</span></td><td class="num">300&nbsp;<span lang="ru">м</span><span lang="en">m</span></td></tr>
+          <tr><th scope="row"><span class="swatch cab-dmx-xlr5" aria-hidden="true"></span>DMX XLR 5-pin</th><td>DMX512</td><td class="num">—</td><td class="num"><span lang="ru">0,22</span><span lang="en">0.22</span></td><td class="num"><span lang="ru">0,055</span><span lang="en">0.055</span></td><td class="num">300&nbsp;<span lang="ru">м</span><span lang="en">m</span></td></tr>
+          <tr><th scope="row"><span class="swatch cab-ethernet" aria-hidden="true"></span>etherCON Cat6</th><td>Ethernet</td><td class="num">—</td><td class="num"><span lang="ru">0,2</span><span lang="en">0.2</span></td><td class="num"><span lang="ru">0,065</span><span lang="en">0.065</span></td><td class="num">100&nbsp;<span lang="ru">м</span><span lang="en">m</span></td></tr>
+          <tr><th scope="row"><span class="swatch cab-powercon" aria-hidden="true"></span>powerCON</th><td><span lang="ru">Питание</span><span lang="en">Power</span></td><td class="num">20&nbsp;A</td><td class="num"><span lang="ru">2,5</span><span lang="en">2.5</span></td><td class="num"><span lang="ru">0,20</span><span lang="en">0.20</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-true1" aria-hidden="true"></span>powerCON TRUE1</th><td><span lang="ru">Питание</span><span lang="en">Power</span></td><td class="num">16&nbsp;A</td><td class="num"><span lang="ru">2,5</span><span lang="en">2.5</span></td><td class="num"><span lang="ru">0,20</span><span lang="en">0.20</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-true1-top" aria-hidden="true"></span>powerCON TRUE1 TOP</th><td><span lang="ru">Питание</span><span lang="en">Power</span></td><td class="num">16&nbsp;A</td><td class="num"><span lang="ru">2,5</span><span lang="en">2.5</span></td><td class="num"><span lang="ru">0,21</span><span lang="en">0.21</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-schuko" aria-hidden="true"></span>Schuko</th><td><span lang="ru">Питание</span><span lang="en">Power</span></td><td class="num">16&nbsp;A</td><td class="num"><span lang="ru">1,5</span><span lang="en">1.5</span></td><td class="num"><span lang="ru">0,13</span><span lang="en">0.13</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-iec" aria-hidden="true"></span>Schuko → IEC C13</th><td><span lang="ru">Питание</span><span lang="en">Power</span></td><td class="num">10&nbsp;A</td><td class="num"><span lang="ru">1,0</span><span lang="en">1.0</span></td><td class="num"><span lang="ru">0,08</span><span lang="en">0.08</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-cee16" aria-hidden="true"></span>CEE 16&nbsp;A 3-pin</th><td><span lang="ru">Питание</span><span lang="en">Power</span></td><td class="num">16&nbsp;A</td><td class="num"><span lang="ru">2,5</span><span lang="en">2.5</span></td><td class="num"><span lang="ru">0,20</span><span lang="en">0.20</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-cee32" aria-hidden="true"></span>CEE 32&nbsp;A 3-pin</th><td><span lang="ru">Питание, 230&nbsp;В</span><span lang="en">Power, 230&nbsp;V</span></td><td class="num">32&nbsp;A</td><td class="num">6</td><td class="num"><span lang="ru">0,38</span><span lang="en">0.38</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-cee16-3p" aria-hidden="true"></span>CEE 16&nbsp;A 5-pin</th><td><span lang="ru">Три фазы</span><span lang="en">Three phases</span></td><td class="num">16&nbsp;A</td><td class="num"><span lang="ru">2,5</span><span lang="en">2.5</span></td><td class="num"><span lang="ru">0,30</span><span lang="en">0.30</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-cee32-3p" aria-hidden="true"></span>CEE 32&nbsp;A 5-pin</th><td><span lang="ru">Три фазы</span><span lang="en">Three phases</span></td><td class="num">32&nbsp;A</td><td class="num">6</td><td class="num"><span lang="ru">0,55</span><span lang="en">0.55</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-cee63-3p" aria-hidden="true"></span>CEE 63&nbsp;A 5-pin</th><td><span lang="ru">Три фазы</span><span lang="en">Three phases</span></td><td class="num">63&nbsp;A</td><td class="num">16</td><td class="num"><span lang="ru">1,25</span><span lang="en">1.25</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-cee125-3p" aria-hidden="true"></span>CEE 125&nbsp;A 5-pin</th><td><span lang="ru">Три фазы</span><span lang="en">Three phases</span></td><td class="num">125&nbsp;A</td><td class="num">35</td><td class="num"><span lang="ru">2,4</span><span lang="en">2.4</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-powerlock" aria-hidden="true"></span>Powerlock</th><td><span lang="ru">Три фазы</span><span lang="en">Three phases</span></td><td class="num">400&nbsp;A</td><td class="num">120</td><td class="num"><span lang="ru">7,25</span><span lang="en">7.25</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-socapex" aria-hidden="true"></span>Socapex 19-pin</th><td><span lang="ru">6 линий</span><span lang="en">6 circuits</span></td><td class="num"><span lang="ru">16&nbsp;A на линию</span><span lang="en">16&nbsp;A each</span></td><td class="num"><span lang="ru">2,5</span><span lang="en">2.5</span></td><td class="num"><span lang="ru">0,95</span><span lang="en">0.95</span></td><td class="num">—</td></tr>
+          <tr><th scope="row"><span class="swatch cab-harting16" aria-hidden="true"></span>Harting Han 16E</th><td><span lang="ru">6 линий</span><span lang="en">6 circuits</span></td><td class="num"><span lang="ru">16&nbsp;A на линию</span><span lang="en">16&nbsp;A each</span></td><td class="num"><span lang="ru">2,5</span><span lang="en">2.5</span></td><td class="num"><span lang="ru">0,85</span><span lang="en">0.85</span></td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="wrap-wide reveal">
+    <figure class="shot fig narrow-1000 gap-top-l">
+      <img src="{{root}}img/editor-overlay-cables.webp" alt="Оверлей кабелей: сцена серая, DMX-кабель фиолетовый, powerCON TRUE1 жёлтый; в легенде «DMX cable XLR 5-pin, 3 шт., 20,5 м, 1,1 кг» и «powerCON TRUE1 16 A, 1 шт., 3,3 м, 0,7 кг»" data-en-alt="The cable overlay: the scene grey, the DMX cable purple, powerCON TRUE1 yellow; the legend reads DMX cable XLR 5-pin, 3 pcs, 20.5 m, 1.1 kg and powerCON TRUE1 16 A, 1 pcs, 3.3 m, 0.7 kg" loading="lazy">
+    </figure>
+    <p class="caption center"><span lang="ru">Оверлей «Кабели»: только типы, которые есть в сцене, с числом, длиной и весом.</span><span lang="en">The Cables overlay: only the types the scene holds, with count, length and weight.</span></p>
+  </div>
+</section>
+
+<section class="section tone-white" id="power" aria-labelledby="power-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Нагрузка и фазы</span><span lang="en">Loads and phases</span></p>
+    <h2 class="headline" id="power-title"><span lang="ru">Автомат не выбьет на&nbsp;монтаже.</span><span lang="en">No tripped breaker at load-in.</span></h2>
+    <p class="lede"><span lang="ru">Прибор питается от выхода, с которого начинается его силовая цепь. Candela складывает мощности по выходам, линиям, вводам, кабелям и фазам и <strong>сравнивает с номиналами автоматов и разъёмов</strong>.</span><span lang="en">A fixture is fed by the outlet its power chain starts at. Candela adds up the loads per outlet, link, inlet, cable and phase and <strong>compares them with the breaker and connector ratings</strong>.</span></p>
+    <p class="issue-line"><span lang="ru">«Выход TRUE1 1 дистрибьютора Distro 1 перегружен: 3 прибора берут 4740&nbsp;Вт = 20,6&nbsp;А при автомате 16&nbsp;А»</span><span lang="en">“Outlet TRUE1 1 of Distro 1 is overloaded: 3 devices draw 4740&nbsp;W = 20.6&nbsp;A on a 16&nbsp;A breaker”</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="issues-title"><span lang="ru">Предупреждения</span><span lang="en">Warnings</span></h2>
+    <div class="bento reveal">
+      <div class="tile w2">
+        <h3 class="title"><span lang="ru">Источники питания</span><span lang="en">Power sources</span></h3>
+        <p><span lang="ru">Розетка Schuko 16&nbsp;А, CEE 16 и 32&nbsp;А на 230&nbsp;В, трёхфазные CEE 32, 63 и 125&nbsp;А, Powerlock 400&nbsp;А. В «Свойствах» — нагрузка по фазам и на каждом выходе против его автомата.</span><span lang="en">A Schuko 16&nbsp;A socket, CEE 16 and 32&nbsp;A at 230&nbsp;V, three-phase CEE 32, 63 and 125&nbsp;A, Powerlock 400&nbsp;A. Properties show the load per phase and on each outlet against its breaker.</span></p>
+      </div>
+      <div class="tile w2">
+        <h3 class="title"><span lang="ru">Дистрибьюторы</span><span lang="en">Distros</span></h3>
+        <p><span lang="ru">16&nbsp;А → 4 × TRUE1; 32&nbsp;А, три фазы → 6 × Schuko или 6 × TRUE1 по фазам L1, L2, L3; 63&nbsp;А → 2 × Socapex + 3 × CEE 16&nbsp;А; 125&nbsp;А; Powerlock 400&nbsp;А.</span><span lang="en">16&nbsp;A → 4 × TRUE1; 32&nbsp;A three-phase → 6 × Schuko or 6 × TRUE1 on L1, L2, L3; 63&nbsp;A → 2 × Socapex + 3 × CEE 16&nbsp;A; 125&nbsp;A; Powerlock 400&nbsp;A.</span></p>
+      </div>
+      <div class="tile w2">
+        <h3 class="title"><span lang="ru">Диммеры и блоки питания</span><span lang="en">Dimmers and PSUs</span></h3>
+        <p><span lang="ru">Диммерный блок 4 × 10&nbsp;А и каждый GDTF библиотеки, который распределяет питание. Светодиодный прибор на диммерном канале — замечание.</span><span lang="en">A 4 × 10&nbsp;A dimmer pack and every GDTF in the library that distributes power. An LED fixture on a dimmed channel gets a note.</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
+<section class="section tone-gray" id="issues" aria-labelledby="issues-title">
+  <div class="wrap reveal">
+    <p class="eyebrow accent"><span lang="ru">Проверки</span><span lang="en">Checks</span></p>
+    <h2 class="headline" id="issues-title"><span lang="ru">Всё, что не сходится, — в&nbsp;«Проблемах».</span><span lang="en">Whatever does not add up is in Issues.</span></h2>
+    <p class="lede"><span lang="ru">Щелчок по записи выделяет источник и приборы, которые он питает или которыми управляет.</span><span lang="en">A click on an entry selects the source and the fixtures it feeds or drives.</span></p>
+  </div>
+  <div class="wrap">
+    <div class="check-cols reveal">
+      <div>
+        <h3 class="subtitle"><span lang="ru">Данные</span><span lang="en">Data</span></h3>
+        <ul>
+          <li><span lang="ru">На входе прибора не тот юниверс, что в патче</span><span lang="en">The universe arriving at a fixture is not the patched one</span></li>
+          <li><span lang="ru">Больше 32 устройств на линии DMX</span><span lang="en">More than 32 devices on a DMX line</span></li>
+          <li><span lang="ru">Линия DMX длиннее 300&nbsp;м, Ethernet длиннее 100&nbsp;м</span><span lang="en">A DMX line over 300&nbsp;m, an Ethernet link over 100&nbsp;m</span></li>
+          <li><span lang="ru">Y-разветвление DMX без сплиттера, петля, два выхода на одном кабеле</span><span lang="en">A DMX Y-split without a splitter, a loop, two outputs on one cable</span></li>
+          <li><span lang="ru">Прибор в патче без сигнала — когда в сцене уже есть сеть</span><span lang="en">A patched fixture without signal, once the scene has a network</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="subtitle"><span lang="ru">Питание</span><span lang="en">Power</span></h3>
+        <ul>
+          <li><span lang="ru">Перегрузка автомата, линии, ввода, кабеля или канала диммера</span><span lang="en">An overloaded breaker, link, inlet, cable or dimmer channel</span></li>
+          <li><span lang="ru">Перекос фаз больше 20&nbsp;%</span><span lang="en">Phase imbalance over 20&nbsp;%</span></li>
+          <li><span lang="ru">Не то напряжение или частота для прибора</span><span lang="en">The wrong voltage or frequency for a fixture</span></li>
+          <li><span lang="ru">Трёхфазный дистрибьютор от однофазного выхода</span><span lang="en">A three-phase distro on a single-phase outlet</span></li>
+          <li><span lang="ru">Прибор без питания</span><span lang="en">A fixture without power</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="subtitle"><span lang="ru">Подвес</span><span lang="en">Rigging</span></h3>
+        <ul>
+          <li><span lang="ru">Нагрузка на ферму: приборы, по 0,5&nbsp;кг на струбцину и кабели вдоль неё</span><span lang="en">Truss load: fixtures, 0.5&nbsp;kg per clamp and the cables along it</span></li>
+          <li><span lang="ru">Изгиб: два прибора по 25&nbsp;кг посередине 6-метровой фермы нагружают её как 49&nbsp;кг в центре</span><span lang="en">Bending: two 25&nbsp;kg fixtures at the middle of a 6&nbsp;m truss load it like 49&nbsp;kg at mid-span</span></li>
+          <li><span lang="ru">Перегрузка точки подвеса по правилу рычага</span><span lang="en">An overloaded rigging point, by the lever rule</span></li>
+          <li><span lang="ru">Прибор выше 0,5&nbsp;м над полом, ни на чём не висящий</span><span lang="en">A fixture more than 0.5&nbsp;m above the floor, hanging on nothing</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="callout planned">
+      <strong><span lang="ru">Упрощения</span><span lang="en">Simplifications</span></strong>
+      <span lang="ru">Токи складываются арифметически (с запасом), трёхфазный прибор на 400&nbsp;В не моделируется, ферма на трёх и более точках считается набором простых пролётов, прогиб и срез коротких пролётов не проверяются. Настройка узлов Art-Net не моделируется.</span><span lang="en">Currents add arithmetically (on the safe side), a 400&nbsp;V three-phase fixture is not modelled, a truss on three or more points is treated as simple spans, and deflection and shear of short spans are not checked. Art-Net node configuration is not modelled.</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">{{prevnext}}</div>
 </main>
