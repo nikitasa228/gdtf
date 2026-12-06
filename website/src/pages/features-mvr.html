@@ -3,45 +3,195 @@
   "out": "features/mvr/index.html",
   "nav": "features",
   "section": "features",
-  "draft": true,
+  "nav_class": " dark",
+  "styles": ["feature-pages.css"],
   "label": {"ru": "Сцены MVR", "en": "MVR scenes"},
   "blurb": {"ru": "Открыть MVR, сохранить проект, вернуть MVR.", "en": "Open MVR, save a project, export MVR."},
-  "title": {"ru": "Сцены MVR — Candela", "en": "MVR scenes — Candela"},
-  "description": {"ru": "Сцены MVR: открытие с приборами, адресами, слоями и фермами, проект .candela, экспорт обратно в MVR, декорации OBJ, FBX, glTF.", "en": "MVR scenes: open them with fixtures, addresses, layers and trusses, save a .candela project, export back to MVR, set pieces in OBJ, FBX, glTF."}
+  "title": {"ru": "Сцены MVR и проекты — Candela", "en": "MVR scenes and projects — Candela"},
+  "description": {"ru": "Сцены MVR 1.4–1.6 с приборами, адресами, слоями, фермами и точками фокуса; проект .candela со всеми файлами внутри и автосохранением; экспорт в MVR 1.6; декорации в glTF, OBJ, FBX, DAE, 3DS, STL, PLY и 15 материалов с измеренным коэффициентом отражения.", "en": "MVR 1.4–1.6 scenes with fixtures, addresses, layers, trusses and focus points; a .candela project with every file inside and autosave; MVR 1.6 export; set pieces in glTF, OBJ, FBX, DAE, 3DS, STL, PLY and 15 materials with a published reflectance."}
 }
 -->
 <main id="main">
-<section class="page-head" aria-labelledby="page-title">
+<section class="hero tone-dark" aria-labelledby="page-title">
   <div class="wrap">
     {{crumbs}}
-    <p class="eyebrow accent"><span lang="ru">MVR</span><span lang="en">MVR</span></p>
+    <p class="eyebrow"><span lang="ru">Сцены MVR</span><span lang="en">MVR scenes</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Открыли MVR. Сохранили MVR.</span><span lang="en">Open MVR. Save MVR.</span></h1>
-    <p class="lede"><span lang="ru">Сцены из Vectorworks, grandMA3, Depence и других программ — с приборами, адресами и фермами.</span><span lang="en">Scenes from Vectorworks, grandMA3, Depence and other programs — with fixtures, addresses and trusses.</span></p>
+    <p class="lede"><span lang="ru">MVR — открытый формат обмена сценами между программами светового дизайна. <strong>Candela открывает его с приборами, адресами, слоями и фермами</strong>, хранит работу в своём проекте и отдаёт сцену обратно в MVR.</span><span lang="en">MVR is the open format for exchanging scenes between lighting design programs. <strong>Candela opens it with fixtures, addresses, layers and trusses</strong>, keeps your work in its own project and hands the scene back as MVR.</span></p>
+    <ul class="jump" aria-label="На этой странице" data-en-aria-label="On this page">
+      <li><a href="#import"><span lang="ru">Открытие</span><span lang="en">Opening</span></a></li>
+      <li><a href="#project"><span lang="ru">Проект</span><span lang="en">Project</span></a></li>
+      <li><a href="#export"><span lang="ru">Экспорт</span><span lang="en">Export</span></a></li>
+      <li><a href="#models"><span lang="ru">Декорации</span><span lang="en">Set pieces</span></a></li>
+      <li><a href="#materials"><span lang="ru">Материалы</span><span lang="en">Materials</span></a></li>
+    </ul>
   </div>
+  <figure class="hero-figure">
+    <img src="{{root}}img/beams-fokina-front-after.webp" alt="Сцена Фокина.mvr в дымке: подвес приборов над сценой, ряд голов на полу и деревянный пол, который Candela добавила при открытии" data-en-alt="The Фокина.mvr scene in haze: the rig above the stage, a row of heads on the floor and the wooden floor Candela added when opening it" fetchpriority="high">
+    <figcaption><span lang="ru">Фокина.mvr из Depence: 91 прибор и ничего больше. Пол под ними Candela положила сама.</span><span lang="en">Фокина.mvr from Depence: 91 fixtures and nothing else. Candela laid the floor under them.</span></figcaption>
+  </figure>
 </section>
 
-<section class="section tight" id="import" aria-labelledby="import-title">
+<section class="section tone-dark tight hero-facts" aria-label="Коротко" data-en-aria-label="In short">
   <div class="wrap">
-    <h2 class="headline" id="import-title"><span lang="ru">Открытие MVR</span><span lang="en">Opening MVR</span></h2>
+    <div class="facts rule reveal">
+      <div><span class="fact-value gradient-amber">1.4–1.6</span><span class="fact-label"><span lang="ru">Версии MVR (DIN SPEC 15801), которые читает Candela.</span><span lang="en">MVR versions (DIN SPEC 15801) that Candela reads.</span></span></div>
+      <div><span class="fact-value">1.6</span><span class="fact-label"><span lang="ru">Версия, в которую пишет экспорт.</span><span lang="en">The version the export writes.</span></span></div>
+      <div><span class="fact-value">&lt;&nbsp;1&nbsp;<span lang="ru">с</span><span lang="en">s</span></span><span class="fact-label"><span lang="ru">чтобы прочитать и разместить Фокина.mvr вместе с поиском в библиотеке.</span><span lang="en">to read and place Фокина.mvr, library lookup included.</span></span></div>
+      <div><span class="fact-value">.candela</span><span class="fact-label"><span lang="ru">Проект со всеми моделями и GDTF внутри.</span><span lang="en">A project with every model and GDTF inside.</span></span></div>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="project" aria-labelledby="project-title">
+<section class="section tone-light" id="import" aria-labelledby="import-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Открытие MVR</span><span lang="en">Opening MVR</span></p>
+    <h2 class="headline" id="import-title"><span lang="ru">Сцена приезжает целиком.</span><span lang="en">The scene arrives whole.</span></h2>
+    <p class="lede"><span lang="ru">Откройте файл <code>.mvr</code> — меню, Ctrl+O или просто бросьте его в окно. <strong>Каждый прибор встаёт на своё место со своим режимом и адресом</strong>, на ферме или опоре, в своём слое и с точкой фокуса.</span><span lang="en">Open an <code>.mvr</code> file from the menu, with Ctrl+O, or drop it onto the window. <strong>Every fixture lands in its place with its mode and address</strong>, on its truss or support, on its layer and with its focus point.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="project-title"><span lang="ru">Проект .candela</span><span lang="en">The .candela project</span></h2>
+    <ul class="feature-list reveal">
+      <li>{{icon:check}}<h3><span lang="ru">Приборы и патч</span><span lang="en">Fixtures and patch</span></h3><p><span lang="ru">Файл GDTF, режим DMX, адреса каждого разрыва, номер прибора, цвет, точка фокуса, признак тени и то, на чём прибор висит.</span><span lang="en">GDTF file, DMX mode, the address of every break, fixture number, colour, focus point, the shadow flag and what the fixture hangs on.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Конструкция</span><span lang="en">Structure</span></h3><p><span lang="ru">Слои, группы, фермы, опоры с длиной цепи, объекты сцены, экраны и проекторы — с их 3D-моделями. Миллиметры файла становятся метрами.</span><span lang="en">Layers, groups, trusses, supports with their chain length, scene objects, screens and projectors, with their 3D models. The file's millimetres become metres.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Соединения</span><span lang="en">Connections</span></h3><p><span lang="ru">Соединения MVR 1.6 становятся кабелями между портами приборов.</span><span lang="en">MVR 1.6 connections become cables between the fixtures' ports.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Пол, если его нет</span><span lang="en">A floor if there is none</span></h3><p><span lang="ru">Экспорт часто содержит только подвес, и свету некуда падать. Под такую сцену Candela кладёт деревянный пол на 3&nbsp;м шире со всех сторон — первым шагом отмены.</span><span lang="en">An export often holds only the rig, so the light lands on nothing. Under such a scene Candela lays a wooden floor 3&nbsp;m wider on every side, as the first undo step.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Заглушки GDTF</span><span lang="en">Stub GDTFs</span></h3><p><span lang="ru">Некоторые программы вкладывают в MVR пустые GDTF без модели. Candela находит настоящий прибор в <a href="{{link:features/library}}">библиотеке</a>, а если его нет — похожую модель того же производителя и предупреждает.</span><span lang="en">Some programs embed empty GDTFs without a model. Candela finds the real fixture in the <a href="{{link:features/library}}">library</a>, or else a similar model of the same maker, with a warning.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Кривой файл не роняет сцену</span><span lang="en">A broken file never loses the scene</span></h3><p><span lang="ru">Каждый объект читается отдельно: сломанный становится записью в «Проблемах», а его дети остаются на своих местах.</span><span lang="en">Each object is read on its own: a broken one becomes an entry in Issues, and its children stay where they were.</span></p></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="export" aria-labelledby="export-title">
+<section class="section tone-dark" id="merge" aria-labelledby="merge-title">
+  <div class="wrap-wide split">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Импорт в проект</span><span lang="en">Import into a project</span></p>
+      <h2 class="headline" id="merge-title"><span lang="ru">Добавьте ещё одну сцену.</span><span lang="en">Add another scene.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">«Файл → Импорт» вливает MVR, другой проект Candela, 3D-модель, картинку или файл GDTF в открытую сцену. <strong>Импорт MVR ложится в новую группу, одним шагом отмены</strong>: слои совпадают по идентификатору, затем по имени, недостающие добавляются.</span><span lang="en">File → Import merges an MVR, another Candela project, a 3D model, an image or a GDTF file into the open scene. <strong>An imported MVR goes into a new group, as one undo step</strong>: layers match by id, then by name, and missing ones are added.</span></p>
+      <p class="body-l gap-top-s"><span lang="ru">Картинка ложится на поверхность как чертёж-подложка, а одним щелчком становится афишей, которую освещает сцена.</span><span lang="en">An image lies on a surface as a reference drawing, and one click turns it into a poster lit by the stage.</span></p>
+    </div>
+    <div class="reveal">
+      <div class="facts rule">
+        <div><span class="fact-value">91</span><span class="fact-label"><span lang="ru">прибор Фокина.mvr на двух слоях.</span><span lang="en">fixtures of Фокина.mvr on two layers.</span></span></div>
+        <div><span class="fact-value">5</span><span class="fact-label"><span lang="ru">типов приборов в файле, все вложены как заглушки.</span><span lang="en">fixture types in the file, all embedded as stubs.</span></span></div>
+        <div><span class="fact-value">0</span><span class="fact-label"><span lang="ru">ошибок импорта и пересечений в патче после подбора замен.</span><span lang="en">import errors and patch overlaps once the stand-ins are chosen.</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tone-white" id="project" aria-labelledby="project-title">
+  <div class="wrap reveal">
+    <p class="eyebrow accent"><span lang="ru">Проект .candela</span><span lang="en">The .candela project</span></p>
+    <h2 class="headline" id="project-title"><span lang="ru">Один файл. Всё&nbsp;внутри.</span><span lang="en">One file. Everything inside.</span></h2>
+    <p class="lede"><span lang="ru">MVR не умеет хранить кабели с ветками, пульты, источники питания, объём дыма, сохранённые виды и настройки рендера. Поэтому у Candela свой проект: <strong>архив с описанием сцены и исходными файлами каждой модели и каждого GDTF</strong>. Он откроется на другом компьютере без ваших папок и вашей библиотеки.</span><span lang="en">MVR cannot hold cables with branches, consoles, power sources, the smoke volume, saved views or render settings. So Candela has a project of its own: <strong>an archive with the scene and the original files of every model and every GDTF</strong>. It opens on another computer without your folders or your library.</span></p>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="export-title"><span lang="ru">Экспорт в MVR</span><span lang="en">Exporting MVR</span></h2>
+    <div class="bento reveal">
+      <div class="tile w3">
+        <h3 class="title"><span lang="ru">Атомарная запись</span><span lang="en">Atomic saves</span></h3>
+        <p><span lang="ru">Проект пишется во временный файл, проверяется и только потом заменяет старый. Сбой во время сохранения не портит предыдущую версию.</span><span lang="en">A project is written to a temporary file, checked, and only then replaces the old one. A failure while saving leaves the previous version intact.</span></p>
+      </div>
+      <div class="tile w3">
+        <h3 class="title"><span lang="ru">Автосохранение</span><span lang="en">Autosave</span></h3>
+        <p><span lang="ru">С интервалом из «Настройки → Файлы», только когда что-то изменилось, в фоне. Хранятся три последние копии.</span><span lang="en">At the interval set in Settings → Files, only when something changed, in the background. The last three copies are kept.</span></p>
+      </div>
+      <div class="tile w3">
+        <h3 class="title"><span lang="ru">Восстановление</span><span lang="en">Recovery</span></h3>
+        <p><span lang="ru">Если программа закрылась не сама, при следующем запуске она покажет сцену и время последнего автосохранения: «Восстановить», «Удалить» или «Решить позже».</span><span lang="en">If the program did not close cleanly, the next start lists the scene and the time of its last autosave: Recover, Delete or Decide Later.</span></p>
+      </div>
+      <div class="tile w3">
+        <h3 class="title"><span lang="ru">Данные новых версий</span><span lang="en">Data from newer versions</span></h3>
+        <p><span lang="ru">То, чего эта версия не знает, она не выбрасывает: неизвестные свойства и компоненты сохраняются обратно как были.</span><span lang="en">What this version does not know it does not throw away: unknown properties and components are written back as they were.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap-wide reveal">
+    <figure class="shot fig narrow-1000 spaced">
+      <img src="{{root}}img/editor-unsaved-ru.webp" alt="Окно «Несохранённые изменения»: «Сохранить изменения в „Без названия“?» с кнопками «Сохранить», «Не сохранять», «Отмена»" data-en-alt="The Unsaved changes dialog: “Save changes to ‘Untitled’?” with the buttons Save, Don't Save and Cancel" loading="lazy">
+    </figure>
+    <p class="caption center"><span lang="ru">Закрыть с несохранёнными изменениями без вопроса нельзя.</span><span lang="en">Closing with unsaved changes always asks first (Russian interface).</span></p>
   </div>
 </section>
 
-<section class="section tight" id="models" aria-labelledby="models-title">
+<section class="section tone-gray" id="export" aria-labelledby="export-title">
+  <div class="wrap-wide split reverse">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Экспорт в MVR</span><span lang="en">Exporting MVR</span></p>
+      <h2 class="headline" id="export-title"><span lang="ru">Обратно в&nbsp;пульт и&nbsp;визуализатор.</span><span lang="en">Back to the console and the visualiser.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">«Файл → Экспорт» пишет MVR 1.6: <strong>приборы с их файлами GDTF, патчем и точками фокуса, модели в GLB, фермы, опоры, группы и слои.</strong></span><span lang="en">File → Export writes MVR 1.6: <strong>fixtures with their GDTF files, patch and focus points, models as GLB, trusses, supports, groups and layers.</strong></span></p>
+      <ul class="feature-list gap-top">
+        <li><h3><span lang="ru">Стены и полы</span><span lang="en">Walls and floors</span></h3><p><span lang="ru">Другие программы видят коробки, а Candela при повторном открытии получает обратно стены с их видом, размером и материалом.</span><span lang="en">Other programs see boxes; Candela, opening the file again, gets the walls back with their kind, size and material.</span></p></li>
+        <li><h3><span lang="ru">Что заказала сцена</span><span lang="en">What the scene asked for</span></h3><p><span lang="ru">Прибор, нарисованный заменой, экспортируется под исходным именем и режимом — файл говорит, что в сцене на самом деле.</span><span lang="en">A fixture drawn with a stand-in is exported under the original name and mode, so the file says what the scene really holds.</span></p></li>
+      </ul>
+    </div>
+    <figure class="reveal">
+      <div class="shot"><img src="{{root}}img/editor-walls-floors.webp" alt="Вьюпорт: нарисованные инструментами пол и стена, на полу два прибора из библиотеки; у выделенного пола ручки и размер 8,39 × 3,64 м" data-en-alt="The viewport: a floor and a wall drawn with the tools, two library fixtures on the floor; the selected floor shows handles and its size, 8.39 × 3.64 m" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">Стена (B) и пол (Shift+B) рисуются прямо во вьюпорте и тянутся за ручки.</span><span lang="en">A wall (B) and a floor (Shift+B) are drawn right in the viewport and resized by their handles.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tone-light" id="models" aria-labelledby="models-title">
+  <div class="wrap center reveal">
+    <p class="eyebrow accent"><span lang="ru">Декорации</span><span lang="en">Set pieces</span></p>
+    <h2 class="headline" id="models-title"><span lang="ru">Декорации из любой 3D-программы.</span><span lang="en">Set pieces from any 3D program.</span></h2>
+    <p class="lede"><span lang="ru">Модель встаёт на поверхность под курсором. <strong>Оси и единицы определяются по файлу</strong>, материалы переводятся в физические, а повреждённый файл читается в отдельном процессе и не уронит программу.</span><span lang="en">A model stands on the surface under the cursor. <strong>Axes and units are taken from the file</strong>, materials are converted to physical ones, and a damaged file is read in a separate process that cannot take the program down.</span></p>
+    <ul class="chips chips-center" aria-label="Форматы моделей" data-en-aria-label="Model formats">
+      <li class="chip">glTF · GLB</li><li class="chip">OBJ + MTL</li><li class="chip">FBX</li><li class="chip">DAE</li><li class="chip">3DS</li><li class="chip">STL</li><li class="chip">PLY</li>
+    </ul>
+  </div>
   <div class="wrap">
-    <h2 class="headline" id="models-title"><span lang="ru">Декорации и материалы</span><span lang="en">Set pieces and materials</span></h2>
+    <div class="callout">
+      <strong>SketchUp</strong>
+      <span lang="ru">Файлы <code>.skp</code> — закрытый формат, Candela их не читает и прямо об этом говорит. Экспортируйте модель из SketchUp в DAE, FBX или GLB.</span><span lang="en"><code>.skp</code> files are a closed format: Candela does not read them and says so. Export the model from SketchUp as DAE, FBX or GLB.</span>
+    </div>
   </div>
 </section>
 
+<section class="section tone-white" id="materials" aria-labelledby="materials-title">
+  <div class="wrap-wide split">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Материалы</span><span lang="en">Materials</span></p>
+      <h2 class="headline" id="materials-title"><span lang="ru">Пол, который отражает как пол.</span><span lang="en">A floor that reflects like a floor.</span></h2>
+      <p class="body-l gap-top"><span lang="ru">Сколько света вернётся в зал, решает коэффициент отражения ρ. <strong>У 15 встроенных материалов он взят из опубликованных таблиц</strong>: чёрный молтон возвращает 2,5&nbsp;% света, белая стена — 80&nbsp;%. Новый пол получает «Деревянную сцену», новая стена — «Белую крашеную стену»; в «Свойствах» их можно сменить.</span><span lang="en">How much light comes back into the room is set by the reflectance ρ. <strong>For the 15 built-in materials it comes from published tables</strong>: black molton returns 2.5&nbsp;% of the light, a white wall 80&nbsp;%. A new floor gets “Wooden stage”, a new wall “White painted wall”; Properties changes either.</span></p>
+    </div>
+    <figure class="panel-shot reveal">
+      <div class="shot"><img src="{{root}}img/editor-properties-floor.webp" alt="Свойства пола сцены: ширина 20,16 м, глубина 18,96 м, площадь 382,12 м², материал «Wooden stage» с превью шара, ρ 0,23, шероховатость 0,55" data-en-alt="The stage floor's properties: width 20.16 m, depth 18.96 m, area 382.12 m², material Wooden stage with a sphere preview, ρ 0.23, roughness 0.55" loading="lazy"></div>
+      <figcaption class="caption"><span lang="ru">Пол сцены: размер, площадь, материал и его ρ.</span><span lang="en">The stage floor: size, area, material and its ρ.</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap reveal">
+    <div class="table-scroll gap-top-l" tabindex="0" role="region" aria-label="Встроенные материалы" data-en-aria-label="Built-in materials">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Материал</span><span lang="en">Material</span></th><th scope="col" class="num">ρ</th><th scope="col"><span lang="ru">Типичный диапазон</span><span lang="en">Typical range</span></th></tr></thead>
+        <tbody>
+          <tr><td><span lang="ru">Белая крашеная стена</span><span lang="en">White painted wall</span></td><td class="num"><span lang="ru">0,80</span><span lang="en">0.80</span></td><td><span lang="ru">матовая белая краска 0,75–0,85</span><span lang="en">matte white emulsion 0.75–0.85</span></td></tr>
+          <tr><td><span lang="ru">Белый танцпол</span><span lang="en">White dance floor</span></td><td class="num"><span lang="ru">0,75</span><span lang="en">0.75</span></td><td><span lang="ru">белый винил 0,70–0,80</span><span lang="en">white vinyl 0.70–0.80</span></td></tr>
+          <tr><td><span lang="ru">Циклорама</span><span lang="en">Cyclorama</span></td><td class="num"><span lang="ru">0,70</span><span lang="en">0.70</span></td><td><span lang="ru">отбелённая ткань 0,65–0,75</span><span lang="en">bleached cloth 0.65–0.75</span></td></tr>
+          <tr><td><span lang="ru">Серый по умолчанию</span><span lang="en">Default grey</span></td><td class="num"><span lang="ru">0,40</span><span lang="en">0.40</span></td><td><span lang="ru">нейтральный серый</span><span lang="en">neutral grey</span></td></tr>
+          <tr><td><span lang="ru">Бетон</span><span lang="en">Concrete</span></td><td class="num"><span lang="ru">0,35</span><span lang="en">0.35</span></td><td><span lang="ru">0,25–0,40</span><span lang="en">0.25–0.40</span></td></tr>
+          <tr><td><span lang="ru">Деревянная сцена</span><span lang="en">Wooden stage</span></td><td class="num"><span lang="ru">0,23</span><span lang="en">0.23</span></td><td><span lang="ru">светлое и среднее дерево 0,2–0,4</span><span lang="en">light and medium wood 0.2–0.4</span></td></tr>
+          <tr><td><span lang="ru">Ковролин</span><span lang="en">Carpet</span></td><td class="num"><span lang="ru">0,10</span><span lang="en">0.10</span></td><td><span lang="ru">тёмный ковёр 0,05–0,15</span><span lang="en">dark carpet 0.05–0.15</span></td></tr>
+          <tr><td><span lang="ru">Чёрная сталь</span><span lang="en">Black steel</span></td><td class="num"><span lang="ru">0,045</span><span lang="en">0.045</span></td><td><span lang="ru">чёрная полуматовая порошковая краска</span><span lang="en">black satin powder coat</span></td></tr>
+          <tr><td><span lang="ru">Чёрная крашеная стена</span><span lang="en">Black painted wall</span></td><td class="num"><span lang="ru">0,04</span><span lang="en">0.04</span></td><td><span lang="ru">матовая чёрная краска 0,03–0,05</span><span lang="en">matte black paint 0.03–0.05</span></td></tr>
+          <tr><td><span lang="ru">Чёрный сценический пол</span><span lang="en">Black stage floor</span></td><td class="num"><span lang="ru">0,035</span><span lang="en">0.035</span></td><td><span lang="ru">чёрный винил 0,03–0,05</span><span lang="en">black vinyl 0.03–0.05</span></td></tr>
+          <tr><td><span lang="ru">Чёрный молтон</span><span lang="en">Black molton</span></td><td class="num"><span lang="ru">0,025</span><span lang="en">0.025</span></td><td><span lang="ru">молтон 0,02–0,04; бархат 0,01–0,02</span><span lang="en">molton 0.02–0.04; velvet 0.01–0.02</span></td></tr>
+          <tr><td><span lang="ru">Светодиодный экран (выкл.)</span><span lang="en">LED screen (off)</span></td><td class="num"><span lang="ru">0,02</span><span lang="en">0.02</span></td><td><span lang="ru">чёрная SMD-панель ≈&nbsp;2&nbsp;%</span><span lang="en">black-face SMD panel ≈&nbsp;2&nbsp;%</span></td></tr>
+          <tr><td><span lang="ru">Алюминиевая ферма</span><span lang="en">Aluminium truss</span></td><td class="num"><span lang="ru">0,92</span><span lang="en">0.92</span></td><td><span lang="ru">металл</span><span lang="en">metal</span></td></tr>
+          <tr><td><span lang="ru">Зеркало</span><span lang="en">Mirror</span></td><td class="num"><span lang="ru">0,96</span><span lang="en">0.96</span></td><td><span lang="ru">серебро, металл</span><span lang="en">silver, metal</span></td></tr>
+          <tr><td><span lang="ru">Прозрачное стекло</span><span lang="en">Clear glass</span></td><td class="num">—</td><td><span lang="ru">пропускает свет, n&nbsp;=&nbsp;1,52</span><span lang="en">transmits light, n&nbsp;=&nbsp;1.52</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption gap-top-s"><span lang="ru">Это типичные значения из таблиц, а не измерения конкретного продукта.</span><span lang="en">These are typical figures from published tables, not measurements of a specific product.</span></p>
+  </div>
+  <div class="wrap">
+    <div class="callout planned">
+      <strong><span lang="ru">Чего пока нет</span><span lang="en">Not there yet</span></strong>
+      <span lang="ru">MVR-xchange — живой обмен сценой по сети из MVR 1.6 — не реализован. Экраны и проекторы приходят как обычные модели, а часть данных MVR (классы, видеоисточники, мультипатч и другие) при экспорте сцены не записывается — Candela сообщает об этом при открытии.</span><span lang="en">MVR-xchange, the live network scene exchange of MVR 1.6, is not implemented. Screens and projectors arrive as plain models, and some MVR data (classes, video sources, multipatch and more) is not written by a scene export; Candela reports it when opening the file.</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">{{prevnext}}</div>
 </main>
