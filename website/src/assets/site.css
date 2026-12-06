@@ -917,8 +917,8 @@ kbd {
 @media (max-width: 560px) { .prevnext { grid-template-columns: 1fr; } .pn-next { grid-column: 1; } }
 
 /* "See also" band of link cards ({{related:…}}), between a page's content and its previous / next links. */
-.related { padding-bottom: 0; }
-.related:last-child { padding-bottom: clamp(64px, 8vw, 104px); }
+.section.related { padding-block: clamp(48px, 6vw, 72px) 0; }
+.section.related:last-child { padding-bottom: clamp(64px, 8vw, 104px); }
 .related .eyebrow { margin: 0; }
 .related .cards { margin-top: 18px; }
 .related + .wrap .prevnext { margin-top: clamp(32px, 4vw, 48px); }

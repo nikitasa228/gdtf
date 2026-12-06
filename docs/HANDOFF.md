@@ -12,9 +12,15 @@
 
 ## Website and accounts (December 2026)
 The product website is a **static site** (plain HTML/CSS/JS, relative links, works in any folder and from disk;
-`python3 website/build.py --zip`), with a separate build with accounts for the server below. The site map, draft
-pages and components are in [website/README.md](../website/README.md); the brief for writing the draft pages is
-[website/CONTENT.md](../website/CONTENT.md). There is deliberately no fixture catalogue on the site. What exists:
+`python3 website/build.py --zip` → `artifacts/candela-website.zip`; unzip and upload the contents to any host's public
+folder), with a separate build with accounts for the server below. All 31 static pages are written in RU and EN, no
+drafts: home, features hub + 8 feature pages, gallery, use cases, specs, pricing, download, docs hub + 6 guides,
+releases, roadmap (all marked planned), FAQ, about, contact, privacy, terms, imprint, 404; pages cross-link through
+`{{related:…}}` "See also" cards. Clicked through over http from a sub-folder and over file:// (RU/EN, 1440/390 px):
+no console errors, broken links or horizontal scroll. Open: owner data in `website/legal.json` (placeholders stay
+highlighted until filled); some screenshots show the Russian UI on English pages. The site map and components are in
+[website/README.md](../website/README.md); the writers' brief is [website/CONTENT.md](../website/CONTENT.md). There is
+deliberately no fixture catalogue on the site. What exists:
 - **Site** (`website/`, see [website/README.md](../website/README.md)): home, pricing (Free / Pro / Studio, monthly or
   yearly with 20 % off), download, sign up / sign in / password reset / dashboard, privacy, terms, imprint, 404; RU/EN,
   light/dark, strict CSP. Prices and plan features live only in `website/plans.json`.

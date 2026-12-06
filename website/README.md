@@ -26,33 +26,33 @@
 
 ### Карта сайта
 
-Страницы помечены: **готова** — написана полностью; *черновик* — каркас с заголовками разделов, который ещё
-предстоит наполнить (бриф для авторов — [CONTENT.md](CONTENT.md)).
+Все 31 страница написаны полностью, черновиков нет. Новую страницу можно начать черновиком (`"draft": true`) —
+бриф для авторов в [CONTENT.md](CONTENT.md).
 
 | Адрес | Исходник | Что на странице | Состояние |
 |---|---|---|---|
 | `index.html` | `home.html` | Главная: свет, лучи, рендер, библиотека, MVR, пульты, кабели, дым, редактор, «дальше» | **готова** |
 | `features/` | `features.html` | Хаб возможностей: восемь областей, утверждение, редактор | **готова** |
-| `features/light/` | `features-light.html` | Фотометрия: канделы, люксы, цвет | *черновик* |
-| `features/beams/` | `features-beams.html` | Объёмные лучи: гобо, призмы, ирис, шторки, фрост, зум | *черновик* |
-| `features/rendering/` | `features-rendering.html` | Реалтайм и трассировка путей, PNG/EXR, таймкод | *черновик* |
-| `features/library/` | `features-library.html` | Библиотека GDTF **в программе** (без каталога на сайте) | *черновик* |
-| `features/mvr/` | `features-mvr.html` | MVR, проект, ассеты | *черновик* |
-| `features/control/` | `features-control.html` | Пульты: Art-Net, sACN, OSC, PSN, EntTec | *черновик* |
-| `features/cabling/` | `features-cabling.html` | DMX и силовые кабели | *черновик* |
-| `features/atmosphere/` | `features-atmosphere.html` | Дым, хейз, огонь | *черновик* |
-| `gallery/` | `gallery.html` | Рендеры и снимки редактора с просмотрщиком | *черновик* |
-| `use-cases/` | `use-cases.html` | Театр, концерты, ТВ, мероприятия, обучение | *черновик* |
-| `specs/` | `specs.html` | Требования, форматы, протоколы, порты | *черновик* |
-| `pricing/` | `pricing.html` | Тарифы из `plans.json`: Free — скачать, Pro/Studio — «скоро» | *черновик* |
+| `features/light/` | `features-light.html` | Фотометрия: канделы, люксы, цвет | **готова** |
+| `features/beams/` | `features-beams.html` | Объёмные лучи: гобо, призмы, ирис, шторки, фрост, зум | **готова** |
+| `features/rendering/` | `features-rendering.html` | Реалтайм и трассировка путей, PNG/EXR, таймкод | **готова** |
+| `features/library/` | `features-library.html` | Библиотека GDTF **в программе** (без каталога на сайте) | **готова** |
+| `features/mvr/` | `features-mvr.html` | MVR, проект, ассеты | **готова** |
+| `features/control/` | `features-control.html` | Пульты: Art-Net, sACN, OSC, PSN, EntTec | **готова** |
+| `features/cabling/` | `features-cabling.html` | DMX и силовые кабели | **готова** |
+| `features/atmosphere/` | `features-atmosphere.html` | Дым, хейз, огонь | **готова** |
+| `gallery/` | `gallery.html` | Рендеры и снимки редактора с просмотрщиком | **готова** |
+| `use-cases/` | `use-cases.html` | Театр, концерты, ТВ, мероприятия, обучение | **готова** |
+| `specs/` | `specs.html` | Требования, форматы, протоколы, порты | **готова** |
+| `pricing/` | `pricing.html` | Тарифы из `plans.json`: Free — скачать, Pro/Studio — «скоро» | **готова** |
 | `download/` | `download.html` | Установщик: версия, размер, SHA-256 | **готова** |
-| `docs/` | `docs.html` | Хаб документации | *черновик* |
-| `docs/install/` … `docs/protocols/` | `docs-*.html` | Установка, первая сцена, редактор, клавиши, командная строка, пульты и протоколы | *черновик* |
-| `releases/` | `releases.html` | Что нового в предварительных версиях | *черновик* |
-| `roadmap/` | `roadmap.html` | Что запланировано | *черновик* |
-| `faq/` | `faq.html` | Вопросы и ответы | *черновик* |
-| `about/`, `contact/` | `about.html`, `contact.html` | О проекте; почта (из `legal.json`) | *черновик* |
-| `privacy/`, `terms/` | `privacy.html`, `terms.html` | Правовые тексты статического сайта | *черновик* |
+| `docs/` | `docs.html` | Хаб документации | **готова** |
+| `docs/install/` … `docs/protocols/` | `docs-*.html` | Установка, первая сцена, редактор, клавиши, командная строка, пульты и протоколы | **готова** |
+| `releases/` | `releases.html` | Что нового в предварительных версиях | **готова** |
+| `roadmap/` | `roadmap.html` | Что запланировано | **готова** |
+| `faq/` | `faq.html` | Вопросы и ответы | **готова** |
+| `about/`, `contact/` | `about.html`, `contact.html` | О проекте; почта (из `legal.json`) | **готова** |
+| `privacy/`, `terms/` | `privacy.html`, `terms.html` | Правовые тексты статического сайта | **готова** |
 | `imprint/` | `imprint.html` | Выходные данные | **готова** |
 | `404.html` | `404.html` | Страница «не найдено» | **готова** |
 
@@ -83,7 +83,7 @@
 
 ```bash
 python3 website/build.py                        # статический сайт → website/dist
-python3 website/check.py --allow-drafts         # проверка (пока есть черновики — с флагом)
+python3 website/check.py                        # проверка (черновики не пропускает)
 python3 website/build.py --serve                # собрать и открыть http://127.0.0.1:8000/
 python3 website/build.py --zip                  # … и artifacts/candela-website.zip для загрузки
 python3 website/tests/test_site.py              # тесты (около минуты)
@@ -145,9 +145,10 @@ python3 website/tests/test_site.py              # тесты (около мин�
 4. Каждый текст — парой `<span lang="ru">…</span><span lang="en">…</span>` (или блоками `<div lang="…">`);
    атрибуты — с двойником `data-en-…` (`alt` + `data-en-alt`, `aria-label` + `data-en-aria-label`).
 5. Когда страница написана, уберите `"draft": true`.
-6. `python3 website/build.py && python3 website/check.py --allow-drafts && python3 website/tests/test_site.py`.
+6. `python3 website/build.py && python3 website/check.py && python3 website/tests/test_site.py`.
 
-Подстановки: `{{root}}`, `{{link:…}}`, `{{crumbs}}`, `{{prevnext}}`, `{{contact}}` (почта из `legal.json` или
+Подстановки: `{{root}}`, `{{link:…}}`, `{{crumbs}}`, `{{prevnext}}`, `{{related:a,b,c}}` (полоса «Смотрите также»
+из карточек этих страниц — их `label` и `blurb`), `{{contact}}` (почта из `legal.json` или
 подсвеченная заглушка), `{{plans:cards|table|json}}`, `{{price:pro:yearly:ru}}`, `{{discount}}`, `{{seats:studio}}`,
 `{{icon:info|alert|check|mail|person}}`, `{{mark:<id>}}` (знак Candela), `{{repo_url}}`, `{{year}}`. Элементы с
 `data-fill="version|installer|size-ru|size-en|bytes-ru|bytes-en|fixtures-ru|fixtures-en"` сборка заполняет данными
@@ -254,9 +255,12 @@ python3 website/tests/screenshots.py --out /tmp/shots --api                  # �
 1. `python3 website/build.py --zip --base-url https://ваш.адрес/папка/` (адрес необязателен — без него нет только
    canonical, `sitemap.xml` и `robots.txt`).
 2. `python3 website/check.py` — без `--allow-drafts`: черновики не публикуются.
-3. Распакуйте `artifacts/candela-website.zip` в любую папку хостинга (FTP, панель хостинга, Netlify drop, S3) — или
-   скопируйте содержимое `website/dist/`. Настраивать сервер не нужно; чтобы на неизвестный адрес показывалась
-   своя страница, укажите хостингу `404.html`.
+3. Распакуйте `artifacts/candela-website.zip` у себя и загрузите **содержимое** архива (`index.html`, `assets/`,
+   `img/`, папки страниц) в публичную папку хостинга — обычно `public_html`, `www` или `htdocs` — через FTP или
+   файловый менеджер панели; на Netlify можно просто перетащить папку в Netlify Drop. Можно и в подпапку
+   (`public_html/candela/`). Сервер, база данных, PHP и регистрация не нужны. Чтобы на неизвестный адрес
+   показывалась своя страница, укажите хостингу `404.html` (в Apache — `ErrorDocument 404 /404.html`).
+4. Откройте адрес в браузере и переключите RU/EN. Готовый сайт работает и с диска: двойной щелчок по `index.html`.
 
 **GitHub Pages.** Один раз: *Settings → Pages → Source: GitHub Actions*; переменная репозитория `CANDELA_SITE_URL` —
 адрес сайта. Workflow [`pages.yml`](../.github/workflows/pages.yml) при каждом push в `main`/`master`, меняющем сайт,
@@ -372,33 +376,33 @@ accounts.
 
 ### Site map
 
-**done**: the page is fully written. *draft*: a skeleton with its section headings, still to be filled in (the
-writers' brief is [CONTENT.md](CONTENT.md)).
+All 31 pages are fully written; there are no drafts. A new page can start as a draft (`"draft": true`); the
+writers' brief is [CONTENT.md](CONTENT.md).
 
 | Address | Source | What the page holds | State |
 |---|---|---|---|
 | `index.html` | `home.html` | Home: light, beams, rendering, library, MVR, consoles, cabling, smoke, the editor, "explore" | **done** |
 | `features/` | `features.html` | The features hub: eight areas, a statement, the editor | **done** |
-| `features/light/` | `features-light.html` | Photometry: candela, lux, colour | *draft* |
-| `features/beams/` | `features-beams.html` | Volumetric beams: gobos, prisms, iris, shutters, frost, zoom | *draft* |
-| `features/rendering/` | `features-rendering.html` | Real time and path tracing, PNG/EXR, timecode | *draft* |
-| `features/library/` | `features-library.html` | The GDTF library **in the program** (no catalogue on the site) | *draft* |
-| `features/mvr/` | `features-mvr.html` | MVR, the project, assets | *draft* |
-| `features/control/` | `features-control.html` | Consoles: Art-Net, sACN, OSC, PSN, EntTec | *draft* |
-| `features/cabling/` | `features-cabling.html` | DMX and power cabling | *draft* |
-| `features/atmosphere/` | `features-atmosphere.html` | Smoke, haze, fire | *draft* |
-| `gallery/` | `gallery.html` | Renders and editor screenshots with a viewer | *draft* |
-| `use-cases/` | `use-cases.html` | Theatre, concerts, TV, events, education | *draft* |
-| `specs/` | `specs.html` | Requirements, formats, protocols, ports | *draft* |
-| `pricing/` | `pricing.html` | Plans from `plans.json`: Free downloads, Pro/Studio are "coming soon" | *draft* |
+| `features/light/` | `features-light.html` | Photometry: candela, lux, colour | **done** |
+| `features/beams/` | `features-beams.html` | Volumetric beams: gobos, prisms, iris, shutters, frost, zoom | **done** |
+| `features/rendering/` | `features-rendering.html` | Real time and path tracing, PNG/EXR, timecode | **done** |
+| `features/library/` | `features-library.html` | The GDTF library **in the program** (no catalogue on the site) | **done** |
+| `features/mvr/` | `features-mvr.html` | MVR, the project, assets | **done** |
+| `features/control/` | `features-control.html` | Consoles: Art-Net, sACN, OSC, PSN, EntTec | **done** |
+| `features/cabling/` | `features-cabling.html` | DMX and power cabling | **done** |
+| `features/atmosphere/` | `features-atmosphere.html` | Smoke, haze, fire | **done** |
+| `gallery/` | `gallery.html` | Renders and editor screenshots with a viewer | **done** |
+| `use-cases/` | `use-cases.html` | Theatre, concerts, TV, events, education | **done** |
+| `specs/` | `specs.html` | Requirements, formats, protocols, ports | **done** |
+| `pricing/` | `pricing.html` | Plans from `plans.json`: Free downloads, Pro/Studio are "coming soon" | **done** |
 | `download/` | `download.html` | The installer: version, size, SHA-256 | **done** |
-| `docs/` | `docs.html` | The docs hub | *draft* |
-| `docs/install/` … `docs/protocols/` | `docs-*.html` | Installation, first scene, the editor, shortcuts, command line, consoles and protocols | *draft* |
-| `releases/` | `releases.html` | What is new in the previews | *draft* |
-| `roadmap/` | `roadmap.html` | What is planned | *draft* |
-| `faq/` | `faq.html` | Questions and answers | *draft* |
-| `about/`, `contact/` | `about.html`, `contact.html` | About the project; the email address (from `legal.json`) | *draft* |
-| `privacy/`, `terms/` | `privacy.html`, `terms.html` | The static site's legal texts | *draft* |
+| `docs/` | `docs.html` | The docs hub | **done** |
+| `docs/install/` … `docs/protocols/` | `docs-*.html` | Installation, first scene, the editor, shortcuts, command line, consoles and protocols | **done** |
+| `releases/` | `releases.html` | What is new in the previews | **done** |
+| `roadmap/` | `roadmap.html` | What is planned | **done** |
+| `faq/` | `faq.html` | Questions and answers | **done** |
+| `about/`, `contact/` | `about.html`, `contact.html` | About the project; the email address (from `legal.json`) | **done** |
+| `privacy/`, `terms/` | `privacy.html`, `terms.html` | The static site's legal texts | **done** |
 | `imprint/` | `imprint.html` | Imprint | **done** |
 | `404.html` | `404.html` | The "not found" page | **done** |
 
@@ -429,7 +433,7 @@ Needs Python 3.9+ and Pillow (`pip install Pillow`) for WebP.
 
 ```bash
 python3 website/build.py                        # the static site → website/dist
-python3 website/check.py --allow-drafts         # checks (with the flag while drafts remain)
+python3 website/check.py         # checks (refuses drafts)
 python3 website/build.py --serve                # build and open http://127.0.0.1:8000/
 python3 website/build.py --zip                  # … plus artifacts/candela-website.zip to upload
 python3 website/tests/test_site.py              # tests (about a minute)
@@ -472,7 +476,7 @@ You can skip the server too: open `website/dist/index.html` in a browser.
 4. Every text is a pair, `<span lang="ru">…</span><span lang="en">…</span>` (or `<div lang="…">` blocks). Attributes
    have a `data-en-…` twin (`alt` + `data-en-alt`, `aria-label` + `data-en-aria-label`).
 5. When the page is written, remove `"draft": true`.
-6. `python3 website/build.py && python3 website/check.py --allow-drafts && python3 website/tests/test_site.py`.
+6. `python3 website/build.py && python3 website/check.py && python3 website/tests/test_site.py`.
 
 **Placeholders.** The build fills these in. An unknown placeholder fails the build.
 
@@ -480,6 +484,7 @@ You can skip the server too: open `website/dist/index.html` in a browser.
 |---|---|
 | `{{root}}`, `{{link:…}}` | The path to the site root; a checked link to another page. |
 | `{{crumbs}}`, `{{prevnext}}` | Breadcrumbs; previous / next. |
+| `{{related:a,b,c}}` | A "See also" band of cards for those pages (their `label` and `blurb`). |
 | `{{contact}}` | The email address from `legal.json`, or a highlighted placeholder while it is empty. |
 | `{{plans:cards\|table\|json}}`, `{{price:pro:yearly:ru}}`, `{{discount}}`, `{{seats:studio}}` | Plan cards, the comparison table and prices from `plans.json`. |
 | `{{icon:info\|alert\|check\|mail\|person}}` | A small line icon. |
@@ -589,9 +594,12 @@ Use your own Chromium with `CANDELA_CHROMIUM` or `PLAYWRIGHT_BROWSERS_PATH`.
 1. Build with `python3 website/build.py --zip --base-url https://your.address/folder/`. The address is optional;
    without it the site only lacks canonical, `sitemap.xml` and `robots.txt`.
 2. Run `python3 website/check.py` without `--allow-drafts`, so that no draft gets published.
-3. Unpack `artifacts/candela-website.zip` into any folder of the host (FTP, a hosting panel, Netlify drop, S3), or
-   copy the contents of `website/dist/`. No server setup is needed. To show the site's own page for unknown
-   addresses, point the host at `404.html`.
+3. Unpack `artifacts/candela-website.zip` on your computer and upload the **contents** of the archive (`index.html`,
+   `assets/`, `img/`, the page folders) into the host's public folder, usually `public_html`, `www` or `htdocs`, by
+   FTP or the hosting panel's file manager; on Netlify, drag the folder onto Netlify Drop. A sub-folder
+   (`public_html/candela/`) works too. No server, database, PHP or sign-up is needed. To show the site's own page
+   for unknown addresses, point the host at `404.html` (Apache: `ErrorDocument 404 /404.html`).
+4. Open the address in a browser and switch RU/EN. The built site also works from disk: double-click `index.html`.
 
 **GitHub Pages.** One-time setup:
 
