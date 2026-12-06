@@ -207,6 +207,44 @@ class SourceTests(unittest.TestCase):
         self.assertGreaterEqual(contrast(token(light, "on-amber"), token(light, "amber")), 4.5)
         self.assertIn(":focus-visible { outline: 3px solid var(--link);", self.css)
 
+    def test_every_ground_sets_its_link_colour(self) -> None:
+        """A rule that redefines the text colour for its own ground (a dark tile, a tone, the footer) also sets the
+        amber used for links and the focus ring there; else a link keeps the amber of the page's ground (the light
+        page's dark amber on a black tile is 4.2:1)."""
+        for rule in re.finditer(r"([^{}]+)\{([^{}]*--text:\s*#[0-9a-fA-F]{6}[^{}]*)\}", self.css):
+            selector, body = rule.group(1).strip(), rule.group(2)
+            if selector == ":root":
+                continue
+            with self.subTest(rule=selector):
+                text = re.search(r"--text:\s*(#[0-9a-fA-F]{6})", body).group(1)  # type: ignore[union-attr]
+                link = re.search(r"--link:\s*(#[0-9a-fA-F]{6})", body)
+                self.assertIsNotNone(link, f"{selector} sets --text but not --link")
+                ground = re.search(r"--(?:bg|surface):\s*(#[0-9a-fA-F]{3,6})\b", body)
+                if ground:
+                    value = ground.group(1)
+                    if len(value) == 4:
+                        value = "#" + "".join(c * 2 for c in value[1:])
+                    self.assertGreaterEqual(contrast(link.group(1), value), 4.5, selector)  # type: ignore[union-attr]
+                    self.assertGreaterEqual(contrast(text, value), 4.5, selector)
+
+    def test_hero_pictures_are_not_blown_up_or_cut(self) -> None:
+        """The hero picture is drawn up to 1280 px wide with a vignette and, on a phone, cropped at the sides: fine for
+        a render, wrong for an editor screenshot (its panels fade out or are cut off) or a small picture."""
+        for name, text in self.pages.items():
+            for figure in re.finditer(r'<figure class="hero-figure([^"]*)">\s*<img src="\{\{root\}\}img/([\w-]+)', text):
+                classes, picture = figure.group(1).split(), figure.group(2)
+                with self.subTest(page=name, picture=picture):
+                    if picture.startswith(("editor-", "install-")):
+                        self.assertIn("ui", classes, f"{name}: an editor screenshot in the hero needs .ui")
+                    source = REPO / "docs" / "images" / f"{picture}.png"
+                    if source.exists() and "ui" not in classes:
+                        with source.open("rb") as file:
+                            width = int.from_bytes(file.read(24)[16:20], "big")  # the PNG header's width
+                        if width < 900:
+                            self.assertIn("compact", classes, f"{name}: {picture} is {width} px wide")
+        self.assertIn(".hero-figure.ui img", self.css)
+        self.assertIn(".hero-figure.compact", self.css)
+
     def test_reduced_motion(self) -> None:
         self.assertIn("@media (prefers-reduced-motion: reduce)", self.css)
         # Content is visible at rest: only the script's .motion class hides what has not scrolled in yet.
