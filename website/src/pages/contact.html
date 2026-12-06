@@ -2,7 +2,6 @@
 {
   "out": "contact/index.html",
   "nav": "contact",
-  "draft": true,
   "label": {"ru": "Контакты", "en": "Contact"},
   "title": {"ru": "Контакты — Candela", "en": "Contact — Candela"},
   "description": {"ru": "Как связаться с Candela: почта, сообщения о проблемах на GitHub.", "en": "How to reach Candela: email, problem reports on GitHub."}
@@ -14,21 +13,54 @@
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Контакты</span><span lang="en">Contact</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Напишите нам.</span><span lang="en">Get in touch.</span></h1>
-    <p class="lede"><span lang="ru">Вопрос, ошибка или идея — вот куда писать.</span><span lang="en">A question, a bug or an idea — here is where to write.</span></p>
+    <p class="lede"><span lang="ru">Вопрос, ошибка или идея — вот куда писать. Каждое сообщение о проблеме превью делает следующую версию лучше.</span><span lang="en">A question, a bug or an idea: here is where to write. Every problem reported in the preview makes the next version better.</span></p>
   </div>
 </section>
 
-<section class="section tight" id="email" aria-labelledby="email-title">
+<section class="section tight" aria-labelledby="ways-title">
   <div class="wrap">
-    <h2 class="headline" id="email-title"><span lang="ru">Почта</span><span lang="en">Email</span></h2>
-    <p class="lede">{{contact}}</p>
+    <h2 class="sr-only" id="ways-title"><span lang="ru">Способы связи</span><span lang="en">Ways to reach us</span></h2>
+    <ul class="cards">
+      <li class="card" id="issues"><div>
+        <p class="card-k"><span lang="ru">Ошибки и предложения</span><span lang="en">Bugs and suggestions</span></p>
+        <p class="card-t"><span lang="ru">Лучшее место для сообщений о проблемах: их видно всем, и по ним можно следить за исправлением.</span><span lang="en">The best place to report problems: everyone can see them, and you can follow the fix.</span></p>
+        <p><a href="{{repo_url}}/issues" target="_blank" rel="noopener"><span lang="ru">Issues на GitHub</span><span lang="en">Issues on GitHub</span></a></p>
+      </div></li>
+      <li class="card" id="email"><div>
+        <p class="card-k"><span lang="ru">Почта</span><span lang="en">Email</span></p>
+        <p class="card-t"><span lang="ru">Тарифы для студий, сотрудничество и всё, что не стоит писать публично.</span><span lang="en">Studio plans, working together, and anything that should not be public.</span></p>
+        <p>{{contact}}</p>
+      </div></li>
+      <li class="card"><div>
+        <p class="card-k"><span lang="ru">Сначала — документация</span><span lang="en">The docs first</span></p>
+        <p class="card-t"><span lang="ru">Многие ответы уже есть: установка, пульты, частые вопросы.</span><span lang="en">Many answers are already there: installation, consoles, frequent questions.</span></p>
+        <p><a href="{{link:faq}}"><span lang="ru">Вопросы и ответы</span><span lang="en">FAQ</span></a> · <a href="{{link:docs/install}}#troubleshooting"><span lang="ru">Если не запускается</span><span lang="en">If it does not start</span></a></p>
+      </div></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="issues" aria-labelledby="issues-title">
+<section class="section tone-gray" id="report" aria-labelledby="report-title">
   <div class="wrap">
-    <h2 class="headline" id="issues-title"><span lang="ru">Ошибки и предложения</span><span lang="en">Bugs and suggestions</span></h2>
+    <p class="eyebrow"><span lang="ru">Хорошее сообщение об ошибке</span><span lang="en">A good bug report</span></p>
+    <h2 class="headline" id="report-title"><span lang="ru">Что приложить, чтобы исправить быстрее.</span><span lang="en">What to include for a faster fix.</span></h2>
+    <ol class="steps gap-top">
+      <li><div><h3><span lang="ru">Версию и систему</span><span lang="en">Version and system</span></h3><p><span lang="ru">Версию Candela (сейчас <span data-fill="version">0.1.0-preview.2</span>), Windows 10 или 11, видеокарту и версию её драйвера.</span><span lang="en">The Candela version (currently <span data-fill="version">0.1.0-preview.2</span>), Windows 10 or 11, the graphics card and its driver version.</span></p></div></li>
+      <li><div><h3><span lang="ru">Шаги</span><span lang="en">Steps</span></h3><p><span lang="ru">Что вы делали, что ожидали и что произошло. Снимок экрана часто объясняет больше абзаца.</span><span lang="en">What you did, what you expected and what happened. A screenshot often says more than a paragraph.</span></p></div></li>
+      <li><div><h3><span lang="ru">Журнал и отчёт о сбое</span><span lang="en">The log and the crash report</span></h3><p><span lang="ru">Из папки <code>%LOCALAPPDATA%\Candela\logs</code>: <code>candela-app.log</code> и, если программа упала, <code>crash-….txt</code> — в нём версия, система и ошибка. Candela сама показывает, где он лежит.</span><span lang="en">From <code>%LOCALAPPDATA%\Candela\logs</code>: <code>candela-app.log</code> and, if the program stopped, <code>crash-….txt</code>, which holds the version, the system and the error. Candela tells you where it is.</span></p></div></li>
+      <li><div><h3><span lang="ru">Файл, если можно</span><span lang="en">The file, if you can</span></h3><p><span lang="ru">Проблемный .gdtf, .mvr или проект — или хотя бы название прибора и производителя. Файлы с чужими проектами выкладывайте публично только с согласия их авторов.</span><span lang="en">The troublesome .gdtf, .mvr or project, or at least the fixture's name and maker. Share other people's projects publicly only with their consent.</span></p></div></li>
+    </ol>
   </div>
 </section>
 
+<section class="section tight" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 class="title" id="more-title"><span lang="ru">Ещё</span><span lang="en">More</span></h2>
+    <ul class="feature-list gap-top-s">
+      <li><span lang="ru">Исходный код и все версии установщика — на </span><span lang="en">The source code and every installer build are on </span><a href="{{repo_url}}" target="_blank" rel="noopener">GitHub</a>.</li>
+      <li><span lang="ru">Кто стоит за сайтом — в </span><span lang="en">Who runs this site: see the </span><a href="{{link:imprint}}"><span lang="ru">выходных данных</span><span lang="en">imprint</span></a>.</li>
+      <li><span lang="ru">Что запланировано — на странице </span><span lang="en">What is planned: see the </span><a href="{{link:roadmap}}"><span lang="ru">«Планы»</span><span lang="en">roadmap</span></a>.</li>
+    </ul>
+  </div>
+</section>
 </main>
