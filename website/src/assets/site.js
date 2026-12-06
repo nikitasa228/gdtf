@@ -134,6 +134,8 @@
 
     toggle?.addEventListener("click", () => {
       const open = bar.dataset.open !== "true";
+      // The sheet starts at the bar's lower edge, wherever the page is scrolled (CSSOM, not a style attribute).
+      bar.style.setProperty("--sheet-top", `${Math.max(0, bar.getBoundingClientRect().bottom)}px`);
       bar.dataset.open = String(open);
       toggle.setAttribute("aria-expanded", String(open));
       doc.classList.toggle("menu-open", open);
