@@ -2,77 +2,275 @@
 
 [Русский](#русский) · [English](#english)
 
-![Главная страница на компьютере](screenshots/home-desktop-ru.jpg)
-
-Ещё снимки · More screenshots: [тарифы](screenshots/pricing-desktop-ru.jpg) ·
-[pricing on a phone](screenshots/pricing-phone-en.jpg) · [регистрация на телефоне, тёмная тема](screenshots/signup-phone-dark-ru.jpg) ·
-[account dashboard](screenshots/dashboard-desktop-en.jpg)
-
-С настоящим сервером аккаунтов · Served by the real accounts server (`tests/e2e/test_accounts_e2e.py --screenshots`):
+![Главная страница, 1440 px](screenshots/home-desktop-ru.jpg)
 
 | | |
 |---|---|
-| ![Главная, 1440 px](../docs/images/site-home-desktop-ru.png) | ![Тарифы за год, 1440 px](../docs/images/site-pricing-yearly-desktop-ru.png) |
-| ![Регистрация с выбранным Pro за год, 1440 px](../docs/images/site-signup-desktop-ru.png) | ![Личный кабинет: Free и очередь на Pro, 1440 px](../docs/images/site-dashboard-desktop-ru.png) |
+| ![Мега-меню «Возможности»](screenshots/mega-menu.jpg) | ![Хаб «Возможности»](screenshots/features-desktop-ru.jpg) |
+| ![Страница документации с полосой раздела и хлебными крошками](screenshots/docs-cli-desktop-ru.jpg) | ![Телефон: меню на весь экран](screenshots/phone-menu.jpg) |
 
-Телефон, 390 px · Phone, 390 px: [тарифы](../docs/images/site-pricing-monthly-phone-ru.png) ·
-[кабинет](../docs/images/site-dashboard-phone-ru.png)
+Телефон, тёмная тема, английский · Phone, dark, English: [features/light](screenshots/features-light-phone-en-dark.jpg)
 
 ---
 
 ## Русский
 
-Сайт программы из нескольких страниц: главная (что умеет Candela — на настоящих рендерах и скриншотах), тарифы с
-переключателем «помесячно / за год», скачивание, аккаунт (регистрация, вход, восстановление пароля, личный кабинет) и
-правовые страницы (конфиденциальность, условия, выходные данные). Русский и английский переключаются на каждой
-странице; светлая и тёмная тема следуют настройке системы. Адрес на GitHub Pages: <https://nikitasa228.github.io/gdtf/>.
+Сайт программы Candela — **чистая статика**: HTML, CSS, JavaScript и картинки WebP. Сервер не нужен, нет аккаунтов,
+форм и запросов к API. Все ссылки относительные и указывают на файл (`../pricing/index.html`), поэтому сайт работает
+в корне домена, в любой подпапке (`example.com/candela/`), на GitHub Pages, на обычном хостинге и просто открытым с
+диска (`file://`). Русский и английский — на каждой странице; светлая и тёмная тема следуют системе; ширина от 390
+до 1920 px без горизонтальной прокрутки; всё доступно с клавиатуры, текст виден и без JavaScript.
+
+Отдельная сборка **с аккаунтами** (`--api`) по-прежнему есть — её раздаёт сервер `candela-accounts`
+(`src/Candela.Accounts`, [docs/accounts.md](../docs/accounts.md)). Программа аккаунтами не пользуется.
+
+### Карта сайта
+
+Страницы помечены: **готова** — написана полностью; *черновик* — каркас с заголовками разделов, который ещё
+предстоит наполнить (бриф для авторов — [CONTENT.md](CONTENT.md)).
+
+| Адрес | Исходник | Что на странице | Состояние |
+|---|---|---|---|
+| `index.html` | `home.html` | Главная: свет, лучи, рендер, библиотека, MVR, пульты, кабели, дым, редактор, «дальше» | **готова** |
+| `features/` | `features.html` | Хаб возможностей: восемь областей, утверждение, редактор | **готова** |
+| `features/light/` | `features-light.html` | Фотометрия: канделы, люксы, цвет | *черновик* |
+| `features/beams/` | `features-beams.html` | Объёмные лучи: гобо, призмы, ирис, шторки, фрост, зум | *черновик* |
+| `features/rendering/` | `features-rendering.html` | Реалтайм и трассировка путей, PNG/EXR, таймкод | *черновик* |
+| `features/library/` | `features-library.html` | Библиотека GDTF **в программе** (без каталога на сайте) | *черновик* |
+| `features/mvr/` | `features-mvr.html` | MVR, проект, ассеты | *черновик* |
+| `features/control/` | `features-control.html` | Пульты: Art-Net, sACN, OSC, PSN, EntTec | *черновик* |
+| `features/cabling/` | `features-cabling.html` | DMX и силовые кабели | *черновик* |
+| `features/atmosphere/` | `features-atmosphere.html` | Дым, хейз, огонь | *черновик* |
+| `gallery/` | `gallery.html` | Рендеры и снимки редактора с просмотрщиком | *черновик* |
+| `use-cases/` | `use-cases.html` | Театр, концерты, ТВ, мероприятия, обучение | *черновик* |
+| `specs/` | `specs.html` | Требования, форматы, протоколы, порты | *черновик* |
+| `pricing/` | `pricing.html` | Тарифы из `plans.json`: Free — скачать, Pro/Studio — «скоро» | *черновик* |
+| `download/` | `download.html` | Установщик: версия, размер, SHA-256 | **готова** |
+| `docs/` | `docs.html` | Хаб документации | *черновик* |
+| `docs/install/` … `docs/protocols/` | `docs-*.html` | Установка, первая сцена, редактор, клавиши, командная строка, пульты и протоколы | *черновик* |
+| `releases/` | `releases.html` | Что нового в предварительных версиях | *черновик* |
+| `roadmap/` | `roadmap.html` | Что запланировано | *черновик* |
+| `faq/` | `faq.html` | Вопросы и ответы | *черновик* |
+| `about/`, `contact/` | `about.html`, `contact.html` | О проекте; почта (из `legal.json`) | *черновик* |
+| `privacy/`, `terms/` | `privacy.html`, `terms.html` | Правовые тексты статического сайта | *черновик* |
+| `imprint/` | `imprint.html` | Выходные данные | **готова** |
+| `404.html` | `404.html` | Страница «не найдено» | **готова** |
+
+Только в сборке `--api`: `account/…` (`account.html`), `pricing-accounts.html`, `privacy-accounts.html`,
+`terms-accounts.html` (в заголовке у них `"modes": ["api"]`). **Каталога приборов на сайте нет и не будет** — так
+решил владелец; о библиотеке рассказывает страница `features/library/`.
 
 ### Что где
 
 | Файл | Что это |
 |---|---|
-| `src/pages/*.html` | Страницы. Каждая начинается с заголовка `<!--page {…}-->` (куда писать, заголовок и описание на двух языках, пункт меню) и содержит только `<main>` и то, что вокруг него. |
-| `src/partials/header.html`, `footer.html` | Общие меню и подвал. |
-| `src/assets/site.css` | Единственная таблица стилей. |
-| `src/assets/boot.js`, `site.js` | `boot.js` выбирает язык до отрисовки страницы; `site.js` (ES-модуль) — всё остальное: меню, переключатели, тарифы, формы аккаунта. |
-| `plans.json` | **Тарифы — единственный источник:** цены, скидка за год, функции, ограничения, таблица сравнения. |
-| `legal.json` | Данные владельца сайта для правовых страниц (пустые — на странице подсвечены). |
-| `build.py` | Сборка: страницы + данные → `dist/`. |
-| `check.py` | Проверка собранного сайта. |
-| `release.json`, `images.json` | Данные установщика; откуда берутся картинки. |
-| `tests/test_site.py` | Тесты сборки, проверки, правил исходников и mock-API (около минуты). |
-| `tests/test_browser.py` | Тесты в браузере (Playwright): весь путь аккаунта, ошибки, языки, ширина телефона. Без Playwright пропускаются. |
-| `tests/mock_api.py` | Сервер-заглушка аккаунтов в памяти — по тому же контракту, что настоящий. |
-| `tests/screenshots.py` | Снимки всех страниц (1440 и 390 px, RU/EN, светлая/тёмная тема). |
-| `tests/e2e/test_accounts_e2e.py` | Сквозной тест: сайт и **настоящий** сервер аккаунтов (`src/Candela.Accounts`) в Chromium — от тарифов до удаления аккаунта, письма из outbox, CSP и ошибки консоли на каждой странице. Нужен .NET 8 SDK. |
-| `screenshots/` | Несколько снимков для этого файла. |
+| `src/pages/*.html` | Страницы. Каждая начинается с заголовка `<!--page {…}-->` и содержит `<main>`. |
+| `nav.json` | Навигация: верхнее меню и его панели, полосы разделов, порядок «назад / дальше», подвал. |
+| `src/partials/header.html`, `footer.html` | Рамка каждой страницы: меню, полоса раздела, подвал. |
+| `src/assets/site.css` | Единственная таблица стилей; раздел «Components» — компоненты ниже. |
+| `src/assets/boot.js` | Выбирает язык до отрисовки страницы и ставит класс `js` (по нему стили отличают страницу без скриптов). |
+| `src/assets/site.js` | Обычный отложенный скрипт (не модуль — модули не грузятся с `file://`): меню, панели, полоса раздела, появление при прокрутке, сравнение, копирование, вкладки, просмотрщик, переключатель тарифов. |
+| `src/assets/account.js` | Формы аккаунта — только в сборке `--api`. |
+| `plans.json`, `legal.json`, `release.json`, `images.json` | Тарифы; данные владельца; установщик; откуда берутся картинки. |
+| `build.py`, `check.py` | Сборка в `dist/` и проверка результата. |
+| `CONTENT.md` | Бриф для авторов страниц. |
+| `tests/` | `test_site.py` (сборка, проверка, правила исходников, mock-API), `test_browser.py` (Playwright: статика из подпапки и с диска, клавиатура, аккаунты), `screenshots.py`, `mock_api.py`, `e2e/` (настоящий сервер аккаунтов). |
+| `screenshots/` | Снимки для этого файла. |
 
 ### Собрать и посмотреть
 
-Нужен Python 3.9+ и Pillow (`pip install Pillow`) для картинок WebP.
+Нужен Python 3.9+ и Pillow (`pip install Pillow`) для WebP.
 
 ```bash
-python3 website/build.py                    # → website/dist, без аккаунтов
-python3 website/check.py                    # проверка; 0 — всё в порядке
-python3 website/build.py --serve            # собрать и открыть на http://127.0.0.1:8000/
-python3 website/tests/test_site.py          # тесты скриптов
+python3 website/build.py                        # статический сайт → website/dist
+python3 website/check.py --allow-drafts         # проверка (пока есть черновики — с флагом)
+python3 website/build.py --serve                # собрать и открыть http://127.0.0.1:8000/
+python3 website/build.py --zip                  # … и artifacts/candela-website.zip для загрузки
+python3 website/tests/test_site.py              # тесты (около минуты)
 ```
 
-Параметры `build.py` (`--help` — все):
+Можно и без сервера: откройте `website/dist/index.html` в браузере.
 
-| Параметр | Что делает |
+| Параметр `build.py` | Что делает |
 |---|---|
-| `--api [ПУТЬ]` | Сборка **с аккаунтами**: страницы обращаются к API по этому пути на том же домене (по умолчанию `/api`). Такую сборку раздаёт сервер аккаунтов. |
-| `--no-accounts` | Сборка **без аккаунтов** (по умолчанию): вместо форм — вежливое сообщение «аккаунты — на основном сайте». Ни одна форма не притворяется работающей. |
-| `--site-url URL` | Адрес основного сайта (где работают аккаунты). В сборке без аккаунтов кнопки «Войти», «Регистрация» и выбора тарифа ведут туда. |
-| `--base-url URL` | Публичный адрес этой сборки: canonical, Open Graph, `sitemap.xml`, `robots.txt`. |
-| `--download-url`, `--repo-url`, `--lang ru\|en`, `--out`, `--installer`, `--write-release`, `--allow-stale-release`, `--serve [ПОРТ]`, `--quiet` | Как раньше. |
+| `--static` | Статический сайт (по умолчанию). `--no-accounts` — то же самое (для старых скриптов). |
+| `--api [ПУТЬ]` | Сборка с аккаунтами для сервера `candela-accounts` (API на том же домене, по умолчанию `/api`). |
+| `--zip [ФАЙЛ]` | Ещё и упаковать сайт в zip (по умолчанию `artifacts/candela-website.zip`; без `build-info.json`). |
+| `--base-url URL` | Публичный адрес: canonical, Open Graph, `sitemap.xml`, `robots.txt`, `<base>` страницы 404. Необязателен. |
+| `--site-url URL` | Только с `--api`; статическая сборка его игнорирует с предупреждением. |
+| `--out`, `--lang ru\|en`, `--download-url`, `--repo-url`, `--installer`, `--write-release`, `--allow-stale-release`, `--serve [ПОРТ]`, `--quiet` | См. `--help`. |
 
-`check.py` проверяет каждую страницу: пары языков, правила строгой CSP (нет встроенных скриптов, кроме JSON-данных,
-нет `<style>` и `style=`), ссылки и якоря между страницами, достижимость всех страниц с главной, картинки и их
-размеры, версию и SHA-256 установщика, что встроенные тарифы совпадают с `plans.json`, что в сборке без аккаунтов
-нет форм, бюджет 6 МБ. Незаполненные поля `legal.json` выводятся как заметки; `--require-legal` превращает их в ошибки
-(используйте перед запуском аккаунтов).
+### Как добавить страницу
+
+1. Создайте `src/pages/<имя>.html` с заголовком:
+
+   ```html
+   <!--page
+   {
+     "out": "features/example/index.html",
+     "nav": "features",
+     "section": "features",
+     "draft": true,
+     "label": {"ru": "Пример", "en": "Example"},
+     "blurb": {"ru": "Одна строка для меню и карточек.", "en": "One line for menus and cards."},
+     "title": {"ru": "Пример — Candela", "en": "Example — Candela"},
+     "description": {"ru": "Описание для поисковиков.", "en": "Description for search engines."}
+   }
+   -->
+   <main id="main">
+   <section class="page-head" aria-labelledby="page-title">
+     <div class="wrap">
+       {{crumbs}}
+       <h1 class="display" id="page-title"><span lang="ru">Заголовок.</span><span lang="en">Heading.</span></h1>
+     </div>
+   </section>
+   …
+   <div class="wrap">{{prevnext}}</div>
+   </main>
+   ```
+
+   Поля: `out` — путь в `dist` (всегда `…/index.html`); `nav` — пункт меню, который подсвечивается; `section` —
+   полоса раздела из `nav.json` (`features`, `docs`); `label` — короткое имя в меню, крошках, полосе и подвале;
+   `blurb` — строка в панелях меню; `title`, `description`; `draft` — каркас (страница получает `noindex`, а
+   `check.py` без `--allow-drafts` её не пропустит); `modes` — `["static"]`, `["api"]` или оба (по умолчанию
+   только статика); `scripts`/`styles` — дополнительные файлы из `src/assets`; `nav_class` — классы меню
+   (`" dark"`).
+2. Внесите страницу в `nav.json`: в панель меню (`menu[].panel`), в раздел (`sections.<раздел>.pages` — этот
+   порядок задаёт «назад / дальше») и/или в группу подвала (`footer[].items`). Страница, на которую ничего не
+   ссылается, — ошибка `check.py` (она недостижима с главной).
+3. Ссылки на другие страницы — только `{{link:features/light}}` (путь без `index.html`; сборка проверит, что страница
+   есть, и в статике напишет `../light/index.html`). Картинки — `{{root}}img/<имя>.webp`: файл берётся из
+   `docs/images/<имя>.png` (или как скажет `images.json`), ширина и высота ставятся сами. Абсолютных адресов `/…`
+   и ссылок на папку (`pricing/`) в статике быть не должно.
+4. Каждый текст — парой `<span lang="ru">…</span><span lang="en">…</span>` (или блоками `<div lang="…">`);
+   атрибуты — с двойником `data-en-…` (`alt` + `data-en-alt`, `aria-label` + `data-en-aria-label`).
+5. Когда страница написана, уберите `"draft": true`.
+6. `python3 website/build.py && python3 website/check.py --allow-drafts && python3 website/tests/test_site.py`.
+
+Подстановки: `{{root}}`, `{{link:…}}`, `{{crumbs}}`, `{{prevnext}}`, `{{contact}}` (почта из `legal.json` или
+подсвеченная заглушка), `{{plans:cards|table|json}}`, `{{price:pro:yearly:ru}}`, `{{discount}}`, `{{seats:studio}}`,
+`{{icon:info|alert|check|mail|person}}`, `{{mark:<id>}}` (знак Candela), `{{repo_url}}`, `{{year}}`. Элементы с
+`data-fill="version|installer|size-ru|size-en|bytes-ru|bytes-en|fixtures-ru|fixtures-en"` сборка заполняет данными
+установщика и числом приборов из `_specs/fixtures_index.json`. Блоки `<!--if:static-->…<!--/if:static-->`,
+`<!--if:accounts-->`, `<!--if:site_url-->` (и `<!--if:!…-->`) попадают только в свою сборку. Неизвестная подстановка
+— ошибка сборки.
+
+### Компоненты
+
+Стили — в разделе «Components» `site.css`, поведение — в `site.js`. Без JavaScript всё содержимое видно.
+
+**Каркас страницы.**
+
+* `section.section` с тоном `tone-light | tone-gray | tone-white | tone-dark | tone-ink` (`tight` — меньше отступы);
+  внутри `div.wrap` (текстовая колонка), `div.wrap-wide` (широкая), `center` — по центру.
+* `section.page-head` — шапка внутренней страницы: `{{crumbs}}`, `p.eyebrow.accent`, `h1.display`, `p.lede`.
+  `section.hero` — большой первый экран (главная, хабы).
+* `h2.headline` — заголовок раздела; `p.eyebrow` — надзаголовок; `p.lede` — вводный абзац; `p.caption` — подпись.
+* `.reveal` — плавное появление при прокрутке (отключено при `prefers-reduced-motion` и без JS).
+
+**Навигация** (сама из `nav.json`, руками не пишется): мега-меню с панелями (наведение, клик, клавиатура; Esc
+закрывает), меню на весь экран на телефоне, липкая полоса раздела `.sn` с текущей страницей, крошки
+`{{crumbs}}`, «назад / дальше» `{{prevnext}}`, подвал с картой сайта.
+
+**Карточки и сетки.**
+
+```html
+<div class="bento">                                   <!-- плитки: w2, w3, w4 — ширина в шестых; dark; img-bottom -->
+  <article class="tile w2 reveal"><span class="k">Подпись</span><h3>…</h3><p>…</p></article>
+</div>
+<ul class="area-grid">                                <!-- карточки областей с картинкой (хаб) -->
+  <li class="area"><a href="{{link:features/light}}"><img src="{{root}}img/editor-overlay-lux.webp" alt="…" data-en-alt="…">
+    <span class="area-k">Свет</span><span class="area-t">…</span><span class="more">Подробнее</span></a></li>
+</ul>
+<ul class="cards">                                    <!-- простые карточки-ссылки -->
+  <li class="card"><a href="{{link:faq}}"><span class="card-k">Вопросы</span><span class="card-t">…</span></a></li>
+</ul>
+<ul class="feature-list"><li>{{icon:check}}<h3>…</h3><p>…</p></li></ul>
+```
+
+**Текстовые блоки.**
+
+* `h2.statement-text` в `section.statement` — одно большое утверждение; `<em>` — главные слова.
+* `figure.band` — картинка во всю ширину с `figcaption`.
+* `.callout` (+ `.warn` — осторожно, `.planned` — ещё не сделано, `.ok`) — врезка; `span.badge.planned` — метка «в
+  планах».
+* `ol.steps` — нумерованные шаги; `.toc` — оглавление; `div.doc` — колонка документации (`h2`, `h3`, списки).
+* `table.spec-table` (в `div.table-scroll`, если широкая) — таблица фактов; `<kbd>Ctrl</kbd>+<kbd>S</kbd>` — клавиши;
+  `code` — код в строке.
+* `ol.timeline` (`li.planned`, `span.when`) — версии и планы.
+
+**Интерактивные.**
+
+```html
+<div class="accordion"><details><summary>Вопрос</summary><div class="answer"><p>Ответ</p></div></details></div>
+
+<div class="tabs" data-tabs>                          <!-- без JS: все панели подряд, каждая под своим .tab-title -->
+  <div class="tab-list" role="tablist" aria-label="…" data-en-aria-label="…">
+    <button type="button" role="tab" id="t-a" aria-controls="p-a" aria-selected="true">А</button>
+    <button type="button" role="tab" id="t-b" aria-controls="p-b" aria-selected="false">Б</button>
+  </div>
+  <div class="tab-panel" role="tabpanel" id="p-a" aria-labelledby="t-a"><h3 class="tab-title">А</h3>…</div>
+  <div class="tab-panel" role="tabpanel" id="p-b" aria-labelledby="t-b"><h3 class="tab-title">Б</h3>…</div>
+</div>
+
+<div class="codeblock"><pre><code id="cli-render">candela render stages/scene.mvr --out frame.png</code></pre>
+  <button class="copy" type="button" data-copy="#cli-render"><span lang="ru">Копировать</span><span lang="en">Copy</span></button>
+  <span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+
+<ul class="gallery">                                  <!-- просмотрщик: data-lightbox="группа"; без JS ссылка открывает файл -->
+  <li class="wide"><figure><a href="{{root}}img/render-final-stage.webp" data-lightbox="renders">
+    <img src="{{root}}img/render-final-stage.webp" alt="…" data-en-alt="…" loading="lazy"></a>
+    <figcaption>…</figcaption></figure></li>
+</ul>
+```
+
+Сравнение «реалтайм / трассировка» — `div.compare[data-compare]` с двумя картинками и кнопками
+`data-compare-show` (пример — главная, раздел `#render`). Тарифы — `{{plans:cards}}` и `{{plans:table}}`.
+
+### Что проверяет `check.py`
+
+Каждую страницу: пары языков и хотя бы один английский текст, правила строгой CSP (нет встроенных скриптов, кроме
+JSON-данных, нет `<style>` и `style=`), ссылки и якоря между страницами, достижимость всех страниц с главной,
+картинки и их размеры, версию и SHA-256 установщика, тарифы против `plans.json`. В **статической** сборке ещё:
+ссылки только относительные и указывают на файл, нет папки `account/`, форм, модульных скриптов, `fetch`/
+`XMLHttpRequest` в `assets/*.js` и следов аккаунтов/API. Черновики — ошибка, пока не задан `--allow-drafts`.
+Бюджет — 25 МБ (`--max-mb`). Незаполненный `legal.json` — заметки; `--require-legal` делает их ошибками.
+
+### Снимки и тесты в браузере
+
+```bash
+pip install playwright && python3 -m playwright install chromium
+python3 website/tests/test_browser.py                                        # статика из подпапки и с диска, аккаунты
+python3 website/tests/screenshots.py --out /tmp/shots                        # все страницы, 1440/390, RU/EN
+python3 website/tests/screenshots.py --out /tmp/shots --only index docs-cli --dark --viewport-only
+python3 website/tests/screenshots.py --out /tmp/shots --file                 # открыть с диска (file://)
+python3 website/tests/screenshots.py --out /tmp/shots --api                  # сборка с аккаунтами (mock-API)
+```
+
+Свой Chromium — `CANDELA_CHROMIUM` или `PLAYWRIGHT_BROWSERS_PATH`.
+
+### Загрузить на хостинг
+
+1. `python3 website/build.py --zip --base-url https://ваш.адрес/папка/` (адрес необязателен — без него нет только
+   canonical, `sitemap.xml` и `robots.txt`).
+2. `python3 website/check.py` — без `--allow-drafts`: черновики не публикуются.
+3. Распакуйте `artifacts/candela-website.zip` в любую папку хостинга (FTP, панель хостинга, Netlify drop, S3) — или
+   скопируйте содержимое `website/dist/`. Настраивать сервер не нужно; чтобы на неизвестный адрес показывалась
+   своя страница, укажите хостингу `404.html`.
+
+**GitHub Pages.** Один раз: *Settings → Pages → Source: GitHub Actions*; переменная репозитория `CANDELA_SITE_URL` —
+адрес сайта. Workflow [`pages.yml`](../.github/workflows/pages.yml) при каждом push в `main`/`master`, меняющем сайт,
+прогоняет тесты, собирает `--static --base-url … --zip`, проверяет (черновики не пропустит), публикует и прикладывает
+zip как артефакт сборки.
+
+**Сайт с аккаунтами** — сервер `candela-accounts` ([docs/accounts.md](../docs/accounts.md)): его Docker-образ сам
+собирает `build.py --api --base-url https://ваш.адрес/`, раздаёт `dist/` (папка → `index.html`; чего нет —
+`404.html`) со строгой CSP и отвечает на `/api/…`. Сквозной тест:
+
+```bash
+PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 website/tests/e2e/test_accounts_e2e.py     # ~1 мин с dotnet build
+python3 website/tests/e2e/test_accounts_e2e.py --screenshots docs/images                    # снимки site-*.png
+```
 
 ### Тарифы: `plans.json`
 
@@ -143,16 +341,6 @@ python3 website/tests/mock_api.py --dist website/dist --port 8765    # http://12
 аккаунтов заполните все поля и покажите тексты юристу**; `python3 website/check.py --require-legal` проверит, что
 ничего не осталось.
 
-### Снимки и тесты в браузере
-
-```bash
-pip install playwright && python3 -m playwright install chromium
-python3 website/tests/test_browser.py
-python3 website/tests/screenshots.py --out /tmp/shots              # все страницы, 1440/390, RU/EN
-python3 website/tests/screenshots.py --out /tmp/shots --dark --only pricing signup
-```
-
-Свой Chromium — переменная `CANDELA_CHROMIUM` или `PLAYWRIGHT_BROWSERS_PATH`.
 
 ### Новая версия и установщик
 
@@ -167,97 +355,270 @@ python3 website/tests/screenshots.py --out /tmp/shots --dark --only pricing sign
 Кнопка «Скачать» ведёт на `releases/tag/v<версия>` (пре-релиз) или `releases/latest`; другой адрес — `--download-url`
 или `"download_url"` в `release.json`.
 
-### Публикация
-
-**GitHub Pages** (копия без аккаунтов). Один раз: *Settings → Pages → Source: GitHub Actions*. Workflow
-[`pages.yml`](../.github/workflows/pages.yml) прогоняет тесты (включая браузерные), собирает с `--no-accounts`,
-проверяет и публикует при каждом push в `main`/`master`, который меняет сайт. Переменные репозитория:
-`CANDELA_SITE_URL` — адрес этой копии; `CANDELA_MAIN_SITE_URL` — адрес основного сайта с аккаунтами (тогда «Войти» и
-кнопки тарифов ведут туда).
-
-**Основной сайт с аккаунтами** — сервер `candela-accounts` ([docs/accounts.md](../docs/accounts.md)): его
-Docker-образ сам собирает сайт (`build.py --api --base-url https://ваш.адрес/`), раздаёт `dist/` (чистые адреса:
-папка → `index.html`, `/pricing` → `pricing/index.html`; чего нет — `404.html` с кодом 404) и отвечает на `/api/…`.
-Страницам он отдаёт строгую CSP: `default-src 'self'; script-src 'self' 'sha256-…'; style-src 'self'; font-src
-'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';
-frame-ancestors 'none'`. Сквозной тест проверяет, что ни одна страница её не нарушает:
-
-```bash
-PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 website/tests/e2e/test_accounts_e2e.py     # ~1 мин с dotnet build
-python3 website/tests/e2e/test_accounts_e2e.py --screenshots docs/images                    # снимки site-*.png
-```
-
-Страница 404 ставит `<base href>` на корень сайта (путь из `--base-url`, в сборке `--api` без него — `/`), чтобы её
-ссылки работали на любой глубине; `check.py` разрешает `<base>` только ей.
-
-### Как устроены страницы
-
-* Тексты — парами `<span lang="ru">…</span><span lang="en">…</span>` (или блоки `<div lang="…">`); атрибуты — с
-  двойником `data-en-…`, заголовок окна — `data-en-text`. Язык: `?lang=` → сохранённый выбор (`localStorage`,
-  `candela-lang`) → язык браузера → `--lang`.
-* Подстановки `{{…}}` в исходниках заполняет `build.py`: `{{root}}` (путь к корню), `{{plans:cards|table|json|pick}}`,
-  `{{price:pro:yearly:ru}}`, `{{discount}}`, `{{seats:studio}}`, `{{icon:…}}` и другие; блоки
-  `<!--if:accounts-->…<!--/if:accounts-->` и `<!--if:!accounts-->` попадают только в сборку с аккаунтами / без них.
-  Неизвестная подстановка — ошибка сборки.
-* Никаких встроенных скриптов и стилей (сайт работает под строгой CSP), внешних шрифтов и счётчиков: системный шрифт,
-  один CSS, один JS-модуль. Движение отключается при `prefers-reduced-motion`.
-* Перед коммитом: `python3 website/build.py && python3 website/check.py && python3 website/tests/test_site.py`.
 
 ---
 
 ## English
 
-A multi-page site for the program: the home page (what Candela does, with real renders and screenshots), pricing with
-a monthly/yearly switch, download, the account (sign up, sign in, password recovery, dashboard) and the legal pages
-(privacy, terms, imprint). Every page switches between Russian and English; light and dark follow the system setting.
-On GitHub Pages: <https://nikitasa228.github.io/gdtf/>.
+The Candela website is **purely static**: HTML, CSS, JavaScript and WebP pictures. It needs no server and has no
+accounts, forms or API calls. Every link is relative and names its file (`../pricing/index.html`), so the site works
+at the root of a domain, in any sub-folder (`example.com/candela/`), on GitHub Pages, on ordinary shared hosting and
+opened straight from disk (`file://`). Every page is in Russian and English; light and dark follow the system; 390 to
+1920 px wide with no horizontal scroll; everything works from the keyboard, and the text shows without JavaScript.
+
+A separate build **with accounts** (`--api`) is still there. The `candela-accounts` server
+(`src/Candela.Accounts`, [docs/accounts.md](../docs/accounts.md)) serves it. The desktop program does not use
+accounts.
+
+### Site map
+
+**done**: the page is fully written. *draft*: a skeleton with its section headings, still to be filled in (the
+writers' brief is [CONTENT.md](CONTENT.md)).
+
+| Address | Source | What the page holds | State |
+|---|---|---|---|
+| `index.html` | `home.html` | Home: light, beams, rendering, library, MVR, consoles, cabling, smoke, the editor, "explore" | **done** |
+| `features/` | `features.html` | The features hub: eight areas, a statement, the editor | **done** |
+| `features/light/` | `features-light.html` | Photometry: candela, lux, colour | *draft* |
+| `features/beams/` | `features-beams.html` | Volumetric beams: gobos, prisms, iris, shutters, frost, zoom | *draft* |
+| `features/rendering/` | `features-rendering.html` | Real time and path tracing, PNG/EXR, timecode | *draft* |
+| `features/library/` | `features-library.html` | The GDTF library **in the program** (no catalogue on the site) | *draft* |
+| `features/mvr/` | `features-mvr.html` | MVR, the project, assets | *draft* |
+| `features/control/` | `features-control.html` | Consoles: Art-Net, sACN, OSC, PSN, EntTec | *draft* |
+| `features/cabling/` | `features-cabling.html` | DMX and power cabling | *draft* |
+| `features/atmosphere/` | `features-atmosphere.html` | Smoke, haze, fire | *draft* |
+| `gallery/` | `gallery.html` | Renders and editor screenshots with a viewer | *draft* |
+| `use-cases/` | `use-cases.html` | Theatre, concerts, TV, events, education | *draft* |
+| `specs/` | `specs.html` | Requirements, formats, protocols, ports | *draft* |
+| `pricing/` | `pricing.html` | Plans from `plans.json`: Free downloads, Pro/Studio are "coming soon" | *draft* |
+| `download/` | `download.html` | The installer: version, size, SHA-256 | **done** |
+| `docs/` | `docs.html` | The docs hub | *draft* |
+| `docs/install/` … `docs/protocols/` | `docs-*.html` | Installation, first scene, the editor, shortcuts, command line, consoles and protocols | *draft* |
+| `releases/` | `releases.html` | What is new in the previews | *draft* |
+| `roadmap/` | `roadmap.html` | What is planned | *draft* |
+| `faq/` | `faq.html` | Questions and answers | *draft* |
+| `about/`, `contact/` | `about.html`, `contact.html` | About the project; the email address (from `legal.json`) | *draft* |
+| `privacy/`, `terms/` | `privacy.html`, `terms.html` | The static site's legal texts | *draft* |
+| `imprint/` | `imprint.html` | Imprint | **done** |
+| `404.html` | `404.html` | The "not found" page | **done** |
+
+Only in the `--api` build: `account/…` (`account.html`), `pricing-accounts.html`, `privacy-accounts.html`,
+`terms-accounts.html` (their headers say `"modes": ["api"]`). **The site has no fixture catalogue and will not get
+one.** That is the owner's decision; the `features/library/` page describes the library.
 
 ### What is where
 
 | File | What it is |
 |---|---|
-| `src/pages/*.html` | The pages. Each starts with a `<!--page {…}-->` header (output path, title and description in both languages, menu item) and holds only `<main>` and what surrounds it. |
-| `src/partials/header.html`, `footer.html` | The shared menu and footer. |
-| `src/assets/site.css` | The only stylesheet. |
-| `src/assets/boot.js`, `site.js` | `boot.js` picks the language before the page is drawn; `site.js` (an ES module) does the rest: menu, switches, pricing, account forms. |
-| `plans.json` | **The single source of the plans:** prices, yearly discount, features, limits, comparison table. |
-| `legal.json` | The site owner's details for the legal pages (empty ones are highlighted on the page). |
-| `build.py` | The build: pages + data → `dist/`. |
-| `check.py` | Checks the built site. |
-| `release.json`, `images.json` | The installer's data; where pictures come from. |
-| `tests/test_site.py` | Tests of the build, the check, the source rules and the mock API (about a minute). |
-| `tests/test_browser.py` | Browser tests (Playwright): the whole account journey, errors, languages, phone width. Skipped without Playwright. |
-| `tests/mock_api.py` | An in-memory stand-in for the accounts server, with the same contract as the real one. |
-| `tests/screenshots.py` | Screenshots of every page (1440 and 390 px, RU/EN, light/dark). |
-| `tests/e2e/test_accounts_e2e.py` | End to end: the site with the **real** accounts server (`src/Candela.Accounts`) in Chromium, from pricing to account deletion, emails read from the outbox, CSP and console errors checked on every page. Needs the .NET 8 SDK. |
-| `screenshots/` | A few screenshots for this file. |
+| `src/pages/*.html` | The pages. Each starts with a `<!--page {…}-->` header and holds `<main>`. |
+| `nav.json` | Navigation: the top menu and its panels, the section bars, the previous / next order, the footer. |
+| `src/partials/header.html`, `footer.html` | The frame of every page: menu, section bar, footer. |
+| `src/assets/site.css` | The only stylesheet; its "Components" part holds the components below. |
+| `src/assets/boot.js` | Picks the language before the page is drawn and sets the `js` class (styles use it to tell a page without scripts). |
+| `src/assets/site.js` | A classic deferred script (not a module, because modules do not load from `file://`). It runs the menu, panels, section bar, reveal on scroll, the comparison, copy buttons, tabs, the picture viewer and the pricing switch. |
+| `src/assets/account.js` | The account forms, in the `--api` build only. |
+| `plans.json`, `legal.json`, `release.json`, `images.json` | The plans; the owner's details; the installer; where pictures come from. |
+| `build.py`, `check.py` | Builds into `dist/` and checks the result. |
+| `CONTENT.md` | The brief for the page writers. |
+| `tests/` | `test_site.py` (build, check, source rules, mock API), `test_browser.py` (Playwright: the static site from a sub-folder and from disk, keyboard, accounts), `screenshots.py`, `mock_api.py`, `e2e/` (the real accounts server). |
+| `screenshots/` | Screenshots for this file. |
 
 ### Build and preview
 
-Needs Python 3.9+ and Pillow (`pip install Pillow`) for WebP pictures.
+Needs Python 3.9+ and Pillow (`pip install Pillow`) for WebP.
 
 ```bash
-python3 website/build.py                    # → website/dist, without accounts
-python3 website/check.py                    # checks; 0 means all is well
-python3 website/build.py --serve            # build and serve on http://127.0.0.1:8000/
-python3 website/tests/test_site.py          # tests of the scripts
+python3 website/build.py                        # the static site → website/dist
+python3 website/check.py --allow-drafts         # checks (with the flag while drafts remain)
+python3 website/build.py --serve                # build and open http://127.0.0.1:8000/
+python3 website/build.py --zip                  # … plus artifacts/candela-website.zip to upload
+python3 website/tests/test_site.py              # tests (about a minute)
 ```
 
-`build.py` options (`--help` lists them all):
+You can skip the server too: open `website/dist/index.html` in a browser.
 
-| Option | What it does |
+| `build.py` option | What it does |
 |---|---|
-| `--api [PATH]` | Build **with accounts**: the pages call the API at this same-origin path (default `/api`). The accounts server serves this build. |
-| `--no-accounts` | Build **without accounts** (the default): a polite "accounts live on the main site" notice instead of forms. No form pretends to work. |
-| `--site-url URL` | The main site, where accounts work. A build without accounts sends Sign in, Sign up and the plan buttons there. |
-| `--base-url URL` | The public address of this build: canonical, Open Graph, `sitemap.xml`, `robots.txt`. |
-| `--download-url`, `--repo-url`, `--lang ru\|en`, `--out`, `--installer`, `--write-release`, `--allow-stale-release`, `--serve [PORT]`, `--quiet` | As before. |
+| `--static` | The static site (the default). `--no-accounts` means the same (kept for old scripts). |
+| `--api [PATH]` | The build with accounts for the `candela-accounts` server (same-origin API, `/api` by default). |
+| `--zip [FILE]` | Also pack the site into a zip (default `artifacts/candela-website.zip`; without `build-info.json`). |
+| `--base-url URL` | The public address: canonical, Open Graph, `sitemap.xml`, `robots.txt`, the 404 page's `<base>`. Optional. |
+| `--site-url URL` | With `--api` only; the static build ignores it with a warning. |
+| `--out`, `--lang ru\|en`, `--download-url`, `--repo-url`, `--installer`, `--write-release`, `--allow-stale-release`, `--serve [PORT]`, `--quiet` | See `--help`. |
 
-`check.py` checks every page: language pairs, strict-CSP rules (no inline scripts other than JSON data, no `<style>`
-or `style=`), links and anchors across pages, every page reachable from the home page, pictures and their sizes, the
-installer's version and SHA-256, the embedded plans equal to `plans.json`, no forms in a build without accounts, the
-6 MB budget. Empty `legal.json` fields are listed as notes; `--require-legal` makes them errors (use it before
-accounts go live).
+### Adding a page
+
+1. Create `src/pages/<name>.html` with a header (the example in the Russian part above). The fields are:
+
+   | Field | Meaning |
+   |---|---|
+   | `out` | The path in `dist`, always `…/index.html`. |
+   | `nav` | The menu item to highlight. |
+   | `section` | The section bar from `nav.json` (`features`, `docs`). |
+   | `label` | The short name in menus, breadcrumbs, the bar and the footer. |
+   | `blurb` | The line shown in menu panels. |
+   | `title`, `description` | The page title and its description. |
+   | `draft` | A skeleton: the page gets `noindex`, and `check.py` refuses it without `--allow-drafts`. |
+   | `modes` | `["static"]`, `["api"]` or both; static only by default. |
+   | `scripts` / `styles` | Extra files from `src/assets`. |
+   | `nav_class` | Menu classes (`" dark"`). |
+2. Add the page to `nav.json`: a menu panel (`menu[].panel`), a section (`sections.<section>.pages`, whose order
+   drives previous / next), and/or a footer group (`footer[].items`). If nothing links to the page, `check.py`
+   reports it as unreachable from the home page.
+3. Link to other pages only with `{{link:features/light}}` (the path without `index.html`). The build checks that
+   the page exists and writes `../light/index.html` in the static site. Pictures are `{{root}}img/<name>.webp`: the
+   file comes from `docs/images/<name>.png` (or wherever `images.json` says), and width and height are filled in.
+   The static site must have no `/…` absolute addresses and no folder links (`pricing/`).
+4. Every text is a pair, `<span lang="ru">…</span><span lang="en">…</span>` (or `<div lang="…">` blocks). Attributes
+   have a `data-en-…` twin (`alt` + `data-en-alt`, `aria-label` + `data-en-aria-label`).
+5. When the page is written, remove `"draft": true`.
+6. `python3 website/build.py && python3 website/check.py --allow-drafts && python3 website/tests/test_site.py`.
+
+**Placeholders.** The build fills these in. An unknown placeholder fails the build.
+
+| Placeholder | What it gives |
+|---|---|
+| `{{root}}`, `{{link:…}}` | The path to the site root; a checked link to another page. |
+| `{{crumbs}}`, `{{prevnext}}` | Breadcrumbs; previous / next. |
+| `{{contact}}` | The email address from `legal.json`, or a highlighted placeholder while it is empty. |
+| `{{plans:cards\|table\|json}}`, `{{price:pro:yearly:ru}}`, `{{discount}}`, `{{seats:studio}}` | Plan cards, the comparison table and prices from `plans.json`. |
+| `{{icon:info\|alert\|check\|mail\|person}}` | A small line icon. |
+| `{{mark:<id>}}` | The Candela mark. |
+| `{{repo_url}}`, `{{year}}` | The repository address; the current year. |
+
+**Filled elements.** Elements marked `data-fill="…"` get their content from the build:
+
+* `version`, `installer`, `size-ru`, `size-en`, `bytes-ru`, `bytes-en`: the installer's data.
+* `fixtures-ru`, `fixtures-en`: the number of fixtures in `_specs/fixtures_index.json`.
+
+**Conditional blocks.** `<!--if:static-->…<!--/if:static-->`, `<!--if:accounts-->` and `<!--if:site_url-->` go
+only into their own build. `<!--if:!…-->` is the opposite.
+
+### Components
+
+The styles are in the "Components" part of `site.css`; the behaviour is in `site.js`. Every piece of content shows
+without JavaScript. The markup examples are in the Russian part above; the class names are the same.
+
+**Page frame.**
+
+* `section.section` with a tone: `tone-light | tone-gray | tone-white | tone-dark | tone-ink`. Add `tight` for
+  smaller margins.
+* Inside a section: `div.wrap` for the text column, `div.wrap-wide` for wide content, `center` to centre it.
+* `section.page-head` is the head of an inner page: `{{crumbs}}`, `p.eyebrow.accent`, `h1.display`, `p.lede`.
+* `section.hero` is the large first screen of the home page and the hubs.
+* Headings and text:
+  * `h2.headline`: a section heading.
+  * `p.eyebrow`: the line above a heading.
+  * `p.lede`: an opening paragraph.
+  * `p.caption`: a caption.
+* `.reveal` fades the element in on scroll. It is off under `prefers-reduced-motion` and without JS.
+
+**Navigation.** The build makes it from `nav.json`, so nobody writes it by hand.
+
+* The mega menu with panels opens on hover, click or keyboard; Esc closes it.
+* On a phone the menu fills the screen.
+* The sticky section bar `.sn` marks the current page.
+* `{{crumbs}}` gives breadcrumbs and `{{prevnext}}` gives previous / next.
+* The footer holds the site map.
+
+**Cards and grids.**
+
+* `.bento` holds `.tile` tiles. `w2`, `w3`, `w4` and `w6` set the width in sixths; `dark` gives a dark tile;
+  `img-bottom` puts the picture at the bottom.
+* `.area-grid` / `.area` are the hub's cards with a picture.
+* `.cards` / `.card` are plain link cards, made of `.card-k` and `.card-t`.
+* `.feature-list` is a list of short items.
+
+**Text blocks.**
+
+* `h2.statement-text` in `section.statement` is one big statement; `<em>` marks the key words.
+* `figure.band` is a full-width picture.
+* `.callout` is a note box. Variants: `.warn` for a caution, `.planned` for something not built yet, `.ok`.
+* `span.badge.planned` is a "planned" label.
+* `ol.steps` gives numbered steps, `.toc` a table of contents, and `div.doc` the docs text column.
+* `table.spec-table` is a table of facts. Wrap it in `div.table-scroll` when it is wide.
+* `<kbd>` shows keys and `code` shows inline code.
+* `ol.timeline` (with `li.planned` and `span.when`) lists versions and plans.
+
+**Interactive.**
+
+* `.accordion` holds `<details>` items.
+* `.tabs[data-tabs]` holds tabs. Without JS every panel shows under its own `.tab-title`.
+* `.codeblock` is code with a `button.copy[data-copy]` copy button.
+* `.gallery` holds `a[data-lightbox="group"]` links that open the picture viewer. Without JS the link opens the file.
+* `div.compare[data-compare]` compares real time with path tracing; the home page's `#render` section is the example.
+* `{{plans:cards}}` and `{{plans:table}}` give the pricing cards and the comparison table.
+
+### What `check.py` checks
+
+On every page:
+
+* language pairs, and at least one English text;
+* strict-CSP rules: no inline scripts except JSON data, no `<style>` and no `style=`;
+* links and anchors across pages, and that every page can be reached from the home page;
+* pictures and their sizes;
+* the installer's version and SHA-256;
+* the plans against `plans.json`.
+
+The **static** build must also have:
+
+* only relative links that name a file;
+* no `account/` folder;
+* no forms and no module scripts;
+* no `fetch`/`XMLHttpRequest` in `assets/*.js`;
+* no account or API leftovers.
+
+Drafts are errors unless you pass `--allow-drafts`. The size budget is 25 MB (`--max-mb`). An unfilled `legal.json`
+gives notes; `--require-legal` makes them errors.
+
+### Screenshots and browser tests
+
+```bash
+pip install playwright && python3 -m playwright install chromium
+python3 website/tests/test_browser.py                                        # static site from a sub-folder and disk, accounts
+python3 website/tests/screenshots.py --out /tmp/shots                        # every page, 1440/390, RU/EN
+python3 website/tests/screenshots.py --out /tmp/shots --only index docs-cli --dark --viewport-only
+python3 website/tests/screenshots.py --out /tmp/shots --file                 # opened from disk (file://)
+python3 website/tests/screenshots.py --out /tmp/shots --api                  # the build with accounts (mock API)
+```
+
+Use your own Chromium with `CANDELA_CHROMIUM` or `PLAYWRIGHT_BROWSERS_PATH`.
+
+### Uploading to a host
+
+1. Build with `python3 website/build.py --zip --base-url https://your.address/folder/`. The address is optional;
+   without it the site only lacks canonical, `sitemap.xml` and `robots.txt`.
+2. Run `python3 website/check.py` without `--allow-drafts`, so that no draft gets published.
+3. Unpack `artifacts/candela-website.zip` into any folder of the host (FTP, a hosting panel, Netlify drop, S3), or
+   copy the contents of `website/dist/`. No server setup is needed. To show the site's own page for unknown
+   addresses, point the host at `404.html`.
+
+**GitHub Pages.** One-time setup:
+
+* *Settings → Pages → Source: GitHub Actions*.
+* The repository variable `CANDELA_SITE_URL` holds the site's address.
+
+The [`pages.yml`](../.github/workflows/pages.yml) workflow runs on every push to `main`/`master` that changes the
+site. It:
+
+1. runs the tests;
+2. builds with `--static --base-url … --zip`;
+3. runs the checks, which refuse drafts;
+4. publishes the site and keeps the zip as a run artifact.
+
+**The site with accounts** is the `candela-accounts` server ([docs/accounts.md](../docs/accounts.md)). Its Docker
+image:
+
+* builds the site itself with `build.py --api --base-url https://your.address/`;
+* serves `dist/` with a strict CSP (a folder gives its `index.html`; anything missing gives `404.html`);
+* answers `/api/…`.
+
+End-to-end test:
+
+```bash
+PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 website/tests/e2e/test_accounts_e2e.py     # ~1 min with dotnet build
+python3 website/tests/e2e/test_accounts_e2e.py --screenshots docs/images                    # site-*.png screenshots
+```
 
 ### Plans: `plans.json`
 
@@ -328,16 +689,6 @@ languages or `{"ru": …, "en": …}`. While a field is empty, it is highlighted
 have a lawyer review the texts before accounts go live**; `python3 website/check.py --require-legal` confirms nothing
 is left.
 
-### Screenshots and browser tests
-
-```bash
-pip install playwright && python3 -m playwright install chromium
-python3 website/tests/test_browser.py
-python3 website/tests/screenshots.py --out /tmp/shots              # every page, 1440/390, RU/EN
-python3 website/tests/screenshots.py --out /tmp/shots --dark --only pricing signup
-```
-
-Use your own Chromium with `CANDELA_CHROMIUM` or `PLAYWRIGHT_BROWSERS_PATH`.
 
 ### A new version and the installer
 
@@ -352,38 +703,3 @@ Use your own Chromium with `CANDELA_CHROMIUM` or `PLAYWRIGHT_BROWSERS_PATH`.
 The Download button goes to `releases/tag/v<version>` (a pre-release) or `releases/latest`; use `--download-url` or a
 `"download_url"` field in `release.json` for another address.
 
-### Publishing
-
-**GitHub Pages** (a copy without accounts). Once: *Settings → Pages → Source: GitHub Actions*. The
-[`pages.yml`](../.github/workflows/pages.yml) workflow runs the tests (browser tests included), builds with
-`--no-accounts`, checks and publishes on every push to `main`/`master` that changes the site. Repository variables:
-`CANDELA_SITE_URL`, this copy's address; `CANDELA_MAIN_SITE_URL`, the main site with accounts (Sign in and the plan
-buttons then lead there).
-
-**The main site with accounts** is the `candela-accounts` server ([docs/accounts.md](../docs/accounts.md)). Its
-Docker image builds the site itself (`build.py --api --base-url https://your.address/`), serves `dist/` (clean URLs:
-a folder → its `index.html`, `/pricing` → `pricing/index.html`; anything missing → `404.html` with status 404) and
-answers `/api/…`. Pages get a strict CSP: `default-src 'self'; script-src 'self' 'sha256-…'; style-src 'self';
-font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';
-frame-ancestors 'none'`. The end-to-end test confirms no page breaks it:
-
-```bash
-PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 website/tests/e2e/test_accounts_e2e.py     # ~1 min with dotnet build
-python3 website/tests/e2e/test_accounts_e2e.py --screenshots docs/images                    # site-*.png screenshots
-```
-
-The 404 page sets a `<base href>` of the site root (the path of `--base-url`; `/` in an `--api` build without it) so
-its links work at any depth; `check.py` allows `<base>` on that page only.
-
-### How the pages work
-
-* Texts are pairs, `<span lang="ru">…</span><span lang="en">…</span>` (or `<div lang="…">` blocks); attributes have a
-  `data-en-…` twin, the window title `data-en-text`. Language: `?lang=` → the remembered choice (`localStorage`,
-  `candela-lang`) → the browser's language → `--lang`.
-* `build.py` fills the `{{…}}` placeholders of the sources: `{{root}}` (path to the site root),
-  `{{plans:cards|table|json|pick}}`, `{{price:pro:yearly:ru}}`, `{{discount}}`, `{{seats:studio}}`, `{{icon:…}}` and
-  more; `<!--if:accounts-->…<!--/if:accounts-->` and `<!--if:!accounts-->` blocks go only into a build with / without
-  accounts. An unknown placeholder fails the build.
-* No inline scripts or styles (the site runs under a strict CSP), no external fonts or trackers: the system font, one
-  CSS file, one JS module. Motion is switched off under `prefers-reduced-motion`.
-* Before committing: `python3 website/build.py && python3 website/check.py && python3 website/tests/test_site.py`.

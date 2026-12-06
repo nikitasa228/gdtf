@@ -11,7 +11,10 @@
   listed as work packages in [AUDIT-PLAN.md](AUDIT-PLAN.md).
 
 ## Website and accounts (December 2026)
-The product website now has accounts and plans. What exists:
+The product website is a **static site** (plain HTML/CSS/JS, relative links, works in any folder and from disk;
+`python3 website/build.py --zip`), with a separate build with accounts for the server below. The site map, draft
+pages and components are in [website/README.md](../website/README.md); the brief for writing the draft pages is
+[website/CONTENT.md](../website/CONTENT.md). There is deliberately no fixture catalogue on the site. What exists:
 - **Site** (`website/`, see [website/README.md](../website/README.md)): home, pricing (Free / Pro / Studio, monthly or
   yearly with 20 % off), download, sign up / sign in / password reset / dashboard, privacy, terms, imprint, 404; RU/EN,
   light/dark, strict CSP. Prices and plan features live only in `website/plans.json`.
@@ -34,8 +37,8 @@ The product website now has accounts and plans. What exists:
 4. On the VPS: `cd deploy/accounts && cp .env.example .env`, fill `CANDELA_DOMAIN`, `MAIL_FROM`, `SMTP_*`, then
    `docker compose up -d --build` (Caddy obtains the certificate). Check `https://<domain>/api/health`, register a test
    account, and set up backups (`admin backup`, accounts.md → Backups).
-5. Optionally set the repository variable `CANDELA_MAIN_SITE_URL` so the GitHub Pages copy sends Sign in and the plan
-   buttons to the main site.
+5. The public site is static (`build.py` default, GitHub Pages or any host; no accounts on it): it needs only
+   `CANDELA_SITE_URL`. The accounts build (`--api`) is what the server above serves.
 6. Later: choose a payment provider (Paddle, Stripe, ЮKassa…), implement `IPaymentProvider` and its webhook, set
    `"paymentsEnabled": true` in `plans.json` (accounts.md → Enabling payments later), and email the waiting list.
 
