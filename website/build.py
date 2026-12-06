@@ -49,6 +49,7 @@ import hashlib
 import html
 import http.server
 import json
+import posixpath
 import re
 import shutil
 import sys
@@ -1244,10 +1245,16 @@ def load_nav(path: Path, pages: list[Page], mode: str) -> dict:
 
 
 def page_link(page: Page, out: str) -> str:
-    """The relative link from `page` to the page written at `out` ("../pricing/" style; the static build turns
-    folder links into explicit index.html files afterwards)."""
-    target = out[: -len("index.html")] if out.endswith("index.html") else out
-    return page.root + target if page.root + target else "./"
+    """The shortest relative link from `page` to the page written at `out` ("../light/", "../../pricing/", "./"; the
+    static build turns folder links into explicit index.html files afterwards). The 404 page links from the site's
+    root, which its <base href> names."""
+    folder, name = posixpath.split(out)
+    if page.out == NOT_FOUND_PAGE:
+        relative = folder or "."
+    else:
+        relative = posixpath.relpath(folder or ".", posixpath.dirname(page.out) or ".")
+    prefix = "./" if relative == "." else relative + "/"
+    return prefix if name == "index.html" else prefix + name
 
 
 def chevron() -> str:

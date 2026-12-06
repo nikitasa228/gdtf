@@ -19,24 +19,6 @@
 }
 -->
 <main id="main" class="account" data-initial-view="{{view}}">
-<!--if:!accounts-->
-<section class="auth" aria-labelledby="off-title">
-  <div class="auth-card">
-    <div class="status-panel">
-      <span class="status-icon mail">{{icon:person}}</span>
-      <h1 class="title" id="off-title"><span lang="ru">Аккаунты — на основном сайте.</span><span lang="en">Accounts live on the main site.</span></h1>
-<!--if:site_url-->
-      <p class="body-l"><span lang="ru">Эта копия сайта работает без сервера, поэтому войти здесь нельзя. Регистрация, вход и очередь на тарифы — на основном сайте Candela.</span><span lang="en">This copy of the site runs without a server, so you cannot sign in here. Sign-up, sign-in and the plan waiting list are on the main Candela site.</span></p>
-      <div class="actions"><a class="btn btn-primary btn-l" href="{{site_url}}account/{{view_path}}"><span lang="ru">Перейти на основной сайт</span><span lang="en">Go to the main site</span></a></div>
-<!--/if:site_url-->
-<!--if:!site_url-->
-      <p class="body-l"><span lang="ru">Эта копия сайта работает без сервера, поэтому войти здесь нельзя. Аккаунты и очередь на тарифы откроются на основном сайте Candela.</span><span lang="en">This copy of the site runs without a server, so you cannot sign in here. Accounts and the plan waiting list open on the main Candela site.</span></p>
-<!--/if:!site_url-->
-      <p class="small"><span lang="ru">Скачать программу можно и без аккаунта: </span><span lang="en">You can download the program without an account: </span><a href="{{root}}download/"><span lang="ru">страница загрузки</span><span lang="en">download page</span></a>.</p>
-    </div>
-  </div>
-</section>
-<!--/if:!accounts-->
 <!--if:accounts-->
 <noscript>
   <div class="wrap-narrow gap-top-l"><div class="notice error">{{icon:alert}}<p><span lang="ru">Для входа и регистрации нужен JavaScript. Включите его в браузере и обновите страницу.</span><span lang="en">Signing in and signing up need JavaScript. Turn it on in your browser and reload the page.</span></p></div></div>

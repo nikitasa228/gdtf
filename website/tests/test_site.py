@@ -25,6 +25,7 @@ import threading
 import unittest
 import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
 
 TESTS = Path(__file__).resolve().parent
@@ -33,9 +34,22 @@ REPO = WEBSITE.parent
 SOURCE = WEBSITE / "src"
 SITE_URL = "https://nikitasa228.github.io/gdtf/"
 MAIN_SITE = "https://candela.example/"
+#: The site map of the static build (website/README.md "Карта сайта"); no fixture catalogue, by the owner's wish.
+STATIC_PAGES = (
+    "index.html", "features/index.html", "features/light/index.html", "features/beams/index.html",
+    "features/rendering/index.html", "features/library/index.html", "features/mvr/index.html",
+    "features/control/index.html", "features/cabling/index.html", "features/atmosphere/index.html",
+    "gallery/index.html", "use-cases/index.html", "specs/index.html", "pricing/index.html", "download/index.html",
+    "docs/index.html", "docs/install/index.html", "docs/first-scene/index.html", "docs/editor/index.html",
+    "docs/shortcuts/index.html", "docs/cli/index.html", "docs/protocols/index.html", "releases/index.html",
+    "roadmap/index.html", "faq/index.html", "about/index.html", "contact/index.html", "privacy/index.html",
+    "terms/index.html", "imprint/index.html", "404.html",
+)
+ACCOUNT_PAGES = ("account/index.html", "account/signin/index.html", "account/signup/index.html",
+                 "account/forgot/index.html", "account/reset/index.html", "account/verify/index.html")
+#: The pages of the build with accounts that the tests look at.
 PAGES = ("index.html", "pricing/index.html", "download/index.html", "privacy/index.html", "terms/index.html",
-         "imprint/index.html", "account/index.html", "account/signin/index.html", "account/signup/index.html",
-         "account/forgot/index.html", "account/reset/index.html", "account/verify/index.html")
+         "imprint/index.html", *ACCOUNT_PAGES)
 
 try:
     from PIL import features
@@ -61,7 +75,7 @@ def make_tree(root: Path) -> Path:
     """Copies what build.py reads into root (pictures as per-file links); returns the copy's website folder."""
     site = root / "website"
     site.mkdir(parents=True)
-    for name in ("build.py", "check.py", "release.json", "images.json", "plans.json", "legal.json"):
+    for name in ("build.py", "check.py", "release.json", "images.json", "plans.json", "legal.json", "nav.json"):
         shutil.copy2(WEBSITE / name, site / name)
     shutil.copytree(SOURCE, site / "src")
     shutil.copy2(REPO / "Directory.Build.props", root / "Directory.Build.props")
@@ -88,6 +102,10 @@ def run(args: list[str], cwd: Path | None = None, prelude: str = "") -> subproce
     return subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=600, check=False)
 
 
+#: check.py accepts the skeleton pages marked "draft" while the page writers fill them in; the published site is
+#: checked without it (the Pages workflow), and test_drafts_are_refused proves the flag matters.
+DRAFTS = ("--allow-drafts",)
+
 NO_PILLOW = "import sys\nsys.modules['PIL'] = None"
 NO_WEBP = (
     "from PIL import features\n_check = features.check\n"
@@ -111,6 +129,7 @@ class SourceTests(unittest.TestCase):
 
     css = (SOURCE / "assets" / "site.css").read_text(encoding="utf-8")
     js = (SOURCE / "assets" / "site.js").read_text(encoding="utf-8")
+    account_js = (SOURCE / "assets" / "account.js").read_text(encoding="utf-8")
     boot = (SOURCE / "assets" / "boot.js").read_text(encoding="utf-8")
     pages = {p.name: p.read_text(encoding="utf-8") for p in (SOURCE / "pages").glob("*.html")}
     partials = {p.name: p.read_text(encoding="utf-8") for p in (SOURCE / "partials").glob("*.html")}
@@ -119,11 +138,24 @@ class SourceTests(unittest.TestCase):
         return {**self.pages, **self.partials}
 
     def test_every_page_starts_with_its_header(self) -> None:
-        self.assertEqual(set(self.pages), {"home.html", "pricing.html", "download.html", "privacy.html", "terms.html",
-                                           "imprint.html", "account.html", "404.html"})
+        outs = set()
         for name, text in self.pages.items():
             with self.subTest(page=name):
                 self.assertRegex(text, r"\A<!--page\s*\{")
+                header = json.loads(re.match(r"<!--page\s*(\{.*?\})\s*-->", text, re.DOTALL).group(1))  # type: ignore[union-attr]
+                if "static" in header.get("modes", ["static"]):
+                    outs.add(header["out"])
+        self.assertEqual(outs, set(STATIC_PAGES))
+        self.assertNotIn("fixtures.html", self.pages)  # no fixture catalogue on the site
+
+    def test_pages_link_with_placeholders(self) -> None:
+        """Page links are {{link:…}} (checked, relative, explicit index.html in the static build) and pictures are
+        {{root}}img/…, so a page works at any depth; no source writes a root-relative address."""
+        for name, text in self.all_html().items():
+            with self.subTest(page=name):
+                self.assertIsNone(re.search(r'\s(?:href|src)="/(?!/)', text), name)
+                if name != "account.html":
+                    self.assertIsNone(re.search(r'\ssrc="img/', text), f"{name}: use {{{{root}}}}img/…")
 
     def test_no_document_skeleton_or_inline_code(self) -> None:
         for name, text in self.all_html().items():
@@ -188,32 +220,36 @@ class SourceTests(unittest.TestCase):
         self.assertIn('const LANG_KEY = "candela-lang";', self.js)
 
     def test_account_forms_exist_only_with_accounts(self) -> None:
-        account = self.pages["account.html"]
-        on = account.index("<!--if:accounts-->")
-        off_end = account.index("<!--/if:!accounts-->")
-        self.assertLess(off_end, on)
-        self.assertNotIn("<form", account[:on])
+        self.assertRegex(self.pages["account.html"], r'"modes": \["api"\]')
         for name, text in self.all_html().items():
             if name != "account.html":
                 self.assertNotIn("<form", text, name)
 
     def test_script_writes_no_html_from_data(self) -> None:
         """Texts from the server are put in with textContent; innerHTML only takes the script's own icon."""
-        for match in re.finditer(r"\.innerHTML\s*=\s*([^;]+);", self.js):
-            self.assertEqual(match.group(1).strip(), "CHECK_SVG")
-        self.assertNotIn("insertAdjacentHTML", self.js)
-        self.assertNotIn("eval(", self.js)
+        for js in (self.js, self.account_js):
+            for match in re.finditer(r"\.innerHTML\s*=\s*([^;]+);", js):
+                self.assertEqual(match.group(1).strip(), "CHECK_SVG")
+            self.assertNotIn("insertAdjacentHTML", js)
+            self.assertNotIn("eval(", js)
+
+    def test_site_script_works_from_disk(self) -> None:
+        """site.js runs in the static build too: a classic script that never calls a server."""
+        for js in (self.js, self.boot):
+            self.assertNotRegex(js, r"\bfetch\s*\(|XMLHttpRequest|^\s*import\s|^\s*export\s")
+        self.assertNotIn("/api", self.js)
 
     def test_api_calls_follow_the_contract(self) -> None:
-        self.assertIn('credentials: "same-origin"', self.js)
-        self.assertIn('headers["X-CSRF-Token"] = readCookie("candela_csrf")', self.js)
+        js = self.account_js
+        self.assertIn('credentials: "same-origin"', js)
+        self.assertIn('headers["X-CSRF-Token"] = readCookie("candela_csrf")', js)
         for call in ('"/auth/register"', '"/auth/verify"', '"/auth/resend"', '"/auth/login"', '"/auth/logout"',
                      '"/auth/forgot"', '"/auth/reset"', '"/me"', '"/me/password"', '"/me/plan"', '"/me/export"',
                      '"/plans"'):
-            self.assertIn(call, self.js)
+            self.assertIn(call, js)
         for code in ("invalid_email", "weak_password", "name_required", "terms_required", "rate_limited",
                      "invalid_token", "expired_token", "invalid_credentials", "email_not_verified", "csrf", "network"):
-            self.assertRegex(self.js, rf"\b{code}\b", code)
+            self.assertRegex(js, rf"\b{code}\b", code)
 
 
 class PlanMathTests(unittest.TestCase):
@@ -266,70 +302,155 @@ class BuildTests(unittest.TestCase):
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_default_build_passes_check(self) -> None:
         self.assert_exit(run([self.build, "--base-url", SITE_URL, "--quiet"]), 0)
-        self.assert_exit(run([self.check]), 0)
-        for name in PAGES:
+        self.assert_exit(run([self.check, *DRAFTS]), 0)
+        for name in STATIC_PAGES:
             self.assertTrue((self.dist / name).is_file(), name)
+        self.assertFalse((self.dist / "account").exists())
+        self.assertFalse((self.dist / "fixtures").exists())
+        info = json.loads((self.dist / "build-info.json").read_text(encoding="utf-8"))
+        self.assertEqual((info["mode"], info["accounts"], info["api"]), ("static", False, None))
         page = self.page()
-        self.assertTrue(page.startswith('<!doctype html>\n<html lang="ru" data-default-lang="ru" data-accounts="off">'))
+        self.assertTrue(page.startswith('<!doctype html>\n<html lang="ru" data-default-lang="ru">'))
         self.assertIn('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">', page)
         self.assertIn(f'<meta property="og:image" content="{SITE_URL}img/og.jpg">', page)
         self.assertIn(f'<link rel="canonical" href="{SITE_URL}pricing/">', self.page("pricing/index.html"))
-        # The language picker runs in <head>, before the body is drawn; the module is deferred by nature.
+        # The language picker runs in <head>, before the body is drawn; the rest is a classic deferred script (a
+        # module would be refused on file://).
         head = page[:page.index("</head>")]
         self.assertRegex(head, r'<script src="assets/boot\.js\?v=[0-9a-f]{10}"></script>')
-        self.assertRegex(head, r'<script type="module" src="assets/site\.js\?v=[0-9a-f]{10}"></script>')
-        self.assertIn('src="../../assets/boot.js?v=', self.page("account/signin/index.html"))
+        self.assertRegex(head, r'<script defer src="assets/site\.js\?v=[0-9a-f]{10}"></script>')
+        self.assertNotIn('type="module"', page)
+        self.assertIn('src="../../assets/boot.js?v=', self.page("docs/cli/index.html"))
         for name in (".nojekyll", "sitemap.xml", "robots.txt", "img/og.jpg", "favicon.svg", "assets/site.css"):
             self.assertTrue((self.dist / name).is_file(), name)
+        self.assertFalse((self.dist / "assets" / "account.js").exists())
         sitemap = (self.dist / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertIn(f"<loc>{SITE_URL}pricing/</loc>", sitemap)
-        self.assertNotIn("account", sitemap)
-        self.assertIn("Disallow: /gdtf/account/", (self.dist / "robots.txt").read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>{SITE_URL}features/</loc>", sitemap)
+        drafts = [out[: -len("index.html")] for out in info["drafts"]]
+        self.assertFalse([d for d in drafts if f"<loc>{SITE_URL}{d}</loc>" in sitemap])  # drafts are not indexed
+        self.assertNotIn("account", (self.dist / "robots.txt").read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
+    def test_static_links_are_relative_and_name_their_file(self) -> None:
+        """The static build works in any folder of a host and from disk: every link is relative and names its file."""
+        self.assert_exit(run([self.build, "--quiet"]), 0)
+        for name in STATIC_PAGES:
+            page = self.page(name)
+            body = page[page.index("<body"):]
+            with self.subTest(page=name):
+                for url in re.findall(r'\s(?:href|src)="([^"]*)"', body):
+                    if url.startswith(("https:", "mailto:", "#")):
+                        continue
+                    self.assertFalse(url.startswith("/"), url)
+                    path = url.split("#")[0].split("?")[0]
+                    self.assertTrue(path.endswith((".html", ".webp", ".jpg", ".png", ".svg", ".css", ".js")), url)
+        docs = self.page("docs/cli/index.html")
+        self.assertIn('href="../../index.html"', docs)  # the logo, two folders down
+        self.assertIn('href="../../pricing/index.html"', docs)
+        self.assertIn('href="../shortcuts/index.html"', docs)  # previous / next
+        self.assertIn('class="gn-logo" href="index.html"', self.page())  # the home page's own logo
+
+    @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
+    def test_static_navigation(self) -> None:
+        """The menu, its panels, the section bar, breadcrumbs, previous / next and the footer come from nav.json."""
+        self.assert_exit(run([self.build, "--quiet"]), 0)
+        page = self.page("features/beams/index.html")
+        menu = page[page.index('<ul class="gn-links"'):page.index("</header>")]
+        for label in ("Обзор", "Возможности", "Галерея", "Документация", "Тарифы", "Скачать"):
+            self.assertIn(f'<span lang="ru">{label}</span>', menu)
+        self.assertNotIn("Приборы<", menu)
+        self.assertIn('aria-controls="gn-panel-features"', menu)
+        self.assertIn('href="../light/index.html"', menu)
+        self.assertIn('<a class="gn-top is-current" href="../index.html">', menu)
+        start = page.index('<nav class="sn')
+        bar = page[start:page.index("</nav>", start)]
+        self.assertIn('href="./index.html" aria-current="page"', bar)
+        self.assertIn('class="crumbs"', page)
+        footer = page[page.index("<footer"):]
+        for out in ("privacy", "terms", "imprint", "roadmap", "releases", "docs/cli", "use-cases"):
+            self.assertIn(f'href="../../{out}/index.html"', footer, out)
+        docs = self.page("docs/install/index.html")
+        self.assertIn('class="pn-prev" href="../index.html" rel="prev"', docs)
+        self.assertIn('class="pn-next" href="../first-scene/index.html" rel="next"', docs)
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_not_found_page_links_from_the_site_root(self) -> None:
-        # The server sends 404.html for a missing address at any depth: its links start from a <base href>.
+        # A host sends 404.html for a missing address at any depth: with a known base URL its links start from a
+        # <base href>; without one they are relative to the site's top folder.
         self.assert_exit(run([self.build, "--base-url", SITE_URL, "--quiet"]), 0)
         page = self.page("404.html")
         self.assertIn('<base href="/gdtf/">', page)
         self.assertIn('<meta name="robots" content="noindex">', page)
-        self.assertIn('href="./pricing/"', page)
+        self.assertIn('href="./pricing/index.html"', page)
         self.assertNotIn("404", (self.dist / "sitemap.xml").read_text(encoding="utf-8"))
         self.assert_exit(run([self.build, "--api", "--quiet"]), 0)
         self.assertIn('<base href="/">', self.page("404.html"))
-        self.assert_exit(run([self.check]), 0)
+        self.assertIn('href="./pricing/"', self.page("404.html"))
+        self.assert_exit(run([self.check, *DRAFTS]), 0)
         self.assert_exit(run([self.build, "--quiet"]), 0)
-        self.assertNotIn("<base", self.page("404.html"))  # no known root: relative links, right in the top folder
+        self.assertNotIn("<base", self.page("404.html"))
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
-    def test_without_accounts_no_form_pretends_to_work(self) -> None:
-        self.assert_exit(run([self.build, "--no-accounts", "--quiet"]), 0)
-        for name in PAGES:
-            page = self.page(name)
-            self.assertNotIn("<form", page, name)
-            self.assertNotIn("candela:api", page, name)
-        account = self.page("account/signin/index.html")
-        self.assertIn("Аккаунты — на основном сайте.", account)
-        self.assertIn("Accounts live on the main site.", account)
-        # No main site configured: sign-in stays on this site's notice page, and Free leads to the download.
-        self.assertIn('class="gn-account" href="../../account/"', account)
-        pricing = self.page("pricing/index.html")
-        self.assertIn('href="../download/" data-plan-action="free"', pricing)
-        self.assertIn('href="../account/signup/?plan=pro&amp;billing=monthly" data-plan-action="pro"', pricing)
-        self.assert_exit(run([self.check]), 0)
+    def test_static_build_has_no_server_parts(self) -> None:
+        for flag in ("--static", "--no-accounts"):
+            with self.subTest(flag=flag):
+                result = run([self.build, flag, "--site-url", MAIN_SITE, "--quiet"])
+                self.assert_exit(result, 0)
+                self.assertIn("--site-url is ignored", result.stderr)
+                for name in STATIC_PAGES:
+                    page = self.page(name).split('<script type="application/json"')[0]
+                    for word in ("<form", "candela:api", "data-account", "account/", "/api", MAIN_SITE,
+                                 'type="module"', "fixtures-data"):
+                        self.assertNotIn(word, page, f"{word} in {name}")
+                for script in (self.dist / "assets").glob("*.js"):
+                    self.assertNotRegex(script.read_text(encoding="utf-8"), r"\bfetch\s*\(", script.name)
+                self.assert_exit(run([self.check, *DRAFTS]), 0)
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
-    def test_without_accounts_links_go_to_the_main_site(self) -> None:
-        self.assert_exit(run([self.build, "--site-url", MAIN_SITE, "--quiet"]), 0)
-        page = self.page()
-        self.assertIn(f'class="gn-account" href="{MAIN_SITE}account/"', page)
-        self.assertIn(f'href="{MAIN_SITE}account/signup/"', page)
+    def test_static_pricing_has_no_sign_up(self) -> None:
+        self.assert_exit(run([self.build, "--quiet"]), 0)
         pricing = self.page("pricing/index.html")
-        self.assertIn(f'href="{MAIN_SITE}account/signup/?plan=studio&amp;billing=monthly"', pricing)
-        self.assertIn(f'href="{MAIN_SITE}account/signup/?plan=free"', pricing)
-        notice = self.page("account/reset/index.html")
-        self.assertIn(f'href="{MAIN_SITE}account/reset/"', notice)
-        self.assert_exit(run([self.check]), 0)
+        self.assertIn('href="../download/index.html" data-plan-action="free"', pricing)
+        self.assertEqual(pricing.count('<p class="plan-soon">'), 2)  # Pro and Studio: coming soon
+        self.assertNotIn("signup", pricing)
+        # No contact address yet: the button is an inert "coming soon", and the missing address is highlighted.
+        self.assertIn('aria-disabled="true" data-plan-action="pro"', pricing)
+        self.assertIn('data-legal="email"', pricing)
+        legal = json.loads((self.site / "legal.json").read_text(encoding="utf-8"))
+        legal["email"] = "hello@candela.example"
+        (self.site / "legal.json").write_text(json.dumps(legal, ensure_ascii=False), encoding="utf-8")
+        self.assert_exit(run([self.build, "--quiet"]), 0)
+        pricing = self.page("pricing/index.html")
+        self.assertIn('href="mailto:hello@candela.example?subject=Candela%20Studio" data-plan-action="studio"', pricing)
+        self.assertIn("mailto:hello@candela.example", self.page("contact/index.html"))
+
+    @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
+    def test_zip_for_upload(self) -> None:
+        target = self.tmp / "upload.zip"
+        self.assert_exit(run([self.build, "--zip", str(target), "--quiet"]), 0)
+        with zipfile.ZipFile(target) as archive:
+            names = set(archive.namelist())
+        self.assertIn("index.html", names)
+        self.assertIn("docs/cli/index.html", names)
+        self.assertIn("assets/site.css", names)
+        self.assertNotIn("build-info.json", names)
+        self.assertEqual(names, {p.relative_to(self.dist).as_posix() for p in self.dist.rglob("*")
+                                 if p.is_file() and p.name != "build-info.json"})
+
+    @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
+    def test_drafts_are_refused(self) -> None:
+        source = self.site / "src" / "pages" / "contact.html"
+        text = source.read_text(encoding="utf-8")
+        if '"draft": true' not in text:
+            source.write_text(text.replace('"nav": "contact",', '"nav": "contact",\n  "draft": true,', 1),
+                              encoding="utf-8")
+        self.assert_exit(run([self.build, "--quiet"]), 0)
+        self.assertIn('<meta name="robots" content="noindex">', self.page("contact/index.html"))
+        result = run([self.check])
+        self.assert_exit(result, 1)
+        self.assertIn("contact/index.html", result.stderr)
+        self.assertIn("drafts", result.stderr)
+        self.assert_exit(run([self.check, "--allow-drafts"]), 0)
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_with_accounts(self) -> None:
@@ -345,7 +466,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn('<meta name="robots" content="noindex">', signup)
         self.assertIn('<meta name="referrer" content="no-referrer">', self.page("account/reset/index.html"))
         self.assertNotIn("Аккаунты — на основном сайте.", signup)
-        self.assert_exit(run([self.check]), 0)
+        self.assert_exit(run([self.check, *DRAFTS]), 0)
         self.assert_exit(run([self.build, "--api", "/accounts/v1/", "--quiet"]), 0)
         self.assertIn('<meta name="candela:api" content="/accounts/v1">', self.page())
 
@@ -356,7 +477,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn('<html lang="en" data-default-lang="en"', page)
         self.assertRegex(page, r'<meta name="description" content="Candela is a stage lighting visualiser')
         self.assertRegex(page, r"<title [^>]*>Candela — see the light before load-in</title>")
-        self.assert_exit(run([self.check]), 0)
+        self.assert_exit(run([self.check, *DRAFTS]), 0)
 
     def test_usage_errors_exit_2_and_write_nothing(self) -> None:
         before = (self.site / "release.json").read_text(encoding="utf-8")
@@ -394,7 +515,7 @@ class BuildTests(unittest.TestCase):
         # No page is written, and the half-written folder is marked as an unfinished build.
         self.assertFalse((self.dist / "index.html").exists())
         self.assertEqual(json.loads((self.dist / "build-info.json").read_text(encoding="utf-8")), {"complete": False})
-        self.assert_exit(run([self.check]), 2)
+        self.assert_exit(run([self.check, *DRAFTS]), 2)
 
     def test_stale_release_stops_the_build(self) -> None:
         props = self.tmp / "Directory.Build.props"
@@ -460,7 +581,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn("−25&nbsp;%", pricing)
         embedded = re.search(r'<script type="application/json" id="plans-data">(.*?)</script>', pricing)
         self.assertEqual(json.loads(embedded.group(1)), plans)  # type: ignore[union-attr]
-        self.assert_exit(run([self.check]), 0)
+        self.assert_exit(run([self.check, *DRAFTS]), 0)
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_legal_details_fill_the_placeholders(self) -> None:
@@ -469,17 +590,19 @@ class BuildTests(unittest.TestCase):
         legal["country"] = {"ru": "Германии", "en": "Germany"}
         (self.site / "legal.json").write_text(json.dumps(legal, ensure_ascii=False), encoding="utf-8")
         self.assert_exit(run([self.build, "--quiet"]), 0)
-        for name in ("privacy/index.html", "imprint/index.html"):
+        for name in ("imprint/index.html", "pricing/index.html"):
             page = self.page(name)
             self.assertIn("privacy@candela.example", page)
             self.assertNotIn('data-legal="email"', page)
+        self.assert_exit(run([self.build, "--api", "--quiet"]), 0)  # the accounts build's legal texts
+        self.assertIn("privacy@candela.example", self.page("privacy/index.html"))
         terms = self.page("terms/index.html")
         self.assertIn("законом Германии", terms.replace("закон Германии", "законом Германии"))
         self.assertIn("The law of Germany applies", terms)
-        result = run([self.check])
+        result = run([self.check, *DRAFTS])
         self.assert_exit(result, 0)
         self.assertIn("placeholder(s) for the site owner", result.stdout)
-        self.assert_exit(run([self.check, "--require-legal"]), 1)
+        self.assert_exit(run([self.check, *DRAFTS, "--require-legal"]), 1)
 
     def test_page_source_errors(self) -> None:
         pricing = self.site / "src" / "pages" / "pricing.html"
@@ -563,7 +686,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn("1&nbsp;002&nbsp;байта", page)
         # The release.json just written builds again by itself, and the site passes its checks (another host too).
         self.assert_exit(run([self.build, "--quiet"]), 0)
-        self.assert_exit(run([self.check]), 0)
+        self.assert_exit(run([self.check, *DRAFTS]), 0)
 
     def test_write_release_refuses_an_unreadable_name(self) -> None:
         before = (self.site / "release.json").read_text(encoding="utf-8")
@@ -580,12 +703,12 @@ class BuildTests(unittest.TestCase):
         self.assert_exit(run([self.build, "--download-url", url, "--api", "--quiet"]), 0)
         self.assertEqual(self.page("download/index.html").count(f'href="{url}"'), 1)
         self.assertEqual(self.page("account/index.html").count(f'href="{url}"'), 1)
-        self.assert_exit(run([self.check]), 0)
+        self.assert_exit(run([self.check, *DRAFTS]), 0)
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_repo_url(self) -> None:
         self.assert_exit(run([self.build, "--repo-url", "https://github.com/someone/fork", "--quiet"]), 0)
-        for name in PAGES:
+        for name in STATIC_PAGES:
             page = self.page(name)
             self.assertNotIn("https://github.com/nikitasa228/gdtf", page, name)
         self.assertIn('href="https://github.com/someone/fork/issues"', self.page())
@@ -594,7 +717,7 @@ class BuildTests(unittest.TestCase):
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_http_base_url_for_a_local_preview(self) -> None:
         self.assert_exit(run([self.build, "--base-url", "http://127.0.0.1:8000/", "--api", "--quiet"]), 0)
-        self.assert_exit(run([self.check]), 0)
+        self.assert_exit(run([self.check, *DRAFTS]), 0)
 
     def test_without_pillow(self) -> None:
         result = run([self.build], prelude=NO_PILLOW)
@@ -602,10 +725,10 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Pillow is not installed", result.stderr)
         pictures = sorted(p.suffix for p in (self.dist / "img").iterdir())
         self.assertEqual(set(pictures), {".png"})
-        check = run([self.check])
+        check = run([self.check, *DRAFTS])
         # The PNG screenshots, uncropped, may or may not fit the budget; nothing else may fail.
         problems = [line for line in check.stderr.splitlines() if line.startswith("problem:")]
-        self.assertTrue(all("it must stay under 6 MB" in p for p in problems), check.stderr)
+        self.assertTrue(all("it must stay under 25 MB" in p for p in problems), check.stderr)
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow")
     def test_pillow_without_webp_writes_jpeg(self) -> None:
@@ -613,9 +736,9 @@ class BuildTests(unittest.TestCase):
         self.assert_exit(result, 0)
         self.assertIn("no WebP support", result.stderr)
         self.assertEqual({p.suffix for p in (self.dist / "img").iterdir()}, {".jpg"})
-        for name in PAGES:
+        for name in STATIC_PAGES:
             self.assertNotIn(".webp", self.page(name))
-        self.assert_exit(run([self.check]), 0)
+        self.assert_exit(run([self.check, *DRAFTS]), 0)
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
     def test_serve_on_a_taken_port(self) -> None:
@@ -663,7 +786,7 @@ class CheckTests(unittest.TestCase):
 
     def check(self, *extra: str) -> subprocess.CompletedProcess:
         return run([str(self.site / "check.py"), "--dist", str(self.dist), "--release", str(self.release),
-                    "--plans", str(self.plans), *extra])
+                    "--plans", str(self.plans), *DRAFTS, *extra])
 
     def edit(self, old: str, new: str, page: str = "index.html", count: int = 1) -> None:
         path = self.dist / page
@@ -703,24 +826,21 @@ class CheckTests(unittest.TestCase):
     def test_missing_page(self) -> None:
         shutil.rmtree(self.dist / "terms")
         self.assert_problem("terms/index.html is listed in build-info.json but missing")
-        self.assert_problem("points to ../terms/, which does not exist", )
+        self.assert_problem("points to ../terms/index.html, which does not exist")
 
     def test_stray_page(self) -> None:
         shutil.copy2(self.dist / "index.html", self.dist / "old.html")
         self.assert_problem("old.html is not a page of this build")
 
     def test_unreachable_page(self) -> None:
-        for page in ("index.html", "pricing/index.html", "download/index.html", "privacy/index.html",
-                     "terms/index.html", "imprint/index.html", "account/index.html", "account/signin/index.html",
-                     "account/signup/index.html", "account/forgot/index.html", "account/reset/index.html",
-                     "account/verify/index.html"):
+        for page in STATIC_PAGES:
             path = self.dist / page
-            path.write_text(re.sub(r'href="(?:\.\./)*imprint/"', 'href="#main"', path.read_text(encoding="utf-8")),
-                            encoding="utf-8")
+            path.write_text(re.sub(r'href="(?:\.\./|\./)*imprint/index\.html"', 'href="#main"',
+                                   path.read_text(encoding="utf-8")), encoding="utf-8")
         self.assert_problem("imprint/index.html cannot be reached by links from the home page")
 
     def test_fragment_on_another_page(self) -> None:
-        self.edit('href="../#features"', 'href="../#nowhere"', "pricing/index.html")
+        self.edit('href="../index.html"', 'href="../index.html#nowhere"', "pricing/index.html")
         self.assert_problem('but index.html has no id "nowhere"')
 
     def test_external_script(self) -> None:
@@ -747,8 +867,36 @@ class CheckTests(unittest.TestCase):
         self.assert_problem("the external host images.example.com")
 
     def test_root_relative_link(self) -> None:
-        self.edit('href="pricing/"', 'href="/pricing/"')
+        self.edit('href="pricing/index.html"', 'href="/pricing/index.html"')
         self.assert_problem("root-relative address")
+
+    def test_folder_link_in_the_static_build(self) -> None:
+        self.edit('href="pricing/index.html"', 'href="pricing/"')
+        self.assert_problem("names a folder")
+        self.use_accounts_build()
+        self.assertEqual(self.check().returncode, 0)  # served by a server, folders open their index.html
+
+    def test_form_in_the_static_build(self) -> None:
+        self.edit("</main>", '<form action="mailto:a@b.c"><button>Send</button></form></main>', "contact/index.html")
+        self.assert_problem("a <form> in the static build")
+
+    def test_account_leftovers_in_the_static_build(self) -> None:
+        self.edit("</head>", '<meta name="candela:api" content="/api"></head>', "faq/index.html")
+        self.assert_problem("names an accounts API although the build has no accounts")
+        self.assert_problem("account or API leftover")
+        (self.dist / "assets" / "extra.js").write_text("fetch('data.json');\n", encoding="utf-8")
+        self.assert_problem("assets/extra.js calls fetch()")
+
+    def test_module_script(self) -> None:
+        self.edit('<script defer src="', '<script type="module" src="')
+        self.assert_problem("a module script")
+
+    def test_page_without_english(self) -> None:
+        path = self.dist / "imprint" / "index.html"
+        text = re.sub(r'<(span|p|div|h1|h2|li|td|th)\b[^>]*\slang="en"[^>]*>.*?</\1>', "",
+                      path.read_text(encoding="utf-8"), flags=re.DOTALL)
+        path.write_text(re.sub(r'(<\w+[^>]*?)\slang="ru"', r"\1", text), encoding="utf-8")
+        self.assert_problem("imprint/index.html: has no English text")
 
     def test_data_download_link(self) -> None:
         self.edit('<a class="skip" href="#main">', '<a class="skip" href="data:application/octet-stream,MZ">')
@@ -801,7 +949,7 @@ class CheckTests(unittest.TestCase):
         self.assert_problem("does not embed the current plans.json")
 
     def test_account_form_without_accounts(self) -> None:
-        self.edit("</main>", '<form data-form="signin"></form></main>', "account/signin/index.html")
+        self.edit("</main>", '<form data-form="signin"></form></main>', "pricing/index.html")
         self.assert_problem("an account form in a build without accounts")
 
     def test_api_meta_missing_with_accounts(self) -> None:
@@ -830,8 +978,8 @@ class CheckTests(unittest.TestCase):
         self.assert_problem("closes <main>")
 
     def test_duplicate_id(self) -> None:
-        self.edit('id="main"', 'id="specs"')
-        self.assert_problem('the id "specs" is used twice')
+        self.edit('id="light"', 'id="beams"')
+        self.assert_problem('the id "beams" is used twice')
 
     def test_wrong_picture_size(self) -> None:
         page = (self.dist / "index.html").read_text(encoding="utf-8")
@@ -845,8 +993,9 @@ class CheckTests(unittest.TestCase):
         self.assert_problem("img/stray.jpg is not referenced")
 
     def test_over_budget(self) -> None:
-        (self.dist / "padding.bin").write_bytes(bytes(6 * 1024 * 1024))
-        self.assert_problem("it must stay under 6 MB")
+        (self.dist / "padding.bin").write_bytes(bytes(25 * 1024 * 1024))
+        self.assert_problem("it must stay under 25 MB")
+        self.assert_problem("it must stay under 1 MB", "--max-mb", "1")
 
     def test_missing_nojekyll(self) -> None:
         (self.dist / ".nojekyll").unlink()
