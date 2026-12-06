@@ -2,51 +2,134 @@
 {
   "out": "use-cases/index.html",
   "nav": "use-cases",
-  "draft": true,
+  "nav_class": " dark",
+  "styles": ["feature-pages.css"],
   "label": {"ru": "Применение", "en": "Use cases"},
   "blurb": {"ru": "Театр, концерты, ТВ, мероприятия, обучение.", "en": "Theatre, concerts, TV, events, education."},
   "title": {"ru": "Применение — Candela", "en": "Use cases — Candela"},
-  "description": {"ru": "Что Candela даёт театру, концертам и турам, телевидению, мероприятиям и обучению.", "en": "What Candela gives theatre, concerts and touring, television, events and education."}
+  "description": {"ru": "Что Candela даёт театру, концертам и турам, телевидению, мероприятиям и обучению: люксы и канделы, сцены MVR, пульт по Art-Net и sACN, кабели и нагрузки, финальный рендер.", "en": "What Candela gives theatre, concerts and touring, television, events and education: lux and candela, MVR scenes, a console over Art-Net and sACN, cables and loads, the final render."}
 }
 -->
 <main id="main">
-<section class="page-head" aria-labelledby="page-title">
+<section class="hero tone-dark no-figure" aria-labelledby="page-title">
   <div class="wrap">
     {{crumbs}}
-    <p class="eyebrow accent"><span lang="ru">Применение</span><span lang="en">Use cases</span></p>
+    <p class="eyebrow"><span lang="ru">Применение</span><span lang="en">Use cases</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Для каждой сцены.</span><span lang="en">For every stage.</span></h1>
-    <p class="lede"><span lang="ru">Как возможности Candela помогают в разных работах со светом.</span><span lang="en">How Candela's features help in different kinds of lighting work.</span></p>
+    <p class="lede"><span lang="ru">Одна и та же программа отвечает на разные вопросы: хватит ли света актёру, выдержит ли ферма, не выбьет ли автомат, как это будет выглядеть в дымке. <strong>Вот что Candela даёт каждой работе.</strong></span><span lang="en">The same program answers different questions: is there enough light on the actor, will the truss hold, will a breaker trip, how will it look in haze. <strong>Here is what Candela gives each kind of work.</strong></span></p>
+    <ul class="jump" aria-label="Виды работ" data-en-aria-label="Kinds of work">
+      <li><a href="#theatre"><span lang="ru">Театр</span><span lang="en">Theatre</span></a></li>
+      <li><a href="#concerts"><span lang="ru">Концерты и туры</span><span lang="en">Concerts and touring</span></a></li>
+      <li><a href="#tv"><span lang="ru">ТВ и студия</span><span lang="en">TV and studio</span></a></li>
+      <li><a href="#events"><span lang="ru">Мероприятия</span><span lang="en">Events</span></a></li>
+      <li><a href="#education"><span lang="ru">Обучение</span><span lang="en">Education</span></a></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="theatre" aria-labelledby="theatre-title">
-  <div class="wrap">
-    <h2 class="headline" id="theatre-title"><span lang="ru">Театр</span><span lang="en">Theatre</span></h2>
+<section class="section tone-light" id="theatre" aria-labelledby="theatre-title">
+  <div class="wrap uc">
+    <div class="reveal">
+      <p class="eyebrow accent">01</p>
+      <h2 class="headline" id="theatre-title"><span lang="ru">Театр</span><span lang="en">Theatre</span></h2>
+      <p class="body-l gap-top-s"><span lang="ru">Свет, который можно обсуждать в цифрах ещё до монтировочной.</span><span lang="en">Light you can discuss in numbers before the first focus call.</span></p>
+    </div>
+    <div class="reveal">
+      <ul class="feature-list">
+        <li><h3><span lang="ru">Люксы на актёре</span><span lang="en">Lux on the actor</span></h3><p><span lang="ru">Люксметр и оверлей освещённости показывают, сколько света приходит в точку, по данным GDTF приборов.</span><span lang="en">The light meter and the illuminance overlay show how much light reaches a point, from the fixtures' GDTF data.</span></p></li>
+        <li><h3><span lang="ru">Шторки, гобо, ирис</span><span lang="en">Shutters, gobos, iris</span></h3><p><span lang="ru">Профильные приборы режут и рисуют луч так, как их настроили с пульта.</span><span lang="en">Profiles cut and pattern the beam as the console sets them.</span></p></li>
+        <li><h3><span lang="ru">Молтон и пол</span><span lang="en">Molton and floor</span></h3><p><span lang="ru">Чёрный молтон возвращает 2,5&nbsp;% света, деревянная сцена — 23&nbsp;%: отражённый свет посчитан по коэффициентам отражения.</span><span lang="en">Black molton returns 2.5&nbsp;% of the light, a wooden stage 23&nbsp;%: bounced light follows published reflectances.</span></p></li>
+        <li><h3><span lang="ru">Картинка для постановщика</span><span lang="en">A picture for the director</span></h3><p><span lang="ru">Финальный рендер с трассировкой путей — PNG до 16&nbsp;384 пикселей по стороне.</span><span lang="en">A path-traced final render, a PNG up to 16,384 pixels a side.</span></p></li>
+      </ul>
+      <p class="more-row"><a class="more" href="{{link:features/light}}"><span lang="ru">Свет в канделах и люксах</span><span lang="en">Light in candela and lux</span></a></p>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="concerts" aria-labelledby="concerts-title">
-  <div class="wrap">
-    <h2 class="headline" id="concerts-title"><span lang="ru">Концерты и туры</span><span lang="en">Concerts and touring</span></h2>
+<section class="section tone-dark" id="concerts" aria-labelledby="concerts-title">
+  <div class="wrap uc">
+    <div class="reveal">
+      <p class="eyebrow accent">02</p>
+      <h2 class="headline" id="concerts-title"><span lang="ru">Концерты и туры</span><span lang="en">Concerts and touring</span></h2>
+      <p class="body-l gap-top-s"><span lang="ru">Сотни лучей в дымке, пульт по сети и шоу, которое можно отрендерить по таймкоду.</span><span lang="en">Hundreds of beams in haze, a console over the network and a show you can render by timecode.</span></p>
+    </div>
+    <div class="reveal">
+      <ul class="feature-list">
+        <li><h3><span lang="ru">Сцена из MVR</span><span lang="en">The scene from MVR</span></h3><p><span lang="ru">Подвес приезжает с приборами, режимами, адресами и фермами и уходит обратно в MVR 1.6.</span><span lang="en">The rig arrives with fixtures, modes, addresses and trusses, and goes back out as MVR 1.6.</span></p></li>
+        <li><h3><span lang="ru">Ваш пульт</span><span lang="en">Your console</span></h3><p><span lang="ru">grandMA3, Eos, Onyx и другие — по Art-Net или sACN; приборы повторяют шоу в реальном времени.</span><span lang="en">grandMA3, Eos, Onyx and others over Art-Net or sACN; the fixtures follow the show in real time.</span></p></li>
+        <li><h3><span lang="ru">Запись и таймкод</span><span lang="en">Recording and timecode</span></h3><p><span lang="ru">DMX записывается с частотой пакетов, а диапазон таймкода рендерится кадр за кадром.</span><span lang="en">DMX is recorded at packet rate, and a timecode range renders frame by frame.</span></p></li>
+        <li><h3><span lang="ru">Вес на фермах</span><span lang="en">Weight on the trusses</span></h3><p><span lang="ru">Приборы, струбцины и кабели против номинала фермы, изгиб и нагрузка на точки подвеса.</span><span lang="en">Fixtures, clamps and cables against the truss rating, bending, and the load on each rigging point.</span></p></li>
+      </ul>
+      <p class="more-row"><a class="more" href="{{link:features/control}}"><span lang="ru">Управление с пульта</span><span lang="en">Console control</span></a></p>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="tv" aria-labelledby="tv-title">
-  <div class="wrap">
-    <h2 class="headline" id="tv-title"><span lang="ru">ТВ и студия</span><span lang="en">TV and studio</span></h2>
+<section class="section tone-white" id="tv" aria-labelledby="tv-title">
+  <div class="wrap uc">
+    <div class="reveal">
+      <p class="eyebrow accent">03</p>
+      <h2 class="headline" id="tv-title"><span lang="ru">ТВ и студия</span><span lang="en">TV and studio</span></h2>
+      <p class="body-l gap-top-s"><span lang="ru">Камера видит люксы, кельвины и шум — значит, их надо знать заранее.</span><span lang="en">A camera sees lux, kelvin and noise, so you need them in advance.</span></p>
+    </div>
+    <div class="reveal">
+      <ul class="feature-list">
+        <li><h3><span lang="ru">Цвет по физике</span><span lang="en">Colour by physics</span></h3><p><span lang="ru">Цветовая температура, фильтры CTO в майредах и смешение светодиодов посчитаны по данным прибора.</span><span lang="en">Colour temperature, CTO filters in mired and LED mixing are computed from the fixture's data.</span></p></li>
+        <li><h3><span lang="ru">Экспозиция камеры</span><span lang="en">Camera exposure</span></h3><p><span lang="ru">Экспозиция в EV100 и кнопка «Замер», которая выставляет её по свету в центре сцены.</span><span lang="en">Exposure in EV100 and a Meter button that sets it from the light at the stage's centre.</span></p></li>
+        <li><h3><span lang="ru">Шум приборов</span><span lang="en">Fixture noise</span></h3><p><span lang="ru">Оверлей «Шум» показывает дБ(А) от вентиляторов приборов, хейзеров и дым-машин на каждой поверхности.</span><span lang="en">The Noise overlay shows the dB(A) of fixture fans, hazers and fog machines on every surface.</span></p></li>
+        <li><h3><span lang="ru">Слои для композитинга</span><span lang="en">Layers for compositing</span></h3><p><span lang="ru">Финальный рендер пишет EXR со слоями цвета, альфы, альбедо, нормалей и глубины.</span><span lang="en">The final render writes an EXR with colour, alpha, albedo, normal and depth layers.</span></p></li>
+      </ul>
+      <p class="more-row"><a class="more" href="{{link:features/rendering}}"><span lang="ru">Рендер и вывод</span><span lang="en">Rendering and output</span></a></p>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="events" aria-labelledby="events-title">
-  <div class="wrap">
-    <h2 class="headline" id="events-title"><span lang="ru">Мероприятия</span><span lang="en">Events</span></h2>
+<section class="section tone-gray" id="events" aria-labelledby="events-title">
+  <div class="wrap uc">
+    <div class="reveal">
+      <p class="eyebrow accent">04</p>
+      <h2 class="headline" id="events-title"><span lang="ru">Мероприятия</span><span lang="en">Events</span></h2>
+      <p class="body-l gap-top-s"><span lang="ru">Быстро собрать сцену, проверить питание площадки и показать заказчику картинку.</span><span lang="en">Put a stage together fast, check the venue's power and show the client a picture.</span></p>
+    </div>
+    <div class="reveal">
+      <ul class="feature-list">
+        <li><h3><span lang="ru">Перетащил — в патче</span><span lang="en">Drag it and it is patched</span></h3><p><span lang="ru">Прибор из библиотеки встаёт на пол, ферму или стену и получает первый свободный адрес.</span><span lang="en">A fixture from the library stands on the floor, hangs on a truss or sits on a wall, and takes the first free address.</span></p></li>
+        <li><h3><span lang="ru">Стены и пол</span><span lang="en">Walls and floor</span></h3><p><span lang="ru">Зал рисуется прямо во вьюпорте: стена — B, пол — Shift+B, размер — за ручки.</span><span lang="en">The room is drawn right in the viewport: B for a wall, Shift+B for a floor, handles for the size.</span></p></li>
+        <li><h3><span lang="ru">Питание площадки</span><span lang="en">The venue's power</span></h3><p><span lang="ru">От розетки Schuko до Powerlock 400&nbsp;А: нагрузка по выходам и фазам против автоматов.</span><span lang="en">From a Schuko socket to Powerlock 400&nbsp;A: the load per outlet and phase against the breakers.</span></p></li>
+        <li><h3><span lang="ru">Картинка по F12</span><span lang="en">A picture on F12</span></h3><p><span lang="ru">F12 запускает рендер с настройками окна «Рендер» и сохраняет PNG в папку «Изображения/Candela».</span><span lang="en">F12 starts a render with the Render panel's settings and saves a PNG to Pictures/Candela.</span></p></li>
+      </ul>
+      <p class="more-row"><a class="more" href="{{link:features/cabling}}"><span lang="ru">Кабели и питание</span><span lang="en">Cabling and power</span></a></p>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="education" aria-labelledby="education-title">
-  <div class="wrap">
-    <h2 class="headline" id="education-title"><span lang="ru">Обучение</span><span lang="en">Education</span></h2>
+<section class="section tone-light" id="education" aria-labelledby="education-title">
+  <div class="wrap uc">
+    <div class="reveal">
+      <p class="eyebrow accent">05</p>
+      <h2 class="headline" id="education-title"><span lang="ru">Обучение</span><span lang="en">Education</span></h2>
+      <p class="body-l gap-top-s"><span lang="ru">Учиться свету на настоящих приборах и настоящих единицах — без проката и без пульта.</span><span lang="en">Learn light on real fixtures and real units, with no rental and no console.</span></p>
+    </div>
+    <div class="reveal">
+      <ul class="feature-list">
+        <li><h3><span lang="ru">Единицы, а не проценты</span><span lang="en">Units, not percentages</span></h3><p><span lang="ru">Кандела, люмен, люкс и кельвин — там, где они действительно возникают, с формулой освещённости.</span><span lang="en">Candela, lumen, lux and kelvin where they really arise, with the illuminance formula.</span></p></li>
+        <li><h3><span lang="ru">Откуда каждое число</span><span lang="en">Where each number comes from</span></h3><p><span lang="ru">В «Свойствах» прибора у каждого значения есть источник: файл GDTF, паспорт производителя или оценка, отмеченная ≈.</span><span lang="en">In a fixture's Properties every value has a source: the GDTF file, the maker's data sheet, or an estimate marked ≈.</span></p></li>
+        <li><h3><span lang="ru">Шоу без пульта</span><span lang="en">A show without a console</span></h3><p><span lang="ru">Встроенное тестовое шоу Art-Net гоняет панораму, наклон, цвет и зум — видно, как приборы отвечают на DMX.</span><span lang="en">The built-in Art-Net test show sweeps pan, tilt, colour and zoom, so you see how fixtures answer DMX.</span></p></li>
+        <li><h3><span lang="ru">Бесплатно на время превью</span><span lang="en">Free during the preview</span></h3><p><span lang="ru">Пока идёт превью, все функции доступны бесплатно. Интерфейс — на русском и английском.</span><span lang="en">During the preview every feature is free. The interface is in Russian and English.</span></p></li>
+      </ul>
+      <p class="more-row"><a class="more" href="{{link:docs/first-scene}}"><span lang="ru">Первая сцена: пошагово</span><span lang="en">Your first scene, step by step</span></a></p>
+    </div>
   </div>
 </section>
 
+<section class="section tone-dark" aria-labelledby="start-title">
+  <div class="wrap center reveal">
+    <h2 class="headline" id="start-title"><span lang="ru">Попробуйте на своей сцене.</span><span lang="en">Try it on your own stage.</span></h2>
+    <p class="lede"><span lang="ru">Candela <span data-fill="version">0.1.0-preview.2</span> — бесплатное превью для Windows 10/11 x64.</span><span lang="en">Candela <span data-fill="version">0.1.0-preview.2</span> is a free preview for Windows 10/11 x64.</span></p>
+    <div class="actions">
+      <a class="btn btn-primary btn-l" href="{{link:download}}"><span lang="ru">Скачать бесплатно</span><span lang="en">Download free</span></a>
+      <a class="more" href="{{link:features}}"><span lang="ru">Все возможности</span><span lang="en">All features</span></a>
+    </div>
+  </div>
+</section>
 </main>
