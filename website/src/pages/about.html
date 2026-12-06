@@ -2,38 +2,92 @@
 {
   "out": "about/index.html",
   "nav": "about",
-  "draft": true,
   "label": {"ru": "О Candela", "en": "About"},
   "title": {"ru": "О Candela", "en": "About Candela"},
   "description": {"ru": "Что такое Candela и зачем она: визуализатор и редактор сценического света с настоящей фотометрией.", "en": "What Candela is and why: a stage lighting visualiser and editor with real photometry."}
 }
 -->
 <main id="main">
-<section class="page-head" aria-labelledby="page-title">
+<section class="hero tone-dark" aria-labelledby="page-title">
   <div class="wrap">
     {{crumbs}}
-    <p class="eyebrow accent"><span lang="ru">О Candela</span><span lang="en">About</span></p>
+    <p class="eyebrow"><span lang="ru">О Candela</span><span lang="en">About Candela</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Свет — до монтажа.</span><span lang="en">See the light before load-in.</span></h1>
-    <p class="lede"><span lang="ru">Зачем мы делаем Candela и на чём она стоит.</span><span lang="en">Why we make Candela and what it stands on.</span></p>
+    <p class="lede"><span lang="ru">Candela — визуализатор и редактор сценического света, который считает свет физически: в канделах, люксах и настоящем цвете. Чтобы решения о свете принимались до того, как приборы повесят.</span><span lang="en">Candela is a stage lighting visualiser and editor that works light out physically: in candela, lux and true colour. So decisions about light are made before the fixtures go up.</span></p>
+  </div>
+  <figure class="hero-figure">
+    <img src="{{root}}img/render-final-stage.webp" alt="Финальный рендер Candela: сцена в дымке, лучи разных цветов, освещённые декорации" data-en-alt="A Candela final render: a stage in haze, beams of several colours, lit scenery" fetchpriority="high">
+  </figure>
+</section>
+
+<section class="section tone-light" id="why" aria-labelledby="why-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow accent"><span lang="ru">Зачем</span><span lang="en">Why</span></p>
+      <h2 class="headline" id="why-title"><span lang="ru">Светит не картинка. Светит прибор.</span><span lang="en">A fixture lights the stage, not a picture.</span></h2>
+    </div>
+    <div class="body-l">
+      <p><span lang="ru">Художник по свету видит спектакль в голове задолго до монтажа. Но проверить, хватит ли света на авансцене, как ляжет гобо на дымку и выдержит ли линия питания, обычно можно только на площадке — когда менять что-то дорого.</span><span lang="en">A lighting designer sees the show in their head long before load-in. But checking whether there is enough light downstage, how a gobo sits in the haze, or whether a power circuit holds, usually waits until you are on site, when changes are expensive.</span></p>
+      <p class="gap-top-s"><span lang="ru">Candela переносит эти вопросы на компьютер. Свет берётся из файла GDTF прибора, сцена — из MVR, управление — с вашего пульта. Результат — освещённость в люксах, которую можно сверить с люксметром.</span><span lang="en">Candela brings these questions to the computer. Light comes from the fixture's GDTF file, the stage from MVR, the control from your console. The result is illuminance in lux you can check against a light meter.</span></p>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="why" aria-labelledby="why-title">
+<section class="section tone-dark statement" aria-labelledby="statement-title">
+  <div class="wrap center">
+    <h2 class="statement-text" id="statement-title"><span lang="ru">Свет, дым, кабели и пульт — <em>в одной программе.</em> Потому что на сцене они тоже вместе.</span><span lang="en">Light, smoke, cables and the console, <em>in one program.</em> Because on stage they belong together too.</span></h2>
+  </div>
+</section>
+
+<section class="section tone-gray" id="principles" aria-labelledby="principles-title">
   <div class="wrap">
-    <h2 class="headline" id="why-title"><span lang="ru">Зачем</span><span lang="en">Why</span></h2>
+    <p class="eyebrow accent"><span lang="ru">Принципы</span><span lang="en">Principles</span></p>
+    <h2 class="headline" id="principles-title"><span lang="ru">На чём стоит Candela.</span><span lang="en">What Candela stands on.</span></h2>
+    <ul class="feature-list">
+      <li>{{icon:check}}<h3><span lang="ru">Физика, а не «на глаз»</span><span lang="en">Physics, not guesswork</span></h3><p><span lang="ru">Единицы СИ, метры, канделы и люксы. Цвет света — цветность и фотометрическая величина в линейном пространстве Rec.2020.</span><span lang="en">SI units: metres, candela and lux. Light colour is a chromaticity and a photometric magnitude in linear Rec.2020.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Честно о том, что работает</span><span lang="en">Honest about what works</span></h3><p><span lang="ru">Панель протоколов говорит, какой из них работает, а какой нет; оценочные данные прибора помечены знаком ≈; ограничения превью опубликованы.</span><span lang="en">The protocol panel says which ones work and which do not; estimated fixture data is marked with ≈; the preview's limits are published.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Плохой файл — не повод падать</span><span lang="en">A bad file is no reason to crash</span></h3><p><span lang="ru">Повреждённый GDTF или MVR даёт запись в панели «Проблемы», а не закрытую программу. Остальная сцена загружается.</span><span lang="en">A damaged GDTF or MVR produces an entry in the Issues panel, not a closed program. The rest of the stage loads.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Открытые форматы</span><span lang="en">Open formats</span></h3><p><span lang="ru">GDTF для приборов, MVR для сцен — те же файлы, что у пультов и других программ. Ваши данные не заперты в Candela.</span><span lang="en">GDTF for fixtures, MVR for stages: the same files consoles and other programs use. Your data is not locked into Candela.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Без аккаунта и интернета</span><span lang="en">No account, no internet</span></h3><p><span lang="ru">Скачали — работаете. Программа не обращается к интернету; по сети она только слушает пульт.</span><span lang="en">Download it and work. The program does not go online; on the network it only listens to your console.</span></p></li>
+      <li>{{icon:check}}<h3><span lang="ru">Для площадки</span><span lang="en">Built for the venue</span></h3><p><span lang="ru">Art-Net, sACN, OSC, PSN и EntTec — пульт подключается так же, как к настоящему подвесу.</span><span lang="en">Art-Net, sACN, OSC, PSN and EntTec: the console connects just as it would to a real rig.</span></p></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="principles" aria-labelledby="principles-title">
+<section class="section tone-light" id="built" aria-labelledby="built-title">
   <div class="wrap">
-    <h2 class="headline" id="principles-title"><span lang="ru">Принципы</span><span lang="en">Principles</span></h2>
+    <p class="eyebrow accent"><span lang="ru">Как сделана</span><span lang="en">How it is built</span></p>
+    <h2 class="headline" id="built-title"><span lang="ru">Своё ядро, свой рендер.</span><span lang="en">Its own engine, its own renderer.</span></h2>
+    <div class="facts rule">
+      <div><span class="fact-value">C#</span><span class="fact-label"><span lang="ru">.NET&nbsp;8 — движок, данные и редактор</span><span lang="en">.NET&nbsp;8: the engine, the data and the editor</span></span></div>
+      <div><span class="fact-value">Vulkan</span><span class="fact-label"><span lang="ru">рендер в реальном времени и трассировка путей</span><span lang="en">real-time rendering and path tracing</span></span></div>
+      <div><span class="fact-value"><span lang="ru">≈2&nbsp;900</span><span lang="en">≈2,900</span></span><span class="fact-label"><span lang="ru">автоматических тестов в 14 проектах</span><span lang="en">automated tests in 14 projects</span></span></div>
+      <div><span class="fact-value">2</span><span class="fact-label"><span lang="ru">рендера: быстрый для работы и точный для финала</span><span lang="en">renderers: a fast one to work in and an exact one for the final image</span></span></div>
+    </div>
+    <p class="body-l spaced"><span lang="ru">Программа разбита на модули: GDTF, фотометрия, DMX, MVR, ассеты, симуляция дыма и огня, электрика, протоколы, формат проекта, рендер, движок и редактор. Каждый модуль описан в документации репозитория и покрыт тестами; рендер проверяется по эталонным изображениям.</span><span lang="en">The program is split into modules: GDTF, photometry, DMX, MVR, assets, smoke and fire simulation, electrical, protocols, the project format, rendering, the engine and the editor. Each module is documented in the repository and covered by tests; the renderer is checked against reference images.</span></p>
   </div>
 </section>
 
-<section class="section tight" id="open" aria-labelledby="open-title">
+<section class="section tone-gray" id="open" aria-labelledby="open-title">
   <div class="wrap">
-    <h2 class="headline" id="open-title"><span lang="ru">Открытые форматы</span><span lang="en">Open formats</span></h2>
+    <p class="eyebrow accent"><span lang="ru">Исходный код</span><span lang="en">Source code</span></p>
+    <h2 class="headline" id="open-title"><span lang="ru">Открыто на GitHub.</span><span lang="en">Open on GitHub.</span></h2>
+    <p class="lede"><span lang="ru">Исходный код, документация модулей, сборки установщика и сообщения о проблемах — в одном репозитории. Лицензия на код пока не опубликована.</span><span lang="en">The source code, module documentation, installer builds and problem reports live in one repository. A licence for the code has not been published yet.</span></p>
+    <div class="actions gap-top">
+      <a class="btn btn-primary" href="{{repo_url}}" target="_blank" rel="noopener"><span lang="ru">Репозиторий</span><span lang="en">Repository</span></a>
+      <a class="btn btn-secondary" href="{{link:roadmap}}"><span lang="ru">Что дальше</span><span lang="en">What comes next</span></a>
+    </div>
   </div>
 </section>
 
+<section class="section tone-light" aria-labelledby="try-title">
+  <div class="wrap center">
+    <h2 class="headline" id="try-title"><span lang="ru">Попробуйте на своей сцене.</span><span lang="en">Try it on your own stage.</span></h2>
+    <p class="lede"><span lang="ru">Бесплатно, пока идёт превью. Windows 10/11 x64.</span><span lang="en">Free during the preview. Windows 10/11 x64.</span></p>
+    <div class="actions gap-top">
+      <a class="btn btn-primary btn-l" href="{{link:download}}"><span lang="ru">Скачать</span><span lang="en">Download</span></a>
+      <a class="btn btn-secondary btn-l" href="{{link:docs/first-scene}}"><span lang="ru">Первая сцена</span><span lang="en">Your first scene</span></a>
+    </div>
+  </div>
+</section>
 </main>

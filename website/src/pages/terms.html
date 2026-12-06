@@ -3,7 +3,6 @@
   "out": "terms/index.html",
   "nav": "terms",
   "modes": ["static"],
-  "draft": true,
   "label": {"ru": "Условия использования", "en": "Terms of use"},
   "title": {"ru": "Условия использования — Candela", "en": "Terms of use — Candela"},
   "description": {"ru": "Условия использования сайта и предварительной версии Candela.", "en": "Terms of use of the website and the Candela preview."}
@@ -11,30 +10,64 @@
 -->
 <main id="main">
 <section class="page-head" aria-labelledby="page-title">
-  <div class="wrap">
+  <div class="wrap-narrow">
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Правовая информация</span><span lang="en">Legal</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Условия использования.</span><span lang="en">Terms of use.</span></h1>
-    <p class="lede"><span lang="ru">Правила использования сайта и предварительной версии программы.</span><span lang="en">The rules for using the website and the preview of the program.</span></p>
+    <p class="lede"><span lang="ru">Коротко: превью бесплатно, оплаты пока нет, регистрация не нужна.</span><span lang="en">In short: the preview is free, there are no payments yet, and no sign-up is needed.</span></p>
+    <div class="notice gap-top-l">{{icon:info}}<p><span lang="ru"><strong>Шаблон.</strong> Выделенные поля заполняет владелец сайта. Текст не является юридической консультацией — проверьте его с юристом.</span><span lang="en"><strong>Template.</strong> The site owner fills in the highlighted fields. This text is not legal advice; have it reviewed by a lawyer.</span></p></div>
   </div>
 </section>
+<article class="prose wrap-narrow">
+<div lang="ru">
+  <p class="updated small">Действуют с <mark class="placeholder" data-legal="terms_date.ru">[дата]</mark>. Поставщик: <mark class="placeholder" data-legal="operator">[имя или название организации]</mark> (далее — «мы»), контакты — в <a href="{{link:imprint}}">выходных данных</a>.</p>
 
-<section class="section tight" id="site" aria-labelledby="site-title">
-  <div class="wrap">
-    <h2 class="headline" id="site-title"><span lang="ru">Сайт</span><span lang="en">The website</span></h2>
-  </div>
-</section>
+  <h2 id="site">1. Сайт</h2>
+  <p>Сайт рассказывает о программе Candela и даёт ссылку на её установщик. Пользоваться им можно без регистрации и бесплатно. Тексты и изображения сайта нельзя выдавать за свои; цитировать со ссылкой на источник можно.</p>
 
-<section class="section tight" id="preview" aria-labelledby="preview-title">
-  <div class="wrap">
-    <h2 class="headline" id="preview-title"><span lang="ru">Предварительная версия</span><span lang="en">The preview</span></h2>
-  </div>
-</section>
+  <h2 id="preview">2. Предварительная версия</h2>
+  <p>Candela сейчас — предварительная версия для Windows 10/11 x64. Её можно скачать и использовать бесплатно, все функции доступны всем. Программа предоставляется «как есть»: в ней могут быть ошибки, а функции могут меняться. Перед ответственным использованием проверяйте результаты (например, расчёты нагрузки на линии питания или освещённость) независимо.</p>
 
-<section class="section tight" id="liability" aria-labelledby="liability-title">
-  <div class="wrap">
-    <h2 class="headline" id="liability-title"><span lang="ru">Ответственность</span><span lang="en">Liability</span></h2>
-  </div>
-</section>
+  <h2 id="plans">3. Тарифы</h2>
+  <ul>
+    <li>Оплата пока не открыта, купить тариф нельзя. Программа сейчас не проверяет тариф.</li>
+    <li>Цены на странице <a href="{{link:pricing}}">тарифов</a> указаны в евро и могут измениться до открытия оплаты.</li>
+    <li>Условия платных тарифов (оплата, продление, отмена, право на отказ для потребителей ЕС) будут опубликованы до того, как откроется оплата, и вступят в силу только с вашего согласия при покупке.</li>
+  </ul>
 
+  <h2 id="code">4. Программа и исходный код</h2>
+  <p>Исходный код открыт на GitHub; лицензия на код пока не опубликована. До её публикации все права на программу сохраняются за авторами, кроме права скачивать и использовать предварительную версию.</p>
+
+  <h2 id="liability">5. Ответственность</h2>
+  <p>Мы отвечаем без ограничений за умысел и грубую неосторожность, а также за вред жизни и здоровью. В остальном, пока программа бесплатна, ответственность ограничена в той мере, в какой это допускает закон <mark class="placeholder" data-legal="country.ru">[страна]</mark>.</p>
+
+  <h2 id="law">6. Изменения и право</h2>
+  <p>Новая редакция условий публикуется на этой странице с датой вступления в силу. Применяется право <mark class="placeholder" data-legal="country.ru">[страна]</mark>; обязательные нормы защиты потребителей страны вашего проживания сохраняются.</p>
+</div>
+<div lang="en">
+  <p class="updated small">Effective from <mark class="placeholder" data-legal="terms_date.en">[date]</mark>. Provider: <mark class="placeholder" data-legal="operator">[name or company]</mark> (“we”); contact details are in the <a href="{{link:imprint}}">imprint</a>.</p>
+
+  <h2 id="site-en">1. The website</h2>
+  <p>The site describes the Candela program and links to its installer. You may use it free of charge and without signing up. Do not pass the site's texts and pictures off as your own; quoting with a link to the source is fine.</p>
+
+  <h2 id="preview-en">2. A preview</h2>
+  <p>Candela is a preview for Windows 10/11 x64. It is free to download and use, and every feature is available to everyone. The program is provided “as is”: it may contain errors and its features may change. Check results independently (the load on power circuits or the illuminance, say) before relying on them.</p>
+
+  <h2 id="plans-en">3. Plans</h2>
+  <ul>
+    <li>Payments are not open yet; no plan can be bought. The program does not check plans at the moment.</li>
+    <li>The prices on the <a href="{{link:pricing}}">pricing</a> page are in euros and may change before payments open.</li>
+    <li>The terms of the paid plans (payment, renewal, cancellation, the right of withdrawal for EU consumers) will be published before payments open and apply only once you accept them when you buy.</li>
+  </ul>
+
+  <h2 id="code-en">4. The program and its source code</h2>
+  <p>The source code is public on GitHub; a licence for the code has not been published yet. Until it is, the authors keep all rights in the program except the right to download and use the preview.</p>
+
+  <h2 id="liability-en">5. Liability</h2>
+  <p>We are liable without limit for intent and gross negligence and for injury to life and health. Otherwise, while the program is free, liability is limited as far as the law of <mark class="placeholder" data-legal="country.en">[country]</mark> allows.</p>
+
+  <h2 id="law-en">6. Changes and governing law</h2>
+  <p>A new version of these terms is published on this page with the date it takes effect. The law of <mark class="placeholder" data-legal="country.en">[country]</mark> applies; mandatory consumer protection rules of your country of residence remain unaffected.</p>
+</div>
+</article>
 </main>

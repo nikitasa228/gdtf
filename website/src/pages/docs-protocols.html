@@ -3,11 +3,10 @@
   "out": "docs/protocols/index.html",
   "nav": "docs",
   "section": "docs",
-  "draft": true,
   "label": {"ru": "Пульты и протоколы", "en": "Consoles and protocols"},
   "blurb": {"ru": "Настройка Art-Net, sACN, OSC, PSN.", "en": "Setting up Art-Net, sACN, OSC, PSN."},
   "title": {"ru": "Пульты и протоколы — документация Candela", "en": "Consoles and protocols — Candela docs"},
-  "description": {"ru": "Как подключить пульт к Candela: Art-Net, sACN, OSC, PosiStageNet, EntTec DMX USB Pro, порты и брандмауэр.", "en": "How to connect a console to Candela: Art-Net, sACN, OSC, PosiStageNet, EntTec DMX USB Pro, ports and the firewall."}
+  "description": {"ru": "Как подключить пульт к Candela: Art-Net 4 (UDP 6454), sACN E1.31 (5568), OSC (8000), ETC Eos (8001), PosiStageNet (56565), EntTec DMX USB Pro; grandMA3, ETC Eos и Onyx по шагам, нумерация юниверсов, сеть, тестовый пульт, запись DMX с таймкодом.", "en": "How to connect a console to Candela: Art-Net 4 (UDP 6454), sACN E1.31 (5568), OSC (8000), ETC Eos (8001), PosiStageNet (56565), EntTec DMX USB Pro; grandMA3, ETC Eos and Onyx step by step, universe numbering, the network, the test console, DMX recording with timecode."}
 }
 -->
 <main id="main">
@@ -16,45 +15,312 @@
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Документация</span><span lang="en">Documentation</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Пульты и протоколы.</span><span lang="en">Consoles and protocols.</span></h1>
-    <p class="lede"><span lang="ru">Подключите пульт по сети или через USB — и приборы пойдут за ним.</span><span lang="en">Connect a console over the network or USB, and the fixtures follow it.</span></p>
+    <p class="lede"><span lang="ru">Пульт шлёт DMX по сети — приборы в Candela идут за ним: pan, tilt, цвет, интенсивность, зум и всё остальное. Пять протоколов работают уже сейчас.</span><span lang="en">The console sends DMX over the network, and the fixtures in Candela follow: pan, tilt, colour, intensity, zoom and the rest. Five protocols work today.</span></p>
+    <ul class="chips">
+      <li class="chip">Art-Net 4 <span class="mono">UDP 6454</span></li>
+      <li class="chip">sACN <span class="mono">UDP 5568</span></li>
+      <li class="chip">OSC <span class="mono">UDP 8000</span></li>
+      <li class="chip">ETC Eos <span class="mono">UDP 8001</span></li>
+      <li class="chip">PosiStageNet <span class="mono">UDP 56565</span></li>
+      <li class="chip">EntTec DMX USB Pro <span class="mono">USB</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="network" aria-labelledby="network-title">
-  <div class="wrap">
-    <h2 class="headline" id="network-title"><span lang="ru">Сеть и порты</span><span lang="en">Network and ports</span></h2>
-  </div>
-</section>
+<div class="wrap-wide">
+  <figure class="fig">
+    <div class="shot"><img src="{{root}}img/editor-artnet-test.webp" alt="Тестовое шоу по Art-Net управляет подвесом: панель «Внешняя связь» показывает таймкод и 320 пакетов в секунду" data-en-alt="The Art-Net test show driving the rig: the External Control panel shows the timecode and 320 packets per second" loading="lazy"></div>
+    <figcaption class="caption"><span lang="ru">Тестовое шоу по Art-Net на этом же компьютере: принятый таймкод, Art-Net на 320 пакетах в секунду, выделенный прибор заблокирован живым DMX и повторяет шоу.</span><span lang="en">The Art-Net test show on this computer: the received timecode, Art-Net at 320 packets per second, and the selected fixture locked to the live DMX, following the show.</span></figcaption>
+  </figure>
+</div>
 
-<section class="section tight" id="artnet" aria-labelledby="artnet-title">
-  <div class="wrap">
-    <h2 class="headline" id="artnet-title"><span lang="ru">Art-Net</span><span lang="en">Art-Net</span></h2>
-  </div>
-</section>
+<div class="wrap doc">
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title"><span lang="ru">На этой странице</span><span lang="en">On this page</span></h2>
+    <ol>
+      <li><a href="#support"><span lang="ru">Что поддерживается</span><span lang="en">What is supported</span></a></li>
+      <li><a href="#network"><span lang="ru">Сеть и порты</span><span lang="en">Network and ports</span></a></li>
+      <li><a href="#artnet"><span lang="ru">Art-Net за пять шагов</span><span lang="en">Art-Net in five steps</span></a></li>
+      <li><a href="#consoles"><span lang="ru">grandMA3, ETC Eos, Onyx</span><span lang="en">grandMA3, ETC Eos, Onyx</span></a></li>
+      <li><a href="#sacn"><span lang="ru">sACN</span><span lang="en">sACN</span></a></li>
+      <li><a href="#osc"><span lang="ru">OSC, ETC Eos и PSN</span><span lang="en">OSC, ETC Eos and PSN</span></a></li>
+      <li><a href="#usb"><span lang="ru">EntTec DMX USB Pro</span><span lang="en">EntTec DMX USB Pro</span></a></li>
+      <li><a href="#test"><span lang="ru">Без пульта: тестовое шоу</span><span lang="en">No console: the test show</span></a></li>
+      <li><a href="#recorder"><span lang="ru">Запись DMX и таймкод</span><span lang="en">DMX recording and timecode</span></a></li>
+      <li><a href="#troubleshooting"><span lang="ru">Если приборы не реагируют</span><span lang="en">If the fixtures do not respond</span></a></li>
+      <li><a href="#planned"><span lang="ru">Что запланировано</span><span lang="en">What is planned</span></a></li>
+    </ol>
+  </nav>
 
-<section class="section tight" id="sacn" aria-labelledby="sacn-title">
-  <div class="wrap">
-    <h2 class="headline" id="sacn-title"><span lang="ru">sACN</span><span lang="en">sACN</span></h2>
-  </div>
-</section>
+  <section id="support" aria-labelledby="support-title">
+    <h2 id="support-title"><span lang="ru">Что поддерживается</span><span lang="en">What is supported</span></h2>
+    <p><span lang="ru">Панель <strong>«Внешняя связь»</strong> перечисляет все пятнадцать протоколов и честно говорит, на каком уровне каждый поддержан.</span><span lang="en">The <strong>External Control</strong> panel lists all fifteen protocols and says honestly how far each is supported.</span></p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Протокол</span><span lang="en">Protocol</span></th><th scope="col"><span lang="ru">Состояние</span><span lang="en">State</span></th><th scope="col"><span lang="ru">Что делает Candela</span><span lang="en">What Candela does</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Art-Net 4</th><td><span lang="ru">работает</span><span lang="en">works</span></td><td><span lang="ru">Принимает DMX, отвечает на ArtPoll (пульт видит узел «Candela»), ArtSync, ArtTimeCode.</span><span lang="en">Receives DMX, answers ArtPoll (the console sees a node called “Candela”), ArtSync, ArtTimeCode.</span></td></tr>
+          <tr><th scope="row">sACN (E1.31-2018)</th><td><span lang="ru">работает</span><span lang="en">works</span></td><td><span lang="ru">Приоритеты, синхронизация, обнаружение источников, завершение потока.</span><span lang="en">Priority, synchronisation, source discovery, stream termination.</span></td></tr>
+          <tr><th scope="row">OSC 1.0/1.1</th><td><span lang="ru">работает</span><span lang="en">works</span></td><td><span lang="ru">Сообщения и пакеты, привязанные к DMX по шаблонам адресов.</span><span lang="en">Messages and bundles, mapped to DMX by address patterns.</span></td></tr>
+          <tr><th scope="row">PosiStageNet 2.0</th><td><span lang="ru">работает</span><span lang="en">works</span></td><td><span lang="ru">Таблица трекеров: положение, скорость, ориентация, ускорение, цель.</span><span lang="en">A tracker table: position, speed, orientation, acceleration, target.</span></td></tr>
+          <tr><th scope="row">EntTec DMX USB Pro</th><td><span lang="ru">работает</span><span lang="en">works</span></td><td><span lang="ru">DMX с XLR-кабеля пульта — в один юниверс.</span><span lang="en">DMX from a console's XLR cable into one universe.</span></td></tr>
+          <tr><th scope="row">ETC Eos</th><td><span lang="ru">частично</span><span lang="en">partial</span></td><td><span lang="ru">По OSC: шоу, текущая и следующая сцена, командная строка. Уровни — через Art-Net или sACN пульта.</span><span lang="en">Over OSC: the show, active and pending cues, the command line. Levels come through the console's Art-Net or sACN.</span></td></tr>
+          <tr><th scope="row">BlackTrax, CITP, Compulite VC, Kinesys, LasergraphDSP, PangolinLD</th><td><span class="badge planned"><span lang="ru">в планах</span><span lang="en">planned</span></span></td><td><span lang="ru">Пока не принимаются; приборы под их управлением работают через Art-Net или sACN пульта.</span><span lang="en">Not received yet; fixtures they drive work through the console's Art-Net or sACN.</span></td></tr>
+          <tr><th scope="row">MA-Net2, MA-Net3, NDI</th><td><span lang="ru">нужен SDK производителя</span><span lang="en">vendor SDK needed</span></td><td><span lang="ru">Переключите grandMA2/3 на вывод Art-Net или sACN.</span><span lang="en">Set the grandMA2/3 to output Art-Net or sACN.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-<section class="section tight" id="osc" aria-labelledby="osc-title">
-  <div class="wrap">
-    <h2 class="headline" id="osc-title"><span lang="ru">OSC и PSN</span><span lang="en">OSC and PSN</span></h2>
-  </div>
-</section>
+  <section id="network" aria-labelledby="network-title">
+    <h2 id="network-title"><span lang="ru">Сеть и порты</span><span lang="en">Network and ports</span></h2>
+    <div lang="ru">
+      <ul>
+        <li><strong>Порты:</strong> Art-Net — 6454, sACN — 5568, OSC — 8000, Eos OSC — 8001, PSN — 56565, все UDP. Разрешите их во входящих правилах брандмауэра; установщик с правами администратора делает это сам (см. <a href="{{link:docs/install}}#firewall">«Брандмауэр и пульт»</a>).</li>
+        <li><strong>Одна подсеть.</strong> Пульт и компьютер с Candela должны быть в одной подсети. Классический Art-Net — 2.x.x.x/8 или 10.x.x.x/8; большинство пультов работает и в обычной 192.168.x.x/24.</li>
+        <li><strong>Адаптер.</strong> Если сетевых карт несколько, выберите ту, что смотрит в световую сеть: «Настройки → Сеть». Адаптер, которого нет (вынутый USB), даёт ошибку с перечнем адаптеров, которые есть.</li>
+        <li><strong>Порт можно делить.</strong> Candela открывает порты с SO_REUSEADDR, поэтому делит 6454 и 5568 с офлайн-редакторами пультов и другими визуализаторами на том же компьютере. Если порт занят программой монопольно, статус скажет: «UDP-порт … уже занят другой программой».</li>
+        <li><strong>Мультикаст</strong> sACN и PSN при «Всех интерфейсах» подключается на каждом работающем адаптере — данные из световой сети дойдут, даже если маршрут по умолчанию ведёт в Wi-Fi.</li>
+      </ul>
+    </div>
+    <div lang="en">
+      <ul>
+        <li><strong>Ports:</strong> Art-Net 6454, sACN 5568, OSC 8000, Eos OSC 8001, PSN 56565, all UDP. Allow them in the firewall's inbound rules; Setup with administrator rights does it for you (see <a href="{{link:docs/install}}#firewall">The firewall and your console</a>).</li>
+        <li><strong>One subnet.</strong> The console and the Candela computer must be in the same subnet. Classic Art-Net uses 2.x.x.x/8 or 10.x.x.x/8; most consoles also work in an ordinary 192.168.x.x/24.</li>
+        <li><strong>The adapter.</strong> With several network cards, pick the one facing the lighting network in Settings → Network. An adapter that is missing (an unplugged USB one) gives an error that names the adapters that do exist.</li>
+        <li><strong>Ports can be shared.</strong> Candela opens its ports with SO_REUSEADDR, so it shares 6454 and 5568 with console offline editors and other visualisers on the same computer. If a program holds a port exclusively, the status says “UDP port … is already in use by another program”.</li>
+        <li><strong>Multicast</strong> for sACN and PSN joins on every working adapter when “All interfaces” is chosen, so data from the lighting network arrives even when the default route points at Wi-Fi.</li>
+      </ul>
+    </div>
+  </section>
 
-<section class="section tight" id="usb" aria-labelledby="usb-title">
-  <div class="wrap">
-    <h2 class="headline" id="usb-title"><span lang="ru">EntTec DMX USB Pro</span><span lang="en">EntTec DMX USB Pro</span></h2>
-  </div>
-</section>
+  <section id="artnet" aria-labelledby="artnet-title">
+    <h2 id="artnet-title"><span lang="ru">Art-Net за пять шагов</span><span lang="en">Art-Net in five steps</span></h2>
+    <ol class="steps">
+      <li><div><h3><span lang="ru">Откройте сцену</span><span lang="en">Open the stage</span></h3><p><span lang="ru">Приборы сохраняют патч из MVR; панель «Свойства» показывает юниверс и адрес каждого.</span><span lang="en">The fixtures keep their MVR patch; the Properties panel shows each fixture's universe and address.</span></p></div></li>
+      <li><div><h3><span lang="ru">Включите Art-Net</span><span lang="en">Switch on Art-Net</span></h3><p><span lang="ru">«Внешняя связь» → «Протоколы», флажок Art-Net. Candela слушает UDP 6454 и отвечает на ArtPoll — пульт увидит узел <strong>Candela</strong> с юниверсами вашего патча.</span><span lang="en">External Control → Protocols, tick Art-Net. Candela listens on UDP 6454 and answers ArtPoll, so the console lists a node called <strong>Candela</strong> with the universes of your patch.</span></p></div></li>
+      <li><div><h3><span lang="ru">Направьте пульт на компьютер</span><span lang="en">Point the console at the computer</span></h3><p><span lang="ru">На пульте выведите Art-Net на юниверсы патча — на адрес компьютера или широковещательно в его подсеть. Вкладка «Источники» покажет пульт с IP-адресом, плитки «Юниверсов» станут зелёными.</span><span lang="en">On the console, output Art-Net on the patch's universes, unicast to the computer or broadcast on its subnet. The Sources tab lists the console with its IP address, and the Universes tiles turn green.</span></p></div></li>
+      <li><div><h3><span lang="ru">Приборы идут за пультом</span><span lang="en">The fixtures follow</span></h3><p><span lang="ru">«Свойства» скажут «Заблокировано: юниверс N получает DMX», лучи во вьюпорте повторяют пульт. Два пульта на одном юниверсе сводятся по HTP (выше уровень) или LTP (последнее изменение).</span><span lang="en">Properties say “Locked: universe N receives live DMX”, and the beams in the viewport follow the console. Two consoles on one universe merge by HTP (highest level) or LTP (latest change).</span></p></div></li>
+      <li><div><h3><span lang="ru">Таймкод</span><span lang="en">Timecode</span></h3><p><span lang="ru">Если пульт шлёт ArtTimeCode, заголовок панели показывает его и отправителя. Запишите шоу во вкладке «Запись» и отрендерьте диапазон таймкода потом — уже без пульта.</span><span lang="en">When the console sends ArtTimeCode, the panel's header shows it and its sender. Record the show in the Recorder tab and render a timecode range of it later, without the console.</span></p></div></li>
+    </ol>
+    <h3><span lang="ru">Нумерация юниверсов</span><span lang="en">Universe numbering</span></h3>
+    <p><span lang="ru">Candela считает юниверсы с 1, как пульты. Art-Net считает адрес порта с 0, поэтому Candela прибавляет <strong>смещение</strong> — по умолчанию 1. С ним grandMA2/3, ETC Eos, Onyx, ChamSys и большинство пультов совпадают: «юниверс 1» на пульте — юниверс 1 в Candela. В sACN юниверсы уже с 1, смещение не нужно.</span><span lang="en">Candela counts universes from 1, as consoles do. Art-Net counts its port-address from 0, so Candela adds an <strong>offset</strong>, 1 by default. With it grandMA2/3, ETC Eos, Onyx, ChamSys and most consoles line up: “universe 1” on the console is universe 1 in Candela. sACN universes already start at 1, so no offset applies.</span></p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Юниверс на пульте</span><span lang="en">Console universe</span></th><th scope="col"><span lang="ru">Адрес порта Art-Net</span><span lang="en">Art-Net port-address</span></th><th scope="col"><span lang="ru">Юниверс в Candela (смещение 1)</span><span lang="en">Candela universe (offset 1)</span></th><th scope="col"><span lang="ru">Юниверс sACN</span><span lang="en">sACN universe</span></th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>0:0:0 (0)</td><td>1</td><td>1</td></tr>
+          <tr><td>2</td><td>0:0:1 (1)</td><td>2</td><td>2</td></tr>
+          <tr><td>16</td><td>0:0:15 (15)</td><td>16</td><td>16</td></tr>
+          <tr><td>17</td><td>0:1:0 (16)</td><td>17</td><td>17</td></tr>
+          <tr><td>257</td><td>1:0:0 (256)</td><td>257</td><td>257</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong><span lang="ru">Всё приходит на юниверс ниже?</span><span lang="en">Everything arrives one universe low?</span></strong>
+      <span lang="ru">Ваша программа называет адрес 0:0:1 «юниверсом 1». Поставьте смещение 0 в «Настройки → Сеть».</span><span lang="en">Your software calls port-address 0:0:1 “universe 1”. Set the offset to 0 in Settings → Network.</span>
+    </div>
+    <p class="small"><span lang="ru">ArtSync: если пульт его шлёт, Candela применяет кадр всех юниверсов разом — без разрывов между юниверсами. Через 4&nbsp;с без ArtSync данные снова применяются сразу.</span><span lang="en">ArtSync: when the console sends it, Candela applies a frame of every universe at once, with no tearing between universes. After 4&nbsp;s without ArtSync, data is applied immediately again.</span></p>
+  </section>
 
-<section class="section tight" id="troubleshooting" aria-labelledby="troubleshooting-title">
-  <div class="wrap">
-    <h2 class="headline" id="troubleshooting-title"><span lang="ru">Если приборы не реагируют</span><span lang="en">If the fixtures do not respond</span></h2>
-  </div>
-</section>
+  <section id="consoles" aria-labelledby="consoles-title">
+    <h2 id="consoles-title"><span lang="ru">grandMA3, ETC Eos, Onyx</span><span lang="en">grandMA3, ETC Eos, Onyx</span></h2>
+    <p><span lang="ru">Пункты меню меняются от версии к версии, поэтому ищите настройку по смыслу: вывод протокола включён, нужный сетевой порт, назначение (широковещательно или IP Candela) и соответствие юниверсов.</span><span lang="en">Menu names move between versions, so look for each setting by what it does: protocol output on, the right network port, the destination (broadcast or Candela's IP) and the universe mapping.</span></p>
+    <div class="tabs" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="Пульт" data-en-aria-label="Console">
+        <button type="button" role="tab" id="t-ma3" aria-controls="p-ma3" aria-selected="true">grandMA3</button>
+        <button type="button" role="tab" id="t-eos" aria-controls="p-eos" aria-selected="false">ETC Eos</button>
+        <button type="button" role="tab" id="t-onyx" aria-controls="p-onyx" aria-selected="false">Onyx</button>
+        <button type="button" role="tab" id="t-other" aria-controls="p-other" aria-selected="false"><span lang="ru">Другие</span><span lang="en">Others</span></button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="p-ma3" aria-labelledby="t-ma3">
+        <h3 class="tab-title">grandMA3</h3>
+        <div lang="ru">
+          <ol>
+            <li>Подключите пульт (или onPC с нодой) к той же сети, что и Candela, в одной подсети — например, пульт 2.0.0.1/8 и Candela 2.0.0.10/8.</li>
+            <li>На пульте: <strong>Menu → DMX Protocols → Art-Net</strong>. Включите Art-Net на интерфейсе световой сети.</li>
+            <li>Добавьте строку вывода: <strong>Mode = Output</strong>, Local universe — первый юниверс патча (1), Amount — число юниверсов. По умолчанию локальный юниверс 1 уходит как 0:0:0. Destination — широковещательно или IP Candela.</li>
+            <li>В Candela включите Art-Net. Через несколько секунд в списке нод grandMA3 появится <strong>Candela</strong>.</li>
+            <li>Проверьте панель: у каждого юниверса — пакеты в секунду (около 30–44&nbsp;Гц) и IP пульта как источник.</li>
+          </ol>
+          <p><strong>По sACN:</strong> Menu → DMX Protocols → sACN, вывод local universe 1 → sACN universe 1, приоритет 100, мультикаст или юникаст на IP Candela; затем включите sACN в Candela. grandMA2 — так же, через Setup → Network → Network Protocols.</p>
+        </div>
+        <div lang="en">
+          <ol>
+            <li>Connect the console (or onPC with a node) to the same network as Candela, in one subnet: for example, console 2.0.0.1/8 and Candela 2.0.0.10/8.</li>
+            <li>On the console: <strong>Menu → DMX Protocols → Art-Net</strong>. Turn Art-Net on for the interface facing the lighting network.</li>
+            <li>Add an output line: <strong>Mode = Output</strong>, Local universe the first patched universe (1), Amount the number of universes. By default local universe 1 goes out as 0:0:0. Destination: broadcast, or unicast to Candela's IP.</li>
+            <li>In Candela, switch on Art-Net. Within a few seconds <strong>Candela</strong> appears in the grandMA3 node list.</li>
+            <li>Check the panel: every universe shows packets per second (around 30–44&nbsp;Hz) with the console's IP as its source.</li>
+          </ol>
+          <p><strong>Over sACN:</strong> Menu → DMX Protocols → sACN, output local universe 1 → sACN universe 1, priority 100, multicast or unicast to Candela's IP; then start sACN in Candela. grandMA2 works the same way through Setup → Network → Network Protocols.</p>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="p-eos" aria-labelledby="t-eos">
+        <h3 class="tab-title">ETC Eos</h3>
+        <div lang="ru">
+          <p>Eos, Ion Xe, Gio, Element 2, Nomad.</p>
+          <ol>
+            <li>В оболочке Eos / ECU: <strong>Settings → Network → Interface Protocols</strong>. Включите sACN (для Eos предпочтительно) и/или Art-Net на порту, который смотрит на Candela.</li>
+            <li>В Eos: <strong>Setup → System Settings → Output</strong> (в новых версиях — Network → Output). Eos шлёт sACN-юниверс <i>n</i> для своего юниверса <i>n</i> и Art-Net 0:0:0 для юниверса 1 — смещение 1 в Candela совпадает.</li>
+            <li>В Candela включите sACN (или Art-Net). Если статус предупреждает о мультикасте, включите в Eos юникаст sACN на IP Candela.</li>
+            <li>Необязательно — информация о сценах: <strong>Setup → System → Show Control → OSC</strong>, включите OSC TX, адрес — IP Candela, порт — 8001. Затем включите «ETC Eos» в Candela: панель покажет название шоу, активную и следующую сцену и ход перехода.</li>
+          </ol>
+        </div>
+        <div lang="en">
+          <p>Eos, Ion Xe, Gio, Element 2, Nomad.</p>
+          <ol>
+            <li>In the Eos shell / ECU: <strong>Settings → Network → Interface Protocols</strong>. Enable sACN (preferred on Eos) and/or Art-Net on the port facing Candela.</li>
+            <li>In Eos: <strong>Setup → System Settings → Output</strong> (Network → Output in newer versions). Eos sends sACN universe <i>n</i> for its universe <i>n</i>, and Art-Net 0:0:0 for universe 1, so Candela's offset 1 matches.</li>
+            <li>In Candela, start sACN (or Art-Net). If the status warns about multicast, enable unicast sACN to Candela's IP in Eos.</li>
+            <li>Optional, cue information: <strong>Setup → System → Show Control → OSC</strong>, enable OSC TX, address Candela's IP, port 8001. Then start ETC Eos in Candela: the panel shows the show name, the active and pending cues and the fade progress.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="p-onyx" aria-labelledby="t-onyx">
+        <h3 class="tab-title">Onyx</h3>
+        <div lang="ru">
+          <ol>
+            <li>Откройте настройку вывода DMX (<strong>Settings → DMX Output</strong> или Onyx Manager → DMX Outputs — в зависимости от версии). Для каждого юниверса выберите Art-Net или sACN и адаптер, который смотрит на Candela.</li>
+            <li>Art-Net: широковещательно или на IP Candela; юниверс 1 Onyx уходит как 0:0:0 — совпадает со смещением 1. sACN: мультикаст или юникаст, юниверс 1 → 1.</li>
+            <li>Включите тот же протокол в Candela и проверьте частоту пакетов по юниверсам.</li>
+          </ol>
+        </div>
+        <div lang="en">
+          <ol>
+            <li>Open the DMX output setup (<strong>Settings → DMX Output</strong> or Onyx Manager → DMX Outputs, depending on the version). For each universe choose Art-Net or sACN and the adapter facing Candela.</li>
+            <li>Art-Net: broadcast or unicast to Candela's IP; Onyx universe 1 goes out as 0:0:0, which matches offset 1. sACN: multicast or unicast, universe 1 → 1.</li>
+            <li>Start the same protocol in Candela and check the packet rate of each universe.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="p-other" aria-labelledby="t-other">
+        <h3 class="tab-title"><span lang="ru">Другие пульты и программы</span><span lang="en">Other consoles and software</span></h3>
+        <p><span lang="ru">ChamSys MagicQ, Hog 4, Avolites Titan и программы вроде QLC+, Resolume или LightKey подключаются так же: включите вывод Art-Net или sACN и направьте его в сеть, где стоит Candela. Если программа считает юниверсы Art-Net с 1 (0:0:1 = «юниверс 1»), поставьте смещение 0.</span><span lang="en">ChamSys MagicQ, Hog 4, Avolites Titan and software such as QLC+, Resolume or LightKey connect the same way: enable Art-Net or sACN output and point it at the network Candela is on. If a program numbers Art-Net universes from 1 (0:0:1 = “universe 1”), set the offset to 0.</span></p>
+      </div>
+    </div>
+  </section>
 
-<div class="wrap">{{prevnext}}</div>
+  <section id="sacn" aria-labelledby="sacn-title">
+    <h2 id="sacn-title"><span lang="ru">sACN</span><span lang="en">sACN</span></h2>
+    <div lang="ru">
+      <ul>
+        <li>Юниверсы 1–63999; Candela подписывается на мультикаст-группы 239.255.x.y юниверсов вашего патча и на юниверс обнаружения 64214. Юникаст тоже принимается.</li>
+        <li>Из нескольких источников побеждают источники с наивысшим приоритетом (0–200).</li>
+        <li>Пакеты синхронизации, завершение потока (источник уходит сразу) и обнаружение источников поддерживаются; данные предпросмотра по умолчанию пропускаются.</li>
+        <li>Для данных берётся только стартовый код 0; приоритет по адресам (0xDD) пока игнорируется.</li>
+      </ul>
+    </div>
+    <div lang="en">
+      <ul>
+        <li>Universes 1–63999; Candela joins the 239.255.x.y multicast groups of your patch's universes and the discovery universe 64214. Unicast is received too.</li>
+        <li>With several sources, those with the highest priority (0–200) win.</li>
+        <li>Synchronisation packets, stream termination (the source leaves at once) and source discovery are supported; preview data is skipped by default.</li>
+        <li>Only start code 0 is dimmer data; per-address priority (0xDD) is ignored for now.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="osc" aria-labelledby="osc-title">
+    <h2 id="osc-title"><span lang="ru">OSC, ETC Eos и PSN</span><span lang="en">OSC, ETC Eos and PSN</span></h2>
+    <h3>OSC</h3>
+    <p><span lang="ru">Candela принимает сообщения и пакеты OSC 1.0/1.1 на порту 8000 и пишет их в DMX по шаблонам адресов. По умолчанию — <code>/dmx/{universe}/{channel}</code> и <code>/dmx/{universe}</code>. Целые числа — 0–255, дробные — 0–1, несколько аргументов пишутся в соседние каналы, двоичный блок — байтами подряд.</span><span lang="en">Candela receives OSC 1.0/1.1 messages and bundles on port 8000 and writes them into DMX by address patterns. The defaults are <code>/dmx/{universe}/{channel}</code> and <code>/dmx/{universe}</code>. Integers are 0–255, floats 0–1, several arguments go to consecutive channels, a blob writes its bytes in a row.</span></p>
+    <div class="codeblock"><pre><code id="osc-examples">/dmx/1/12 ,i 255
+/dmx/1/12 ,f 0.5
+/dmx/2 ,b &lt;512 bytes&gt;
+/fader/{channel} universe=3 scale=percent</code></pre><button class="copy" type="button" data-copy="#osc-examples"><span lang="ru">Копировать</span><span lang="en">Copy</span></button><span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+    <h3>ETC Eos</h3>
+    <p><span lang="ru">Приём вывода OSC от Eos на порту 8001: название шоу, live/blind, активная, следующая и предыдущая сцена с ходом перехода, последняя запущенная сцена и командная строка. DMX этим путём не идёт — уровни берите из sACN или Art-Net Eos.</span><span lang="en">Receives Eos OSC output on port 8001: the show name, live/blind, the active, pending and previous cues with the fade progress, the last cue fired and the command line. No DMX comes this way: take levels from the Eos sACN or Art-Net.</span></p>
+    <h3>PosiStageNet</h3>
+    <p><span lang="ru">PSN 2.0 по мультикасту 236.10.10.10:56565: трекеры с положением, скоростью, ориентацией, ускорением и целевой точкой. Значения остаются в системе координат трекинга — метры, м/с, радианы; трекер, молчащий 10&nbsp;с, выпадает из таблицы.</span><span lang="en">PSN 2.0 over multicast 236.10.10.10:56565: trackers with position, speed, orientation, acceleration and target position. Values stay in the tracking system's own frame (metres, m/s, radians); a tracker silent for 10&nbsp;s drops out of the table.</span></p>
+  </section>
+
+  <section id="usb" aria-labelledby="usb-title">
+    <h2 id="usb-title"><span lang="ru">EntTec DMX USB Pro</span><span lang="en">EntTec DMX USB Pro</span></h2>
+    <p><span lang="ru">Подключите XLR-выход пульта ко входу EntTec DMX USB Pro, а его — к компьютеру по USB. В панели «Внешняя связь» выберите последовательный порт и юниверс (по умолчанию 1) и включите протокол. Повреждённые кадры отбрасываются; если интерфейс выдернуть, статус станет «Ошибка: отключено».</span><span lang="en">Plug the console's XLR output into an EntTec DMX USB Pro and the widget into the computer over USB. In the External Control panel choose the serial port and the universe (1 by default) and start the protocol. Damaged frames are dropped; unplug the widget and the status turns to “Error: disconnected”.</span></p>
+  </section>
+
+  <section id="test" aria-labelledby="test-title">
+    <h2 id="test-title"><span lang="ru">Без пульта: тестовое шоу</span><span lang="en">No console: the test show</span></h2>
+    <p><span lang="ru">Кнопка <strong>«Отправить тест Art-Net»</strong> в заголовке панели строит шоу по вашему же патчу — pan, tilt, диммер, цвет, зум и фокус, через функции каналов из GDTF каждого прибора — с бегущим таймкодом и шлёт его как отдельный пульт Art-Net. Адрес 127.0.0.1 — этот компьютер; другой адрес — вторая Candela или любая нода Art-Net. В пустой сцене играет шоу демонстрационного подвеса.</span><span lang="en">The <strong>Send Art-Net test</strong> button in the panel's header builds a show for your own patch (pan, tilt, dimmer, colour, zoom and focus, through each fixture's GDTF channel functions) with a running timecode, and sends it as a separate Art-Net console. 127.0.0.1 is this computer; another address feeds a second Candela or any Art-Net node. An empty stage gets a demo rig's show.</span></p>
+    <p><span lang="ru">То же из командной строки — </span><span lang="en">The same from the command line: </span><a href="{{link:docs/cli}}#artnet"><code>candela artnet-test</code></a>.</p>
+  </section>
+
+  <section id="recorder" aria-labelledby="recorder-title">
+    <h2 id="recorder-title"><span lang="ru">Запись DMX и таймкод</span><span lang="en">DMX recording and timecode</span></h2>
+    <figure>
+      <img src="{{root}}img/editor-external-recorder.webp" alt="Вкладка «Запись»: тестовое шоу записано за полторы минуты, 3942 кадра с частотой пакетов" data-en-alt="The Recorder tab: the test show recorded for a minute and a half, 3942 frames at packet rate" loading="lazy">
+      <figcaption><span lang="ru">Полторы минуты тестового шоу: 3942 кадра, записанных с частотой пакетов.</span><span lang="en">A minute and a half of the test show: 3942 frames captured at packet rate.</span></figcaption>
+    </figure>
+    <div lang="ru">
+      <p>Вкладка <strong>«Запись»</strong> записывает сведённый DMX вместе с таймкодом — каждое изменение в момент прихода пакета, а не раз в кадр редактора. Пульт на 44&nbsp;Гц не потеряет ни одного кадра, даже если редактор рисует медленнее.</p>
+      <p>Запись воспроизводится — приборы идут за ней, как за пультом, — перематывается по позиции или таймкоду и сохраняется файлом <code>.cdmx</code>. Из неё панель «Рендер» и <code>candela render</code> делают последовательность кадров по диапазону таймкода.</p>
+    </div>
+    <div lang="en">
+      <p>The <strong>Recorder</strong> tab records the merged DMX with its timecode: every change the moment its packet arrives, not once per editor frame. A 44&nbsp;Hz console loses no frame even when the editor draws more slowly.</p>
+      <p>A recording plays back (the fixtures follow it as they would a console), seeks by position or timecode and saves as a <code>.cdmx</code> file. The Render panel and <code>candela render</code> make an image sequence of a timecode range from it.</p>
+    </div>
+  </section>
+
+  <section id="troubleshooting" aria-labelledby="troubleshooting-title">
+    <h2 id="troubleshooting-title"><span lang="ru">Если приборы не реагируют</span><span lang="en">If the fixtures do not respond</span></h2>
+    <figure lang="ru">
+      <img src="{{root}}img/editor-external-status-ru.webp" alt="Статус OSC с ошибкой: порт Art-Net уже занят, и подсказка, что делать" data-en-alt="The OSC status with an error: the Art-Net port is already in use, and a hint on what to do" loading="lazy">
+      <figcaption>OSC поставлен на порт Art-Net: статус называет ошибку и что с ней делать.</figcaption>
+    </figure>
+    <figure lang="en">
+      <img src="{{root}}img/editor-external-status.webp" alt="Статус OSC с ошибкой, английский интерфейс" data-en-alt="The OSC status with an error: the Art-Net port is already in use, and a hint on what to do" loading="lazy">
+      <figcaption>OSC set to Art-Net's port: the status names the error and what to do about it.</figcaption>
+    </figure>
+    <div class="accordion">
+      <details>
+        <summary><span lang="ru">Вкладка «Источники» пуста</span><span lang="en">The Sources tab is empty</span></summary>
+        <div class="answer"><p><span lang="ru">Данные не доходят. Проверьте, что протокол включён и в статусе «Работает»; что пульт и компьютер в одной подсети; что сеть отмечена в Windows как частная и правило брандмауэра есть. Ноутбук прямо в пульте Windows часто считает общественной сетью — правило на неё не действует.</span><span lang="en">No data arrives. Check that the protocol is on and its status reads Running; that the console and the computer share a subnet; that Windows marks the network private and the firewall rule exists. A laptop cabled straight to a console is often treated as a public network, where the rule does not apply.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Пульт есть в «Источниках», но приборы стоят</span><span lang="en">The console is in Sources, but the fixtures do not move</span></summary>
+        <div class="answer"><p><span lang="ru">Сравните юниверсы: плитки «Юниверсов» с обводкой — те, что использует патч. Если данные приходят на юниверс ниже — смещение Art-Net (см. выше). Щелчок по плитке покажет все 512 каналов; подсказка называет прибор и атрибут.</span><span lang="en">Compare the universes: outlined Universes tiles are the ones the patch uses. If data arrives one universe low, it is the Art-Net offset (see above). Click a tile to see all 512 slots; the tooltip names the fixture and attribute.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">«UDP-порт … уже занят другой программой»</span><span lang="en">“UDP port … is already in use by another program”</span></summary>
+        <div class="answer"><p><span lang="ru">Другая программа держит порт монопольно. Закройте её или поменяйте порт протокола в его настройках. Два протокола Candela на одном порту — тоже ошибка, и статус скажет об этом.</span><span lang="en">Another program holds the port exclusively. Close it, or change the protocol's port in its settings. Two Candela protocols on one port are an error too, and the status says so.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Предупреждение о мультикасте sACN</span><span lang="en">A multicast warning for sACN</span></summary>
+        <div class="answer"><p><span lang="ru">Группу не удалось подключить ни на одном адаптере (бывает с VPN). Юникаст работает всегда: настройте пульт слать sACN прямо на IP Candela.</span><span lang="en">The group could not be joined on any adapter (VPN adapters do this). Unicast always works: set the console to send sACN straight to Candela's IP.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Пульт не видит узел Candela</span><span lang="en">The console does not list the Candela node</span></summary>
+        <div class="answer"><p><span lang="ru">Узел объявляется в ответ на ArtPoll; пульты опрашивают сеть каждые несколько секунд. Проверьте подсеть и выбранный адаптер в «Настройки → Сеть». В режиме юникаста grandMA3 и Eos шлют только юниверсы, которые объявил какой-нибудь узел, — Candela объявляет юниверсы вашего патча.</span><span lang="en">The node is announced in reply to ArtPoll, and consoles poll every few seconds. Check the subnet and the adapter chosen in Settings → Network. In unicast mode grandMA3 and Eos send only universes some node announced, and Candela announces your patch's universes.</span></p></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="planned" aria-labelledby="planned-title">
+    <h2 id="planned-title"><span lang="ru">Что запланировано</span><span lang="en">What is planned</span></h2>
+    <div class="callout planned">
+      <strong><span lang="ru">Пока не сделано</span><span lang="en">Not built yet</span></strong>
+      <div lang="ru">
+        <ul>
+          <li>CITP, BlackTrax RTTrPM, Kinesys, PangolinLD, LasergraphDSP и Compulite VC.</li>
+          <li>NDI, MA-Net2 и MA-Net3 — для них нужен SDK производителя.</li>
+          <li>Синхронизация параметров и патча Eos сверх событий сцен.</li>
+          <li>Приоритет sACN по отдельным адресам (0xDD) и RDM.</li>
+        </ul>
+      </div>
+      <div lang="en">
+        <ul>
+          <li>CITP, BlackTrax RTTrPM, Kinesys, PangolinLD, LasergraphDSP and Compulite VC.</li>
+          <li>NDI, MA-Net2 and MA-Net3, which need the vendors' SDKs.</li>
+          <li>Syncing Eos parameters and patch beyond cue events.</li>
+          <li>sACN per-address priority (0xDD) and RDM.</li>
+        </ul>
+      </div>
+    </div>
+    <p><span lang="ru">Остальные планы — на странице </span><span lang="en">The rest of the plans are on the </span><a href="{{link:roadmap}}"><span lang="ru">«Планы»</span><span lang="en">Roadmap</span></a><span lang="ru">.</span><span lang="en"> page.</span></p>
+  </section>
+
+  {{prevnext}}
+</div>
 </main>

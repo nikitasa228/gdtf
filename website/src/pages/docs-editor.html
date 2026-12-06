@@ -3,11 +3,10 @@
   "out": "docs/editor/index.html",
   "nav": "docs",
   "section": "docs",
-  "draft": true,
   "label": {"ru": "Редактор", "en": "The editor"},
   "blurb": {"ru": "Вьюпорты, панели, инструменты.", "en": "Viewports, panels, tools."},
   "title": {"ru": "Редактор — документация Candela", "en": "The editor — Candela docs"},
-  "description": {"ru": "Интерфейс редактора Candela: вьюпорты, панели, библиотека, свойства, инструменты, оверлеи, настройки.", "en": "The Candela editor interface: viewports, panels, library, properties, tools, overlays, settings."}
+  "description": {"ru": "Интерфейс редактора Candela: панели и раскладки, до 16 вьюпортов, куб видов, навигация в стиле Candela, Blender или Maya, выделение и гизмо, стены и полы, свойства, оверлеи люксов, шума, кабелей и дыма, меню и настройки.", "en": "The Candela editor interface: panels and layouts, up to 16 viewports, the view cube, Candela, Blender or Maya navigation, selection and gizmos, walls and floors, properties, lux, noise, cable and smoke overlays, menus and settings."}
 }
 -->
 <main id="main">
@@ -16,51 +15,220 @@
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Документация</span><span lang="en">Documentation</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Редактор.</span><span lang="en">The editor.</span></h1>
-    <p class="lede"><span lang="ru">Экскурсия по интерфейсу: где что лежит и как этим пользоваться.</span><span lang="en">A tour of the interface: where everything is and how to use it.</span></p>
+    <p class="lede"><span lang="ru">Одно окно, в котором любая панель — вкладка. Расставьте их под свою работу и свои мониторы.</span><span lang="en">One window where every panel is a tab. Arrange them for your work and your screens.</span></p>
   </div>
 </section>
 
-<section class="section tight" id="viewports" aria-labelledby="viewports-title">
-  <div class="wrap">
-    <h2 class="headline" id="viewports-title"><span lang="ru">Вьюпорты</span><span lang="en">Viewports</span></h2>
-  </div>
-</section>
+<div class="wrap-wide">
+  <figure class="fig">
+    <div class="shot"><img src="{{root}}img/editor-default-layout.webp" alt="Раскладка по умолчанию: библиотека слева, вьюпорт в центре, «Свойства», «Превью» и «Рендер» справа, «Проблемы» и «Консоль» внизу" data-en-alt="The default layout: Library on the left, the viewport in the middle, Properties, Preview and Render on the right, Issues and Console at the bottom" loading="lazy"></div>
+    <figcaption class="caption"><span lang="ru">Раскладка по умолчанию: «Библиотека» слева, вьюпорт в центре, «Свойства», «Превью» и «Рендер» справа, «Проблемы» и «Консоль» внизу.</span><span lang="en">The default layout: Library on the left, the viewport in the middle, Properties, Preview and Render on the right, Issues and Console at the bottom.</span></figcaption>
+  </figure>
+</div>
 
-<section class="section tight" id="panels" aria-labelledby="panels-title">
-  <div class="wrap">
-    <h2 class="headline" id="panels-title"><span lang="ru">Панели и раскладки</span><span lang="en">Panels and layouts</span></h2>
-  </div>
-</section>
+<div class="wrap doc">
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title"><span lang="ru">На этой странице</span><span lang="en">On this page</span></h2>
+    <ol>
+      <li><a href="#panels"><span lang="ru">Панели и раскладки</span><span lang="en">Panels and layouts</span></a></li>
+      <li><a href="#viewports"><span lang="ru">Вьюпорты</span><span lang="en">Viewports</span></a></li>
+      <li><a href="#navigation"><span lang="ru">Навигация</span><span lang="en">Navigation</span></a></li>
+      <li><a href="#selection"><span lang="ru">Выделение и правка</span><span lang="en">Selection and editing</span></a></li>
+      <li><a href="#walls"><span lang="ru">Стены и полы</span><span lang="en">Walls and floors</span></a></li>
+      <li><a href="#library"><span lang="ru">Библиотека</span><span lang="en">Library</span></a></li>
+      <li><a href="#properties"><span lang="ru">Свойства</span><span lang="en">Properties</span></a></li>
+      <li><a href="#overlays"><span lang="ru">Оверлеи</span><span lang="en">Overlays</span></a></li>
+      <li><a href="#menus"><span lang="ru">Меню</span><span lang="en">Menus</span></a></li>
+      <li><a href="#settings"><span lang="ru">Настройки</span><span lang="en">Settings</span></a></li>
+    </ol>
+  </nav>
 
-<section class="section tight" id="library" aria-labelledby="library-title">
-  <div class="wrap">
-    <h2 class="headline" id="library-title"><span lang="ru">Библиотека</span><span lang="en">Library</span></h2>
-  </div>
-</section>
+  <section id="panels" aria-labelledby="panels-title">
+    <h2 id="panels-title"><span lang="ru">Панели и раскладки</span><span lang="en">Panels and layouts</span></h2>
+    <p><span lang="ru">Каждая панель — вкладка. Перетащите вкладку в другую группу, к краю группы (так окно делится) или за пределы главного окна: вынесенная панель становится настоящим окном Windows и может жить на втором мониторе.</span><span lang="en">Every panel is a tab. Drag a tab into another group, onto an edge of a group (which splits it) or out of the main window: a torn-off panel becomes a real Windows window and can live on a second monitor.</span></p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Панель</span><span lang="en">Panel</span></th><th scope="col"><span lang="ru">Что в ней</span><span lang="en">What it holds</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Вьюпорт 1–16</span><span lang="en">Viewport 1–16</span></th><td><span lang="ru">3D-вид сцены со своей камерой, режимом и оверлеем.</span><span lang="en">A 3D view of the stage with its own camera, mode and overlay.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Библиотека</span><span lang="en">Library</span></th><td><span lang="ru">Приборы по категориям с 3D-миниатюрами, устройства для кабелей, ваши модели и картинки.</span><span lang="en">Fixtures by category with 3D thumbnails, devices for cabling, your models and images.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Свойства</span><span lang="en">Properties</span></th><td><span lang="ru">Имя, видимость, блокировка, слой, положение в метрах и градусах; у прибора — состояние, регуляторы, патч, данные производителя, разъёмы.</span><span lang="en">Name, visibility, lock, layer, position in metres and degrees; for a fixture its state, controls, patch, manufacturer data and connectors.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Превью</span><span lang="en">Preview</span></th><td><span lang="ru">Качество вьюпортов: тени, объёмный свет, отражённый свет, свечение, экспозиция; дымка и окружающий свет сцены.</span><span lang="en">Viewport quality: shadows, volumetric light, indirect light, bloom, exposure; the stage's haze and ambient light.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Рендер</span><span lang="en">Render</span></th><td><span lang="ru">Финальный рендер: трассировка путей или быстрый режим, PNG или PNG + EXR, кадр или диапазон таймкода.</span><span lang="en">The final render: path traced or Fast, PNG or PNG + EXR, a frame or a timecode range.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Внешняя связь</span><span lang="en">External Control</span></th><td><span lang="ru">Пятнадцать протоколов пультов, юниверсы, источники, таймкод, запись DMX.</span><span lang="en">Fifteen console protocols, universes, sources, timecode, DMX recording.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Связи кабеля</span><span lang="en">Cable Links</span></th><td><span lang="ru">Линия кабеля полосой карточек: пульт и каждое устройство по порядку сигнала.</span><span lang="en">A cable's line as a strip of cards: the console and every device in signal order.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Проблемы</span><span lang="en">Issues</span></th><td><span lang="ru">Ошибки, предупреждения и заметки с фильтрами и поиском; щелчок выделяет объекты.</span><span lang="en">Errors, warnings and notes with filters and search; a click selects the objects.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Консоль</span><span lang="en">Console</span></th><td><span lang="ru">Журнал редактора с фильтром по уровню и тексту.</span><span lang="en">The editor's log with level and text filters.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img src="{{root}}img/editor-tab-styles.webp" alt="Группы панелей в стиле «колонка значков слева» и открытое меню стиля вкладок" data-en-alt="Panel groups in the icon-column style and the open tab style menu" loading="lazy">
+      <figcaption><span lang="ru">Два стиля вкладок: сверху «значок + название» или колонка значков слева. Переключатель — кнопка «⋮» в правом конце полосы вкладок.</span><span lang="en">Two tab styles: icon and name on top, or a column of icons on the left. Switch with the “⋮” button at the right end of the tab bar.</span></figcaption>
+    </figure>
+    <p><span lang="ru"><strong>Окно → Раскладки</strong> применяет встроенные раскладки «По умолчанию» и «Четыре вьюпорта» и хранит ваши: «Сохранить раскладку как…» запоминает расположение панелей, плавающие окна, стили вкладок и настройки вьюпортов. Рабочее место сохраняется при выходе и возвращается при следующем запуске; «Вид → Сбросить раскладку» возвращает исходное.</span><span lang="en"><strong>Window → Layouts</strong> applies the built-in Default and Four Viewports layouts and keeps your own: Save Layout As… stores the panel arrangement, floating windows, tab styles and viewport settings. The workspace is saved on exit and comes back at the next start; View → Reset Layout returns to the default.</span></p>
+  </section>
 
-<section class="section tight" id="properties" aria-labelledby="properties-title">
-  <div class="wrap">
-    <h2 class="headline" id="properties-title"><span lang="ru">Свойства</span><span lang="en">Properties</span></h2>
-  </div>
-</section>
+  <section id="viewports" aria-labelledby="viewports-title">
+    <h2 id="viewports-title"><span lang="ru">Вьюпорты</span><span lang="en">Viewports</span></h2>
+    <p><span lang="ru"><strong>Вид → Новый вьюпорт</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd>) добавляет вид — всего до 16. У каждого своя камера, режим, оверлей и сетка. Клавиши и команды меню «Вид» действуют на <strong>активный</strong> вьюпорт — тот, по которому щёлкнули последним; если видов на экране несколько, он в оранжевой рамке.</span><span lang="en"><strong>View → New Viewport</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd>) adds a view, up to 16 in all. Each has its own camera, mode, overlay and grid. Keys and View menu commands act on the <strong>active</strong> viewport, the one clicked last; with several on screen it has an orange frame.</span></p>
+    <div lang="ru">
+      <ul>
+        <li><strong>Режимы:</strong> «Каркас» — контуры объектов, «Без цвета» — серые объекты, «Полный» — реалтайм-рендер со светом приборов, лучами и тенями (<kbd>Alt</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd>).</li>
+        <li><strong>Проекция:</strong> перспектива или ортография (<kbd>Num 5</kbd>); видимый размер при переключении сохраняется.</li>
+        <li><strong>Панель инструментов</strong> слева вверху: выделение, перемещение, поворот, локальные или мировые оси, привязка, режим, проекция, оверлей, сетка, статистика. В узком виде кнопки становятся компактными.</li>
+        <li><strong>Статистика</strong> слева внизу: кадры в секунду, время кадра и размер.</li>
+      </ul>
+    </div>
+    <div lang="en">
+      <ul>
+        <li><strong>Modes:</strong> Wireframe shows the outlines, Colorless grey objects, Full the real-time render with the fixtures' light, beams and shadows (<kbd>Alt</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd>).</li>
+        <li><strong>Projection:</strong> perspective or orthographic (<kbd>Num 5</kbd>); the apparent size is kept when switching.</li>
+        <li><strong>The toolbar</strong> at the top left: select, move, rotate, local or world axes, snapping, mode, projection, overlay, grid, statistics. In a narrow view the buttons turn compact.</li>
+        <li><strong>Statistics</strong> at the bottom left: frames per second, frame time and size.</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="{{root}}img/editor-view-cube.webp" alt="Куб видов в перспективе и в видах сверху, спереди и справа со стрелками к соседним видам" data-en-alt="The view cube in perspective and snapped to Top, Front and Right with arrows to the neighbouring views" loading="lazy">
+      <figcaption><span lang="ru">Куб видов: щелчок по грани ставит ортографический вид, стрелки вокруг грани ведут к соседним — любой вид в один-два щелчка.</span><span lang="en">The view cube: a click on a face snaps to that orthographic view, and the arrows around a face lead to its neighbours, so any view is one or two clicks away.</span></figcaption>
+    </figure>
+    <p><span lang="ru"><strong>Куб видов</strong> в правом верхнем углу повторяет поворот сцены. Грани — Сверху, Снизу, Спереди (из зала), Сзади, Слева, Справа; подпись под кубом называет текущий вид. Вращение камеры выходит из зафиксированного вида.</span><span lang="en"><strong>The view cube</strong> in the top right corner turns with the scene. Its faces are Top, Bottom, Front (from the audience), Back, Left and Right; the caption under it names the current view. Orbiting leaves the snapped view.</span></p>
+  </section>
 
-<section class="section tight" id="tools" aria-labelledby="tools-title">
-  <div class="wrap">
-    <h2 class="headline" id="tools-title"><span lang="ru">Инструменты</span><span lang="en">Tools</span></h2>
-  </div>
-</section>
+  <section id="navigation" aria-labelledby="navigation-title">
+    <h2 id="navigation-title"><span lang="ru">Навигация</span><span lang="en">Navigation</span></h2>
+    <p><span lang="ru">Стиль выбирается в «Настройки → Вьюпорт → Стиль навигации». Левая кнопка без модификаторов всегда выделяет.</span><span lang="en">Choose the style in Settings → Viewport → Navigation style. The left button without modifiers always selects.</span></p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Стиль</span><span lang="en">Style</span></th><th scope="col"><span lang="ru">Вращение</span><span lang="en">Orbit</span></th><th scope="col"><span lang="ru">Сдвиг</span><span lang="en">Pan</span></th><th scope="col"><span lang="ru">Масштаб</span><span lang="en">Zoom</span></th><th scope="col"><span lang="ru">Полёт</span><span lang="en">Fly</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Candela (по умолчанию)</span><span lang="en">Candela (default)</span></th><td><span lang="ru">СКМ, <kbd>Alt</kbd>+ЛКМ</span><span lang="en">MMB, <kbd>Alt</kbd>+LMB</span></td><td><span lang="ru"><kbd>Shift</kbd>+СКМ, <kbd>Alt</kbd>+<kbd>Shift</kbd>+ЛКМ</span><span lang="en"><kbd>Shift</kbd>+MMB, <kbd>Alt</kbd>+<kbd>Shift</kbd>+LMB</span></td><td><span lang="ru">колесо (к курсору), <kbd>Ctrl</kbd>+СКМ</span><span lang="en">wheel (towards the cursor), <kbd>Ctrl</kbd>+MMB</span></td><td><span lang="ru">ПКМ</span><span lang="en">RMB</span></td></tr>
+          <tr><th scope="row">Blender</th><td><span lang="ru">СКМ</span><span lang="en">MMB</span></td><td><span lang="ru"><kbd>Shift</kbd>+СКМ</span><span lang="en"><kbd>Shift</kbd>+MMB</span></td><td><span lang="ru">колесо, <kbd>Ctrl</kbd>+СКМ</span><span lang="en">wheel, <kbd>Ctrl</kbd>+MMB</span></td><td><span lang="ru"><kbd>Shift</kbd>+ПКМ</span><span lang="en"><kbd>Shift</kbd>+RMB</span></td></tr>
+          <tr><th scope="row">Maya</th><td><span lang="ru"><kbd>Alt</kbd>+ЛКМ</span><span lang="en"><kbd>Alt</kbd>+LMB</span></td><td><span lang="ru">СКМ, <kbd>Alt</kbd>+СКМ</span><span lang="en">MMB, <kbd>Alt</kbd>+MMB</span></td><td><span lang="ru">колесо, <kbd>Alt</kbd>+ПКМ</span><span lang="en">wheel, <kbd>Alt</kbd>+RMB</span></td><td><span lang="ru">ПКМ</span><span lang="en">RMB</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><span lang="ru">В полёте: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> — вперёд, влево, назад, вправо; <kbd>Q</kbd> и <kbd>E</kbd> — вниз и вверх; <kbd>Shift</kbd> — быстрее. Двойной щелчок наводит камеру на точку под курсором; <kbd>F</kbd> показывает выделенное или, если ничего не выделено, всю сцену. Камера работает в метрах, ось Z смотрит вверх.</span><span lang="en">While flying: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> move forward, left, back and right; <kbd>Q</kbd> and <kbd>E</kbd> go down and up; <kbd>Shift</kbd> goes faster. A double-click focuses the camera on the point under the cursor; <kbd>F</kbd> frames the selection or, with nothing selected, the whole stage. The camera works in metres with Z up.</span></p>
+  </section>
 
-<section class="section tight" id="overlays" aria-labelledby="overlays-title">
-  <div class="wrap">
-    <h2 class="headline" id="overlays-title"><span lang="ru">Оверлеи</span><span lang="en">Overlays</span></h2>
-  </div>
-</section>
+  <section id="selection" aria-labelledby="selection-title">
+    <h2 id="selection-title"><span lang="ru">Выделение и правка</span><span lang="en">Selection and editing</span></h2>
+    <div lang="ru">
+      <ul>
+        <li><strong>Щелчок</strong> выделяет объект; щелчок по любой части прибора — основанию, лире, голове, линзе — выделяет весь прибор. Щелчок по фону снимает выделение.</li>
+        <li><strong><kbd>Shift</kbd>+щелчок</strong> добавляет или убирает объект. <strong>Рамка</strong> выделяет объекты, которые целиком внутри неё, — пол и стены за декорациями не попадут.</li>
+        <li>Выделение обводится сочным оранжевым контуром. Скрытые и заблокированные объекты, а также объекты на скрытых и заблокированных слоях, не выделяются.</li>
+        <li><strong>Гизмо</strong> перемещения (<kbd>W</kbd>) и поворота (<kbd>E</kbd>) работают в мировых или локальных осях (<kbd>Alt</kbd>+<kbd>X</kbd>). Несколько объектов двигаются вместе вокруг последнего выделенного.</li>
+        <li><strong>Привязка</strong> (<kbd>Alt</kbd>+<kbd>S</kbd>): половина шага сетки для перемещения, 15° для поворота; <kbd>Ctrl</kbd> во время перетаскивания её инвертирует.</li>
+        <li><strong>Отмена</strong>: всё перетаскивание гизмо или поля — один шаг. Удалить, дублировать, вырезать, копировать и вставить — тоже по одному шагу.</li>
+      </ul>
+    </div>
+    <div lang="en">
+      <ul>
+        <li><strong>A click</strong> selects an object; a click on any part of a fixture (base, yoke, head, lens) selects the whole fixture. A click on the background clears the selection.</li>
+        <li><strong><kbd>Shift</kbd>+click</strong> adds or removes an object. <strong>A box</strong> selects the objects entirely inside it, so the floor and walls behind the set are left out.</li>
+        <li>The selection has a vivid orange outline. Hidden and locked objects, and objects on hidden or locked layers, are never selected.</li>
+        <li><strong>Gizmos</strong> for move (<kbd>W</kbd>) and rotate (<kbd>E</kbd>) work in world or local axes (<kbd>Alt</kbd>+<kbd>X</kbd>). Several objects move together around the last one selected.</li>
+        <li><strong>Snapping</strong> (<kbd>Alt</kbd>+<kbd>S</kbd>): half the grid spacing for moves, 15° for rotations; <kbd>Ctrl</kbd> inverts it while dragging.</li>
+        <li><strong>Undo</strong>: a whole gizmo or field drag is one step. Delete, Duplicate, Cut, Copy and Paste are one step each too.</li>
+      </ul>
+    </div>
+  </section>
 
-<section class="section tight" id="settings" aria-labelledby="settings-title">
-  <div class="wrap">
-    <h2 class="headline" id="settings-title"><span lang="ru">Настройки</span><span lang="en">Settings</span></h2>
-  </div>
-</section>
+  <section id="walls" aria-labelledby="walls-title">
+    <h2 id="walls-title"><span lang="ru">Стены и полы</span><span lang="en">Walls and floors</span></h2>
+    <p><span lang="ru">Инструмент «Пол» (<kbd>Shift</kbd>+<kbd>B</kbd>) рисует прямоугольник протяжкой мыши. Инструмент «Стена» (<kbd>B</kbd>) рисует линию, на которой встаёт стена высотой 3&nbsp;м и толщиной 10&nbsp;см, лицом к камере. Плоскость рисования — горизонтальная поверхность под курсором: сцена, существующий пол или земля. Новая форма получает встроенный материал — «Деревянная сцена» для пола, «Крашеная стена, белая» для стены.</span><span lang="en">The Floor tool (<kbd>Shift</kbd>+<kbd>B</kbd>) draws a rectangle with a mouse drag. The Wall tool (<kbd>B</kbd>) draws the line a wall stands on, 3&nbsp;m high and 10&nbsp;cm thick, facing the camera. The drawing plane is the horizontal surface under the cursor: a stage, an existing floor or the ground. A new shape gets a built-in material: Wooden stage for floors, Painted wall, white for walls.</span></p>
+    <p><span lang="ru">У выделенной стены или пола есть ручки: концы и верх стены, края и углы пола. Тяните — противоположная сторона остаётся на месте, размер показан рядом с курсором. <kbd>Esc</kbd> во время рисования отменяет его. Стены и полы переживают экспорт в MVR: другие программы видят коробки, а Candela получает их обратно со своим типом, размером и материалом.</span><span lang="en">A selected wall or floor shows handles: the ends and top of a wall, the edges and corners of a floor. Drag one and the opposite side stays put, with the size shown next to the cursor. <kbd>Esc</kbd> while drawing cancels it. Walls and floors survive MVR export: other programs see boxes, and Candela gets them back with their kind, size and material.</span></p>
+  </section>
 
-<div class="wrap">{{prevnext}}</div>
+  <section id="library" aria-labelledby="library-title">
+    <h2 id="library-title"><span lang="ru">Библиотека</span><span lang="en">Library</span></h2>
+    <div lang="ru">
+      <p>Три вкладки. <strong>Приборы</strong> — библиотека GDTF с кнопками категорий и поиском; плитка при наведении вырастает в карточку с вращающимся прибором. <strong>Устройства</strong> — пульты, ноды и сплиттеры, вводы питания, дистрибьюторы и диммеры для кабельной сети. <strong>Модели</strong> — ваши 3D-модели и картинки: модель встаёт на поверхность под курсором, картинка ложится на неё чертежом-подложкой или плакатом.</p>
+      <p>Перетащите плитку во вьюпорт — и прибор встанет на место, получит режим и адрес. Подробно — в разделе <a href="{{link:docs/first-scene}}#place">«Поставьте приборы»</a>, о самой библиотеке — на странице <a href="{{link:features/library}}">«Библиотека»</a>.</p>
+    </div>
+    <div lang="en">
+      <p>Three tabs. <strong>Fixtures</strong> is the GDTF library with category chips and search; hovering a tile grows it into a card with the fixture turning. <strong>Devices</strong> holds consoles, nodes and splitters, mains supplies, distros and dimmers for the cable network. <strong>Models</strong> holds your 3D models and images: a model stands on the surface under the cursor, an image lies on it as a reference drawing or a poster.</p>
+      <p>Drag a tile into a viewport and the fixture lands, gets a mode and an address. The steps are in <a href="{{link:docs/first-scene}}#place">Place fixtures</a>; the library itself is described on the <a href="{{link:features/library}}">Library</a> page.</p>
+    </div>
+  </section>
+
+  <section id="properties" aria-labelledby="properties-title">
+    <h2 id="properties-title"><span lang="ru">Свойства</span><span lang="en">Properties</span></h2>
+    <p><span lang="ru">У прибора панель идёт сверху вниз: кто им управляет, текущее состояние, ручные регуляторы, DMX-патч, данные типа прибора и разъёмы.</span><span lang="en">For a fixture the panel runs top to bottom: who drives it, its current state, the manual controls, the DMX patch, the fixture type's data and the connectors.</span></p>
+    <figure>
+      <img src="{{root}}img/editor-properties-ru.webp" alt="Панель «Свойства» прибора на русском, масштаб интерфейса 150 %: единицы кд, лм, Вт, дБ(А)" data-en-alt="The Properties panel of a fixture in Russian at 150 % UI scale: units in cd, lm, W, dB(A)" loading="lazy">
+      <figcaption><span lang="ru">Единицы следуют языку интерфейса: кд, лм, Вт, дБ(А).</span><span lang="en">Unit symbols follow the interface language: cd, lm, W, dB(A) in English; кд, лм, Вт, дБ(А) in Russian.</span></figcaption>
+    </figure>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Кто управляет</span><span lang="en">Who drives it</span></th><td><span lang="ru">«Ручное управление», «Заблокировано: юниверс N получает DMX» или «Заблокировано: управляется пультом …» — тогда регуляторы показывают значения пульта и недоступны.</span><span lang="en">Manual control, Locked: universe N receives live DMX, or Locked: driven by console …, in which case the controls show the console's values and are disabled.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">DMX-патч</span><span lang="en">DMX patch</span></th><td><span lang="ru">Номер прибора, режим, юниверс и адрес каждого DMX-разрыва, диапазон слотов и проблемы патча — пересечения и выход за слот 512.</span><span lang="en">Fixture ID, mode, universe and address of each DMX break, the slot range and the patch problems: overlaps and footprints past slot 512.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Тип прибора</span><span lang="en">Fixture type</span></th><td><span lang="ru">Производитель, модель, категория, источник света, вес, мощность, сила света, поток, углы, цветовая температура, CRI, шум, IP, питание, диапазоны pan и tilt. У каждого значения — откуда оно; оценки помечены «≈».</span><span lang="en">Manufacturer, model, category, light source, weight, power, intensity, flux, angles, colour temperature, CRI, noise, IP rating, supply, pan and tilt ranges. Every value says where it comes from; estimates carry a “≈”.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Разъёмы</span><span lang="en">Connectors</span></th><td><span lang="ru">Каждый порт данных и питания с рисунком разъёма и кабелем, который в него вставлен.</span><span lang="en">Every data and power port with a drawing of its connector and the cable plugged into it.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><span lang="ru">У стены, пола и модели — размеры, материал с превью на шаре и масштаб текстуры.</span><span lang="en">For a wall, floor or model: the size, the material with a sphere preview, and the texture scale.</span></p>
+  </section>
+
+  <section id="overlays" aria-labelledby="overlays-title">
+    <h2 id="overlays-title"><span lang="ru">Оверлеи</span><span lang="en">Overlays</span></h2>
+    <p><span lang="ru">Оверлей перекрашивает вид, чтобы ответить на вопрос. Включается в меню оверлеев вьюпорта или клавишами.</span><span lang="en">An overlay recolours the view to answer a question. Switch it from the viewport's overlay menu or with a key.</span></p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Оверлей</span><span lang="en">Overlay</span></th><th scope="col"><span lang="ru">Клавиши</span><span lang="en">Keys</span></th><th scope="col"><span lang="ru">Что показывает</span><span lang="en">What it shows</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Освещённость</span><span lang="en">Illuminance</span></th><td><kbd>Alt</kbd>+<kbd>L</kbd></td><td><span lang="ru">Люксы на поверхностях градиентом; значения вне диапазона — серые.</span><span lang="en">Lux on surfaces as a gradient; values outside the range are grey.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Шум</span><span lang="en">Noise</span></th><td><kbd>Alt</kbd>+<kbd>N</kbd></td><td><span lang="ru">Звуковое давление от приборов на поверхностях и окрашенным туманом в объёме.</span><span lang="en">Sound pressure from the fixtures on surfaces and as a coloured fog in the air.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Кабели</span><span lang="en">Cables</span></th><td><kbd>Alt</kbd>+<kbd>C</kbd></td><td><span lang="ru">Всё серое, кроме кабелей в цвете их типа и устройств, к которым они подключены.</span><span lang="en">Everything grey except cables in the colour of their type and the devices they plug into.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Дым и дымка</span><span lang="en">Smoke and haze</span></th><td><kbd>Alt</kbd>+<kbd>H</kbd></td><td><span lang="ru">Плотность воздуха в 1/м и стрелки от хейзеров, дым-машин, вентиляторов и пламени.</span><span lang="en">Air density in 1/m, and arrows from hazers, fog machines, fans and flames.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Нет</span><span lang="en">None</span></th><td><kbd>Alt</kbd>+<kbd>0</kbd></td><td><span lang="ru">Обычный вид.</span><span lang="en">The plain view.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><span lang="ru">У оверлеев освещённости, шума и дыма в углу вида — легенда с градиентом. Щелчок по полосе добавляет точку, точки перетаскиваются, скобки задают минимум и максимум, правый щелчок меняет цвет точки или удаляет её. Рядом — список пресетов: «По умолчанию», «Свой» и сохранённые вами.</span><span lang="en">The illuminance, noise and smoke overlays show a legend with a gradient in the corner of the view. Click the bar to add a stop, drag stops to move them, drag the brackets to set the minimum and maximum, right-click a stop to recolour or remove it. Next to it is the preset list: Default, Custom and the ones you saved.</span></p>
+  </section>
+
+  <section id="menus" aria-labelledby="menus-title">
+    <h2 id="menus-title"><span lang="ru">Меню</span><span lang="en">Menus</span></h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Файл</span><span lang="en">File</span></th><td><span lang="ru">Создать, Открыть, Недавние, Сохранить, Сохранить как, Импорт (проект Candela, 3D-модель, сцена MVR, картинка, прибор GDTF), Экспорт (MVR), Рендер, Настройки, Выход.</span><span lang="en">New, Open, Open Recent, Save, Save As, Import (Candela project, 3D model, MVR scene, image, GDTF fixture), Export (MVR), Render, Settings, Exit.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Правка</span><span lang="en">Edit</span></th><td><span lang="ru">Отменить и Повторить с названием шага, Вырезать, Копировать, Вставить, Дублировать, Удалить, Выделить всё, Снять выделение.</span><span lang="en">Undo and Redo with the step's name, Cut, Copy, Paste, Duplicate, Delete, Select All, Deselect.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Вид</span><span lang="en">View</span></th><td><span lang="ru">Режим, Проекция, Виды камеры, Оверлей, Дежурный свет, Сетка, Статистика, Куб видов, Показать выделенное, Новый вьюпорт, Сбросить раскладку.</span><span lang="en">Shading, Projection, Camera views, Overlay, Work Light, Grid, Statistics, View cube, Frame selection, New viewport, Reset layout.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Инструменты</span><span lang="en">Tools</span></th><td><span lang="ru">Выделение, Перемещение, Поворот, Стена, Пол, Кабель (и каждый тип кабеля), Привязка, Локальные/мировые оси, Открытый белый, Пауза симуляции.</span><span lang="en">Select, Move, Rotate, Wall, Floor, Cable (and every cable type), Snapping, Local/World space, Open White, Pause Simulation.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Окно</span><span lang="en">Window</span></th><td><span lang="ru">Открыть или закрыть любую панель, Раскладки, Сброс.</span><span lang="en">Open or close any panel, Layouts, Reset.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Справка</span><span lang="en">Help</span></th><td><span lang="ru">Сочетания клавиш, Документация, Настройка библиотеки приборов, О программе.</span><span lang="en">Keyboard shortcuts, Documentation, Fixture Library Setup, About.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="settings" aria-labelledby="settings-title">
+    <h2 id="settings-title"><span lang="ru">Настройки</span><span lang="en">Settings</span></h2>
+    <p><span lang="ru"><strong>Файл → Настройки</strong> (<kbd>Ctrl</kbd>+<kbd>,</kbd>). Изменения применяются сразу и сохраняются сами.</span><span lang="en"><strong>File → Settings</strong> (<kbd>Ctrl</kbd>+<kbd>,</kbd>). Changes apply at once and are saved by themselves.</span></p>
+    <figure>
+      <img src="{{root}}img/editor-settings-interface.webp" alt="Настройки, раздел «Интерфейс»: масштаб, размер шрифта, язык и тема" data-en-alt="Settings, the Interface section: scale, font size, language and theme" loading="lazy">
+    </figure>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Интерфейс</span><span lang="en">Interface</span></th><td><span lang="ru">Масштаб интерфейса 100–300&nbsp;% (умножается на масштаб монитора), размер шрифта, язык (English / Русский), тема.</span><span lang="en">UI scale 100–300&nbsp;% (multiplied by the monitor's scale), font size, language (English / Русский), theme.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Клавиатура</span><span lang="en">Keyboard</span></th><td><span lang="ru">Редактор сочетаний с поиском, записью, конфликтами и именованными пресетами — см. </span><span lang="en">The key binding editor with search, recording, conflicts and named presets; see </span><a href="{{link:docs/shortcuts}}"><span lang="ru">«Клавиши»</span><span lang="en">Shortcuts</span></a>.</td></tr>
+          <tr><th scope="row"><span lang="ru">Вьюпорт</span><span lang="en">Viewport</span></th><td><span lang="ru">Стиль навигации, скорость масштаба, единицы (метрические или имперские), шаг сетки, шаг привязки поворота.</span><span lang="en">Navigation style, zoom speed, display units (metric or imperial), grid spacing, rotation snapping step.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Библиотека</span><span lang="en">Library</span></th><td><span lang="ru">Папки библиотеки приборов; отсутствующие — красным.</span><span lang="en">The fixture library folders; missing ones in red.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Правка</span><span lang="en">Editing</span></th><td><span lang="ru">Что делать с адресами дублированных приборов: спрашивать, перепатчивать на свободные или оставлять.</span><span lang="en">What to do with duplicated fixtures' addresses: ask, patch to free addresses, or keep them.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Сеть</span><span lang="en">Network</span></th><td><span lang="ru">Сетевой адаптер для Art-Net и sACN, смещение юниверсов Art-Net (1 или 0).</span><span lang="en">The network adapter for Art-Net and sACN, the Art-Net universe offset (1 or 0).</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Файлы</span><span lang="en">Files</span></th><td><span lang="ru">Интервал автосохранения (выкл. – 60&nbsp;мин), число недавних файлов.</span><span lang="en">Autosave interval (off – 60&nbsp;min), number of recent files.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Видеокарта</span><span lang="en">GPU</span></th><td><span lang="ru">Текущее устройство и драйвер, предпочитаемая видеокарта.</span><span lang="en">The current device and driver, the preferred GPU.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {{prevnext}}
+</div>
 </main>

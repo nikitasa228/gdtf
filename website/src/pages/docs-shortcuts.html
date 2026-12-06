@@ -3,11 +3,10 @@
   "out": "docs/shortcuts/index.html",
   "nav": "docs",
   "section": "docs",
-  "draft": true,
   "label": {"ru": "Клавиши", "en": "Shortcuts"},
   "blurb": {"ru": "Все сочетания клавиш.", "en": "Every keyboard shortcut."},
   "title": {"ru": "Сочетания клавиш — документация Candela", "en": "Keyboard shortcuts — Candela docs"},
-  "description": {"ru": "Сочетания клавиш редактора Candela: файл, правка, вид, инструменты, оверлеи, вьюпорты.", "en": "Keyboard shortcuts of the Candela editor: file, edit, view, tools, overlays, viewports."}
+  "description": {"ru": "Все сочетания клавиш редактора Candela по умолчанию: файл и правка, инструменты, виды камеры на цифровой клавиатуре, режимы и оверлеи, полёт камерой, кабели — и как назначить свои с именованными пресетами.", "en": "Every default keyboard shortcut of the Candela editor: file and edit, tools, camera views on the keypad, shading and overlays, flying the camera, cabling, and how to set your own with named presets."}
 }
 -->
 <main id="main">
@@ -16,33 +15,167 @@
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Документация</span><span lang="en">Documentation</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Сочетания клавиш.</span><span lang="en">Keyboard shortcuts.</span></h1>
-    <p class="lede"><span lang="ru">Все клавиши редактора в одной таблице; их можно переназначить в настройках.</span><span lang="en">Every editor shortcut in one table; you can reassign them in the settings.</span></p>
+    <p class="lede"><span lang="ru">Всё, что делается мышью, делается и с клавиатуры. Вот сочетания по умолчанию — любое можно переназначить.</span><span lang="en">Whatever the mouse does, the keyboard does too. These are the defaults, and any of them can be changed.</span></p>
+    <p class="body-l gap-top"><span lang="ru">Список прямо в программе: <kbd>F1</kbd>. Меню всегда показывают текущие сочетания.</span><span lang="en">The list inside the program: <kbd>F1</kbd>. Menus always show the current chords.</span></p>
   </div>
 </section>
 
-<section class="section tight" id="file" aria-labelledby="file-title">
-  <div class="wrap">
-    <h2 class="headline" id="file-title"><span lang="ru">Файл и правка</span><span lang="en">File and edit</span></h2>
-  </div>
-</section>
+<div class="wrap doc">
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title"><span lang="ru">Группы</span><span lang="en">Groups</span></h2>
+    <ol>
+      <li><a href="#file"><span lang="ru">Файл и правка</span><span lang="en">File and edit</span></a></li>
+      <li><a href="#tools"><span lang="ru">Инструменты</span><span lang="en">Tools</span></a></li>
+      <li><a href="#view"><span lang="ru">Вид и камера</span><span lang="en">View and camera</span></a></li>
+      <li><a href="#overlays"><span lang="ru">Режимы и оверлеи</span><span lang="en">Shading and overlays</span></a></li>
+      <li><a href="#mouse"><span lang="ru">Мышь и полёт</span><span lang="en">Mouse and flying</span></a></li>
+      <li><a href="#cables"><span lang="ru">Кабели и выбор порта</span><span lang="en">Cables and the port picker</span></a></li>
+      <li><a href="#escape"><span lang="ru">Esc и текстовые поля</span><span lang="en">Escape and text fields</span></a></li>
+      <li><a href="#custom"><span lang="ru">Свои сочетания</span><span lang="en">Your own shortcuts</span></a></li>
+    </ol>
+  </nav>
 
-<section class="section tight" id="view" aria-labelledby="view-title">
-  <div class="wrap">
-    <h2 class="headline" id="view-title"><span lang="ru">Вид и камера</span><span lang="en">View and camera</span></h2>
-  </div>
-</section>
+  <section id="file" aria-labelledby="file-title">
+    <h2 id="file-title"><span lang="ru">Файл и правка</span><span lang="en">File and edit</span></h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Действие</span><span lang="en">Action</span></th><th scope="col"><span lang="ru">Клавиши</span><span lang="en">Keys</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Создать</span><span lang="en">New</span></th><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Открыть</span><span lang="en">Open</span></th><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Сохранить</span><span lang="en">Save</span></th><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Сохранить как</span><span lang="en">Save As</span></th><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Импорт</span><span lang="en">Import</span></th><td><kbd>Ctrl</kbd>+<kbd>I</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Рендер</span><span lang="en">Render</span></th><td><kbd>F12</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Настройки</span><span lang="en">Settings</span></th><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Выход</span><span lang="en">Exit</span></th><td><kbd>Ctrl</kbd>+<kbd>Q</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Отменить</span><span lang="en">Undo</span></th><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Повторить</span><span lang="en">Redo</span></th><td><kbd>Ctrl</kbd>+<kbd>Y</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Вырезать / Копировать / Вставить</span><span lang="en">Cut / Copy / Paste</span></th><td><kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Дублировать</span><span lang="en">Duplicate</span></th><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Удалить</span><span lang="en">Delete</span></th><td><kbd>Delete</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Выделить всё / Снять выделение</span><span lang="en">Select all / Deselect</span></th><td><kbd>Ctrl</kbd>+<kbd>A</kbd> / <kbd>Esc</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Список сочетаний</span><span lang="en">Keyboard shortcuts</span></th><td><kbd>F1</kbd></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-<section class="section tight" id="tools" aria-labelledby="tools-title">
-  <div class="wrap">
-    <h2 class="headline" id="tools-title"><span lang="ru">Инструменты</span><span lang="en">Tools</span></h2>
-  </div>
-</section>
+  <section id="tools" aria-labelledby="tools-title">
+    <h2 id="tools-title"><span lang="ru">Инструменты</span><span lang="en">Tools</span></h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Действие</span><span lang="en">Action</span></th><th scope="col"><span lang="ru">Клавиши</span><span lang="en">Keys</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Выделение / Перемещение / Поворот</span><span lang="en">Select / Move / Rotate</span></th><td><kbd>Q</kbd> / <kbd>W</kbd> / <kbd>E</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Стена / Пол</span><span lang="en">Wall / Floor</span></th><td><kbd>B</kbd> / <kbd>Shift</kbd>+<kbd>B</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Кабель</span><span lang="en">Cable</span></th><td><kbd>C</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Привязка</span><span lang="en">Snapping</span></th><td><kbd>Alt</kbd>+<kbd>S</kbd> <span lang="ru">(<kbd>Ctrl</kbd> при перетаскивании — наоборот)</span><span lang="en">(<kbd>Ctrl</kbd> while dragging inverts it)</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Локальные / мировые оси</span><span lang="en">Local / world space</span></th><td><kbd>Alt</kbd>+<kbd>X</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Пауза симуляции</span><span lang="en">Pause simulation</span></th><td><kbd>Alt</kbd>+<kbd>P</kbd> <span lang="ru">— дым, огонь и звук замирают, DMX и движение голов продолжаются</span><span lang="en">— smoke, fire and sound freeze; DMX and moving heads keep running</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Импорт GDTF, Открытый белый</span><span lang="en">Import GDTF, Open White</span></th><td><span lang="ru">не назначены — назначьте в настройках</span><span lang="en">unbound: assign them in the settings</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-<section class="section tight" id="overlays" aria-labelledby="overlays-title">
-  <div class="wrap">
-    <h2 class="headline" id="overlays-title"><span lang="ru">Оверлеи</span><span lang="en">Overlays</span></h2>
-  </div>
-</section>
+  <section id="view" aria-labelledby="view-title">
+    <h2 id="view-title"><span lang="ru">Вид и камера</span><span lang="en">View and camera</span></h2>
+    <p><span lang="ru">Виды — на цифровой клавиатуре, как в привычных 3D-программах. С <kbd>Ctrl</kbd> — противоположная сторона.</span><span lang="en">Views sit on the numeric keypad, as in familiar 3D programs. With <kbd>Ctrl</kbd> you get the opposite side.</span></p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Действие</span><span lang="en">Action</span></th><th scope="col"><span lang="ru">Клавиши</span><span lang="en">Keys</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Вид сверху / спереди / справа</span><span lang="en">Top / Front / Right view</span></th><td><kbd>Num 7</kbd> / <kbd>Num 1</kbd> / <kbd>Num 3</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Вид снизу / сзади / слева</span><span lang="en">Bottom / Back / Left view</span></th><td><kbd>Ctrl</kbd>+<kbd>Num 7</kbd> / <kbd>Ctrl</kbd>+<kbd>Num 1</kbd> / <kbd>Ctrl</kbd>+<kbd>Num 3</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Перспектива ↔ ортография</span><span lang="en">Perspective ↔ orthographic</span></th><td><kbd>Num 5</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Показать выделенное</span><span lang="en">Frame selection</span></th><td><kbd>F</kbd> <span lang="ru">(ничего не выделено — вся сцена)</span><span lang="en">(nothing selected: the whole stage)</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Сетка</span><span lang="en">Grid</span></th><td><kbd>Alt</kbd>+<kbd>G</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Новый вьюпорт</span><span lang="en">New viewport</span></th><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><span lang="ru">Клавиши вида действуют на активный вьюпорт — тот, по которому щёлкнули последним.</span><span lang="en">View keys act on the active viewport, the one you clicked last.</span></p>
+  </section>
 
-<div class="wrap">{{prevnext}}</div>
+  <section id="overlays" aria-labelledby="overlays-title">
+    <h2 id="overlays-title"><span lang="ru">Режимы и оверлеи</span><span lang="en">Shading and overlays</span></h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Действие</span><span lang="en">Action</span></th><th scope="col"><span lang="ru">Клавиши</span><span lang="en">Keys</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Каркас / Без цвета / Полный</span><span lang="en">Wireframe / Colorless / Full</span></th><td><kbd>Alt</kbd>+<kbd>1</kbd> / <kbd>Alt</kbd>+<kbd>2</kbd> / <kbd>Alt</kbd>+<kbd>3</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Без оверлея</span><span lang="en">No overlay</span></th><td><kbd>Alt</kbd>+<kbd>0</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Освещённость (люксы)</span><span lang="en">Illuminance (lux)</span></th><td><kbd>Alt</kbd>+<kbd>L</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Шум</span><span lang="en">Noise</span></th><td><kbd>Alt</kbd>+<kbd>N</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Кабели</span><span lang="en">Cables</span></th><td><kbd>Alt</kbd>+<kbd>C</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Дым и дымка</span><span lang="en">Smoke and haze</span></th><td><kbd>Alt</kbd>+<kbd>H</kbd></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="mouse" aria-labelledby="mouse-title">
+    <h2 id="mouse-title"><span lang="ru">Мышь и полёт</span><span lang="en">Mouse and flying</span></h2>
+    <p><span lang="ru">Для стиля навигации Candela (по умолчанию). Стили Blender и Maya — в разделе </span><span lang="en">For the Candela navigation style (the default). The Blender and Maya styles are in </span><a href="{{link:docs/editor}}#navigation"><span lang="ru">«Навигация»</span><span lang="en">Navigation</span></a>.</p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Действие</span><span lang="en">Action</span></th><th scope="col"><span lang="ru">Мышь и клавиши</span><span lang="en">Mouse and keys</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Выделить / добавить к выделению</span><span lang="en">Select / add to selection</span></th><td><span lang="ru">ЛКМ / <kbd>Shift</kbd>+ЛКМ; протяжка — рамка</span><span lang="en">LMB / <kbd>Shift</kbd>+LMB; a drag draws a box</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Вращать камеру</span><span lang="en">Orbit</span></th><td><span lang="ru">СКМ или <kbd>Alt</kbd>+ЛКМ</span><span lang="en">MMB or <kbd>Alt</kbd>+LMB</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Сдвигать</span><span lang="en">Pan</span></th><td><span lang="ru"><kbd>Shift</kbd>+СКМ или <kbd>Alt</kbd>+<kbd>Shift</kbd>+ЛКМ</span><span lang="en"><kbd>Shift</kbd>+MMB or <kbd>Alt</kbd>+<kbd>Shift</kbd>+LMB</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Приближать</span><span lang="en">Zoom</span></th><td><span lang="ru">колесо (к курсору) или <kbd>Ctrl</kbd>+СКМ</span><span lang="en">wheel (towards the cursor) or <kbd>Ctrl</kbd>+MMB</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Навести на точку</span><span lang="en">Focus on a point</span></th><td><span lang="ru">двойной щелчок</span><span lang="en">double-click</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Полёт</span><span lang="en">Fly</span></th><td><span lang="ru">держите ПКМ: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> — движение, <kbd>Q</kbd> / <kbd>E</kbd> — вниз / вверх, <kbd>Shift</kbd> — быстрее</span><span lang="en">hold RMB: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to move, <kbd>Q</kbd> / <kbd>E</kbd> down / up, <kbd>Shift</kbd> faster</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cables" aria-labelledby="cables-title">
+    <h2 id="cables-title"><span lang="ru">Кабели и выбор порта</span><span lang="en">Cables and the port picker</span></h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Действие</span><span lang="en">Action</span></th><th scope="col"><span lang="ru">Клавиши</span><span lang="en">Keys</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Закончить кабель</span><span lang="en">Finish the cable</span></th><td><span lang="ru">ПКМ (без протяжки) или <kbd>Esc</kbd></span><span lang="en">RMB (without dragging) or <kbd>Esc</kbd></span></td></tr>
+          <tr><th scope="row"><span lang="ru">Убрать последнюю точку</span><span lang="en">Remove the last point</span></th><td><kbd>Backspace</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Выбрать порт в списке</span><span lang="en">Choose a port in the picker</span></th><td><kbd>1</kbd> … <kbd>9</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Удалить выделенный узел кабеля</span><span lang="en">Delete a selected cable node</span></th><td><kbd>Delete</kbd></td></tr>
+          <tr><th scope="row"><span lang="ru">Вернуть узел на место во время перетаскивания</span><span lang="en">Put a node back while dragging it</span></th><td><kbd>Esc</kbd></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="escape" aria-labelledby="escape-title">
+    <h2 id="escape-title"><span lang="ru">Esc и текстовые поля</span><span lang="en">Escape and text fields</span></h2>
+    <div lang="ru">
+      <p><kbd>Esc</kbd> работает по порядку. Сначала закрывает то, что открыто: меню, выпадающий список, диалог, окна «Настройки», «Сочетания клавиш» и «О программе», запись сочетания. Затем отменяет рисование стены или пола, заканчивает кабель или снимает выделение узла кабеля. И только когда ничего этого нет, снимает выделение.</p>
+      <p>Пока в текстовом поле мигает курсор, обычные клавиши печатают текст, а <kbd>Ctrl</kbd>+<kbd>A</kbd>/<kbd>C</kbd>/<kbd>V</kbd>/<kbd>X</kbd>/<kbd>Z</kbd>/<kbd>Y</kbd> правят текст, а не объекты сцены. Остальные сочетания с <kbd>Ctrl</kbd> или <kbd>Alt</kbd> — например, <kbd>Ctrl</kbd>+<kbd>S</kbd> — работают и тогда.</p>
+    </div>
+    <div lang="en">
+      <p><kbd>Esc</kbd> works in order. First it closes whatever is open: a menu, a combo box, a dialog, the Settings, Keyboard Shortcuts or About window, a shortcut being recorded. Then it cancels a wall or floor being drawn, finishes a cable or drops a selected cable node. Only when none of that is left does it clear the selection.</p>
+      <p>While a text field has the cursor, plain keys type into it and <kbd>Ctrl</kbd>+<kbd>A</kbd>/<kbd>C</kbd>/<kbd>V</kbd>/<kbd>X</kbd>/<kbd>Z</kbd>/<kbd>Y</kbd> edit the text, not the stage. Other chords with <kbd>Ctrl</kbd> or <kbd>Alt</kbd>, such as <kbd>Ctrl</kbd>+<kbd>S</kbd>, still work.</p>
+    </div>
+  </section>
+
+  <section id="custom" aria-labelledby="custom-title">
+    <h2 id="custom-title"><span lang="ru">Свои сочетания</span><span lang="en">Your own shortcuts</span></h2>
+    <figure>
+      <img src="{{root}}img/editor-settings-keyboard.webp" alt="Настройки, раздел «Клавиатура»: поиск команд, сочетания, выбор пресета" data-en-alt="Settings, the Keyboard section: command search, chords, the preset choice" loading="lazy">
+      <figcaption><span lang="ru">«Файл → Настройки → Клавиатура».</span><span lang="en">File → Settings → Keyboard.</span></figcaption>
+    </figure>
+    <ol class="steps">
+      <li><div><h3><span lang="ru">Найдите команду</span><span lang="en">Find the command</span></h3><p><span lang="ru">Откройте «Файл → Настройки → Клавиатура» (<kbd>Ctrl</kbd>+<kbd>,</kbd>) и введите её название в поиск.</span><span lang="en">Open File → Settings → Keyboard (<kbd>Ctrl</kbd>+<kbd>,</kbd>) and type its name into the search.</span></p></div></li>
+      <li><div><h3><span lang="ru">Запишите сочетание</span><span lang="en">Record a chord</span></h3><p><span lang="ru">Щёлкните по сочетанию и нажмите новое — само нажатие команду не выполнит. Правый щелчок добавляет или удаляет сочетания; у команды их может быть несколько.</span><span lang="en">Click a chord and press the new one; the press itself does not run the command. Right-click to add or remove chords; a command can have several.</span></p></div></li>
+      <li><div><h3><span lang="ru">Проверьте конфликты</span><span lang="en">Check for conflicts</span></h3><p><span lang="ru">Если сочетание уже занято, редактор предупредит.</span><span lang="en">When a chord is already taken, the editor warns you.</span></p></div></li>
+      <li><div><h3><span lang="ru">Сохраните пресет</span><span lang="en">Save a preset</span></h3><p><span lang="ru">Любая правка переключает пресет на «Свой». «Сохранить как…» даёт ему имя; «По умолчанию» и «Сбросить» возвращают исходные сочетания.</span><span lang="en">Any edit switches the preset to Custom. Save as… gives it a name; Default and Reset to default bring back the original chords.</span></p></div></li>
+    </ol>
+    <p class="small"><span lang="ru">Пресеты лежат в <code>%APPDATA%\Candela\presets\keybindings</code> — их можно перенести на другой компьютер.</span><span lang="en">Presets live in <code>%APPDATA%\Candela\presets\keybindings</code>, so you can take them to another computer.</span></p>
+  </section>
+
+  {{prevnext}}
+</div>
 </main>

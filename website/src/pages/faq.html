@@ -2,7 +2,6 @@
 {
   "out": "faq/index.html",
   "nav": "faq",
-  "draft": true,
   "label": {"ru": "Вопросы", "en": "FAQ"},
   "blurb": {"ru": "Частые вопросы.", "en": "Frequently asked questions."},
   "title": {"ru": "Вопросы и ответы — Candela", "en": "FAQ — Candela"},
@@ -15,26 +14,146 @@
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Вопросы</span><span lang="en">FAQ</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Вопросы и ответы.</span><span lang="en">Questions and answers.</span></h1>
-    <p class="lede"><span lang="ru">Коротко о том, что спрашивают чаще всего.</span><span lang="en">Short answers to what people ask most.</span></p>
+    <p class="lede"><span lang="ru">Коротко о главном: цена, компьютер, файлы, пульты, рендер. Подробности — в документации.</span><span lang="en">The essentials in brief: price, your computer, files, consoles, rendering. The details are in the docs.</span></p>
+    <ul class="chips">
+      <li class="chip"><a href="#general"><span lang="ru">Общее</span><span lang="en">General</span></a></li>
+      <li class="chip"><a href="#computer"><span lang="ru">Компьютер</span><span lang="en">Your computer</span></a></li>
+      <li class="chip"><a href="#files"><span lang="ru">Файлы и приборы</span><span lang="en">Files and fixtures</span></a></li>
+      <li class="chip"><a href="#consoles"><span lang="ru">Пульты</span><span lang="en">Consoles</span></a></li>
+      <li class="chip"><a href="#render"><span lang="ru">Рендер и свет</span><span lang="en">Rendering and light</span></a></li>
+      <li class="chip"><a href="#plans"><span lang="ru">Цена</span><span lang="en">Price</span></a></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="general" aria-labelledby="general-title">
-  <div class="wrap">
-    <h2 class="headline" id="general-title"><span lang="ru">Общее</span><span lang="en">General</span></h2>
-  </div>
-</section>
+<div class="wrap">
+  <section class="accordion-group" id="general" aria-labelledby="general-title">
+    <h2 class="title" id="general-title"><span lang="ru">Общее</span><span lang="en">General</span></h2>
+    <div class="accordion">
+      <details>
+        <summary><span lang="ru">Что такое Candela?</span><span lang="en">What is Candela?</span></summary>
+        <div class="answer"><p><span lang="ru">Визуализатор и редактор сценического света для Windows. Вы открываете сцену MVR или собираете её из приборов GDTF, подключаете пульт — и видите свет так, как он будет на площадке: лучи в дымке, гобо, цвет, освещённость в люксах. Отдельно — кабели и питание, дым и огонь, финальный рендер трассировкой путей.</span><span lang="en">A stage lighting visualiser and editor for Windows. Open an MVR scene or build one from GDTF fixtures, connect your console, and see the light as it will be on site: beams in haze, gobos, colour, illuminance in lux. Plus cables and power, smoke and fire, and a path-traced final render.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Это готовая программа?</span><span lang="en">Is it finished?</span></summary>
+        <div class="answer"><p><span lang="ru">Нет, это предварительная версия <span data-fill="version">0.1.0-preview.2</span>. Основное работает, но есть ошибки и ограничения — они перечислены в </span><span lang="en">No, it is preview <span data-fill="version">0.1.0-preview.2</span>. The essentials work, but there are bugs and limits; they are listed in the </span><a href="{{link:specs}}#limits"><span lang="ru">характеристиках</span><span lang="en">tech specs</span></a><span lang="ru">. Что впереди — на странице </span><span lang="en">. What is ahead: see the </span><a href="{{link:roadmap}}"><span lang="ru">«Планы»</span><span lang="en">roadmap</span></a><span lang="ru">.</span><span lang="en">.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">На каком языке интерфейс?</span><span lang="en">Which languages does the interface use?</span></summary>
+        <div class="answer"><p><span lang="ru">Русский и английский. При первом запуске — как в Windows; поменять можно в «Файл → Настройки → Интерфейс». Некоторые тексты проблем и протоколов пока только на английском.</span><span lang="en">English and Russian. The first start follows Windows; change it in File → Settings → Interface. Some issue and protocol texts are English only for now.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Программа что-то отправляет в интернет?</span><span lang="en">Does the program send anything online?</span></summary>
+        <div class="answer"><p><span lang="ru">Нет. Candela не проверяет обновления и не шлёт статистику или отчёты о сбоях; отчёты остаются на вашем компьютере. По сети она только принимает данные пульта в вашей локальной сети. Подробнее — в </span><span lang="en">No. Candela does not check for updates or send statistics or crash reports; reports stay on your computer. On the network it only receives console data on your local network. More in the </span><a href="{{link:privacy}}"><span lang="ru">политике конфиденциальности</span><span lang="en">privacy policy</span></a><span lang="ru">.</span><span lang="en">.</span></p></div>
+      </details>
+    </div>
+  </section>
 
-<section class="section tight" id="system" aria-labelledby="system-title">
-  <div class="wrap">
-    <h2 class="headline" id="system-title"><span lang="ru">Компьютер</span><span lang="en">Your computer</span></h2>
-  </div>
-</section>
+  <section class="accordion-group" id="computer" aria-labelledby="computer-title">
+    <h2 class="title" id="computer-title"><span lang="ru">Компьютер</span><span lang="en">Your computer</span></h2>
+    <div class="accordion">
+      <details>
+        <summary><span lang="ru">Какой нужен компьютер?</span><span lang="en">What computer do I need?</span></summary>
+        <div class="answer"><p><span lang="ru">Windows 10 или 11, 64-бит; видеокарта с драйвером Vulkan&nbsp;1.3 (NVIDIA GTX&nbsp;900 и новее, AMD RX&nbsp;400 и новее, Intel UHD/Iris&nbsp;Xe 11-го поколения или Arc); 8&nbsp;ГБ памяти, лучше 16. Для финального рендера нужна аппаратная трассировка лучей: NVIDIA RTX, AMD RX&nbsp;6000 и новее, Intel Arc.</span><span lang="en">Windows 10 or 11, 64-bit; a graphics card with a Vulkan&nbsp;1.3 driver (NVIDIA GTX&nbsp;900 or newer, AMD RX&nbsp;400 or newer, Intel UHD/Iris&nbsp;Xe 11th generation or Arc); 8&nbsp;GB of memory, 16 is better. The final render needs hardware ray tracing: NVIDIA RTX, AMD RX&nbsp;6000 or newer, Intel Arc.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Есть версия для Mac или Linux?</span><span lang="en">Is there a Mac or Linux version?</span></summary>
+        <div class="answer"><p><span lang="ru">Установщик есть только для Windows 10/11 x64. Windows на ARM тоже не поддерживается.</span><span lang="en">There is an installer for Windows 10/11 x64 only. Windows on ARM is not supported either.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Программа не запускается или пишет про Vulkan</span><span lang="en">The program does not start, or complains about Vulkan</span></summary>
+        <div class="answer"><p><span lang="ru">Почти всегда дело в драйвере: поставьте свежий драйвер с сайта AMD, NVIDIA или Intel — драйвер, который ставит Windows, часто без Vulkan. В виртуальной машине без подходящей видеокарты Candela не запустится. Остальные случаи — в </span><span lang="en">It is almost always the driver: install a fresh one from AMD, NVIDIA or Intel, since the driver Windows installs often lacks Vulkan. Candela does not start in a virtual machine without a suitable GPU. Other cases: see </span><a href="{{link:docs/install}}#troubleshooting"><span lang="ru">«Если что-то не так»</span><span lang="en">When something goes wrong</span></a><span lang="ru">.</span><span lang="en">.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Windows SmartScreen предупреждает при установке</span><span lang="en">Windows SmartScreen warns during setup</span></summary>
+        <div class="answer"><p><span lang="ru">Предварительная версия не подписана. Нажмите «Подробнее» и «Выполнить в любом случае». Подлинность файла можно проверить по SHA-256 на </span><span lang="en">The preview is not code-signed. Click More info, then Run anyway. You can check the file against its SHA-256 on the </span><a href="{{link:download}}"><span lang="ru">странице загрузки</span><span lang="en">download page</span></a><span lang="ru">.</span><span lang="en">.</span></p></div>
+      </details>
+    </div>
+  </section>
 
-<section class="section tight" id="work" aria-labelledby="work-title">
-  <div class="wrap">
-    <h2 class="headline" id="work-title"><span lang="ru">Работа</span><span lang="en">Working with Candela</span></h2>
-  </div>
-</section>
+  <section class="accordion-group" id="files" aria-labelledby="files-title">
+    <h2 class="title" id="files-title"><span lang="ru">Файлы и приборы</span><span lang="en">Files and fixtures</span></h2>
+    <div class="accordion">
+      <details>
+        <summary><span lang="ru">Откуда взять приборы?</span><span lang="en">Where do fixtures come from?</span></summary>
+        <div class="answer"><p><span lang="ru">Из файлов GDTF: их публикуют производители — на gdtf-share.com и на своих сайтах. При первом запуске укажите папку с ними. Сцена MVR, в которую вложены свои GDTF, открывается и без библиотеки.</span><span lang="en">From GDTF files, which manufacturers publish on gdtf-share.com and on their own sites. Point Candela at a folder of them at first start. An MVR scene that contains its GDTF files opens without a library.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Какие версии MVR и GDTF поддерживаются?</span><span lang="en">Which MVR and GDTF versions are supported?</span></summary>
+        <div class="answer"><p><span lang="ru">MVR 1.4, 1.5 и 1.6 на импорт, 1.6 на экспорт; GDTF DataVersion 1.0–1.2.</span><span lang="en">MVR 1.4, 1.5 and 1.6 for import, 1.6 for export; GDTF DataVersion 1.0–1.2.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Можно открыть файл SketchUp?</span><span lang="en">Can I open a SketchUp file?</span></summary>
+        <div class="answer"><p><span lang="ru">Нет: <code>.skp</code> — закрытый формат. Экспортируйте модель из SketchUp в glTF, OBJ, FBX или DAE и импортируйте её. Также читаются 3DS, STL и PLY.</span><span lang="en">No: <code>.skp</code> is a closed format. Export the model from SketchUp as glTF, OBJ, FBX or DAE and import that. 3DS, STL and PLY are read too.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">А файлы IES или LDT?</span><span lang="en">What about IES or LDT files?</span></summary>
+        <div class="answer"><p><span lang="ru">Пока не читаются. Фотометрия берётся из GDTF и проверенных данных о приборах.</span><span lang="en">They are not read yet. Photometry comes from the GDTF and researched fixture data.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Что если в сцене прибор, которого нет в библиотеке?</span><span lang="en">What if a scene has a fixture that is not in the library?</span></summary>
+        <div class="answer"><p><span lang="ru">Candela ищет похожий прибор той же марки, ставит его на замену и сообщает об этом в панели «Проблемы». Добавьте настоящий GDTF в библиотеку — и прибор встанет точно.</span><span lang="en">Candela finds a similar fixture of the same brand, uses it as a stand-in and says so in the Issues panel. Add the real GDTF to the library and the fixture matches exactly.</span></p></div>
+      </details>
+    </div>
+  </section>
 
+  <section class="accordion-group" id="consoles" aria-labelledby="consoles-title">
+    <h2 class="title" id="consoles-title"><span lang="ru">Пульты</span><span lang="en">Consoles</span></h2>
+    <div class="accordion">
+      <details>
+        <summary><span lang="ru">Какие пульты подходят?</span><span lang="en">Which consoles work?</span></summary>
+        <div class="answer"><p><span lang="ru">Любые, что выводят Art-Net или sACN: grandMA2/3, ETC Eos, Onyx, ChamSys, Hog, Avolites и программы вроде QLC+. Через EntTec DMX USB Pro — и пульт с одним XLR-выходом. Пошагово — в </span><span lang="en">Any that output Art-Net or sACN: grandMA2/3, ETC Eos, Onyx, ChamSys, Hog, Avolites and software such as QLC+. Through an EntTec DMX USB Pro, a console with a single XLR output too. Step by step: see </span><a href="{{link:docs/protocols}}#consoles"><span lang="ru">«Пульты и протоколы»</span><span lang="en">Consoles and protocols</span></a><span lang="ru">.</span><span lang="en">.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Работает MA-Net или CITP?</span><span lang="en">Does MA-Net or CITP work?</span></summary>
+        <div class="answer"><p><span lang="ru">Нет. Для MA-Net2/3 и NDI нужен SDK производителя; CITP, BlackTrax и Kinesys — в планах. С пультов MA выводите Art-Net или sACN — это работает.</span><span lang="en">No. MA-Net2/3 and NDI need the vendor's SDK; CITP, BlackTrax and Kinesys are planned. Output Art-Net or sACN from MA consoles: that works.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Всё приходит на юниверс ниже, чем надо</span><span lang="en">Everything arrives one universe low</span></summary>
+        <div class="answer"><p><span lang="ru">Ваша программа называет адрес Art-Net 0:0:1 «юниверсом 1». Поставьте смещение 0 в «Настройки → Сеть». Подробнее — </span><span lang="en">Your software calls Art-Net port-address 0:0:1 “universe 1”. Set the offset to 0 in Settings → Network. More: </span><a href="{{link:docs/protocols}}#artnet"><span lang="ru">нумерация юниверсов</span><span lang="en">universe numbering</span></a><span lang="ru">.</span><span lang="en">.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Можно попробовать без пульта?</span><span lang="en">Can I try it without a console?</span></summary>
+        <div class="answer"><p><span lang="ru">Да. Кнопка «Отправить тест Art-Net» в панели «Внешняя связь» играет шоу по вашему патчу с таймкодом — как отдельный пульт на этом же компьютере.</span><span lang="en">Yes. The Send Art-Net test button in the External Control panel plays a show for your patch, with timecode, as a separate console on the same computer.</span></p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="accordion-group" id="render" aria-labelledby="render-title">
+    <h2 class="title" id="render-title"><span lang="ru">Рендер и свет</span><span lang="en">Rendering and light</span></h2>
+    <div class="accordion">
+      <details>
+        <summary><span lang="ru">Насколько точен свет?</span><span lang="en">How accurate is the light?</span></summary>
+        <div class="answer"><p><span lang="ru">Candela считает в фотометрических единицах — канделах и люксах — из данных прибора, в линейном цветовом пространстве Rec.2020. Где в паспорте прибора нет значения, используется оценка, и панель свойств помечает её знаком ≈. Известные ограничения: приборы с флагом MVR <code>CastShadow=false</code> пока светят сквозь полы и стены.</span><span lang="en">Candela works in photometric units (candela and lux) from the fixture data, in a linear Rec.2020 colour space. Where a datasheet has no value an estimate is used, and the Properties panel marks it with ≈. A known limit: fixtures with the MVR <code>CastShadow=false</code> flag still light through floors and walls.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Чем финальный рендер отличается от вьюпорта?</span><span lang="en">How does the final render differ from the viewport?</span></summary>
+        <div class="answer"><p><span lang="ru">Вьюпорт рисует в реальном времени. Финальный рендер трассирует пути: отражённый свет между поверхностями, многократное рассеяние в дымке, шумоподавление, вывод в PNG и OpenEXR до 16&nbsp;384 пикселей по стороне. Ему нужна видеокарта с трассировкой лучей.</span><span lang="en">The viewport draws in real time. The final render traces paths: light bouncing between surfaces, multiple scattering in haze, denoising, output to PNG and OpenEXR up to 16&nbsp;384 pixels per side. It needs a GPU with ray tracing.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Можно отрендерить шоу целиком?</span><span lang="en">Can I render a whole show?</span></summary>
+        <div class="answer"><p><span lang="ru">Да: запишите DMX с пульта во вкладке «Запись» и отрендерьте диапазон таймкода последовательностью кадров — в панели «Рендер» или командой </span><span lang="en">Yes: record the console's DMX in the Recorder tab and render a timecode range as an image sequence, in the Render panel or with </span><a href="{{link:docs/cli}}#sequence"><code>candela render</code></a><span lang="ru">. Видео программа пока не собирает — кадры склеивает любой видеоредактор.</span><span lang="en">. The program does not make video files itself; any video editor joins the frames.</span></p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="accordion-group" id="plans" aria-labelledby="plans-title">
+    <h2 class="title" id="plans-title"><span lang="ru">Цена</span><span lang="en">Price</span></h2>
+    <div class="accordion">
+      <details>
+        <summary><span lang="ru">Сколько стоит?</span><span lang="en">How much does it cost?</span></summary>
+        <div class="answer"><p><span lang="ru">Сейчас ничего: пока идёт превью, все функции бесплатны для всех, без регистрации. Платные тарифы Pro и Studio появятся позже — цены на странице </span><span lang="en">Nothing right now: during the preview every feature is free for everyone, with no sign-up. The paid Pro and Studio plans come later; prices are on the </span><a href="{{link:pricing}}"><span lang="ru">«Тарифы»</span><span lang="en">pricing</span></a><span lang="ru">.</span><span lang="en"> page.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Нужен аккаунт?</span><span lang="en">Do I need an account?</span></summary>
+        <div class="answer"><p><span lang="ru">Нет. Скачайте установщик и пользуйтесь — программа не проверяет тариф.</span><span lang="en">No. Download the installer and use it; the program does not check plans.</span></p></div>
+      </details>
+    </div>
+  </section>
+
+  <div class="callout spaced">
+    <strong><span lang="ru">Не нашли ответ?</span><span lang="en">No answer here?</span></strong>
+    <span lang="ru">Загляните в </span><span lang="en">Have a look at the </span><a href="{{link:docs}}"><span lang="ru">документацию</span><span lang="en">docs</span></a><span lang="ru"> или </span><span lang="en"> or </span><a href="{{link:contact}}"><span lang="ru">напишите нам</span><span lang="en">get in touch</span></a><span lang="ru">.</span><span lang="en">.</span>
+  </div>
+</div>
 </main>

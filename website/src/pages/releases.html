@@ -2,7 +2,6 @@
 {
   "out": "releases/index.html",
   "nav": "releases",
-  "draft": true,
   "label": {"ru": "Что нового", "en": "What's new"},
   "blurb": {"ru": "Заметки к версиям.", "en": "Release notes."},
   "title": {"ru": "Что нового — Candela", "en": "What's new — Candela"},
@@ -15,20 +14,84 @@
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Версии</span><span lang="en">Releases</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Что нового.</span><span lang="en">What's new.</span></h1>
-    <p class="lede"><span lang="ru">Что изменилось в каждой предварительной версии.</span><span lang="en">What changed in each preview.</span></p>
+    <p class="lede"><span lang="ru">Что изменилось в каждой предварительной версии. Сейчас актуальна <span data-fill="version">0.1.0-preview.2</span>.</span><span lang="en">What changed in each preview. The current one is <span data-fill="version">0.1.0-preview.2</span>.</span></p>
+    <p class="gap-top"><a class="btn btn-primary" href="{{link:download}}"><span lang="ru">Скачать</span><span lang="en">Download</span></a> <a class="btn btn-secondary" href="{{repo_url}}/releases" target="_blank" rel="noopener"><span lang="ru">Все сборки на GitHub</span><span lang="en">All builds on GitHub</span></a></p>
   </div>
 </section>
 
-<section class="section tight" id="preview-2" aria-labelledby="preview-2-title">
-  <div class="wrap">
-    <h2 class="headline" id="preview-2-title"><span lang="ru">0.1.0-preview.2</span><span lang="en">0.1.0-preview.2</span></h2>
+<div class="wrap">
+  <ol class="timeline">
+    <li id="preview-2">
+      <span class="when"><span lang="ru">Текущая версия</span><span lang="en">Current version</span></span>
+      <h2>0.1.0-preview.2</h2>
+      <p><span lang="ru">Первая версия после первой проверки у пользователя. Превью 1 поставили на Windows&nbsp;10 с AMD Radeon RX&nbsp;580 — редактор шёл около 60 кадров в секунду — и нашли пять проблем. Все пять разобраны здесь.</span><span lang="en">The first version after the first test by a user. Preview 1 was installed on Windows&nbsp;10 with an AMD Radeon RX&nbsp;580, where the editor ran at around 60 frames per second, and five problems turned up. All five are dealt with here.</span></p>
+      <h3><span lang="ru">Исправлено</span><span lang="en">Fixed</span></h3>
+      <div lang="ru">
+        <ul>
+          <li><strong>Масштаб интерфейса</strong> больше не подвешивает программу. Стиль пересчитывается с чистого листа, атлас шрифтов ограничен возможностями видеокарты, ползунки применяют значение, когда их отпускают.</li>
+          <li><strong>Сбой при наведении</strong> на плитки библиотеки. Освобождённые текстуры миниатюр теперь действительно удаляются; прибор, который не удалось отрисовать, показывает запасной значок.</li>
+          <li><strong>Тёмные мерцающие квадраты</strong>, когда камера смотрит прямо в прибор. Переполнения и NaN в HDR, свечении и временных буферах теперь вычищаются. Проверено на программном Vulkan; на настоящей видеокарте — ждём вашего подтверждения.</li>
+          <li><strong>Цветная мозаика</strong> у Ayrton Rivale Profile, когда колесо гобо 1 стоит на Open. Исправлена вставка анимационного колеса.</li>
+        </ul>
+      </div>
+      <div lang="en">
+        <ul>
+          <li><strong>The interface scale</strong> no longer hangs the program. The style is rebuilt from scratch, the font atlas is capped by what the GPU allows, and the sliders apply their value when you let go.</li>
+          <li><strong>A crash while hovering</strong> library tiles. Released thumbnail textures are now really destroyed; a fixture that fails to draw shows a fallback icon.</li>
+          <li><strong>Dark flickering squares</strong> when the camera looks straight into a fixture. Overflows and NaNs in HDR, bloom and the temporal buffers are now cleaned up. Checked on software Vulkan; on a real GPU, we would like your confirmation.</li>
+          <li><strong>A colour mosaic</strong> from the Ayrton Rivale Profile with gobo wheel 1 set to Open. The animation-wheel insertion is fixed.</li>
+        </ul>
+      </div>
+      <h3><span lang="ru">Новое</span><span lang="en">New</span></h3>
+      <div lang="ru">
+        <ul>
+          <li><strong>Наложение «Дым»</strong> (Вид → Наложение → Дым, <kbd>Alt</kbd>+<kbd>H</kbd>): плотность дымки и дыма на поверхностях и в объёме, генераторы и вентиляторы с их выходом и направлением, легенда с редактором градиента. То же из командной строки — <code>candela render --overlay smoke</code>.</li>
+        </ul>
+      </div>
+      <div lang="en">
+        <ul>
+          <li><strong>The Smoke overlay</strong> (View → Overlay → Smoke, <kbd>Alt</kbd>+<kbd>H</kbd>): the density of haze and smoke on surfaces and in the volume, hazers and fans with their output and direction, and a legend with a gradient editor. From the command line: <code>candela render --overlay smoke</code>.</li>
+        </ul>
+      </div>
+      <figure class="gap-top">
+        <img src="{{root}}img/editor-overlay-smoke-ru.webp" alt="Наложение «Дым» в редакторе: сцена серая, плотность дымки показана цветом, легенда с градиентом в углу" data-en-alt="The Smoke overlay in the editor: the stage greyed out, haze density shown in colour, a legend with the gradient in the corner" loading="lazy">
+        <figcaption><span lang="ru">Наложение «Дым» — новое в preview.2.</span><span lang="en">The Smoke overlay, new in preview.2.</span></figcaption>
+      </figure>
+    </li>
+    <li id="preview-1">
+      <span class="when"><span lang="ru">Первое превью</span><span lang="en">First preview</span></span>
+      <h2>0.1.0-preview.1</h2>
+      <p><span lang="ru">Первая сборка, которую можно установить. В ней всё основное:</span><span lang="en">The first build you can install. It holds all the essentials:</span></p>
+      <div lang="ru">
+        <ul>
+          <li><strong>Данные.</strong> Чтение GDTF (геометрия, режимы DMX, колёса, излучатели, фотометрия); импорт и экспорт MVR; проекты <code>.candela</code> с автосохранением и восстановлением.</li>
+          <li><strong>Свет.</strong> Фотометрия в канделах и люксах, смешение излучателей, CMY и фильтры, цветовая температура; DMX с HTP/LTP и моделью моторов.</li>
+          <li><strong>Рендер.</strong> Реальное время на Vulkan: точечные тени, объёмные лучи в дымке, гобо, призмы, свечение, автоэкспозиция, отражённый свет. Финальный рендер трассировкой путей, PNG и OpenEXR, последовательности по таймкоду.</li>
+          <li><strong>Редактор.</strong> Стыкуемые панели, до 16 вьюпортов, библиотека с 3D-миниатюрами, стены и полы, свойства прибора, наложения освещённости и шума, настройки и горячие клавиши.</li>
+          <li><strong>Кабели и питание.</strong> Инструмент кабелей, пульты, ноды, сплиттеры, дистро и диммеры; проверка линий питания, цепочек DMX и нагрузки на фермы.</li>
+          <li><strong>Пульты.</strong> Art-Net 4, sACN, OSC, PosiStageNet, EntTec DMX USB Pro, события сцен ETC Eos; запись DMX с таймкодом; встроенный тестовый пульт.</li>
+          <li><strong>Дым и огонь.</strong> Симуляция дымки и дыма от генераторов по DMX, пламя, которое освещает сцену.</li>
+          <li><strong>Установщик.</strong> Для всех пользователей или только для себя, русский и английский, правило брандмауэра, обновление поверх, окно настройки библиотеки при первом запуске.</li>
+        </ul>
+      </div>
+      <div lang="en">
+        <ul>
+          <li><strong>Data.</strong> GDTF reading (geometry, DMX modes, wheels, emitters, photometry); MVR import and export; <code>.candela</code> projects with autosave and recovery.</li>
+          <li><strong>Light.</strong> Photometry in candela and lux, emitter mixing, CMY and gels, colour temperature; DMX with HTP/LTP and a motor model.</li>
+          <li><strong>Rendering.</strong> Real time on Vulkan: shadows, volumetric beams in haze, gobos, prisms, bloom, auto exposure, bounce light. A path-traced final render, PNG and OpenEXR, sequences by timecode.</li>
+          <li><strong>The editor.</strong> Dockable panels, up to 16 viewports, a library with 3D thumbnails, walls and floors, fixture properties, illuminance and noise overlays, settings and shortcuts.</li>
+          <li><strong>Cables and power.</strong> The cable tool, consoles, nodes, splitters, distros and dimmers; checks of power circuits, DMX chains and truss loads.</li>
+          <li><strong>Consoles.</strong> Art-Net 4, sACN, OSC, PosiStageNet, EntTec DMX USB Pro, ETC Eos cue events; DMX recording with timecode; a built-in test console.</li>
+          <li><strong>Smoke and fire.</strong> Haze and smoke simulated from DMX-driven machines, and flames that light the stage.</li>
+          <li><strong>The installer.</strong> For all users or just you, English and Russian, a firewall rule, upgrade in place, and a library setup window at first start.</li>
+        </ul>
+      </div>
+    </li>
+  </ol>
+  <div class="callout planned gap-top">
+    <strong><span lang="ru">Что дальше</span><span lang="en">What comes next</span></strong>
+    <span lang="ru">Следующие шаги — тени от всех источников, поведение дыма, фермы и подвес — на странице </span><span lang="en">The next steps (shadows from every light, smoke behaviour, trusses and rigging) are on the </span><a href="{{link:roadmap}}"><span lang="ru">«Планы»</span><span lang="en">roadmap</span></a><span lang="ru">.</span><span lang="en"> page.</span>
   </div>
-</section>
-
-<section class="section tight" id="preview-1" aria-labelledby="preview-1-title">
-  <div class="wrap">
-    <h2 class="headline" id="preview-1-title"><span lang="ru">0.1.0-preview.1</span><span lang="en">0.1.0-preview.1</span></h2>
-  </div>
-</section>
-
+  <p class="small gap-top spaced"><span lang="ru">Предварительные версии не подписаны и предназначены для проверки. Сообщить о проблеме: </span><span lang="en">Previews are not code-signed and are meant for testing. Report a problem: </span><a href="{{repo_url}}/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
+</div>
 </main>

@@ -2,7 +2,6 @@
 {
   "out": "specs/index.html",
   "nav": "specs",
-  "draft": true,
   "label": {"ru": "Характеристики", "en": "Tech specs"},
   "title": {"ru": "Характеристики — Candela", "en": "Tech specs — Candela"},
   "description": {"ru": "Технические характеристики Candela: системные требования, форматы, протоколы и порты, единицы измерения.", "en": "Candela tech specs: system requirements, formats, protocols and ports, units."}
@@ -14,32 +13,145 @@
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Характеристики</span><span lang="en">Tech specs</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Характеристики.</span><span lang="en">Tech specs.</span></h1>
-    <p class="lede"><span lang="ru">Что нужно компьютеру и с чем Candela работает.</span><span lang="en">What your computer needs and what Candela works with.</span></p>
+    <p class="lede"><span lang="ru">Что нужно компьютеру, какие файлы Candela читает и пишет, какие протоколы слушает и в каких единицах считает свет.</span><span lang="en">What your computer needs, which files Candela reads and writes, which protocols it listens to and the units it measures light in.</span></p>
+    <div class="facts rule facts-tight">
+      <div><span class="fact-value">10&thinsp;/&thinsp;11</span><span class="fact-label"><span lang="ru">Windows, 64-бит (x64)</span><span lang="en">Windows, 64-bit (x64)</span></span></div>
+      <div><span class="fact-value">1.3</span><span class="fact-label"><span lang="ru">Vulkan — версия драйвера видеокарты</span><span lang="en">Vulkan: the graphics driver version</span></span></div>
+      <div><span class="fact-value">5</span><span class="fact-label"><span lang="ru">протоколов управления уже работают</span><span lang="en">control protocols work today</span></span></div>
+      <div><span class="fact-value">16&thinsp;384</span><span class="fact-label"><span lang="ru">пикселей по стороне кадра — предел рендера</span><span lang="en">pixels per side: the render size limit</span></span></div>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="system" aria-labelledby="system-title">
-  <div class="wrap">
-    <h2 class="headline" id="system-title"><span lang="ru">Системные требования</span><span lang="en">System requirements</span></h2>
-  </div>
-</section>
+<div class="wrap doc">
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title"><span lang="ru">На этой странице</span><span lang="en">On this page</span></h2>
+    <ol>
+      <li><a href="#system"><span lang="ru">Системные требования</span><span lang="en">System requirements</span></a></li>
+      <li><a href="#formats"><span lang="ru">Форматы</span><span lang="en">Formats</span></a></li>
+      <li><a href="#protocols"><span lang="ru">Протоколы и порты</span><span lang="en">Protocols and ports</span></a></li>
+      <li><a href="#render"><span lang="ru">Вид и рендер</span><span lang="en">Viewing and rendering</span></a></li>
+      <li><a href="#units"><span lang="ru">Единицы</span><span lang="en">Units</span></a></li>
+      <li><a href="#limits"><span lang="ru">Ограничения превью</span><span lang="en">Preview limits</span></a></li>
+    </ol>
+  </nav>
 
-<section class="section tight" id="formats" aria-labelledby="formats-title">
-  <div class="wrap">
-    <h2 class="headline" id="formats-title"><span lang="ru">Форматы</span><span lang="en">Formats</span></h2>
-  </div>
-</section>
+  <section id="system" aria-labelledby="system-title">
+    <h2 id="system-title"><span lang="ru">Системные требования</span><span lang="en">System requirements</span></h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <caption><span lang="ru">Компьютер</span><span lang="en">The computer</span></caption>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Система</span><span lang="en">System</span></th><td><span lang="ru">Windows 10 или Windows 11, 64-бит (x64). Windows на ARM не поддерживается.</span><span lang="en">Windows 10 or Windows 11, 64-bit (x64). Windows on ARM is not supported.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Видеокарта</span><span lang="en">Graphics</span></th><td><span lang="ru">Драйвер с Vulkan&nbsp;1.3: NVIDIA GeForce GTX&nbsp;900 и новее, AMD Radeon RX&nbsp;400 и новее, Intel UHD/Iris&nbsp;Xe (11-е поколение) или Arc.</span><span lang="en">A driver with Vulkan&nbsp;1.3: NVIDIA GeForce GTX&nbsp;900 or newer, AMD Radeon RX&nbsp;400 or newer, Intel UHD/Iris&nbsp;Xe (11th generation) or Arc.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Финальный рендер</span><span lang="en">Final render</span></th><td><span lang="ru">Аппаратная трассировка лучей: NVIDIA RTX, AMD RX&nbsp;6000 и новее, Intel Arc. Остальное работает без неё.</span><span lang="en">Hardware ray tracing: NVIDIA RTX, AMD RX&nbsp;6000 or newer, Intel Arc. Everything else works without it.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Память</span><span lang="en">Memory</span></th><td><span lang="ru">8&nbsp;ГБ, рекомендуется 16&nbsp;ГБ.</span><span lang="en">8&nbsp;GB, 16&nbsp;GB recommended.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Диск</span><span lang="en">Disk</span></th><td><span lang="ru">Около 160&nbsp;МБ для программы и до нескольких сотен МБ для кэша миниатюр приборов.</span><span lang="en">About 160&nbsp;MB for the program and up to a few hundred MB for the fixture thumbnail cache.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Установщик</span><span lang="en">Installer</span></th><td><span class="mono" data-fill="installer">Candela-Setup-0.0.0-win-x64.exe</span>, <span lang="ru"><span data-fill="size-ru">0&nbsp;МБ</span></span><span lang="en"><span data-fill="size-en">0&nbsp;MB</span></span></td></tr>
+          <tr><th scope="row"><span lang="ru">Язык интерфейса</span><span lang="en">Interface language</span></th><td><span lang="ru">Русский и английский; при первом запуске — как в Windows.</span><span lang="en">English and Russian; the first start follows Windows.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><span lang="ru">Подробности и что делать, если программа не запускается, — в </span><span lang="en">Details, and what to do if the program does not start: see </span><a href="{{link:docs/install}}#troubleshooting"><span lang="ru">руководстве по установке</span><span lang="en">the installation guide</span></a>.</p>
+  </section>
 
-<section class="section tight" id="protocols" aria-labelledby="protocols-title">
-  <div class="wrap">
-    <h2 class="headline" id="protocols-title"><span lang="ru">Протоколы и порты</span><span lang="en">Protocols and ports</span></h2>
-  </div>
-</section>
+  <section id="formats" aria-labelledby="formats-title">
+    <h2 id="formats-title"><span lang="ru">Форматы</span><span lang="en">Formats</span></h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <caption><span lang="ru">Файлы</span><span lang="en">Files</span></caption>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Приборы</span><span lang="en">Fixtures</span></th><td><span lang="ru">GDTF, DataVersion 1.0–1.2: геометрия, режимы DMX, функции каналов, колёса цвета и гобо, фотометрия.</span><span lang="en">GDTF, DataVersion 1.0–1.2: geometry, DMX modes, channel functions, colour and gobo wheels, photometry.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Сцены</span><span lang="en">Scenes</span></th><td><span lang="ru">Импорт MVR 1.4, 1.5 и 1.6; экспорт MVR 1.6.</span><span lang="en">MVR 1.4, 1.5 and 1.6 import; MVR 1.6 export.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Проекты</span><span lang="en">Projects</span></th><td><span lang="ru"><code>.candela</code> — архив со сценой, настройками вида и рендера и раскладкой окон; сохраняется атомарно, есть автосохранение (от «выкл.» до 60&nbsp;мин, по умолчанию 5).</span><span lang="en"><code>.candela</code>, an archive with the stage, the view and render settings and the window layout; saved atomically, with autosave (off to 60&nbsp;min, 5 by default).</span></td></tr>
+          <tr><th scope="row"><span lang="ru">3D-модели</span><span lang="en">3D models</span></th><td>glTF / GLB, OBJ + MTL, FBX, DAE (Collada), 3DS, STL, PLY</td></tr>
+          <tr><th scope="row"><span lang="ru">Текстуры</span><span lang="en">Textures</span></th><td>PNG, JPEG, TGA, BMP, PSD, GIF, Radiance HDR</td></tr>
+          <tr><th scope="row"><span lang="ru">Изображения</span><span lang="en">Images out</span></th><td><span lang="ru">PNG; OpenEXR — линейный HDR в Rec.2020, со слоями альбедо, нормалей и глубины.</span><span lang="en">PNG; OpenEXR, linear HDR in Rec.2020, with albedo, normal and depth layers.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Запись DMX</span><span lang="en">DMX recordings</span></th><td><span lang="ru"><code>.cdmx</code> — сведённый DMX с таймкодом, с частотой пакетов.</span><span lang="en"><code>.cdmx</code>, merged DMX with timecode, at packet rate.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Не читается</span><span lang="en">Not read</span></th><td><span lang="ru">SketchUp <code>.skp</code> (закрытый формат — экспортируйте в glTF, OBJ или DAE); файлы IES и LDT.</span><span lang="en">SketchUp <code>.skp</code> (a closed format: export glTF, OBJ or DAE); IES and LDT files.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-<section class="section tight" id="units" aria-labelledby="units-title">
-  <div class="wrap">
-    <h2 class="headline" id="units-title"><span lang="ru">Единицы</span><span lang="en">Units</span></h2>
-  </div>
-</section>
+  <section id="protocols" aria-labelledby="protocols-title">
+    <h2 id="protocols-title"><span lang="ru">Протоколы и порты</span><span lang="en">Protocols and ports</span></h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <caption><span lang="ru">Приём управления</span><span lang="en">Control input</span></caption>
+        <tbody>
+          <tr><th scope="row">Art-Net 4</th><td>UDP 6454 · DMX, ArtPoll, ArtSync, ArtTimeCode</td></tr>
+          <tr><th scope="row">sACN (E1.31-2018)</th><td><span lang="ru">UDP 5568 · юниверсы 1–63999, приоритеты, синхронизация, обнаружение</span><span lang="en">UDP 5568 · universes 1–63999, priority, sync, discovery</span></td></tr>
+          <tr><th scope="row">OSC 1.0/1.1</th><td><span lang="ru">UDP 8000 · шаблоны адресов в DMX</span><span lang="en">UDP 8000 · address patterns into DMX</span></td></tr>
+          <tr><th scope="row">ETC Eos</th><td><span lang="ru">UDP 8001 · шоу, сцены, командная строка (OSC)</span><span lang="en">UDP 8001 · show, cues, command line (OSC)</span></td></tr>
+          <tr><th scope="row">PosiStageNet 2.0</th><td><span lang="ru">UDP 56565 · мультикаст 236.10.10.10, трекеры</span><span lang="en">UDP 56565 · multicast 236.10.10.10, trackers</span></td></tr>
+          <tr><th scope="row">EntTec DMX USB Pro</th><td><span lang="ru">USB · один юниверс с XLR</span><span lang="en">USB · one universe from XLR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><span lang="ru">Порт каждого протокола меняется в его настройках. Как подключить пульт — в </span><span lang="en">Each protocol's port can be changed in its settings. How to connect a console: see </span><a href="{{link:docs/protocols}}"><span lang="ru">«Пульты и протоколы»</span><span lang="en">Consoles and protocols</span></a>.</p>
+  </section>
 
+  <section id="render" aria-labelledby="render-title">
+    <h2 id="render-title"><span lang="ru">Вид и рендер</span><span lang="en">Viewing and rendering</span></h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <caption><span lang="ru">Редактор и рендер</span><span lang="en">The editor and rendering</span></caption>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Вьюпорты</span><span lang="en">Viewports</span></th><td><span lang="ru">До 16, у каждого своя камера, режим и наложение; любой можно отстыковать в отдельное окно.</span><span lang="en">Up to 16, each with its own camera, mode and overlay; any can be undocked into its own window.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Реальное время</span><span lang="en">Real time</span></th><td><span lang="ru">Объёмные лучи в дыму, гобо, тени, автоэкспозиция; наложения освещённости, шума и кабелей.</span><span lang="en">Volumetric beams in haze, gobos, shadows, auto exposure; illuminance, noise and cable overlays.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Финальный рендер</span><span lang="en">Final render</span></th><td><span lang="ru">Трассировка путей: по умолчанию 64 сэмпла на пиксель, 6 отскоков от поверхностей и 2 в дыму; шумоподавление.</span><span lang="en">Path tracing: 64 samples per pixel by default, 6 surface and 2 haze bounces; denoising.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Размер кадра</span><span lang="en">Image size</span></th><td><span lang="ru">До 16&nbsp;384&nbsp;пикселей по стороне — пока изображения помещаются в половину памяти видеокарты.</span><span lang="en">Up to 16&nbsp;384&nbsp;pixels per side, as long as the images fit in half the GPU memory.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Последовательности</span><span lang="en">Sequences</span></th><td><span lang="ru">По времени или по диапазону таймкода из записи DMX — в редакторе и из командной строки.</span><span lang="en">By time or by a timecode range of a DMX recording, in the editor and from the command line.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Масштаб интерфейса</span><span lang="en">Interface scale</span></th><td>100–300&nbsp;%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="units" aria-labelledby="units-title">
+    <h2 id="units-title"><span lang="ru">Единицы</span><span lang="en">Units</span></h2>
+    <p><span lang="ru">Candela считает свет в настоящих фотометрических величинах из данных прибора — освещённость на полу можно сверить с люксметром.</span><span lang="en">Candela works light out in real photometric quantities from the fixture data, so the illuminance on the floor can be checked against a light meter.</span></p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <caption><span lang="ru">Система СИ</span><span lang="en">SI units</span></caption>
+        <tbody>
+          <tr><th scope="row"><span lang="ru">Сила света</span><span lang="en">Luminous intensity</span></th><td><span lang="ru">кд (кандела)</span><span lang="en">cd (candela)</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Освещённость</span><span lang="en">Illuminance</span></th><td><span lang="ru">лк (люкс)</span><span lang="en">lx (lux)</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Световой поток</span><span lang="en">Luminous flux</span></th><td><span lang="ru">лм (люмен)</span><span lang="en">lm (lumen)</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Яркость</span><span lang="en">Luminance</span></th><td><span lang="ru">кд/м²</span><span lang="en">cd/m²</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Расстояния</span><span lang="en">Distances</span></th><td><span lang="ru">Метры; ось Z вверх, правая система координат; миллиметры MVR переводятся сами.</span><span lang="en">Metres; Z up, right-handed; MVR millimetres are converted.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Цвет</span><span lang="en">Colour</span></th><td><span lang="ru">Линейное рабочее пространство Rec.2020; цвет света — цветность плюс фотометрическая величина.</span><span lang="en">A linear Rec.2020 working space; light colour is a chromaticity plus a photometric magnitude.</span></td></tr>
+          <tr><th scope="row"><span lang="ru">Электричество и вес</span><span lang="en">Electrical and weight</span></th><td><span lang="ru">Вольты, амперы, ватты; килограммы.</span><span lang="en">Volts, amperes, watts; kilograms.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img src="{{root}}img/editor-properties-provenance.webp" alt="Свойства прибора Ayrton MagicPanel 602: сила света, поток, углы луча, мощность; знак ≈ отмечает оценочные значения" data-en-alt="The properties of an Ayrton MagicPanel 602: intensity, flux, beam angles, power; ≈ marks estimated values" loading="lazy">
+      <figcaption><span lang="ru">Данные прибора с указанием источника: знак ≈ отмечает оценки, которых нет в паспорте.</span><span lang="en">Fixture data with its source: ≈ marks estimates that are not from a datasheet.</span></figcaption>
+    </figure>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title"><span lang="ru">Ограничения превью</span><span lang="en">Preview limits</span></h2>
+    <div class="callout warn">
+      <strong><span lang="ru">Предварительная версия</span><span lang="en">A preview</span></strong>
+      <div lang="ru"><ul>
+        <li>Установщик не подписан — Windows SmartScreen может предупредить при запуске.</li>
+        <li>Приборы с флагом MVR <code>CastShadow=false</code> и пламя пока светят сквозь полы и стены; тени получают до 64–256 лучей.</li>
+        <li>Отражённый свет в реальном времени на типичных импортированных сценах по умолчанию почти не виден; зеркальных отражений в реальном времени нет. Финальный рендер считает и то, и другое.</li>
+        <li>CITP, BlackTrax, Kinesys, NDI, MA-Net и RDM пока не поддерживаются.</li>
+        <li>Тариф программа не проверяет: все функции доступны всем.</li>
+      </ul></div>
+      <div lang="en"><ul>
+        <li>The installer is not code-signed, so Windows SmartScreen may warn when it starts.</li>
+        <li>Fixtures with the MVR <code>CastShadow=false</code> flag, and flames, still light through floors and walls; up to 64–256 beams get shadows.</li>
+        <li>Real-time bounce light is barely visible by default on typical imported rigs, and there are no real-time mirror reflections. The final render computes both.</li>
+        <li>CITP, BlackTrax, Kinesys, NDI, MA-Net and RDM are not supported yet.</li>
+        <li>The program does not check plans: every feature is available to everyone.</li>
+      </ul></div>
+    </div>
+    <p><span lang="ru">Что будет дальше — на странице </span><span lang="en">What comes next: see the </span><a href="{{link:roadmap}}"><span lang="ru">«Планы»</span><span lang="en">roadmap</span></a>.</p>
+  </section>
+</div>
 </main>

@@ -3,25 +3,24 @@
   "out": "pricing/index.html",
   "nav": "pricing",
   "modes": ["static"],
-  "draft": true,
   "label": {"ru": "Тарифы", "en": "Pricing"},
   "title": {"ru": "Тарифы — Candela", "en": "Pricing — Candela"},
   "description": {"ru": "Тарифы Candela: Free — бесплатно, Pro и Studio появятся позже. Пока идёт превью, все функции доступны всем бесплатно.", "en": "Candela plans: Free costs nothing, Pro and Studio come later. During the preview every feature is free for everyone."}
 }
 -->
 <main id="main">
-<section class="page-head" aria-labelledby="page-title">
+<section class="page-head center" aria-labelledby="page-title">
   <div class="wrap">
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Тарифы</span><span lang="en">Pricing</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Тариф под вашу сцену.</span><span lang="en">A plan for every stage.</span></h1>
-    <p class="lede"><span lang="ru">Пока идёт превью, все функции программы бесплатны для всех.</span><span lang="en">During the preview every feature of the program is free for everyone.</span></p>
+    <p class="lede"><span lang="ru">Пока идёт превью, все функции программы бесплатны для всех — без регистрации и без ограничений. Платные тарифы появятся позже.</span><span lang="en">During the preview every feature of the program is free for everyone, with no sign-up and no limits. Paid plans come later.</span></p>
   </div>
 </section>
 
 <section class="section tight" id="plans" aria-labelledby="plans-title">
   <div class="wrap-wide">
-    <h2 class="headline" id="plans-title"><span lang="ru">Тарифы</span><span lang="en">Plans</span></h2>
+    <h2 class="sr-only" id="plans-title"><span lang="ru">Тарифы</span><span lang="en">Plans</span></h2>
     <div class="billing">
       <div class="segmented" role="radiogroup" aria-label="Период оплаты" data-en-aria-label="Billing period" data-billing-switch>
         <button type="button" role="radio" aria-checked="true" data-billing="monthly"><span lang="ru">Помесячно</span><span lang="en">Monthly</span></button>
@@ -29,12 +28,13 @@
       </div>
     </div>
     {{plans:cards}}
+    <div class="notice gap-top-l">{{icon:info}}<p><span lang="ru"><strong>Сейчас всё бесплатно.</strong> Оплата не открыта, а программа пока не проверяет тариф: финальный рендер и любое число юниверсов доступны всем. Цены указаны в евро и могут измениться до открытия оплаты.</span><span lang="en"><strong>Everything is free right now.</strong> Payments are not open, and the program does not check plans yet: the final render and any number of universes are available to everyone. Prices are in euros and may change before payments open.</span></p></div>
   </div>
 </section>
 
-<section class="section tight" id="compare" aria-labelledby="compare-title">
+<section class="section tight tone-gray" id="compare" aria-labelledby="compare-title">
   <div class="wrap">
-    <h2 class="headline" id="compare-title"><span lang="ru">Сравнение</span><span lang="en">Compare</span></h2>
+    <h2 class="headline" id="compare-title"><span lang="ru">Сравнение тарифов.</span><span lang="en">Compare the plans.</span></h2>
     <div class="cmp-wrap">{{plans:table}}</div>
   </div>
 </section>
@@ -42,6 +42,32 @@
 <section class="section tight" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <h2 class="headline" id="faq-title"><span lang="ru">Вопросы о тарифах</span><span lang="en">Questions about plans</span></h2>
+    <div class="accordion">
+      <details>
+        <summary><span lang="ru">Что я получаю бесплатно прямо сейчас?</span><span lang="en">What do I get for free right now?</span></summary>
+        <div class="answer"><p><span lang="ru">Всю программу. Пока идёт превью, тариф нигде не проверяется: редактор, все протоколы, любое число юниверсов, финальный рендер и рендер по таймкоду работают у всех.</span><span lang="en">The whole program. During the preview no plan is checked anywhere: the editor, every protocol, any number of universes, the final render and timecode rendering work for everyone.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Когда появятся Pro и Studio?</span><span lang="en">When will Pro and Studio arrive?</span></summary>
+        <div class="answer"><p><span lang="ru">Срока пока нет. Условия платных тарифов — оплата, продление, отмена, право на отказ для потребителей ЕС — опубликуют до того, как откроется оплата.</span><span lang="en">There is no date yet. The terms of the paid plans (payment, renewal, cancellation, the right of withdrawal for EU consumers) will be published before payments open.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Нужно ли регистрироваться?</span><span lang="en">Do I need to sign up?</span></summary>
+        <div class="answer"><p><span lang="ru">Нет. На сайте нет аккаунтов, а программа работает без них: </span><span lang="en">No. The site has no accounts, and the program works without one: </span><a href="{{link:download}}"><span lang="ru">скачайте установщик</span><span lang="en">download the installer</span></a><span lang="ru"> и пользуйтесь.</span><span lang="en"> and use it.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Что значит «юниверсы DMX на входе»?</span><span lang="en">What are “live DMX universes”?</span></summary>
+        <div class="answer"><p><span lang="ru">Сколько юниверсов пульт может одновременно вести в Candela по Art-Net, sACN или другим протоколам. На Free будет один, на Pro и Studio — без ограничений. Работа со сценой без пульта — патч, кабели, рендер в реальном времени — от этого не зависит.</span><span lang="en">How many universes a console can drive in Candela at once, over Art-Net, sACN or another protocol. Free will have one, Pro and Studio no limit. Working on a stage without a console (patch, cables, real-time rendering) does not depend on it.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Финальному рендеру нужна особая видеокарта?</span><span lang="en">Does the final render need a special GPU?</span></summary>
+        <div class="answer"><p><span lang="ru">Да, с аппаратной трассировкой лучей: NVIDIA RTX, AMD RX&nbsp;6000 и новее, Intel Arc. Остальное работает на любой видеокарте с Vulkan&nbsp;1.3. Подробнее — в </span><span lang="en">Yes, one with hardware ray tracing: NVIDIA RTX, AMD RX&nbsp;6000 or newer, Intel Arc. Everything else works on any GPU with Vulkan&nbsp;1.3. More in the </span><a href="{{link:specs}}#system"><span lang="ru">характеристиках</span><span lang="en">tech specs</span></a><span lang="ru">.</span><span lang="en">.</span></p></div>
+      </details>
+      <details>
+        <summary><span lang="ru">Как связаться по тарифу Studio?</span><span lang="en">How do I get in touch about Studio?</span></summary>
+        <div class="answer"><p><span lang="ru">Напишите на почту: </span><span lang="en">Send an email: </span>{{contact}}</p></div>
+      </details>
+    </div>
   </div>
 </section>
 
