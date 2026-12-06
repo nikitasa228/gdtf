@@ -2,7 +2,6 @@
 {
   "out": "roadmap/index.html",
   "nav": "roadmap",
-  "draft": true,
   "label": {"ru": "Планы", "en": "Roadmap"},
   "blurb": {"ru": "Что запланировано.", "en": "What is planned."},
   "title": {"ru": "Планы — Candela", "en": "Roadmap — Candela"},
@@ -15,26 +14,81 @@
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Планы</span><span lang="en">Roadmap</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Что дальше.</span><span lang="en">What comes next.</span></h1>
-    <p class="lede"><span lang="ru">Здесь — работа, которая запланирована. Пока это планы, а не готовые функции.</span><span lang="en">This is the work that is planned. These are plans, not finished features.</span></p>
+    <p class="lede"><span lang="ru">Работа, которая запланирована, в порядке приоритета. Это планы, а не готовые функции и не обещанные сроки.</span><span lang="en">The work that is planned, in order of priority. These are plans, not finished features and not promised dates.</span></p>
+    <div class="callout planned gap-top-l">
+      <strong><span lang="ru">Всё на этой странице — в планах</span><span lang="en">Everything on this page is planned</span></strong>
+      <span lang="ru">Что уже работает, смотрите в </span><span lang="en">For what already works, see </span><a href="{{link:releases}}"><span lang="ru">«Что нового»</span><span lang="en">What's new</span></a><span lang="ru"> и </span><span lang="en"> and the </span><a href="{{link:specs}}"><span lang="ru">характеристиках</span><span lang="en">tech specs</span></a><span lang="ru">.</span><span lang="en">.</span>
+    </div>
   </div>
 </section>
 
-<section class="section tight" id="now" aria-labelledby="now-title">
-  <div class="wrap">
-    <h2 class="headline" id="now-title"><span lang="ru">Сейчас в работе</span><span lang="en">In progress now</span></h2>
-  </div>
-</section>
+<div class="wrap">
+  <section id="first" aria-labelledby="first-title">
+    <p class="eyebrow"><span lang="ru">Высокий приоритет</span><span lang="en">High priority</span></p>
+    <h2 class="headline" id="first-title"><span lang="ru">Сначала.</span><span lang="en">First.</span></h2>
+    <ol class="timeline">
+      <li class="planned">
+        <span class="when"><span class="badge planned"><span lang="ru">в планах</span><span lang="en">planned</span></span></span>
+        <h3><span lang="ru">Тени от всех источников света</span><span lang="en">Shadows from every light</span></h3>
+        <p><span lang="ru">Сейчас приборы с флагом MVR <code>CastShadow=false</code> — а он часто стоит в экспортах — светят сквозь полы, стены и декорации, а свет пламени проходит сквозь стены. План: свет останавливается на геометрии всегда, в обоих рендерах, в наложении освещённости и в люксметре; отдельная настройка «прибор отбрасывает тени»; тени от пламени.</span><span lang="en">Today fixtures with the MVR <code>CastShadow=false</code> flag, which exports often set, light through floors, walls and scenery, and flame light passes through walls. The plan: light always stops at geometry, in both renderers, the illuminance overlay and the light meter; a per-fixture “casts shadows” setting; shadows from flames.</span></p>
+      </li>
+      <li class="planned">
+        <span class="when"><span class="badge planned"><span lang="ru">в планах</span><span lang="en">planned</span></span></span>
+        <h3><span lang="ru">Поведение дыма и управление им</span><span lang="en">Smoke behaviour and its controls</span></h3>
+        <p><span lang="ru">Вентиляция и рассеивание, препятствия из импортированных моделей, потоки воздуха, предварительное заполнение зала дымкой — и панель редактора, где всё это настраивается. Решатель дыма на видеокарте — тоже в планах; сейчас он работает на процессоре в отдельных потоках.</span><span lang="en">Venting and dissipation, obstacles from imported models, airflow, pre-filling the room with haze, and an editor panel to set all of it. A GPU smoke solver is planned too; today it runs on the CPU in its own threads.</span></p>
+      </li>
+      <li class="planned">
+        <span class="when"><span class="badge planned"><span lang="ru">в планах</span><span lang="en">planned</span></span></span>
+        <h3><span lang="ru">Фермы и подвес</span><span lang="en">Trusses and rigging</span></h3>
+        <p><span lang="ru">Фермы в библиотеке, крепление приборов на фермы, допустимые нагрузки ферм и предупреждения о перегрузе.</span><span lang="en">Trusses in the library, mounting fixtures on trusses, truss load ratings and overload warnings.</span></p>
+      </li>
+      <li class="planned">
+        <span class="when"><span class="badge planned"><span lang="ru">в планах</span><span lang="en">planned</span></span></span>
+        <h3><span lang="ru">Отражённый свет и отражения в реальном времени</span><span lang="en">Real-time bounce light and reflections</span></h3>
+        <p><span lang="ru">Отражённый свет по умолчанию на всех сценах, включая приборы без теней, и зеркальные отражения лучей на глянцевом полу — прямо во вьюпорте, а не только в финальном рендере.</span><span lang="en">Bounce light by default on every stage, including fixtures without shadows, and mirror reflections of beams on a glossy floor, right in the viewport and not only in the final render.</span></p>
+      </li>
+      <li class="planned">
+        <span class="when"><span class="badge planned"><span lang="ru">в планах</span><span lang="en">planned</span></span></span>
+        <h3><span lang="ru">Импорт</span><span lang="en">Import</span></h3>
+        <p><span lang="ru">Понятный путь для моделей SketchUp (сам <code>.skp</code> — закрытый формат), удобная расстановка импортированного и перепатч при слиянии сцен.</span><span lang="en">A clear path for SketchUp models (<code>.skp</code> itself is a closed format), easier placement of what you import, and re-patching when scenes are merged.</span></p>
+      </li>
+    </ol>
+  </section>
 
-<section class="section tight" id="next" aria-labelledby="next-title">
-  <div class="wrap">
-    <h2 class="headline" id="next-title"><span lang="ru">Дальше</span><span lang="en">Next</span></h2>
-  </div>
-</section>
+  <section class="spaced" id="next" aria-labelledby="next-title">
+    <p class="eyebrow"><span lang="ru">Средний приоритет</span><span lang="en">Medium priority</span></p>
+    <h2 class="headline" id="next-title"><span lang="ru">Затем.</span><span lang="en">Then.</span></h2>
+    <ul class="feature-list">
+      <li><h3><span lang="ru">Пульты</span><span lang="en">Consoles</span></h3><p><span lang="ru">Точнее связь пультов и приборов, подписка протоколов только на нужные юниверсы.</span><span lang="en">More exact console-to-fixture binding; protocols subscribe only to the universes in use.</span></p></li>
+      <li><h3><span lang="ru">Больше протоколов</span><span lang="en">More protocols</span></h3><p><span lang="ru">CITP, BlackTrax, Kinesys, PangolinLD, LasergraphDSP, Compulite VC.</span><span lang="en">CITP, BlackTrax, Kinesys, PangolinLD, LasergraphDSP, Compulite VC.</span></p></li>
+      <li><h3><span lang="ru">Наложения</span><span lang="en">Overlays</span></h3><p><span lang="ru">Удобнее и нагляднее наложения освещённости, шума и дыма.</span><span lang="en">Easier and clearer illuminance, noise and smoke overlays.</span></p></li>
+      <li><h3><span lang="ru">Дым на пути света</span><span lang="en">Smoke in the light path</span></h3><p><span lang="ru">Дым ослабляет свет, который сквозь него проходит.</span><span lang="en">Smoke dims the light that passes through it.</span></p></li>
+      <li><h3><span lang="ru">Вентиляторы и огонь</span><span lang="en">Fans and fire</span></h3><p><span lang="ru">Эффект-устройства — вентиляторы и пламенные установки; физика и вид огня.</span><span lang="en">Effect devices (fans and flame units); the physics and look of fire.</span></p></li>
+      <li><h3><span lang="ru">Рендер по таймкоду</span><span lang="en">Timecode rendering</span></h3><p><span lang="ru">Удобнее рендерить диапазон таймкода из записи DMX.</span><span lang="en">Smoother rendering of a timecode range from a DMX recording.</span></p></li>
+      <li><h3><span lang="ru">Кабели</span><span lang="en">Cables</span></h3><p><span lang="ru">Геометрия кабелей и доводка инструмента кабелей.</span><span lang="en">Cable geometry and a more polished cable tool.</span></p></li>
+      <li><h3><span lang="ru">Навигация и библиотека</span><span lang="en">Navigation and library</span></h3><p><span lang="ru">Навигация во вьюпорте; управление библиотекой приборов.</span><span lang="en">Viewport navigation; managing the fixture library.</span></p></li>
+      <li><h3><span lang="ru">Свойства прибора</span><span lang="en">Fixture properties</span></h3><p><span lang="ru">Иллюстрации и живые величины в панели свойств.</span><span lang="en">Illustrations and live figures in the Properties panel.</span></p></li>
+      <li><h3><span lang="ru">Большие подвесы</span><span lang="en">Large rigs</span></h3><p><span lang="ru">Масштабируемость реального времени на настоящих подвесах и видеокартах.</span><span lang="en">Real-time scalability on real rigs and real GPUs.</span></p></li>
+      <li><h3><span lang="ru">Окна</span><span lang="en">Windows</span></h3><p><span lang="ru">Стыковка панелей, окна и платформа.</span><span lang="en">Docking, windows and platform work.</span></p></li>
+    </ul>
+  </section>
 
-<section class="section tight" id="later" aria-labelledby="later-title">
-  <div class="wrap">
-    <h2 class="headline" id="later-title"><span lang="ru">Позже</span><span lang="en">Later</span></h2>
-  </div>
-</section>
+  <section class="spaced" id="later" aria-labelledby="later-title">
+    <p class="eyebrow"><span lang="ru">Низкий приоритет</span><span lang="en">Low priority</span></p>
+    <h2 class="headline" id="later-title"><span lang="ru">Позже.</span><span lang="en">Later.</span></h2>
+    <ul class="feature-list">
+      <li><h3><span lang="ru">Проблемы и отчёты</span><span lang="en">Issues and reports</span></h3><p><span lang="ru">Качество списка проблем, отчёты по электрике.</span><span lang="en">Better issue texts, electrical reports.</span></p></li>
+      <li><h3><span lang="ru">Сохранение и экспорт</span><span lang="en">Saving and export</span></h3><p><span lang="ru">Дополнительные возможности сохранения проекта и больше форматов экспорта.</span><span lang="en">Project save extras and more export formats.</span></p></li>
+      <li><h3><span lang="ru">Официальные GDTF</span><span lang="en">Official GDTFs</span></h3><p><span lang="ru">Для четырёх приборов демонстрационной сцены пока стоят замены той же марки — их заменят официальные файлы производителей.</span><span lang="en">Four fixtures of the sample scene use same-brand stand-ins for now; the makers' official files will replace them.</span></p></li>
+      <li><h3><span lang="ru">Подпись установщика</span><span lang="en">A signed installer</span></h3><p><span lang="ru">Сейчас установщик не подписан, поэтому Windows SmartScreen предупреждает.</span><span lang="en">The installer is not code-signed today, so Windows SmartScreen warns.</span></p></li>
+    </ul>
+  </section>
 
+  <section class="spaced" id="say" aria-labelledby="say-title">
+    <div class="callout">
+      <h2 class="title" id="say-title"><span lang="ru">Чего не хватает вам?</span><span lang="en">What are you missing?</span></h2>
+      <p><span lang="ru">Напишите, что нужно вашим сценам, — на </span><span lang="en">Tell us what your stages need on </span><a href="{{repo_url}}/issues" target="_blank" rel="noopener">GitHub</a><span lang="ru"> или через </span><span lang="en"> or through the </span><a href="{{link:contact}}"><span lang="ru">контакты</span><span lang="en">contact page</span></a>.</p>
+    </div>
+  </section>
+</div>
 </main>

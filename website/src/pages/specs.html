@@ -138,13 +138,15 @@
       <strong><span lang="ru">Предварительная версия</span><span lang="en">A preview</span></strong>
       <div lang="ru"><ul>
         <li>Установщик не подписан — Windows SmartScreen может предупредить при запуске.</li>
-        <li>Тени отбрасывают ещё не все источники света; отражённый свет в реальном времени пока не считается.</li>
+        <li>Приборы с флагом MVR <code>CastShadow=false</code> и пламя пока светят сквозь полы и стены; тени получают до 64–256 лучей.</li>
+        <li>Отражённый свет в реальном времени на типичных импортированных сценах по умолчанию почти не виден; зеркальных отражений в реальном времени нет. Финальный рендер считает и то, и другое.</li>
         <li>CITP, BlackTrax, Kinesys, NDI, MA-Net и RDM пока не поддерживаются.</li>
         <li>Тариф программа не проверяет: все функции доступны всем.</li>
       </ul></div>
       <div lang="en"><ul>
         <li>The installer is not code-signed, so Windows SmartScreen may warn when it starts.</li>
-        <li>Not every light casts shadows yet; bounced light is not computed in real time yet.</li>
+        <li>Fixtures with the MVR <code>CastShadow=false</code> flag, and flames, still light through floors and walls; up to 64–256 beams get shadows.</li>
+        <li>Real-time bounce light is barely visible by default on typical imported rigs, and there are no real-time mirror reflections. The final render computes both.</li>
         <li>CITP, BlackTrax, Kinesys, NDI, MA-Net and RDM are not supported yet.</li>
         <li>The program does not check plans: every feature is available to everyone.</li>
       </ul></div>
