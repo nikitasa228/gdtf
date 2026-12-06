@@ -7,7 +7,7 @@ Two builds come from the same sources:
   (shared hosting, Netlify, GitHub Pages, a sub-folder of a domain) and for opening straight from disk. No server,
   no accounts, no forms that send anything. Every link is relative and names its file ("../pricing/index.html"),
   scripts are classic deferred files (browsers refuse module scripts from file://), and data a script needs is a
-  .js file that sets a global (assets/fixtures-data.js), never a fetch(). --zip also packs it for upload;
+  .js file that sets a global, never a fetch(). --zip also packs the result into one archive for upload;
 * the build with accounts (--api [/api]): the same pages plus the account pages, served by the accounts server
   (src/Candela.Accounts) together with its API at that same-origin path.
 
@@ -28,8 +28,7 @@ The sources:
 * website/release.json (or --installer) — the installer's version, name, size and SHA-256, filled into the
   elements marked data-fill="…" and the links marked data-fill-href="download"; the version must match
   Directory.Build.props;
-* _specs/fixtures_index.json — the fixture library counts (data-fill="fixtures-…", "cat-…") and the fixture
-  catalogue data (assets/fixtures-data.js, written when a page lists it in "scripts");
+* _specs/fixtures_index.json — the fixture library counts (data-fill="fixtures-…", "cat-…");
 * docs/images — every picture referenced as img/<name>.webp, converted to WebP at most 1600 px wide (or as
   website/images.json says), with each <img>'s width and height set to the picture's real size.
 
@@ -1011,7 +1010,7 @@ ASSET_NAME = re.compile(r"^[a-z0-9][a-z0-9-]*\.(?:js|css)$")
 
 
 def _asset_list(header: dict, key: str, suffix: str, where: str) -> tuple[str, ...]:
-    """A page header's "scripts" / "styles": file names in website/src/assets (or generated data files)."""
+    """A page header's "scripts" / "styles": file names in website/src/assets."""
     value = header.get(key, [])
     if not isinstance(value, list) or not all(isinstance(v, str) and ASSET_NAME.match(v) and v.endswith(suffix)
                                               for v in value):
@@ -1425,63 +1424,6 @@ def explicit_index_links(body: str) -> str:
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# Fixture catalogue data (assets/fixtures-data.js)
-
-FIXTURE_FIELDS = (
-    ("file", "file"), ("maker", "manufacturer"), ("name", "longName"),
-    ("short", "shortName"), ("category", "category"), ("subtype", "subType"), ("description", "description"),
-    ("source", "lightSourceType"), ("watts", "powerConsumptionW"), ("candela", "maxLuminousIntensityCd"),
-    ("lumen", "luminousFluxLm"), ("kg", "weightKg"), ("beam", "beamAngleDeg"), ("zoom", "zoom"),
-    ("mixing", "colorMixing"), ("colorWheel", "colorWheel"), ("cct", "colorTemperatureK"), ("gobos", "goboSlots"),
-    ("prism", "prism"), ("frost", "frost"), ("iris", "iris"), ("shutters", "framingShutters"),
-    ("pan", "panRangeDeg"), ("tilt", "tiltRangeDeg"), ("ip", "ipRating"), ("noise", "noiseLevelDb"),
-    ("connectorIn", "powerConnectorIn"), ("signal", "controlSignal"), ("modes", "dmxModes"), ("pixels", "pixelCount"),
-)
-
-
-def fixture_value(key: str, value: object) -> object:
-    """A compact form of one fixture field: ranges as [min, max], DMX modes as [[name, channels], …]."""
-    if isinstance(value, dict) and "min" in value and "max" in value:
-        low, high = value.get("min"), value.get("max")
-        return [low if not isinstance(low, float) or not low.is_integer() else int(low),
-                high if not isinstance(high, float) or not high.is_integer() else int(high)]
-    if key == "modes" and isinstance(value, list):
-        return [[m.get("name", ""), m.get("channels")] for m in value if isinstance(m, dict)]
-    if isinstance(value, float) and value.is_integer():
-        return int(value)
-    return value
-
-
-def fixtures_data(index: Path, log: Log) -> str:
-    """assets/fixtures-data.js: the fixture library as `window.CANDELA_FIXTURES = {fields, est, rows}`; rows are
-    arrays in the order of `fields`, and est[i] lists the fields of row i that are estimates, not data-sheet values."""
-    try:
-        records = json.loads(index.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        log.error(f"cannot read {index} for the fixture catalogue: {exc}")
-        return ""
-    if not isinstance(records, list):
-        log.error(f"{index}: expected a JSON list")
-        return ""
-    rows, estimates = [], []
-    for record in records:
-        if not isinstance(record, dict):
-            continue
-        rows.append([fixture_value(key, record.get(field)) for key, field in FIXTURE_FIELDS])
-        source = record.get("_source") if isinstance(record.get("_source"), dict) else {}
-        estimates.append([key for key, field in FIXTURE_FIELDS if source.get(field) == "estimated"])
-    rows_order = sorted(range(len(rows)), key=lambda i: (str(rows[i][1]).lower(), str(rows[i][2]).lower()))
-    data = {
-        "fields": [key for key, _ in FIXTURE_FIELDS],
-        "rows": [rows[i] for i in rows_order],
-        "est": [estimates[i] for i in rows_order],
-    }
-    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    return ("/* Candela fixture library: generated by website/build.py from _specs/fixtures_index.json. */\n"
-            f"window.CANDELA_FIXTURES = {text};\n")
-
-
-# ----------------------------------------------------------------------------------------------------------------
 # Page placeholders
 
 
@@ -1689,13 +1631,11 @@ def render_document(page: Page, body: str, config: SiteConfig, assets: Mapping[s
 
 #: Scripts of website/src/assets that only a build with accounts ships.
 ACCOUNT_ASSETS = {"account.js"}
-#: Generated assets: name → (function writing its text). Written only when a page lists them.
-GENERATED_ASSETS = {"fixtures-data.js"}
 
 
 def write_assets(out: Path, config: SiteConfig, wanted: set[str], log: Log) -> dict[str, str]:
-    """Copies the stylesheets and scripts into dist/assets (the account script only with accounts), writes the
-    generated data files the pages ask for; returns name → name?v=<content hash> for the pages."""
+    """Copies the stylesheets and scripts into dist/assets (the account script only with accounts) and checks that
+    every script or stylesheet a page header lists exists; returns name → name?v=<content hash> for the pages."""
     target = out / "assets"
     target.mkdir(parents=True, exist_ok=True)
     versioned: dict[str, str] = {}
@@ -1709,11 +1649,6 @@ def write_assets(out: Path, config: SiteConfig, wanted: set[str], log: Log) -> d
             raise BuildError(f"cannot read {source}: {exc}") from exc
         (target / source.name).write_bytes(data)
         versioned[source.name] = f"{source.name}?v={hashlib.sha256(data).hexdigest()[:10]}"
-    for name in sorted(wanted & GENERATED_ASSETS):
-        text = fixtures_data(SPECS_INDEX, log)
-        data = text.encode("utf-8")
-        (target / name).write_bytes(data)
-        versioned[name] = f"{name}?v={hashlib.sha256(data).hexdigest()[:10]}"
     for name in sorted(wanted - set(versioned)):
         log.error(f"a page loads assets/{name}, which is not in website/src/assets")
     for name in ("site.css", "site.js", "boot.js") + (() if config.static else ("account.js",)):

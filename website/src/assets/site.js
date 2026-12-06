@@ -1,8 +1,8 @@
 /* Candela website: the script of every page.
  *
  * A classic deferred script, not a module: browsers refuse module scripts on pages opened straight from disk
- * (file://), and the static site must work there too. It never talks to a server; data a page needs is shipped as
- * a script that sets a global (assets/fixtures-data.js). Everything works without it: texts in both languages are
+ * (file://), and the static site must work there too. It never talks to a server; data a page script needs is
+ * shipped as a script that sets a global (fetch() of local files is blocked on file://). Everything works without it: texts in both languages are
  * in the page, menus are links, panels and tabs are shown open, pictures open as plain links.
  *
  * - Language: every text is written twice (lang="ru" / lang="en") and the stylesheet shows the root element's
