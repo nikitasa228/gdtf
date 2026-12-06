@@ -111,3 +111,6 @@
 .uc .feature-list { margin-top: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .uc .more-row { margin-top: 26px; }
 @media (max-width: 833px) { .uc { grid-template-columns: 1fr; } }
+
+/* A note (.callout) inside a dark section keeps the dark note colour whatever the page theme. */
+.tone-dark, .tone-ink { --note-bg: #22160a; }
