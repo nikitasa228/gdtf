@@ -3,11 +3,10 @@
   "out": "docs/cli/index.html",
   "nav": "docs",
   "section": "docs",
-  "draft": true,
   "label": {"ru": "Командная строка", "en": "Command line"},
   "blurb": {"ru": "Рендер и проверки из консоли.", "en": "Renders and checks from a console."},
   "title": {"ru": "Командная строка — документация Candela", "en": "Command line — Candela docs"},
-  "description": {"ru": "Инструмент командной строки candela: render, render-test, artnet-test, info, validate.", "en": "The candela command-line tool: render, render-test, artnet-test, info, validate."}
+  "description": {"ru": "Утилита командной строки candela: render (реалтайм и трассировка путей, PNG и OpenEXR, последовательности по таймкоду), info, validate, artnet-test и render-test, параметры и коды выхода.", "en": "The candela command-line tool: render (real time and path traced, PNG and OpenEXR, timecode sequences), info, validate, artnet-test and render-test, options and exit codes."}
 }
 -->
 <main id="main">
@@ -16,33 +15,174 @@
     {{crumbs}}
     <p class="eyebrow accent"><span lang="ru">Документация</span><span lang="en">Documentation</span></p>
     <h1 class="display" id="page-title"><span lang="ru">Командная строка.</span><span lang="en">The command line.</span></h1>
-    <p class="lede"><span lang="ru">Рендер, проверка файлов и тест Art-Net без открытия редактора.</span><span lang="en">Rendering, checking files and testing Art-Net without opening the editor.</span></p>
+    <p class="lede"><span lang="ru">Утилита <code>candela</code> рендерит сцену, проверяет её и шлёт тестовое шоу по Art-Net — без окна редактора. Удобно для пакетной работы и скриптов.</span><span lang="en">The <code>candela</code> tool renders a stage, checks it and sends a test show over Art-Net, without the editor window. Handy for batch work and scripts.</span></p>
   </div>
 </section>
 
-<section class="section tight" id="overview" aria-labelledby="overview-title">
-  <div class="wrap">
-    <h2 class="headline" id="overview-title"><span lang="ru">Обзор</span><span lang="en">Overview</span></h2>
+<div class="wrap doc">
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title"><span lang="ru">На этой странице</span><span lang="en">On this page</span></h2>
+    <ol>
+      <li><a href="#overview"><span lang="ru">Обзор</span><span lang="en">Overview</span></a></li>
+      <li><a href="#render"><span lang="ru">candela render</span><span lang="en">candela render</span></a></li>
+      <li><a href="#sequence"><span lang="ru">Последовательности кадров</span><span lang="en">Image sequences</span></a></li>
+      <li><a href="#final"><span lang="ru">Финальный рендер</span><span lang="en">The final render</span></a></li>
+      <li><a href="#info"><span lang="ru">candela info и validate</span><span lang="en">candela info and validate</span></a></li>
+      <li><a href="#artnet"><span lang="ru">candela artnet-test</span><span lang="en">candela artnet-test</span></a></li>
+      <li><a href="#render-test"><span lang="ru">candela render-test</span><span lang="en">candela render-test</span></a></li>
+      <li><a href="#editor"><span lang="ru">Параметры редактора</span><span lang="en">Editor options</span></a></li>
+    </ol>
+  </nav>
+
+  <section id="overview" aria-labelledby="overview-title">
+    <h2 id="overview-title"><span lang="ru">Обзор</span><span lang="en">Overview</span></h2>
+    <p><span lang="ru">Откройте «Пуск» → Candela → <strong>Командная строка Candela</strong>: в этой консоли команда <code>candela</code> уже доступна. Утилита берёт те же папки библиотеки приборов, что и редактор; <code>--library</code> задаёт другие на один запуск.</span><span lang="en">Open Start → Candela → <strong>Candela Command Prompt</strong>: the <code>candela</code> command is ready in that console. The tool uses the editor's fixture library folders; <code>--library</code> gives other folders for one run.</span></p>
+    <div class="codeblock"><pre><code id="cli-overview">candela info "%USERPROFILE%\Documents\Shows\scene.mvr"
+candela render "%USERPROFILE%\Documents\Shows\scene.mvr" --out picture.png --look demo
+candela validate "%USERPROFILE%\Documents\Shows\show.candela"
+candela info scene.mvr --library "D:\GDTF"</code></pre><button class="copy" type="button" data-copy="#cli-overview"><span lang="ru">Копировать</span><span lang="en">Copy</span></button><span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <caption><span lang="ru">Коды выхода</span><span lang="en">Exit codes</span></caption>
+        <tbody>
+          <tr><th scope="row"><code>0</code></th><td><span lang="ru">Успех.</span><span lang="en">Success.</span></td></tr>
+          <tr><th scope="row"><code>1</code></th><td><span lang="ru">Сбой: файл не читается, ошибка рендера или записи.</span><span lang="en">Failure: a file cannot be read, a render or I/O error.</span></td></tr>
+          <tr><th scope="row"><code>2</code></th><td><span lang="ru">Ошибка в параметрах.</span><span lang="en">Usage error.</span></td></tr>
+          <tr><th scope="row"><code>3</code></th><td><span lang="ru">Нет подходящей видеокарты Vulkan; для <code>render --final</code> — нет такой, что умеет трассировку путей.</span><span lang="en">No usable Vulkan device; for <code>render --final</code>, none that can run the path tracer.</span></td></tr>
+          <tr><th scope="row"><code>4</code></th><td><span lang="ru">Во входных данных ошибки: <code>validate</code> нашёл проблемы уровня «ошибка».</span><span lang="en">The input has errors: <code>validate</code> found error-level issues.</span></td></tr>
+          <tr><th scope="row"><code>130</code></th><td><span lang="ru">Прервано <kbd>Ctrl</kbd>+<kbd>C</kbd>; финальный рендер записывает то, что успел.</span><span lang="en">Cancelled with <kbd>Ctrl</kbd>+<kbd>C</kbd>; a final render writes what it has rendered.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="render" aria-labelledby="render-title">
+    <h2 id="render-title"><span lang="ru">candela render</span><span lang="en">candela render</span></h2>
+    <p><span lang="ru">Загружает сцену <code>.mvr</code> или проект <code>.candela</code>, применяет «образ» света, даёт симуляции поработать — головы доезжают, дымка набирается, пламя горит — и записывает PNG. В консоль выводятся сцена, камера, экспозиция, время и самые серьёзные замечания.</span><span lang="en">Loads an <code>.mvr</code> scene or a <code>.candela</code> project, applies a look, lets the simulation run (heads travel, haze builds up, flames burn) and writes a PNG. It prints the scene, camera, exposure, timings and the most severe issues.</span></p>
+    <div class="codeblock"><pre><code id="cli-render">candela render stages\Фокина.mvr --out f.png --look demo
+candela render show.candela --out top.png --view top --mode colorless --width 1920 --height 1080
+candela render show.candela --out lux.png --overlay lux
+candela render show.candela --out smoke.png --overlay smoke --haze 0.02</code></pre><button class="copy" type="button" data-copy="#cli-render"><span lang="ru">Копировать</span><span lang="en">Copy</span></button><span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Параметр</span><span lang="en">Option</span></th><th scope="col"><span lang="ru">Что делает</span><span lang="en">What it does</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>--out &lt;file.png&gt;</code></th><td><span lang="ru">Файл картинки (обязательно; папка — ошибка).</span><span lang="en">The picture file (required; a folder is a usage error).</span></td></tr>
+          <tr><th scope="row"><code>--width</code>, <code>--height</code></th><td><span lang="ru">Размер в пикселях.</span><span lang="en">Size in pixels.</span></td></tr>
+          <tr><th scope="row"><code>--view auto|front|top|side</code></th><td><span lang="ru">Готовые виды: <code>auto</code> — спереди слева сверху; кадр строится по самому содержимому, сцена заполняет картинку с полями 10&nbsp;%.</span><span lang="en">Preset views: <code>auto</code> looks from the front left, elevated; the frame fits the content itself, so the stage fills the picture with a 10&nbsp;% margin.</span></td></tr>
+          <tr><th scope="row"><code>--camera x,y,z --target x,y,z</code>, <code>--fov</code></th><td><span lang="ru">Своя камера в метрах и угол обзора в градусах.</span><span lang="en">Your own camera in metres and the field of view in degrees.</span></td></tr>
+          <tr><th scope="row"><code>--mode full|colorless|wireframe</code></th><td><span lang="ru">Режим, как во вьюпорте.</span><span lang="en">The shading mode, as in a viewport.</span></td></tr>
+          <tr><th scope="row"><code>--overlay none|lux|noise|cables|smoke</code></th><td><span lang="ru">Оверлей. <code>lux</code> растягивает шкалу 1…5000&nbsp;лк до самого яркого места пола и печатает диапазон; <code>smoke</code> печатает плотность и все хейзеры, дым-машины, вентиляторы и пламя.</span><span lang="en">An overlay. <code>lux</code> stretches the 1…5000&nbsp;lx scale up to the brightest floor reading and prints the range; <code>smoke</code> prints the density and every hazer, fog machine, fan and flame.</span></td></tr>
+          <tr><th scope="row"><code>--look open-white|demo|show|dmx-file &lt;rec.cdmx&gt;</code></th><td><span lang="ru">Образ: открытый белый (по умолчанию), демонстрационный — цвета и узоры, симметричные относительно центра сцены, — как сохранено, или запись DMX.</span><span lang="en">The look: open white (default), a demo look with colours and patterns symmetric about the stage's centre line, as saved, or a DMX recording.</span></td></tr>
+          <tr><th scope="row"><code>--time &lt;s|HH:MM:SS:FF&gt;</code></th><td><span lang="ru">Сколько симулировать до кадра (30 кадров в секунду), или таймкод записи.</span><span lang="en">How long to simulate before the frame (at 30 frames per second), or a timecode of the recording.</span></td></tr>
+          <tr><th scope="row"><code>--haze &lt;1/m&gt;</code></th><td><span lang="ru">Плотность дымки — коэффициент рассеяния.</span><span lang="en">Haze density, a scattering coefficient.</span></td></tr>
+          <tr><th scope="row"><code>--ev auto|floor|&lt;EV100&gt;</code>, <code>--auto-exposure</code></th><td><span lang="ru">Экспозиция: автоматическая по освещённой части кадра (по умолчанию), по освещённости пола или заданная.</span><span lang="en">Exposure: automatic from the lit part of the picture (default), from the floor reading, or a fixed value.</span></td></tr>
+          <tr><th scope="row"><code>--floor auto|none</code></th><td><span lang="ru">Сцене без пола подкладывается планшет; <code>none</code> отключает.</span><span lang="en">A floorless scene gets a stage floor; <code>none</code> turns that off.</span></td></tr>
+          <tr><th scope="row"><code>--work-light off|auto|on</code></th><td><span lang="ru">Дежурный свет для тёмного подвеса; по умолчанию выключен.</span><span lang="en">The work light for a dark rig; off by default.</span></td></tr>
+          <tr><th scope="row"><code>--frames N</code>, <code>--grid</code></th><td><span lang="ru">Число кадров накопления; сетка на картинке.</span><span lang="en">Frames of accumulation; a grid in the picture.</span></td></tr>
+          <tr><th scope="row"><code>--device &lt;name&gt;</code>, <code>--library &lt;dir&gt;</code>, <code>--cache &lt;dir&gt;</code></th><td><span lang="ru">Видеокарта (часть названия), папки библиотеки, папка кэша.</span><span lang="en">The GPU (part of its name), library folders, the cache folder.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sequence" aria-labelledby="sequence-title">
+    <h2 id="sequence-title"><span lang="ru">Последовательности кадров</span><span lang="en">Image sequences</span></h2>
+    <p><span lang="ru"><code>--end</code> рендерит кадр каждые 1/<code>--fps</code> секунды (по умолчанию 25 кадров в секунду) от <code>--time</code> до <code>--end</code> включительно: <code>name_0001.png</code>, <code>name_0002.png</code>… — до 100&nbsp;000 кадров. Между кадрами всё движется ровно на один кадр: воспроизведение DMX, моторы, дымка, дым и пламя. Таймкоды <code>HH:MM:SS:FF</code> ищутся в дорожке таймкода записи и требуют <code>--look dmx-file</code>.</span><span lang="en"><code>--end</code> renders a frame every 1/<code>--fps</code> seconds (25 frames per second by default) from <code>--time</code> up to and including <code>--end</code>: <code>name_0001.png</code>, <code>name_0002.png</code>… up to 100&nbsp;000 frames. Between frames everything advances by exactly one frame: DMX playback, motors, haze, smoke and flames. Timecodes <code>HH:MM:SS:FF</code> are looked up in the recording's timecode track and need <code>--look dmx-file</code>.</span></p>
+    <div class="codeblock"><pre><code id="cli-sequence">candela render show.candela --out shot.png --look dmx-file act1.cdmx --time 00:01:10:00 --end 00:01:20:00 --fps 25</code></pre><button class="copy" type="button" data-copy="#cli-sequence"><span lang="ru">Копировать</span><span lang="en">Copy</span></button><span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+    <p class="small"><span lang="ru">Запись <code>.cdmx</code> делается в редакторе: панель «Внешняя связь», вкладка «Запись».</span><span lang="en">A <code>.cdmx</code> recording is made in the editor: the External Control panel, Recorder tab.</span></p>
+  </section>
+
+  <section id="final" aria-labelledby="final-title">
+    <h2 id="final-title"><span lang="ru">Финальный рендер</span><span lang="en">The final render</span></h2>
+    <p><span lang="ru"><code>--final</code> трассирует пути: отражённый свет между поверхностями и многократное рассеяние в дымке и дыме. Тот же расчёт, что у панели «Рендер» в редакторе: та же камера, настройки и зерно дают те же файлы.</span><span lang="en"><code>--final</code> path traces: bounced light between surfaces and multiple scattering in haze and smoke. It is the same light transport as the editor's Render panel: the same camera, settings and seed give the same files.</span></p>
+    <div class="codeblock"><pre><code id="cli-final">candela render stages\Фокина.mvr --look demo --final --samples 256 --denoise --exr f.exr --out f.png --width 1920 --height 1080</code></pre><button class="copy" type="button" data-copy="#cli-final"><span lang="ru">Копировать</span><span lang="en">Copy</span></button><span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th scope="col"><span lang="ru">Параметр</span><span lang="en">Option</span></th><th scope="col"><span lang="ru">По умолчанию</span><span lang="en">Default</span></th><th scope="col"><span lang="ru">Что делает</span><span lang="en">What it does</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>--samples N</code></th><td>64</td><td><span lang="ru">Выборок на пиксель.</span><span lang="en">Samples per pixel.</span></td></tr>
+          <tr><th scope="row"><code>--seconds S</code></th><td>—</td><td><span lang="ru">Рендерить, пока не выйдет время (что наступит раньше).</span><span lang="en">Render until the time is up (whichever comes first).</span></td></tr>
+          <tr><th scope="row"><code>--bounces N</code></th><td>6</td><td><span lang="ru">Отскоки от поверхностей.</span><span lang="en">Surface bounces.</span></td></tr>
+          <tr><th scope="row"><code>--volume-bounces N</code></th><td>2</td><td><span lang="ru">Рассеяния в дымке и дыме на один путь.</span><span lang="en">Scattering events in haze and smoke per path.</span></td></tr>
+          <tr><th scope="row"><code>--denoise</code></th><td>—</td><td><span lang="ru">Шумоподавление с учётом цвета, нормалей и глубины.</span><span lang="en">Edge-aware denoising guided by colour, normals and depth.</span></td></tr>
+          <tr><th scope="row"><code>--exr &lt;file.exr&gt;</code></th><td>—</td><td><span lang="ru">Ещё и линейный HDR OpenEXR: RGBA в Rec.2020, слой <code>raw</code> без шумоподавления, <code>albedo</code>, нормали <code>N</code> и глубина <code>Z</code> в метрах.</span><span lang="en">Also a linear HDR OpenEXR: RGBA in Rec.2020, the <code>raw</code> layer before denoising, <code>albedo</code>, normals <code>N</code> and depth <code>Z</code> in metres.</span></td></tr>
+          <tr><th scope="row"><code>--seed N</code>, <code>--clamp &lt;cd/m²&gt;</code></th><td>—</td><td><span lang="ru">Зерно для повторяемости; ограничение ярких «светлячков».</span><span lang="en">A seed for repeatable output; a clamp for bright fireflies.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <strong><span lang="ru">Нужна аппаратная трассировка лучей.</span><span lang="en">Hardware ray tracing is needed.</span></strong>
+      <span lang="ru">Без неё <code>--final</code> завершится с кодом 3 и причиной; обычный <code>render</code> работает. Слишком большой кадр — больше половины памяти видеокарты, около 100&nbsp;байт на пиксель — тоже отклоняется с подсказкой уменьшить размер.</span><span lang="en">Without it <code>--final</code> exits with code 3 and the reason; the ordinary <code>render</code> works. A frame too large for the GPU (more than half its memory, about 100&nbsp;bytes per pixel) is refused too, with a hint to render a smaller one.</span>
+    </div>
+    <p><span lang="ru">Прогресс печатается каждые 10 секунд и строкой на каждый кадр. <kbd>Ctrl</kbd>+<kbd>C</kbd> останавливает рендер и записывает картинку из уже готовых выборок.</span><span lang="en">Progress is printed every 10 seconds and as a line per frame. <kbd>Ctrl</kbd>+<kbd>C</kbd> stops the render and writes the picture from the samples done.</span></p>
+  </section>
+
+  <section id="info" aria-labelledby="info-title">
+    <h2 id="info-title"><span lang="ru">candela info и validate</span><span lang="en">candela info and validate</span></h2>
+    <div class="codeblock"><pre><code id="cli-info">candela info Robe@Robin_T1.gdtf
+candela info stages\Фокина.mvr
+candela validate show.candela --plot</code></pre><button class="copy" type="button" data-copy="#cli-info"><span lang="ru">Копировать</span><span lang="en">Copy</span></button><span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+    <div lang="ru">
+      <ul>
+        <li><strong><code>info</code></strong> для <code>.gdtf</code> печатает тип прибора, данные (мощность, вес, канделы, поток, шум), геометрию, режимы с числом каналов и колёса. Для <code>.mvr</code> — слои, объекты, типы приборов, откуда взят каждый GDTF (из файла, из библиотеки или замена) и замечания импорта. Для <code>.candela</code> — сцену и ассеты.</li>
+        <li><strong><code>validate</code></strong> печатает все замечания по категориям с объектами, к которым они относятся: патч, питание, подвес, ассеты. Код выхода 4, если есть ошибки, — удобно для проверки перед отправкой. <code>--plot</code> добавляет световую таблицу.</li>
+      </ul>
+    </div>
+    <div lang="en">
+      <ul>
+        <li><strong><code>info</code></strong> on a <code>.gdtf</code> prints the fixture type, its data (power, weight, candela, flux, noise), geometry, modes with their footprints, and wheels. On an <code>.mvr</code>: layers, objects, fixture types, where each GDTF came from (embedded, library or a stand-in) and the import issues. On a <code>.candela</code>: the scene and its assets.</li>
+        <li><strong><code>validate</code></strong> prints every issue grouped by category with the objects involved: patch, power, rigging, assets. It exits with code 4 when there are errors, which makes it a good check before you send a file. <code>--plot</code> adds the light plot.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="artnet" aria-labelledby="artnet-title">
+    <h2 id="artnet-title"><span lang="ru">candela artnet-test</span><span lang="en">candela artnet-test</span></h2>
+    <p><span lang="ru">Тестовый пульт: шлёт по Art-Net движущееся шоу — pan и tilt по синусу, цветовую волну, волну диммера и «дыхание» зума — с ArtSync и ArtTimeCode. Без <code>--scene</code> это 8 голов (12 каналов) и 8 RGBW-пар на юниверс; со сценой — её приборы в своих режимах GDTF. Так приём Art-Net проверяется без пульта.</span><span lang="en">A test console: it sends a moving show over Art-Net (pan and tilt along sine curves, a colour chase, a dimmer wave and a breathing zoom) with ArtSync and ArtTimeCode. Without <code>--scene</code> that is 8 moving heads (12 channels) and 8 RGBW pars per universe; with a scene it is the scene's fixtures in their own GDTF modes. That checks Art-Net reception without a console.</span></p>
+    <div class="codeblock"><pre><code id="cli-artnet">candela artnet-test --to 127.0.0.1 --universes 1-4 --seconds 60
+candela artnet-test --to 2.255.255.255 --scene show.candela --fps 44 --offset 1</code></pre><button class="copy" type="button" data-copy="#cli-artnet"><span lang="ru">Копировать</span><span lang="en">Copy</span></button><span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+    <p><span lang="ru"><code>--to</code> — узел, широковещательный адрес подсети или <code>127.0.0.1</code> для этого компьютера; <code>--offset 0|1</code> — нумерация юниверсов Art-Net (см. </span><span lang="en"><code>--to</code> is a node, a directed broadcast address or <code>127.0.0.1</code> for this computer; <code>--offset 0|1</code> is the Art-Net universe numbering (see </span><a href="{{link:docs/protocols}}#artnet"><span lang="ru">Art-Net</span><span lang="en">Art-Net</span></a>).</p>
+  </section>
+
+  <section id="render-test" aria-labelledby="render-test-title">
+    <h2 id="render-test-title"><span lang="ru">candela render-test</span><span lang="en">candela render-test</span></h2>
+    <p><span lang="ru">Самопроверка рендерера на встроенной тестовой сцене: записывает <code>full.png</code>, <code>colorless.png</code> и <code>wireframe.png</code> (с <code>--overlays</code> — ещё <code>lux.png</code>, <code>noise.png</code>, <code>cables.png</code>) и печатает видеокарту, драйвер, возможности и время каждого прохода на GPU. Пригодится, если нужно понять, что умеет ваша видеокарта.</span><span lang="en">A self-test of the renderer on its built-in test stage: it writes <code>full.png</code>, <code>colorless.png</code> and <code>wireframe.png</code> (with <code>--overlays</code> also <code>lux.png</code>, <code>noise.png</code>, <code>cables.png</code>) and prints the GPU, driver, capabilities and the GPU time of each pass. Useful when you want to know what your graphics card can do.</span></p>
+    <div class="codeblock"><pre><code id="cli-render-test">candela render-test --out out --width 960 --height 540 --haze 0.05 --indirect raytraced --overlays</code></pre><button class="copy" type="button" data-copy="#cli-render-test"><span lang="ru">Копировать</span><span lang="en">Copy</span></button><span class="copy-state" role="status" aria-live="polite" data-copy-state></span></div>
+  </section>
+</div>
+
+<section class="section tone-ink tight" aria-labelledby="rt-shots-title">
+  <div class="wrap-wide">
+    <h2 class="title" id="rt-shots-title"><span lang="ru">Что пишет эта команда.</span><span lang="en">What that command writes.</span></h2>
+    <ul class="gallery">
+      <li><figure><a href="{{root}}img/render-stage2-haze.webp" data-lightbox="render-test"><img src="{{root}}img/render-stage2-haze.webp" alt="full.png: тестовая сцена в дымке 0,05 1/м с трассированным отражённым светом" data-en-alt="full.png: the test stage in haze of 0.05 1/m with ray-traced indirect light" loading="lazy"></a><figcaption><span lang="ru"><code>full.png</code> — дымка 0,05&nbsp;1/м, отражённый свет трассировкой лучей.</span><span lang="en"><code>full.png</code>: haze of 0.05&nbsp;1/m, ray-traced indirect light.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/render-stage2-lux.webp" data-lightbox="render-test"><img src="{{root}}img/render-stage2-lux.webp" alt="lux.png: освещённость тестовой сцены в люксах" data-en-alt="lux.png: the test stage's illuminance in lux" loading="lazy"></a><figcaption><span lang="ru"><code>lux.png</code> — освещённость поверхностей в люксах.</span><span lang="en"><code>lux.png</code>: illuminance on surfaces in lux.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/render-stage2-noise.webp" data-lightbox="render-test"><img src="{{root}}img/render-stage2-noise.webp" alt="noise.png: уровень шума приборов на поверхностях и в объёме" data-en-alt="noise.png: the fixtures' noise level on surfaces and in the air" loading="lazy"></a><figcaption><span lang="ru"><code>noise.png</code> — шум приборов на поверхностях и туманом в объёме.</span><span lang="en"><code>noise.png</code>: fixture noise on surfaces and as a fog in the air.</span></figcaption></figure></li>
+    </ul>
+    <p class="caption"><span lang="ru">Программный рендер (lavapipe), 960 × 540. На настоящей видеокарте — то же самое, только быстрее.</span><span lang="en">Software rendering (lavapipe), 960 × 540. A real GPU gives the same pictures, faster.</span></p>
   </div>
 </section>
 
-<section class="section tight" id="render" aria-labelledby="render-title">
-  <div class="wrap">
-    <h2 class="headline" id="render-title"><span lang="ru">candela render</span><span lang="en">candela render</span></h2>
-  </div>
-</section>
+<div class="wrap doc">
+  <section id="editor" aria-labelledby="editor-title">
+    <h2 id="editor-title"><span lang="ru">Параметры редактора</span><span lang="en">Editor options</span></h2>
+    <p><span lang="ru">Редактор <code>candela-app.exe</code> тоже принимает параметры; полный список — <code>candela-app.exe --help</code>. Параметры действуют на один запуск и не меняют настройки.</span><span lang="en">The editor, <code>candela-app.exe</code>, takes options too; the full list is <code>candela-app.exe --help</code>. They apply to one run and leave the settings alone.</span></p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <tbody>
+          <tr><th scope="row"><code>&lt;scene&gt;</code>, <code>--open &lt;file&gt;</code></th><td><span lang="ru">Открыть проект или сцену при запуске.</span><span lang="en">Open a project or scene at start.</span></td></tr>
+          <tr><th scope="row"><code>--language ru|en</code></th><td><span lang="ru">Язык интерфейса.</span><span lang="en">Interface language.</span></td></tr>
+          <tr><th scope="row"><code>--scale 1.5</code></th><td><span lang="ru">Масштаб интерфейса (1–3).</span><span lang="en">UI scale (1–3).</span></td></tr>
+          <tr><th scope="row"><code>--device NVIDIA</code></th><td><span lang="ru">Видеокарта по части названия — на ноутбуке с двумя видеокартами.</span><span lang="en">The GPU by part of its name, on a laptop with two.</span></td></tr>
+          <tr><th scope="row"><code>--layout &lt;name&gt;</code>, <code>--reset-layout</code></th><td><span lang="ru">Начать с раскладки (<code>default</code>, <code>viewports-4</code> или сохранённой) или со сброшенной.</span><span lang="en">Start with a layout (<code>default</code>, <code>viewports-4</code> or a saved one) or a reset one.</span></td></tr>
+          <tr><th scope="row"><code>--single-window</code></th><td><span lang="ru">Вынесенные панели остаются внутри главного окна.</span><span lang="en">Torn-off panels stay inside the main window.</span></td></tr>
+          <tr><th scope="row"><code>--library-setup</code></th><td><span lang="ru">Открыть окно «Библиотека приборов».</span><span lang="en">Open the Fixture Library window.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-<section class="section tight" id="info" aria-labelledby="info-title">
-  <div class="wrap">
-    <h2 class="headline" id="info-title"><span lang="ru">candela info и validate</span><span lang="en">candela info and validate</span></h2>
-  </div>
-</section>
-
-<section class="section tight" id="artnet" aria-labelledby="artnet-title">
-  <div class="wrap">
-    <h2 class="headline" id="artnet-title"><span lang="ru">candela artnet-test</span><span lang="en">candela artnet-test</span></h2>
-  </div>
-</section>
-
-<div class="wrap">{{prevnext}}</div>
+  {{prevnext}}
+</div>
 </main>
