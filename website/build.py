@@ -821,8 +821,8 @@ def render_plan_cards(plans: dict, links: PlanLinks) -> str:
         if plan["id"] != "free" and links.contact is not None:
             # The static build: no sign-up; the paid plans are announced, and the button writes to the owner.
             name = plan["name"]["en"]
-            parts.append(f'<p class="plan-soon">{bi("Скоро", "Coming soon")}</p>')
             if links.contact:
+                parts.append(f'<p class="plan-soon">{bi("Скоро", "Coming soon")}</p>')
                 parts.append(
                     f'<a class="btn {style} btn-l btn-block" href="{mailto(links.contact, "Candela " + name)}" '
                     f'data-plan-action="{plan["id"]}"><span data-label>{bi("Написать нам", "Email us")}</span></a>'

@@ -2,9 +2,9 @@
 # GitHub Pages. One-time setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
 # The public address defaults to https://nikitasa228.github.io/gdtf/; override it with the repository variable
 # CANDELA_SITE_URL (Settings → Secrets and variables → Actions → Variables) or the base_url input of a manual run.
-# GitHub Pages cannot run the accounts server, so this copy is built without accounts: its account pages show a notice
-# and, when the repository variable CANDELA_MAIN_SITE_URL holds the address of the main site (the one served by the
-# accounts server), the sign-in, sign-up and plan buttons lead there.
+# This is the static site (plain HTML, CSS, JavaScript and pictures, no server, no accounts): the same build the owner
+# uploads to any ordinary host. It also keeps the zip of the site (artifacts/candela-website.zip) as a run artifact.
+# The check refuses pages still marked "draft", so nothing half-written is published.
 name: Website
 
 on:
@@ -39,7 +39,6 @@ jobs:
     timeout-minutes: 20
     env:
       SITE_URL: ${{ inputs.base_url || vars.CANDELA_SITE_URL || 'https://nikitasa228.github.io/gdtf/' }}
-      MAIN_SITE_URL: ${{ vars.CANDELA_MAIN_SITE_URL || '' }}
     steps:
       - name: Check out
         uses: actions/checkout@v4
@@ -63,12 +62,13 @@ jobs:
         run: python website/tests/test_browser.py
 
       - name: Build the site
-        run: |
-          if [ -n "$MAIN_SITE_URL" ]; then
-            python website/build.py --no-accounts --base-url "$SITE_URL" --site-url "$MAIN_SITE_URL"
-          else
-            python website/build.py --no-accounts --base-url "$SITE_URL"
-          fi
+        run: python website/build.py --static --base-url "$SITE_URL" --zip
+
+      - name: Keep the zip for uploading to another host
+        uses: actions/upload-artifact@v4
+        with:
+          name: candela-website
+          path: artifacts/candela-website.zip
 
       - name: Check the site
         run: python website/check.py

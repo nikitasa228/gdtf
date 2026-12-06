@@ -411,7 +411,6 @@ class BuildTests(unittest.TestCase):
         self.assert_exit(run([self.build, "--quiet"]), 0)
         pricing = self.page("pricing/index.html")
         self.assertIn('href="../download/index.html" data-plan-action="free"', pricing)
-        self.assertEqual(pricing.count('<p class="plan-soon">'), 2)  # Pro and Studio: coming soon
         self.assertNotIn("signup", pricing)
         # No contact address yet: the button is an inert "coming soon", and the missing address is highlighted.
         self.assertIn('aria-disabled="true" data-plan-action="pro"', pricing)
@@ -422,6 +421,7 @@ class BuildTests(unittest.TestCase):
         self.assert_exit(run([self.build, "--quiet"]), 0)
         pricing = self.page("pricing/index.html")
         self.assertIn('href="mailto:hello@candela.example?subject=Candela%20Studio" data-plan-action="studio"', pricing)
+        self.assertEqual(pricing.count('<p class="plan-soon">'), 2)  # Pro and Studio: coming soon
         self.assertIn("mailto:hello@candela.example", self.page("contact/index.html"))
 
     @unittest.skipUnless(HAVE_WEBP, "needs Pillow with WebP")
