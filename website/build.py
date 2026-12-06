@@ -1620,10 +1620,10 @@ def render_document(page: Page, body: str, config: SiteConfig, assets: Mapping[s
     if not config.static:
         head.append(f'<script defer src="{root}assets/{assets["account.js"]}"></script>')
     head += [f'<script defer src="{root}assets/{assets[name]}"></script>' for name in page.scripts]
-    accounts = "on" if config.api else "off"
+    accounts = ' data-accounts="on"' if config.api else ""
     return (
         "<!doctype html>\n"
-        f'<html lang="{lang}" data-default-lang="{lang}" data-accounts="{accounts}">\n'
+        f'<html lang="{lang}" data-default-lang="{lang}"{accounts}>\n'
         "<head>\n" + "\n".join(head) + "\n</head>\n"
         + ('<body class="dark-top">\n' if dark_nav else "<body>\n") + body.strip() + "\n</body>\n</html>\n"
     )

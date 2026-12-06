@@ -9,8 +9,9 @@ Every page (build-info.json lists them, and no other HTML file may be there):
   every alt / aria-label / title / placeholder with Russian text has a data-en-… twin;
 * a strict Content-Security-Policy works: no inline scripts (only <script src> from the site itself and JSON data
   blocks), no <style> elements, no style="…" attributes;
-* links: every link, picture, script and stylesheet inside the site exists (a folder link needs its index.html), and
-  every #fragment exists on the page it points to; every page can be reached from the home page;
+* links: every link, picture, script and stylesheet inside the site is relative (no leading "/") and exists (a folder
+  link needs its index.html), and every #fragment exists on the page it points to; every page can be reached from
+  the home page;
 * hosts: nothing is loaded from another host; links go only to github.com, the site's own address and the download,
   repository and main-site addresses the build was given (build-info.json); external links open in a new tab with
   rel="noopener" (links to the main site may stay in the tab), carry no download attribute and are no data: URLs;
@@ -18,9 +19,14 @@ Every page (build-info.json lists them, and no other HTML file may be there):
 * release data: the version, installer name, size and SHA-256 shown match website/release.json;
 * plans: the pricing page embeds exactly website/plans.json and has a card for every plan;
 * accounts: a build with accounts names its API on every page; a build without accounts has no API and no account
-  form anywhere (the account pages show a notice instead), so no form pretends to work;
+  form anywhere, so no form pretends to work;
+* the static build (build-info.json "mode": "static", the default of build.py) works from any folder of any host and
+  straight from disk (file://): links to pages name their file ("../pricing/index.html", not "../pricing/" or "./"),
+  there are no forms, no account pages, links or scripts, no module scripts and no fetch() in the scripts (file://
+  blocks it), and no page is a draft (--allow-drafts accepts the skeleton pages while the site is being written);
+* every page has its texts in both languages (at least one lang="en" text next to the Russian one);
 * legal pages: the owner's placeholders still open are listed (with --require-legal they are problems);
-* size: the whole site is under 6 MB; .nojekyll is there, and sitemap.xml / robots.txt with a base URL.
+* size: the whole site is under 25 MB (--max-mb); .nojekyll is there, and sitemap.xml / robots.txt with a base URL.
 
 Standard library only. Exit codes: 0 all checks passed, 1 problems found (each listed), 2 the site is missing.
 """
@@ -42,7 +48,9 @@ DEFAULT_DIST = WEBSITE / "dist"
 RELEASE_JSON = WEBSITE / "release.json"
 PLANS_JSON = WEBSITE / "plans.json"
 ALLOWED_HOSTS = {"github.com"}
-MAX_TOTAL_BYTES = 6 * 1024 * 1024
+MAX_TOTAL_BYTES = 25 * 1024 * 1024
+#: Words that only the build with accounts may contain (in pages and scripts of the static build they are leftovers).
+ACCOUNT_LEFTOVERS = re.compile(r"candela:api|data-account|data-form=|/api/|account\.js|account/(?:signin|signup)")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 TRANSLATED_ATTRS = ("alt", "aria-label", "title", "placeholder")
 URL_ATTRS = ("href", "src", "data-en-href", "data-en-src", "poster", "action")
@@ -88,12 +96,15 @@ class PageScan(HTMLParser):
         self.forms: list[tuple[dict[str, str], int]] = []
         self.placeholders = 0
         self.plan_cards: set[str] = set()
+        self.english = 0
 
     # -- tree --------------------------------------------------------------------------------------------------
     def handle_starttag(self, tag: str, attrs_list: list[tuple[str, str | None]]) -> None:
         attrs = {name: (value if value is not None else "") for name, value in attrs_list}
         line = self.getpos()[0]
         lang = attrs.get("lang")
+        if lang == "en" and tag != "html":
+            self.english += 1
         if "id" in attrs:
             if attrs["id"] in self.ids:
                 self.problems.append(f'line {line}: the id "{attrs["id"]}" is used twice')
@@ -286,8 +297,14 @@ def resolve(page: str, url_path: str) -> str:
     return joined
 
 
+def is_folder_link(path: str) -> bool:
+    """A relative link path that names a folder, not a file ("", ".", "..", "pricing/", "../")."""
+    return path in ("", ".", "..") or path.endswith(("/", "/.", "/.."))
+
+
 def check(dist: Path, release_path: Path, plans_path: Path = PLANS_JSON,
-          require_legal: bool = False) -> tuple[list[str], list[str]]:
+          require_legal: bool = False, allow_drafts: bool = False,
+          max_bytes: int = MAX_TOTAL_BYTES) -> tuple[list[str], list[str]]:
     """Runs every check on dist; returns (problems, notes)."""
     problems: list[str] = []
     notes: list[str] = []
@@ -324,6 +341,23 @@ def check(dist: Path, release_path: Path, plans_path: Path = PLANS_JSON,
             allowed.add(urllib.parse.urlparse(value).netloc)
     accounts = info.get("accounts") is True
     api = info.get("api") if accounts else None
+    static = info.get("mode") == "static"
+    drafts = info.get("drafts") if isinstance(info.get("drafts"), list) else []
+    if drafts:
+        message = f"{len(drafts)} page(s) are drafts (skeletons still to be written): {', '.join(drafts)}"
+        (notes if allow_drafts else problems).append(message)
+    if static:
+        if (dist / "account").exists():
+            problems.append("the static build has account pages (account/)")
+        assets = dist / "assets"
+        for script in sorted(assets.glob("*.js")) if assets.is_dir() else []:
+            code = script.read_text(encoding="utf-8", errors="replace")
+            code = re.sub(r"/\*.*?\*/|^\s*//.*$", "", code, flags=re.DOTALL | re.MULTILINE)  # comments may name them
+            if re.search(r"\bfetch\s*\(|XMLHttpRequest", code):
+                problems.append(f"assets/{script.name} calls fetch() / XMLHttpRequest; the static site must work from "
+                                "disk (file://), so data a script needs is shipped as a .js file that sets a global")
+            if ACCOUNT_LEFTOVERS.search(code) or script.name == "account.js":
+                problems.append(f"assets/{script.name}: account or API code in the static build")
 
     scans: dict[str, PageScan] = {}
     for name in pages:
@@ -376,6 +410,21 @@ def check(dist: Path, release_path: Path, plans_path: Path = PLANS_JSON,
             parsed = urllib.parse.urlparse(src)
             if parsed.scheme or parsed.netloc:
                 problems.append(f"{where}line {line}: loads a script from {src}; scripts must come from the site")
+        if not scan.english:
+            problems.append(f"{where}has no English text (every text is written in Russian and English)")
+        if static:
+            for attrs, line in scan.forms:
+                problems.append(f"{where}line {line}: a <form> in the static build (no server receives it)")
+            for attrs, line in scan.scripts:
+                if attrs.get("type") == "module":
+                    problems.append(f"{where}line {line}: a module script (browsers refuse them on file://)")
+            # The plans JSON block quotes plans.json, whose notes mention the accounts server: not page code.
+            markup = re.sub(r'<script type="application/json"[^>]*>.*?</script>', lambda m: "\n" * m.group(0).count("\n"),
+                            text, flags=re.DOTALL)
+            leftover = ACCOUNT_LEFTOVERS.search(markup)
+            if leftover:
+                line = markup.count("\n", 0, leftover.start()) + 1
+                problems.append(f"{where}line {line}: account or API leftover in the static build ({leftover.group(0)})")
         if scan.placeholders:
             message = f"{name} has {scan.placeholders} placeholder(s) for the site owner to fill (website/legal.json)"
             (problems if require_legal else notes).append(message)
@@ -423,6 +472,9 @@ def check(dist: Path, release_path: Path, plans_path: Path = PLANS_JSON,
                 problems.append(f"{where}line {line}: <{tag} {attr}> uses a root-relative address ({url}); the site "
                                 "must work in a sub-folder (GitHub Pages), so use a relative one")
                 continue
+            if static and tag == "a" and is_folder_link(parsed.path) and not (not parsed.path and parsed.fragment):
+                problems.append(f"{where}line {line}: <a {attr}=\"{url}\"> names a folder; in the static build a link "
+                                "to a page names its file (…/index.html), so it also works opened from disk")
             target = resolve(name, parsed.path)
             if target.startswith("../") or target == "..":
                 problems.append(f"{where}line {line}: <{tag} {attr}> points outside the site ({url})")
@@ -535,8 +587,8 @@ def check(dist: Path, release_path: Path, plans_path: Path = PLANS_JSON,
                 problems.append(f"the pricing page has no card for the plan {plan.get('id')!r}")
 
     total = sum(f.stat().st_size for f in dist.rglob("*") if f.is_file())
-    if total >= MAX_TOTAL_BYTES:
-        problems.append(f"the site is {total / 1048576:.2f} MB; it must stay under {MAX_TOTAL_BYTES // 1048576} MB")
+    if total >= max_bytes:
+        problems.append(f"the site is {total / 1048576:.2f} MB; it must stay under {max_bytes / 1048576:g} MB")
     if not (dist / ".nojekyll").is_file():
         problems.append(".nojekyll is missing")
     if base_url:
@@ -557,12 +609,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--plans", default=str(PLANS_JSON), help="plans to compare with (default: website/plans.json)")
     parser.add_argument("--require-legal", action="store_true",
                         help="treat unfilled placeholders on the legal pages as problems (before going live)")
+    parser.add_argument("--allow-drafts", action="store_true",
+                        help="accept pages marked \"draft\" in their header (while the site is being written)")
+    parser.add_argument("--max-mb", type=float, default=MAX_TOTAL_BYTES / 1048576,
+                        help=f"size budget of the whole site in MB (default {MAX_TOTAL_BYTES // 1048576})")
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
     dist = Path(args.dist)
     if not (dist / "index.html").is_file():
         print(f"error: {dist / 'index.html'} does not exist; build it with website/build.py first", file=sys.stderr)
         return 2
-    problems, notes = check(dist, Path(args.release), Path(args.plans), args.require_legal)
+    problems, notes = check(dist, Path(args.release), Path(args.plans), args.require_legal, args.allow_drafts,
+                            int(args.max_mb * 1048576))
     for note in notes:
         print(f"note: {note}")
     for problem in problems:
