@@ -916,6 +916,13 @@ kbd {
 .pn-title { font: 600 19px/1.25 var(--font); letter-spacing: -.016em; color: var(--link); }
 @media (max-width: 560px) { .prevnext { grid-template-columns: 1fr; } .pn-next { grid-column: 1; } }
 
+/* "See also" band of link cards ({{related:…}}), between a page's content and its previous / next links. */
+.related { padding-bottom: 0; }
+.related:last-child { padding-bottom: clamp(64px, 8vw, 104px); }
+.related .eyebrow { margin: 0; }
+.related .cards { margin-top: 18px; }
+.related + .wrap .prevnext { margin-top: clamp(32px, 4vw, 48px); }
+
 /* Gallery: a grid of picture links (data-lightbox="group") that open in the viewer. */
 .gallery {
   list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0;

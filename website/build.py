@@ -33,7 +33,7 @@ The sources:
   website/images.json says), with each <img>'s width and height set to the picture's real size.
 
 Templates use {{name}} or {{name:argument}} placeholders (the page's relative root, {{link:features/light}},
-{{crumbs}}, {{prevnext}}, {{contact}}, plan prices, icons…) and <!--if:flag-->…<!--/if:flag--> blocks (flags:
+{{crumbs}}, {{prevnext}}, {{related:…}}, {{contact}}, plan prices, icons…) and <!--if:flag-->…<!--/if:flag--> blocks (flags:
 static, accounts, site_url; <!--if:!flag--> for the opposite).
 
 Python 3.9+ standard library; Pillow (pip install Pillow) for WebP pictures. Exit codes: 0 built, 1 build error
@@ -1498,6 +1498,25 @@ def page_values(page: Page, config: SiteConfig, plans: dict, nav: dict | None = 
             raise KeyError(out)
         return page_link(page, out)
 
+    def related(arg: str | None) -> str:
+        """{{related:features/light,docs/install}}: a "See also" band of link cards (each page's label and blurb)."""
+        outs = [o.strip().strip("/") for o in (arg or "").split(",") if o.strip()]
+        if not outs:
+            raise ValueError("no pages")
+        cards = []
+        for name in outs:
+            out = "index.html" if not name else name + "/index.html"
+            if out not in by_out:
+                raise KeyError(out)
+            target = by_out[out]
+            if target.blurb is None:
+                raise ValueError(f"{out} has no 'blurb' for its card")
+            cards.append(f'<li class="card"><a href="{page_link(page, out)}"><span class="card-k">{bi(*target.label)}'
+                         f'</span><span class="card-t">{bi(*target.blurb)}</span></a></li>')
+        return (f'<section class="section tight related" aria-label="Смотрите также" data-en-aria-label="See also">'
+                f'<div class="wrap"><p class="eyebrow">{bi("Смотрите также", "See also")}</p>'
+                f'<ul class="cards">{"".join(cards)}</ul></div></section>')
+
     view_paths = {"dashboard": "", "signin": "signin/", "signup": "signup/", "forgot": "forgot/", "reset": "reset/",
                   "verify": "verify/"}
     discount_text = f"{discount:g}"
@@ -1528,6 +1547,7 @@ def page_values(page: Page, config: SiteConfig, plans: dict, nav: dict | None = 
         "footer_cols": no_arg(lambda: render_footer_cols(page, nav, by_out, config)),
         "contact": contact,
         "link": link,
+        "related": related,
     }
 
 
