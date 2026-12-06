@@ -11,7 +11,7 @@
 .duo .shot img, .duo .framed img { width: 100%; }
 .duo figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--text-2); }
 .duo figcaption strong { color: var(--text); font-weight: 600; }
-@media (max-width: 700px) { .duo { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .duo { grid-template-columns: minmax(0, 1fr); } }
 
 /* A pixel-exact small render shown larger: keep its hard pixels instead of a blur. */
 .pixelated img { image-rendering: pixelated; }
@@ -110,8 +110,14 @@
 .uc .more-row { margin-top: 26px; }
 @media (max-width: 833px) { .uc { grid-template-columns: 1fr; } }
 
-/* A note (.callout) inside a dark section keeps the dark note colour whatever the page theme. */
+/* Notes (.callout) and selected tabs follow the section's fixed tone, not the OS theme. */
 .tone-dark, .tone-ink { --note-bg: #22160a; }
+.tone-light, .tone-gray, .tone-white { --note-bg: #fff6ec; }
+@media (prefers-color-scheme: dark) {
+  .tone-light .tab-list [role="tab"][aria-selected="true"],
+  .tone-gray .tab-list [role="tab"][aria-selected="true"],
+  .tone-white .tab-list [role="tab"][aria-selected="true"] { background: #ffffff; }
+}
 
 /* Check columns: three cards of short checks (cabling page). */
 .check-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 4vw, 48px); }
