@@ -99,10 +99,8 @@
 .tone-dark .badge.ok, .tone-ink .badge.ok { color: #5fd38a; background: #0c2416; }
 .tone-dark .badge.warn, .tone-ink .badge.warn { color: #ff9f45; background: #22160a; }
 
-/* Gallery: the section titles with a counter, and a quiet line of section links. */
-.gallery-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
-.gallery-head .headline { font-size: clamp(32px, 4.4vw, 56px); }
-.gallery-head .small { max-width: 520px; }
+/* A hero without a picture (gallery) keeps room below its text; gallery captions may bold their first words. */
+.hero.no-figure { padding-bottom: clamp(48px, 6vw, 88px); }
 .gallery figcaption strong { color: var(--text); font-weight: 600; }
 
 /* Use cases: a numbered row of what each kind of work gets. */

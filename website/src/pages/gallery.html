@@ -2,45 +2,114 @@
 {
   "out": "gallery/index.html",
   "nav": "gallery",
-  "draft": true,
+  "nav_class": " dark",
+  "styles": ["feature-pages.css"],
   "label": {"ru": "Галерея", "en": "Gallery"},
   "blurb": {"ru": "Рендеры и снимки редактора.", "en": "Renders and editor screenshots."},
   "title": {"ru": "Галерея — Candela", "en": "Gallery — Candela"},
-  "description": {"ru": "Рендеры и скриншоты, снятые в Candela: финальный рендер, реалтайм, лучи в дымке, оверлеи, редактор.", "en": "Renders and screenshots made in Candela: the final render, real time, beams in haze, overlays, the editor."}
+  "description": {"ru": "Рендеры и скриншоты, снятые в Candela: финальный рендер с трассировкой путей, реалтайм, лучи в дымке, редактор и оверлеи освещённости, шума, дыма и кабелей.", "en": "Renders and screenshots made in Candela: the path-traced final render, real time, beams in haze, the editor, and the illuminance, noise, smoke and cable overlays."}
 }
 -->
 <main id="main">
-<section class="page-head" aria-labelledby="page-title">
+<section class="hero tone-dark no-figure" aria-labelledby="page-title">
   <div class="wrap">
     {{crumbs}}
-    <p class="eyebrow accent"><span lang="ru">Галерея</span><span lang="en">Gallery</span></p>
-    <h1 class="display" id="page-title"><span lang="ru">Снято в Candela.</span><span lang="en">Made in Candela.</span></h1>
-    <p class="lede"><span lang="ru">Каждая картинка здесь — рендер или снимок экрана из самой программы.</span><span lang="en">Every picture here is a render or a screenshot from the program itself.</span></p>
+    <p class="eyebrow"><span lang="ru">Галерея</span><span lang="en">Gallery</span></p>
+    <h1 class="display" id="page-title"><span lang="ru">Снято в&nbsp;Candela.</span><span lang="en">Made in Candela.</span></h1>
+    <p class="lede"><span lang="ru">Каждая картинка здесь — рендер или снимок экрана из самой программы, без дорисовки. <strong>Нажмите на картинку, чтобы открыть её целиком</strong>; стрелки листают.</span><span lang="en">Every picture here is a render or a screenshot from the program itself, with nothing painted over. <strong>Click a picture to open it in full</strong>; the arrows page through.</span></p>
+    <ul class="jump" aria-label="Разделы галереи" data-en-aria-label="Gallery sections">
+      <li><a href="#renders"><span lang="ru">Рендеры</span><span lang="en">Renders</span></a></li>
+      <li><a href="#beams"><span lang="ru">Лучи</span><span lang="en">Beams</span></a></li>
+      <li><a href="#editor"><span lang="ru">Редактор</span><span lang="en">The editor</span></a></li>
+      <li><a href="#overlays"><span lang="ru">Оверлеи</span><span lang="en">Overlays</span></a></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="renders" aria-labelledby="renders-title">
-  <div class="wrap">
-    <h2 class="headline" id="renders-title"><span lang="ru">Рендеры</span><span lang="en">Renders</span></h2>
+<section class="section tone-ink" id="renders" aria-labelledby="renders-title">
+  <div class="wrap-wide">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Рендеры</span><span lang="en">Renders</span></p>
+      <h2 class="headline" id="renders-title"><span lang="ru">Реалтайм и трассировка путей.</span><span lang="en">Real time and path tracing.</span></h2>
+    </div>
+    <ul class="gallery reveal">
+      <li class="wide"><figure><a href="{{root}}img/render-final-fokina.webp" data-lightbox="renders"><img src="{{root}}img/render-final-fokina.webp" alt="Финальный рендер Фокина.mvr: синие, зелёные и фиолетовые лучи в дымке над сценой, пятна света на полу" data-en-alt="The final render of Фокина.mvr: blue, green and violet beams in haze over the stage, pools of light on the floor" loading="lazy"></a>
+        <figcaption><span lang="ru">Фокина.mvr, финальный рендер: 32 сэмпла на пиксель с шумоподавлением. Многократное рассеяние в дымке и отражённый свет.</span><span lang="en">Фокина.mvr, the final render: 32 samples per pixel, denoised. Multiple scattering in the haze and bounced light.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/render-final-fokina-realtime.webp" data-lightbox="renders"><img src="{{root}}img/render-final-fokina-realtime.webp" alt="Та же сцена в реальном времени: 1291 луч в дымке" data-en-alt="The same scene in real time: 1291 beams in haze" loading="lazy"></a>
+        <figcaption><span lang="ru">Та же сцена в реальном времени: демо-картинка, 1291 луч.</span><span lang="en">The same scene in real time: the demo look, 1,291 beams.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/render-final-stage.webp" data-lightbox="renders"><img src="{{root}}img/render-final-stage.webp" alt="Тестовая сцена, трассировка путей: цветные лучи в дымке освещают стены и пол" data-en-alt="The test scene, path traced: coloured beams in haze light the walls and the floor" loading="lazy"></a>
+        <figcaption><span lang="ru">Тестовая сцена, 512 сэмплов: свет, рассеянный дымкой, освещает зал.</span><span lang="en">The test scene, 512 samples: light scattered by the haze lights the room.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/render-final-stage-realtime.webp" data-lightbox="renders"><img src="{{root}}img/render-final-stage-realtime.webp" alt="Тестовая сцена в реальном времени с глобальным освещением на трассировке лучей" data-en-alt="The test scene in real time with ray-traced global illumination" loading="lazy"></a>
+        <figcaption><span lang="ru">Она же в реальном времени, с трассированным отражённым светом.</span><span lang="en">The same in real time, with ray-traced bounced light.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/render-stage2-haze.webp" data-lightbox="renders"><img src="{{root}}img/render-stage2-haze.webp" alt="Красный, зелёный и синий лучи в дымке 0,05 на метр" data-en-alt="Red, green and blue beams in haze of 0.05 per metre" loading="lazy"></a>
+        <figcaption><span lang="ru">Дымка 0,05&nbsp;1/м, глобальное освещение на трассировке лучей.</span><span lang="en">Haze of 0.05&nbsp;1/m, ray-traced global illumination.</span></figcaption></figure></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="beams" aria-labelledby="beams-title">
-  <div class="wrap">
-    <h2 class="headline" id="beams-title"><span lang="ru">Лучи</span><span lang="en">Beams</span></h2>
+<section class="section tone-dark" id="beams" aria-labelledby="beams-title">
+  <div class="wrap-wide">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Лучи</span><span lang="en">Beams</span></p>
+      <h2 class="headline" id="beams-title"><span lang="ru">Каждый луч в&nbsp;дымке.</span><span lang="en">Every beam in the haze.</span></h2>
+    </div>
+    <ul class="gallery reveal">
+      <li class="wide"><figure><a href="{{root}}img/beams-fokina-low-after.webp" data-lightbox="beams"><img src="{{root}}img/beams-fokina-low-after.webp" alt="Фокина.mvr с низкой точки из зала: белые лучи в дымке над сценой" data-en-alt="Фокина.mvr from a low audience position: white beams in haze over the stage" loading="lazy"></a>
+        <figcaption><span lang="ru">Фокина.mvr с низкой точки из зала: открытый белый, дымка 0,05&nbsp;1/м.</span><span lang="en">Фокина.mvr from a low audience position: open white, haze 0.05&nbsp;1/m.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/beams-300-after.webp" data-lightbox="beams"><img src="{{root}}img/beams-300-after.webp" alt="Триста узких лучей в дымке" data-en-alt="Three hundred narrow beams in haze" loading="lazy"></a>
+        <figcaption><span lang="ru">300 лучей в одном кадре 960 × 540.</span><span lang="en">300 beams in one 960 × 540 frame.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/beams-lab-after.webp" data-lightbox="beams"><img src="{{root}}img/beams-lab-after.webp" alt="Пять приборов в дымке: гобо-спот, синий спот, заливка под фермой, призма на три грани и луч 2°" data-en-alt="Five fixtures in haze: a gobo spot, a blue spot, a wash under a truss bar, a 3-facet prism and a 2° beam" loading="lazy"></a>
+        <figcaption><span lang="ru">Гобо, призма на три грани, луч 2° и заливка под фермой.</span><span lang="en">A gobo, a 3-facet prism, a 2° beam and a wash under a truss bar.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/beams-fokina-front-after.webp" data-lightbox="beams"><img src="{{root}}img/beams-fokina-front-after.webp" alt="Фокина.mvr спереди: подвес в дымке над деревянным полом" data-en-alt="Фокина.mvr from the front: the rig in haze over a wooden floor" loading="lazy"></a>
+        <figcaption><span lang="ru">Фокина.mvr спереди: пол под подвесом Candela положила сама.</span><span lang="en">Фокина.mvr from the front: Candela laid the floor under the rig.</span></figcaption></figure></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="editor" aria-labelledby="editor-title">
-  <div class="wrap">
-    <h2 class="headline" id="editor-title"><span lang="ru">Редактор</span><span lang="en">The editor</span></h2>
+<section class="section tone-light" id="editor" aria-labelledby="editor-title">
+  <div class="wrap-wide">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Редактор</span><span lang="en">The editor</span></p>
+      <h2 class="headline" id="editor-title"><span lang="ru">Рабочее место художника по свету.</span><span lang="en">A lighting designer's workspace.</span></h2>
+    </div>
+    <ul class="gallery reveal">
+      <li class="wide"><figure><a href="{{root}}img/editor-fokina.webp" data-lightbox="editor"><img src="{{root}}img/editor-fokina.webp" alt="Редактор с открытой сценой Фокина.mvr, выделенный прибор с оранжевым контуром и гизмо перемещения" data-en-alt="The editor with Фокина.mvr open, a selected fixture with an orange outline and the move gizmo" loading="lazy"></a>
+        <figcaption><span lang="ru">Фокина.mvr, 91 прибор: щелчок выделяет весь прибор, «Свойства» показывают его.</span><span lang="en">Фокина.mvr, 91 fixtures: a click selects the whole fixture, and Properties show it.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/editor-four-viewports-ru.webp" data-lightbox="editor"><img src="{{root}}img/editor-four-viewports-ru.webp" alt="Четыре вьюпорта: сверху, спереди, справа и перспектива, русский интерфейс" data-en-alt="Four viewports: top, front, right and perspective, Russian interface" loading="lazy"></a>
+        <figcaption><span lang="ru">Четыре вида: сверху, спереди, справа и перспектива.</span><span lang="en">Four views: top, front, right and perspective (Russian interface).</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/editor-work-light.webp" data-lightbox="editor"><img src="{{root}}img/editor-work-light.webp" alt="Фокина.mvr в полном затенении под рабочим светом" data-en-alt="Фокина.mvr in Full shading under the work light" loading="lazy"></a>
+        <figcaption><span lang="ru">Рабочий свет: приборы ещё не запрограммированы, а подвес уже видно.</span><span lang="en">The work light: nothing is programmed yet, and the rig is already visible.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/editor-default-layout.webp" data-lightbox="editor"><img src="{{root}}img/editor-default-layout.webp" alt="Редактор при запуске: библиотека слева, пустая сцена, панели справа и снизу" data-en-alt="The editor at start-up: the library on the left, an empty stage, panels on the right and below" loading="lazy"></a>
+        <figcaption><span lang="ru">Запуск без сцены: библиотека, пустая сцена, «Свойства», «Превью», «Рендер».</span><span lang="en">Start-up without a scene: library, empty stage, Properties, Preview, Render.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/editor-undocked.webp" data-lightbox="editor"><img src="{{root}}img/editor-undocked.webp" alt="Панели «Свойства» и «Консоль», вынесенные в отдельные окна" data-en-alt="The Properties and Console panels torn off into windows of their own" loading="lazy"></a>
+        <figcaption><span lang="ru">Любую панель можно вынести в отдельное окно — например, на второй монитор.</span><span lang="en">Any panel tears off into a window of its own, for a second monitor for example.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/editor-cable-tool.webp" data-lightbox="editor"><img src="{{root}}img/editor-cable-tool.webp" alt="DMX-кабель от пульта по полу к ферме и первому прибору" data-en-alt="A DMX cable from the console over the floor to the truss and the first fixture" loading="lazy"></a>
+        <figcaption><span lang="ru">Инструмент «Кабель»: длина и вес по ходу прокладки.</span><span lang="en">The Cable tool: length and weight as you route.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/editor-library-import.webp" data-lightbox="editor"><img src="{{root}}img/editor-library-import.webp" alt="Файл GDTF, брошенный в окно, выделен в библиотеке" data-en-alt="A GDTF file dropped onto the window, selected in the library" loading="lazy"></a>
+        <figcaption><span lang="ru">Файл GDTF, брошенный в окно, сразу в библиотеке.</span><span lang="en">A GDTF file dropped onto the window, straight into the library.</span></figcaption></figure></li>
+    </ul>
   </div>
 </section>
 
-<section class="section tight" id="overlays" aria-labelledby="overlays-title">
-  <div class="wrap">
-    <h2 class="headline" id="overlays-title"><span lang="ru">Оверлеи</span><span lang="en">Overlays</span></h2>
+<section class="section tone-white" id="overlays" aria-labelledby="overlays-title">
+  <div class="wrap-wide">
+    <div class="reveal">
+      <p class="eyebrow accent"><span lang="ru">Оверлеи</span><span lang="en">Overlays</span></p>
+      <h2 class="headline" id="overlays-title"><span lang="ru">Невидимое — цветом.</span><span lang="en">The invisible, in colour.</span></h2>
+    </div>
+    <ul class="gallery reveal">
+      <li><figure><a href="{{root}}img/editor-overlay-lux.webp" data-lightbox="overlays"><img src="{{root}}img/editor-overlay-lux.webp" alt="Оверлей освещённости в люксах с легендой" data-en-alt="The illuminance overlay in lux with its legend" loading="lazy"></a>
+        <figcaption><span lang="ru">Освещённость в люксах, логарифмическая шкала.</span><span lang="en">Illuminance in lux on a log scale.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/editor-overlay-smoke.webp" data-lightbox="overlays"><img src="{{root}}img/editor-overlay-smoke.webp" alt="Оверлей плотности дыма со стрелками машин и легендой" data-en-alt="The smoke density overlay with the machines' arrows and its legend" loading="lazy"></a>
+        <figcaption><span lang="ru">Дым и дымка в 1/м, стрелки — машины и их выходы.</span><span lang="en">Smoke and haze in 1/m; the arrows are the machines and their outputs.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/editor-overlay-cables-ru.webp" data-lightbox="overlays"><img src="{{root}}img/editor-overlay-cables-ru.webp" alt="Оверлей кабелей: сцена серая, кабели цветом своего типа, легенда" data-en-alt="The cable overlay: the scene grey, the cables in their type's colour, the legend" loading="lazy"></a>
+        <figcaption><span lang="ru">Кабели цветом своего типа, в легенде — метры и килограммы.</span><span lang="en">Cables in their type's colour; metres and kilograms in the legend (Russian interface).</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/render-stage2-lux.webp" data-lightbox="overlays"><img src="{{root}}img/render-stage2-lux.webp" alt="Тестовая сцена, оверлей освещённости: пятна под лучами окрашены по люксам" data-en-alt="The test scene with the illuminance overlay: the pools under the beams coloured by lux" loading="lazy"></a>
+        <figcaption><span lang="ru">Люксы на тестовой сцене — в пределах 1&nbsp;% от люксметра.</span><span lang="en">Lux on the test scene, within 1&nbsp;% of the light meter.</span></figcaption></figure></li>
+      <li><figure><a href="{{root}}img/render-stage2-noise.webp" data-lightbox="overlays"><img src="{{root}}img/render-stage2-noise.webp" alt="Оверлей шума на тестовой сцене" data-en-alt="The noise overlay on the test scene" loading="lazy"></a>
+        <figcaption><span lang="ru">Шум в дБ(А): громче — оранжевее.</span><span lang="en">Noise in dB(A): louder is more orange.</span></figcaption></figure></li>
+    </ul>
+    <p class="caption gap-top-l"><span lang="ru">Все картинки сняты на программном рендере lavapipe, без видеокарты; рендеры — в разрешении 960 × 540 и меньше. На настоящей видеокарте программа работает намного быстрее.</span><span lang="en">All pictures were taken on lavapipe, a software renderer without a graphics card; the renders at 960 × 540 or below. On a real graphics card the program runs much faster.</span></p>
   </div>
 </section>
-
 </main>
