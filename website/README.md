@@ -252,8 +252,9 @@ python3 website/tests/screenshots.py --out /tmp/shots --api                  # �
 
 ### Загрузить на хостинг
 
-1. `python3 website/build.py --zip --base-url https://ваш.адрес/папка/` (адрес необязателен — без него нет только
-   canonical, `sitemap.xml` и `robots.txt`).
+1. `python3 website/build.py --zip --base-url https://ваш.адрес/папка/` (адрес необязателен — без него нет
+   canonical, `sitemap.xml` и `robots.txt`, а страница 404 оформлена только для адресов в корневой папке сайта:
+   на ненайденном адресе глубже, например `…/features/опечатка/`, она откроется без стилей).
 2. `python3 website/check.py` — без `--allow-drafts`: черновики не публикуются.
 3. Распакуйте `artifacts/candela-website.zip` у себя и загрузите **содержимое** архива (`index.html`, `assets/`,
    `img/`, папки страниц) в публичную папку хостинга — обычно `public_html`, `www` или `htdocs` — через FTP или
@@ -592,7 +593,8 @@ Use your own Chromium with `CANDELA_CHROMIUM` or `PLAYWRIGHT_BROWSERS_PATH`.
 ### Uploading to a host
 
 1. Build with `python3 website/build.py --zip --base-url https://your.address/folder/`. The address is optional;
-   without it the site only lacks canonical, `sitemap.xml` and `robots.txt`.
+   without it the site lacks canonical, `sitemap.xml` and `robots.txt`, and the 404 page is styled only for missing
+   addresses in the site's top folder (deeper, e.g. `…/features/typo/`, it shows unstyled).
 2. Run `python3 website/check.py` without `--allow-drafts`, so that no draft gets published.
 3. Unpack `artifacts/candela-website.zip` on your computer and upload the **contents** of the archive (`index.html`,
    `assets/`, `img/`, the page folders) into the host's public folder, usually `public_html`, `www` or `htdocs`, by

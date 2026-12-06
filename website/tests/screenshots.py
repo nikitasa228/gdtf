@@ -86,8 +86,10 @@ def shoot(page: object, url: str, target: Path, full: bool) -> None:
             " window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); }"
             " window.scrollTo(0, 0);"
             " document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'));"
-            " await Promise.all(Array.from(document.images).map(i => i.complete ? 0 :"
-            " new Promise(r => { i.onload = i.onerror = r; }))); }"
+            # only the pictures that are drawn: a lazy one in the other language's hidden text never loads
+            " await Promise.race([new Promise(r => setTimeout(r, 5000)), Promise.all(Array.from(document.images)"
+            ".filter(i => i.getClientRects().length).map(i => i.complete ? 0 :"
+            " new Promise(r => { i.onload = i.onerror = r; })))]); }"
         )
     page.wait_for_timeout(400)  # type: ignore[attr-defined]
     page.screenshot(path=str(target), full_page=full)  # type: ignore[attr-defined]
