@@ -74,7 +74,7 @@
 | `plans.json`, `legal.json`, `release.json`, `images.json` | Тарифы; данные владельца; установщик; откуда берутся картинки. |
 | `build.py`, `check.py` | Сборка в `dist/` и проверка результата. |
 | `CONTENT.md` | Бриф для авторов страниц. |
-| `tests/` | `test_site.py` (сборка, проверка, правила исходников, mock-API), `test_browser.py` (Playwright: статика из подпапки и с диска, клавиатура, аккаунты), `screenshots.py`, `mock_api.py`, `e2e/` (настоящий сервер аккаунтов). |
+| `tests/` | `test_site.py` (сборка, проверка, правила исходников, mock-API), `test_content.py` (русский и английский называют одни и те же числа; порты, размер библиотеки и настройки рендера совпадают с docs и кодом; нет утверждений без источника), `test_browser.py` (Playwright: статика из подпапки и с диска, клавиатура, аккаунты), `screenshots.py`, `mock_api.py`, `e2e/` (настоящий сервер аккаунтов). |
 | `screenshots/` | Снимки для этого файла. |
 
 ### Собрать и посмотреть
@@ -424,7 +424,7 @@ one.** That is the owner's decision; the `features/library/` page describes the 
 | `plans.json`, `legal.json`, `release.json`, `images.json` | The plans; the owner's details; the installer; where pictures come from. |
 | `build.py`, `check.py` | Builds into `dist/` and checks the result. |
 | `CONTENT.md` | The brief for the page writers. |
-| `tests/` | `test_site.py` (build, check, source rules, mock API), `test_browser.py` (Playwright: the static site from a sub-folder and from disk, keyboard, accounts), `screenshots.py`, `mock_api.py`, `e2e/` (the real accounts server). |
+| `tests/` | `test_site.py` (build, check, source rules, mock API), `test_content.py` (Russian and English quote the same numbers; ports, library size and render defaults match docs and code; no unsourced claims), `test_browser.py` (Playwright: the static site from a sub-folder and from disk, keyboard, accounts), `screenshots.py`, `mock_api.py`, `e2e/` (the real accounts server). |
 | `screenshots/` | Screenshots for this file. |
 
 ### Build and preview
