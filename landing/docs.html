@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документация — Candela</title>
+<meta name="description" content="Документация Candela: установка, первая сцена, подключение пульта, рендер, сочетания клавиш, командная строка и решение проблем.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M12 6h8v5h-8z' fill='%23ddd'/%3E%3Cpath d='M12 11h8l6 15H6z' fill='%23ff7a00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Candela — на главную">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8v6h-8z" fill="#ddd"/><path d="M12 10h8l7 18H5z" fill="#ff7a00"/></svg>
+      Candela
+    </a>
+    <nav class="nav-links" id="menu" aria-label="Основное меню">
+      <a href="index.html">Обзор</a>
+      <a href="index.html#specs">Характеристики</a>
+      <a href="docs.html" aria-current="page">Документация</a>
+    </nav>
+    <a class="btn small" href="index.html#download">Скачать</a>
+    <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap docs">
+  <nav class="toc" aria-label="Разделы документации">
+    <p>Документация</p>
+    <a href="#install">Установка</a>
+    <a href="#library">Библиотека приборов</a>
+    <a href="#first-scene">Первая сцена</a>
+    <a href="#console">Подключение пульта</a>
+    <a href="#render">Рендер</a>
+    <a href="#keys">Сочетания клавиш</a>
+    <a href="#cli">Командная строка</a>
+    <a href="#files">Где лежат файлы</a>
+    <a href="#trouble">Если что-то не так</a>
+    <a href="#limits">Ограничения превью</a>
+  </nav>
+
+  <article class="doc">
+    <h1>Документация</h1>
+    <p class="lead">Всё, что нужно, чтобы поставить Candela, открыть первую сцену, подключить пульт и сделать рендер.</p>
+
+    <section id="install">
+      <h2>Установка</h2>
+      <p>Candela ставится обычным установщиком для Windows 10/11 x64 — за несколько минут, без регистрации и без интернета во время установки.</p>
+      <div class="table-scroll"><table>
+        <tr><th>Система</th><td>Windows 10 или 11, 64-бит (x64). Windows на ARM не поддерживается.</td></tr>
+        <tr><th>Видеокарта</th><td>Драйвер с поддержкой Vulkan 1.3: NVIDIA GeForce GTX 900 и новее, AMD Radeon RX 400 и новее, Intel UHD/Iris Xe (11-е поколение) или Arc.</td></tr>
+        <tr><th>Финальный рендер</th><td>Видеокарта с аппаратной трассировкой лучей: NVIDIA RTX, AMD RX 6000 и новее, Intel Arc.</td></tr>
+        <tr><th>Память</th><td>8 ГБ, рекомендуется 16 ГБ.</td></tr>
+        <tr><th>Диск</th><td>Около 160 МБ и место для кэша миниатюр приборов.</td></tr>
+      </table></div>
+      <div class="note"><strong>Поставьте драйвер с сайта производителя.</strong> Драйвер, который Windows ставит сама, часто не содержит Vulkan. Без Vulkan 1.3 Candela не запустится — в том числе в виртуальной машине.</div>
+      <h3>По шагам</h3>
+      <ol>
+        <li><strong>Скачайте установщик</strong> <code>Candela-Setup-0.1.0-preview.2-win-x64.exe</code>. Проверить загрузку можно в PowerShell — сумма должна совпасть с указанной на главной странице:
+          <pre><code>Get-FileHash .\Candela-Setup-0.1.0-preview.2-win-x64.exe -Algorithm SHA256</code></pre></li>
+        <li><strong>Запустите его.</strong> Превью не подписано, поэтому SmartScreen может сказать «Система Windows защитила ваш компьютер». Нажмите «Подробнее» → «Выполнить в любом случае».</li>
+        <li><strong>Выберите, для кого.</strong> «Для всех пользователей» — в <code>C:\Program Files\Candela</code> (нужны права администратора). «Только для меня» — в <code>%LOCALAPPDATA%\Programs\Candela</code>, без прав администратора.</li>
+        <li><strong>Отметьте компоненты:</strong> ярлык на рабочем столе, открытие проектов .candela, пункт «Открыть с помощью Candela» для сцен .mvr.</li>
+        <li><strong>Оставьте правило брандмауэра</strong> на странице «Управление с пульта» — оно пропускает Art-Net, sACN, OSC и PSN (только UDP, только частные и доменные сети).</li>
+        <li><strong>Дождитесь конца.</strong> При необходимости установщик сам поставит Microsoft Visual C++ 2015–2022 — интернет для этого не нужен.</li>
+      </ol>
+      <img src="img/install-first-run-ru.webp" width="1600" height="878" loading="lazy" alt="Окно первого запуска: выбор папки с файлами GDTF">
+      <h3>Обновление и удаление</h3>
+      <p>Автоматического обновления пока нет: запустите установщик новой версии поверх старой — настройки, проекты и библиотека приборов останутся. Удаление — «Параметры → Приложения → Candela → Удалить». Проекты и папка библиотеки не удаляются никогда.</p>
+      <h3>Тихая установка</h3>
+      <pre><code>Candela-Setup-0.1.0-preview.2-win-x64.exe /S /AllUsers
+Candela-Setup-0.1.0-preview.2-win-x64.exe /S /CurrentUser /D=D:\Apps\Candela</code></pre>
+      <p>Параметр <code>/D=</code> — последним и без кавычек.</p>
+    </section>
+
+    <section id="library">
+      <h2>Библиотека приборов</h2>
+      <p>Candela строит приборы по файлам GDTF — описаниям от производителей с 3D-моделью, режимами DMX, лучом, цветами и гобо. Полная библиотека в установщик не входит; в нём есть четыре прибора, нужные примеру сцены. Пока ваших приборов нет, при запуске открывается окно «Библиотека приборов»:</p>
+      <div class="table-scroll"><table>
+        <tr><th>Выбрать папку…</th><td>Папка с файлами .gdtf — Candela сразу их сосчитает и добавит.</td></tr>
+        <tr><th>Использовать Документы\Candela\Fixture Library</th><td>Создаёт эту папку; GDTF можно скопировать в неё позже.</td></tr>
+        <tr><th>Обновить</th><td>Читает папку снова — новые файлы появятся без перезапуска.</td></tr>
+        <tr><th>Открыть пример сцены</th><td>Фокина.mvr — театральная партитура на 91 прибор.</td></tr>
+        <tr><th>Продолжить без библиотеки</th><td>Сцены MVR со своими GDTF открываются и так.</td></tr>
+      </table></div>
+      <p>Снова открыть окно: <strong>Справка → Настройка библиотеки приборов…</strong> Папки меняются в <strong>Файл → Настройки → Библиотека</strong>. Отдельный прибор: <strong>Файл → Импорт → Прибор GDTF</strong> или просто перетащите .gdtf в окно. Файлы GDTF публикуют производители — на gdtf-share.com и на своих сайтах.</p>
+    </section>
+
+    <section id="first-scene">
+      <h2>Первая сцена</h2>
+      <p>Шесть шагов: открыть сцену, поставить приборы, направить свет, добавить дымку, сделать рендер и сохранить.</p>
+      <h3>1. Откройте сцену</h3>
+      <p><kbd>Ctrl+O</kbd> открывает проект .candela или сцену .mvr — например, экспорт из другой программы. Файл можно перетащить в окно. Строка состояния подведёт итог: сколько приборов, ошибок и предупреждений; все замечания — в панели «Проблемы». Если в сцене нет пола, Candela подложит планшет на 3 м шире с каждой стороны (<kbd>Ctrl+Z</kbd> уберёт его).</p>
+      <p>С чистого листа: <kbd>Ctrl+N</kbd>, затем инструмент «Пол» (<kbd>Shift+B</kbd>) и «Стена» (<kbd>B</kbd>).</p>
+      <h3>2. Поставьте приборы</h3>
+      <p>Панель «Библиотека» → «Приборы»: фильтр по категориям (PROFILE, WASH, BEAM, SPOT…) и поиск по модели, производителю и файлу. Перетащите плитку во вьюпорт — прибор встанет на пол или повиснет на ферме и получит следующий свободный адрес DMX, начиная с 1.001. Если режимов несколько, появится меню.</p>
+      <p><kbd>W</kbd> — перемещение, <kbd>E</kbd> — поворот, <kbd>Alt+S</kbd> — привязка, <kbd>Ctrl+D</kbd> — дублировать, <kbd>F</kbd> — показать выделенное.</p>
+      <h3>3. Направьте свет</h3>
+      <p>Выделите прибор: панель «Свойства» показывает интенсивность, пиковую силу света в канделах, поток в люменах, цвет (CIE 1931 x y и цветовую температуру), pan и tilt. Ниже — регуляторы всех атрибутов режима в физических единицах. Ручное значение помечается оранжевой полоской; правый щелчок его сбрасывает.</p>
+      <p>Весь подвес сразу: <strong>Инструменты → Открытый белый</strong>. Проверить уровни: оверлей «Освещённость» <kbd>Alt+L</kbd>.</p>
+      <h3>4. Добавьте дымку</h3>
+      <p>Панель «Превью» → «Сцена» → плотность дымки в 1/м: 0,01 — лёгкая, 0,1 — густая. Можно поставить хейзер (HAZE) или дым-машину (FOG) из библиотеки — их дым считается в реальном времени; оверлей <kbd>Alt+H</kbd> покажет плотность.</p>
+      <h3>5. Сделайте рендер</h3>
+      <p>Поставьте камеру и нажмите <kbd>F12</kbd> — подробности ниже, в разделе «Рендер».</p>
+      <h3>6. Сохраните проект</h3>
+      <p><kbd>Ctrl+S</kbd> сохраняет .candela: сцену, модели, копии всех GDTF, настройки превью и рендера. Файл открывается на другом компьютере без вашей библиотеки. Автосохранение включено; после сбоя Candela предложит восстановить работу. Передать сцену в другую программу или пульт: <strong>Файл → Экспорт → MVR</strong> (MVR 1.6).</p>
+    </section>
+
+    <section id="console">
+      <h2>Подключение пульта</h2>
+      <p>Пульт шлёт DMX по сети — приборы в Candela идут за ним.</p>
+      <div class="table-scroll"><table>
+        <tr><th>Протокол</th><th>Порт</th><th>Что делает Candela</th></tr>
+        <tr><td>Art-Net 4</td><td>UDP 6454</td><td>Принимает DMX, отвечает на ArtPoll, ArtSync, ArtTimeCode.</td></tr>
+        <tr><td>sACN (E1.31-2018)</td><td>UDP 5568</td><td>Приоритеты, синхронизация, обнаружение источников.</td></tr>
+        <tr><td>OSC 1.0/1.1</td><td>UDP 8000</td><td>Сообщения, привязанные к DMX по шаблонам адресов.</td></tr>
+        <tr><td>ETC Eos</td><td>UDP 8001</td><td>Частично: шоу, текущая и следующая сцена. Уровни — через Art-Net или sACN.</td></tr>
+        <tr><td>PosiStageNet 2.0</td><td>UDP 56565</td><td>Трекеры: положение, скорость, ориентация.</td></tr>
+        <tr><td>EntTec DMX USB Pro</td><td>USB</td><td>DMX с XLR-кабеля пульта — в один юниверс.</td></tr>
+      </table></div>
+      <h3>Art-Net за пять шагов</h3>
+      <ol>
+        <li><strong>Откройте сцену.</strong> Приборы сохраняют патч из MVR.</li>
+        <li><strong>Включите Art-Net:</strong> панель «Внешняя связь» → «Протоколы». Пульт увидит узел Candela.</li>
+        <li><strong>Направьте пульт на компьютер</strong> — на его адрес или широковещательно в подсеть. Пульт и компьютер должны быть в одной подсети (например, 2.0.0.1/8 и 2.0.0.10/8).</li>
+        <li><strong>Приборы идут за пультом:</strong> «Свойства» скажут «Заблокировано: юниверс N получает DMX».</li>
+        <li><strong>Таймкод:</strong> запишите шоу во вкладке «Запись» и отрендерьте диапазон таймкода потом — уже без пульта.</li>
+      </ol>
+      <img src="img/editor-external-status-ru.webp" width="1600" height="900" loading="lazy" alt="Панель «Внешняя связь» с принятым таймкодом и юниверсами">
+      <div class="note"><strong>Нумерация юниверсов.</strong> Candela считает юниверсы с 1, как пульты, и по умолчанию прибавляет к адресу Art-Net смещение 1 — с grandMA, ETC Eos, Onyx и ChamSys «юниверс 1» совпадает. Если всё приходит на юниверс ниже, поставьте смещение 0 в «Настройки → Сеть».</div>
+      <div class="note"><strong>Сеть пульта должна быть «частной».</strong> Сеть без интернета Windows часто считает общественной, и правило брандмауэра на неё не действует: «Параметры → Сеть и Интернет → свойства сети → Частная сеть».</div>
+      <p>Без пульта: кнопка «Отправить тест Art-Net» в панели «Внешняя связь» шлёт тестовое шоу по вашему же патчу.</p>
+    </section>
+
+    <section id="render">
+      <h2>Рендер</h2>
+      <p>Панель «Рендер», <strong>Файл → Рендер</strong> или <kbd>F12</kbd>. Кадр берётся из камеры активного вьюпорта.</p>
+      <div class="table-scroll"><table>
+        <tr><th>Рендерер</th><td>«Трассировка путей» — отражённый свет и многократное рассеяние в дымке; «Быстрый» — реалтайм на максимальном качестве, секунды вместо минут.</td></tr>
+        <tr><th>Формат</th><td>PNG или PNG + EXR (линейный HDR OpenEXR).</td></tr>
+        <tr><th>Разрешение</th><td>До 16 384 пикселей по стороне; больше выборок — меньше шума.</td></tr>
+        <tr><th>Кадр или диапазон</th><td>Один кадр или диапазон таймкода записи DMX — последовательность кадров.</td></tr>
+      </table></div>
+      <p>Файлы ложатся в папку «Изображения\Candela». «Остановить и сохранить» записывает кадр с уже готовыми выборками. Без аппаратной трассировки лучей панель рендерит в быстром режиме.</p>
+    </section>
+
+    <section id="keys">
+      <h2>Сочетания клавиш</h2>
+      <p>Список прямо в программе — <kbd>F1</kbd>. Любое сочетание можно переназначить: <strong>Файл → Настройки → Клавиатура</strong> (<kbd>Ctrl+,</kbd>).</p>
+      <div class="table-scroll"><table>
+        <tr><th>Действие</th><th>Клавиши</th></tr>
+        <tr><td>Создать / Открыть / Сохранить</td><td><kbd>Ctrl+N</kbd> <kbd>Ctrl+O</kbd> <kbd>Ctrl+S</kbd></td></tr>
+        <tr><td>Сохранить как / Импорт</td><td><kbd>Ctrl+Shift+S</kbd> <kbd>Ctrl+I</kbd></td></tr>
+        <tr><td>Отменить / Повторить</td><td><kbd>Ctrl+Z</kbd> <kbd>Ctrl+Y</kbd></td></tr>
+        <tr><td>Дублировать / Удалить</td><td><kbd>Ctrl+D</kbd> <kbd>Delete</kbd></td></tr>
+        <tr><td>Рендер</td><td><kbd>F12</kbd></td></tr>
+        <tr><td>Выделение / Перемещение / Поворот</td><td><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd></td></tr>
+        <tr><td>Стена / Пол / Кабель</td><td><kbd>B</kbd> <kbd>Shift+B</kbd> <kbd>C</kbd></td></tr>
+        <tr><td>Привязка / Локальные оси</td><td><kbd>Alt+S</kbd> <kbd>Alt+X</kbd></td></tr>
+        <tr><td>Пауза симуляции (дым, огонь)</td><td><kbd>Alt+P</kbd></td></tr>
+        <tr><td>Вид сверху / спереди / справа</td><td><kbd>Num 7</kbd> <kbd>Num 1</kbd> <kbd>Num 3</kbd> (с <kbd>Ctrl</kbd> — обратная сторона)</td></tr>
+        <tr><td>Перспектива ↔ ортография</td><td><kbd>Num 5</kbd></td></tr>
+        <tr><td>Показать выделенное / Сетка</td><td><kbd>F</kbd> <kbd>Alt+G</kbd></td></tr>
+        <tr><td>Каркас / Без цвета / Полный</td><td><kbd>Alt+1</kbd> <kbd>Alt+2</kbd> <kbd>Alt+3</kbd></td></tr>
+        <tr><td>Оверлеи: нет / люксы / шум / кабели / дым</td><td><kbd>Alt+0</kbd> <kbd>Alt+L</kbd> <kbd>Alt+N</kbd> <kbd>Alt+C</kbd> <kbd>Alt+H</kbd></td></tr>
+        <tr><td>Вращать камеру / сдвигать</td><td>средняя кнопка мыши / <kbd>Shift</kbd> + средняя</td></tr>
+        <tr><td>Полёт</td><td>держите правую кнопку: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, <kbd>Q</kbd>/<kbd>E</kbd> — вниз/вверх</td></tr>
+      </table></div>
+    </section>
+
+    <section id="cli">
+      <h2>Командная строка</h2>
+      <p>Утилита <code>candela</code> рендерит сцену, проверяет её и шлёт тестовое шоу по Art-Net — без окна редактора. Откройте «Пуск» → Candela → <strong>Командная строка Candela</strong>.</p>
+      <pre><code>candela info scene.mvr
+candela render scene.mvr --out picture.png --look demo
+candela render show.candela --out lux.png --overlay lux
+candela validate show.candela
+candela artnet-test --to 127.0.0.1 --universes 1-4 --seconds 60</code></pre>
+      <h3>Финальный рендер</h3>
+      <pre><code>candela render scene.mvr --look demo --final --samples 256 --denoise --exr f.exr --out f.png --width 1920 --height 1080</code></pre>
+      <h3>Последовательность кадров по таймкоду</h3>
+      <pre><code>candela render show.candela --out shot.png --look dmx-file act1.cdmx --time 00:01:10:00 --end 00:01:20:00 --fps 25</code></pre>
+      <div class="table-scroll"><table>
+        <tr><th>Код выхода</th><th>Значение</th></tr>
+        <tr><td>0</td><td>Успех.</td></tr>
+        <tr><td>1</td><td>Сбой: файл не читается, ошибка рендера или записи.</td></tr>
+        <tr><td>2</td><td>Ошибка в параметрах.</td></tr>
+        <tr><td>3</td><td>Нет подходящей видеокарты Vulkan (для <code>--final</code> — с трассировкой лучей).</td></tr>
+        <tr><td>4</td><td><code>validate</code> нашёл ошибки.</td></tr>
+        <tr><td>130</td><td>Прервано <kbd>Ctrl+C</kbd>; финальный рендер записывает то, что успел.</td></tr>
+      </table></div>
+    </section>
+
+    <section id="files">
+      <h2>Где лежат файлы</h2>
+      <div class="table-scroll"><table>
+        <tr><th>Настройки, раскладки, клавиши</th><td><code>%APPDATA%\Candela</code></td></tr>
+        <tr><th>Кэш и автосохранения</th><td><code>%LOCALAPPDATA%\Candela</code></td></tr>
+        <tr><th>Журнал и отчёты о сбоях</th><td><code>%LOCALAPPDATA%\Candela\logs</code></td></tr>
+        <tr><th>Библиотека приборов</th><td>По умолчанию <code>Документы\Candela\Fixture Library</code></td></tr>
+        <tr><th>Пример сцены</th><td><code>samples\Фокина.mvr</code> в папке программы</td></tr>
+      </table></div>
+      <p>Чтобы открыть папку, вставьте путь в адресную строку проводника или в окно «Выполнить» (<kbd>Win+R</kbd>).</p>
+    </section>
+
+    <section id="trouble">
+      <h2>Если что-то не так</h2>
+      <h3>«Нужна видеокарта с драйвером Vulkan 1.3»</h3>
+      <p>Установите свежий драйвер с сайта производителя видеокарты и запустите Candela снова. В виртуальной машине без подходящей видеокарты Candela не работает.</p>
+      <h3>«Не найдена среда Microsoft Visual C++ 2015-2022»</h3>
+      <p>Скачайте её у Microsoft по ссылке из сообщения, установите и запустите Candela снова.</p>
+      <h3>«Candela остановлена из-за ошибки»</h3>
+      <p>Отчёт <code>crash-*.txt</code> лежит в <code>%LOCALAPPDATA%\Candela\logs</code>. Автосохранение (каждые 5 минут) будет предложено к восстановлению при следующем запуске.</p>
+      <h3>Приборы не реагируют на пульт</h3>
+      <ul>
+        <li>Вкладка «Источники» пуста — протокол не включён, пульт в другой подсети или сеть в Windows общественная.</li>
+        <li>Пульт есть, но приборы стоят — сравните юниверсы; данные на юниверс ниже — поставьте смещение Art-Net 0.</li>
+        <li>«UDP-порт уже занят другой программой» — закройте её или поменяйте порт.</li>
+        <li>Предупреждение о мультикасте sACN (бывает с VPN) — настройте пульт слать sACN прямо на IP компьютера.</li>
+      </ul>
+      <p>Сообщить о проблеме: <a href="https://github.com/nikitasa228/gdtf/issues">GitHub Issues</a>. Приложите <code>candela-app.log</code> или <code>crash-*.txt</code> и версию из «Справка → О программе Candela».</p>
+    </section>
+
+    <section id="limits">
+      <h2>Ограничения превью</h2>
+      <ul>
+        <li>Программа не подписана — отсюда предупреждение SmartScreen.</li>
+        <li>Автоматического обновления нет: новую версию ставят поверх старой.</li>
+        <li>Полная библиотека приборов в установку не входит, только приборы примера.</li>
+        <li>Финальному рендеру с трассировкой путей нужна видеокарта с трассировкой лучей.</li>
+        <li>Сообщения движка о проблемах сцены (патч, импорт MVR) пока только на английском.</li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© Candela. Превью 0.1.0-preview.2.</span>
+    <span><a href="index.html">Обзор</a> · <a href="index.html#download">Скачать</a> · <a href="https://github.com/nikitasa228/gdtf/issues">Сообщить о проблеме</a></span>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

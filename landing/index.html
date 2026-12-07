@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candela — визуализатор сценического света</title>
+<meta name="description" content="Candela — визуализатор и редактор сценического света для Windows: приборы GDTF, сцены MVR, свет в канделах и люксах, лучи в дымке, управление с пульта по Art-Net и sACN.">
+<meta property="og:title" content="Candela — визуализатор сценического света">
+<meta property="og:description" content="Приборы GDTF, сцены MVR, свет в канделах и люксах, лучи в дымке и ваш пульт по Art-Net или sACN.">
+<meta property="og:image" content="img/render-final-fokina.webp">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M12 6h8v5h-8z' fill='%23ddd'/%3E%3Cpath d='M12 11h8l6 15H6z' fill='%23ff7a00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Candela — на главную">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8v6h-8z" fill="#ddd"/><path d="M12 10h8l7 18H5z" fill="#ff7a00"/></svg>
+      Candela
+    </a>
+    <nav class="nav-links" id="menu" aria-label="Основное меню">
+      <a href="#light">Свет</a>
+      <a href="#beams">Лучи</a>
+      <a href="#control">Пульт</a>
+      <a href="#specs">Характеристики</a>
+      <a href="docs.html">Документация</a>
+    </nav>
+    <a class="btn small" href="#download">Скачать</a>
+    <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge">Бесплатное превью для Windows</span>
+      <h1>Свет —<br>до монтажа.</h1>
+      <p class="lead">Визуализатор и редактор сценического света. Приборы GDTF, сцены MVR, свет в канделах и люксах, лучи в дымке — <strong>и ваш пульт по Art-Net или sACN.</strong></p>
+      <div class="cta">
+        <a class="btn" href="#download">Скачать бесплатно</a>
+        <a class="btn ghost" href="docs.html">Документация ›</a>
+      </div>
+      <p class="meta">Windows 10/11 · x64 · версия 0.1.0-preview.2</p>
+    </div>
+    <div class="hero-img">
+      <img src="img/render-final-fokina.webp" width="960" height="540" alt="Финальный рендер сцены Фокина: лучи приборов в дымке над театральной сценой">
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap center reveal">
+      <p class="eyebrow">Обзор</p>
+      <h2>Вся партитура света — на экране.</h2>
+      <p class="text">Откройте сцену MVR из другой программы или соберите её сами: приборы встают на фермы и пол, получают адреса DMX и сразу светят так, как светили бы в зале.</p>
+      <div class="stats">
+        <div class="stat"><b>1 091</b><span>файлов GDTF в библиотеке проекта</span></div>
+        <div class="stat"><b>5</b><span>протоколов управления работают уже сейчас</span></div>
+        <div class="stat"><b>MVR 1.6</b><span>импорт и экспорт сцен</span></div>
+        <div class="stat"><b>16 384</b><span>пикселей по стороне в финальном рендере</span></div>
+      </div>
+      <div class="figure">
+        <img src="img/editor-four-viewports-ru.webp" width="1600" height="900" loading="lazy" alt="Окно редактора Candela: библиотека приборов, четыре вьюпорта и панель свойств">
+        <p class="caption">Библиотека, четыре вьюпорта с разных сторон и свойства выделенного объекта. Пример сцены Фокина.mvr на 91 прибор открывается при первом запуске.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="light">
+    <div class="wrap split reveal">
+      <div class="split-text">
+        <p class="eyebrow">Фотометрия</p>
+        <h2>Не «ярко». В люксах.</h2>
+        <p class="text">Каждый прибор светит в канделах по данным из своего GDTF. Оверлей «Освещённость» раскрашивает сцену по люксам — <strong>видно, хватит ли света на лицо актёра</strong>, ещё до того, как подвес смонтирован.</p>
+        <p class="text">Панель «Свойства» показывает пиковую силу света, световой поток, цвет в координатах CIE 1931 и цветовую температуру выбранного прибора.</p>
+      </div>
+      <img src="img/editor-overlay-lux.webp" width="915" height="667" loading="lazy" alt="Оверлей освещённости: поверхности сцены раскрашены по шкале люксов">
+    </div>
+  </section>
+
+  <section class="section" id="beams">
+    <div class="wrap center reveal">
+      <p class="eyebrow">Лучи и атмосфера</p>
+      <h2>Луч, который видно в воздухе.</h2>
+      <p class="text">Свет рассеивается в дымке так, как рассеивается настоящий. Гобо, призма, шторки, зум и фрост лепят и луч в воздухе, и пятно на полу. Хейзеры и дым-машины из библиотеки выпускают дым, который Candela считает в реальном времени.</p>
+      <div class="figure">
+        <img src="img/beams-fokina-low-after.webp" width="960" height="540" loading="lazy" alt="Лучи приборов в дымке над сценой, вид снизу">
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h3>Дым и дымка</h3>
+          <p>Плотность дымки задаётся в 1/м и сохраняется с проектом. Оверлей <kbd>Alt+H</kbd> показывает, где воздух плотнее.</p>
+          <img src="img/editor-overlay-smoke-ru.webp" width="1373" height="888" loading="lazy" alt="Оверлей плотности дыма и дымки в редакторе">
+        </div>
+        <div class="card">
+          <h3>Сцена в дымке</h3>
+          <p>Лёгкая дымка — 0,01 1/м, густая — 0,1 1/м. Видимость примерно равна трём, делённым на это число.</p>
+          <img src="img/render-stage2-haze.webp" width="960" height="540" loading="lazy" alt="Рендер сцены с лучами в густой дымке">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="render">
+    <div class="wrap split rev reveal">
+      <div class="split-text">
+        <p class="eyebrow">Рендер</p>
+        <h2>Реалтайм для работы. Трассировка для картинки.</h2>
+        <p class="text">Вьюпорт рисует свет в реальном времени. Когда нужен кадр для заказчика, панель «Рендер» (<kbd>F12</kbd>) трассирует пути: отражённый свет между поверхностями и многократное рассеяние в дымке.</p>
+        <p class="text">PNG и линейный HDR OpenEXR, до 16 384 пикселей по стороне, один кадр или диапазон таймкода из записи DMX.</p>
+      </div>
+      <img src="img/editor-render-panel.webp" width="422" height="860" loading="lazy" alt="Панель «Рендер» во время трассировки путей" style="max-width:360px;margin:0 auto">
+    </div>
+  </section>
+
+  <section class="section" id="control">
+    <div class="wrap reveal">
+      <p class="eyebrow">Управление с пульта</p>
+      <h2>Пульт ведёт. Candela повторяет.</h2>
+      <p class="text">Подключите пульт по сети — pan, tilt, цвет, интенсивность и зум приборов идут за ним. Пульт видит Candela как узел Art-Net, а таймкод и запись DMX позволяют потом отрендерить шоу уже без пульта.</p>
+      <div class="chips">
+        <span class="chip">Art-Net 4<code>UDP 6454</code></span>
+        <span class="chip">sACN<code>UDP 5568</code></span>
+        <span class="chip">OSC<code>UDP 8000</code></span>
+        <span class="chip">ETC Eos<code>UDP 8001</code></span>
+        <span class="chip">PosiStageNet<code>UDP 56565</code></span>
+        <span class="chip">EntTec DMX USB Pro<code>USB</code></span>
+      </div>
+      <div class="figure">
+        <img src="img/editor-external-status-ru.webp" width="1600" height="900" loading="lazy" alt="Панель «Внешняя связь»: принятый таймкод и юниверсы Art-Net">
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap reveal">
+      <p class="eyebrow">И ещё</p>
+      <h2>Всё, что нужно до монтажа.</h2>
+      <div class="grid">
+        <div class="card">
+          <p class="num">GDTF</p>
+          <h3>Библиотека приборов</h3>
+          <p>Поиск по модели и производителю, категории, карточка прибора с моделью, режимами DMX, весом и мощностью. Перетащили — прибор встал на свободный адрес.</p>
+          <img src="img/editor-library-hover.webp" width="600" height="900" loading="lazy" alt="Карточка прибора в библиотеке">
+        </div>
+        <div class="card">
+          <p class="num">DMX и питание</p>
+          <h3>Кабели</h3>
+          <p>Инструмент «Кабель» (<kbd>C</kbd>) прокладывает DMX и питание между портами, оверлей <kbd>Alt+C</kbd> показывает всю коммутацию, а проверка находит ошибки патча и питания.</p>
+          <img src="img/editor-cable-tool-ru.webp" width="1373" height="922" loading="lazy" alt="Прокладка кабеля между приборами">
+        </div>
+        <div class="card">
+          <p class="num">.candela</p>
+          <h3>Один файл проекта</h3>
+          <p>Проект хранит сцену, модели, копии всех нужных GDTF и настройки рендера — и открывается на другом компьютере без вашей библиотеки. Автосохранение и восстановление после сбоя.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="specs">
+    <div class="wrap reveal">
+      <p class="eyebrow">Характеристики</p>
+      <h2>Что нужно компьютеру.</h2>
+      <table class="specs">
+        <tr><th scope="row">Система</th><td>Windows 10 или 11, 64-бит (x64). Windows на ARM не поддерживается.</td></tr>
+        <tr><th scope="row">Видеокарта</th><td>Драйвер с Vulkan 1.3: NVIDIA GeForce GTX 900 и новее, AMD Radeon RX 400 и новее, Intel UHD/Iris Xe (11-е поколение) или Arc.</td></tr>
+        <tr><th scope="row">Финальный рендер</th><td>Аппаратная трассировка лучей: NVIDIA RTX, AMD RX 6000 и новее, Intel Arc. Без неё всё остальное работает, рендер — в быстром режиме.</td></tr>
+        <tr><th scope="row">Память</th><td>8 ГБ, рекомендуется 16 ГБ.</td></tr>
+        <tr><th scope="row">Диск</th><td>Около 160 МБ для программы и до нескольких сотен МБ для кэша миниатюр.</td></tr>
+        <tr><th scope="row">Форматы</th><td>GDTF, MVR 1.6 (импорт и экспорт), проект .candela, рендер в PNG и OpenEXR, запись DMX .cdmx.</td></tr>
+        <tr><th scope="row">Протоколы</th><td>Art-Net 4, sACN (E1.31-2018), OSC 1.0/1.1, PosiStageNet 2.0, EntTec DMX USB Pro; ETC Eos по OSC — частично.</td></tr>
+        <tr><th scope="row">Язык</th><td>Русский и английский.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="final" id="download">
+    <div class="wrap reveal">
+      <h2>Попробуйте на своей сцене.</h2>
+      <p class="lead">Превью бесплатное и работает без регистрации. Установка — несколько минут.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/nikitasa228/gdtf/releases/tag/v0.1.0-preview.2">Скачать Candela · 76,2 МБ</a>
+        <a class="btn ghost" href="docs.html#install">Как установить ›</a>
+      </div>
+      <p class="meta">Candela-Setup-0.1.0-preview.2-win-x64.exe · Windows 10/11 x64</p>
+      <p class="sha">SHA-256: 84beac948047a652c871637486f8bb54239a5c714633b507d24ed36b6ccd8eca</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© Candela. Превью 0.1.0-preview.2.</span>
+    <span><a href="docs.html">Документация</a> · <a href="#download">Скачать</a> · <a href="https://github.com/nikitasa228/gdtf/issues">Сообщить о проблеме</a></span>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
